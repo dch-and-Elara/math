@@ -1,5 +1,5 @@
 #import "style.typ": *
-#show: paper.with("Common forests under edge permutations", "Common forest covers under two labellings of a simple graph", [
+#show: paper.with("10.5281/zenodo.25656139", "Common forests under edge permutations", "Common forest covers under two labellings of a simple graph", [
 For every integer $k>=2$ we construct a simple 2-connected graph with two edge labellings such that each labelling admits a partition into $k$ forests, whereas a common partition needs $k+1$ colours and the common fractional covering number is strictly less than $k$. The difference between the two common covering numbers tends to $11/9$ along a choice of parameters. This disproves the fractional strengthening of the Aharoni–Berger bound even for isomorphic graphic matroids. The construction splits the common vertex of many copies of a four-vertex obstruction. A uniform list of common spanning trees gives the exact fractional optimum.
 ])
 

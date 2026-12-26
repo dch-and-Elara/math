@@ -1,5 +1,7 @@
 # The Schrijver–Seymour inequality for representable matroids
 
+Chuhang Ding · Peking University · 26 December 2026 · [DOI 10.5281/zenodo.25656108](https://doi.org/10.5281/zenodo.25656108)
+
 [Paper (PDF)](paper/paper.pdf) · [Typst source](paper/paper.typ) · [Lean statements](../shared/control-and-combinatorics/formal/Statements.lean) · [Verification](../shared/control-and-combinatorics/README.md)
 
 Give every column of a finite matrix a finite nonempty list of weights in an abelian group. Let $S$ be the set of obtainable basis sums, $H$ its translation stabilizer and $E_Q$ the columns with an allowed weight in the coset $Q$. For a rank-$r$ representation in characteristic zero,

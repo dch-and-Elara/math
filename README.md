@@ -4,6 +4,8 @@ Research papers and Lean proofs by Chuhang Ding (Peking University). The collect
 
 **New papers** · [Quantum advantage in Gaussian control](gaussian-control/paper/paper.pdf) · [Basis weights of representable matroids](basis-weights/paper/paper.pdf) · [Common forest covers](common-forests/paper/paper.pdf)
 
+Cite the three preprints with [BibTeX](preprints-11-13.bib). The archived PDFs are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 The [new shared proof project](shared/control-and-combinatorics/README.md) uses Lean 4.37.1. See the [mathematical statements](shared/control-and-combinatorics/formal/Statements.lean) and [kernel replay](shared/control-and-combinatorics/verification/Kernel.txt).
 
 Several counting papers study ideas from OpenAI’s [ETH preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026), giving time upper bounds for specified machines and lower bounds for specified representations or executions. Papers 2 and 3 share a [Lean project](shared/reconstruction/README.md). [Cross-paper verification records](shared/README.md) are kept separately.
@@ -26,9 +28,9 @@ After changing a PDF, paper source or README that a hash record covers, run `pyt
 | [Sharp Time Upper Bounds for Exact Counting of Bounded-Width CNFs](eth-sharp-upper-bounds/paper.pdf) | [Sharp upper bounds](eth-sharp-upper-bounds/README.md) | [Theorem correspondence](eth-sharp-upper-bounds/THEOREM_CROSSWALK.md) |
 | [Sharp Sample Bounds for Sparse Interpolation on Prescribed Arithmetic Progressions](sparse-interpolation/paper/Grenet.pdf) | [Sparse interpolation](sparse-interpolation/README.md) | [Theorem index](sparse-interpolation/COVERAGE.md) · [Verification record](sparse-interpolation/VERIFICATION.md) |
 | [Width Lower Bounds for Bounded Constant Derivatives on 2CNF](2cnf-constant-derivatives/paper.pdf) | [2CNF parity projections](2cnf-constant-derivatives/README.md) | [Theorem crosswalk](2cnf-constant-derivatives/VERIFICATION.md) · [Lean source replay](2cnf-constant-derivatives/formal/README.md) |
-| [Entanglement improves the fully Gaussian vector Witsenhausen problem](gaussian-control/paper/paper.pdf) | [Paper 11](gaussian-control/README.md) | [Theorem index](gaussian-control/README.md#theorem-index) · [All-policy comparison](shared/control-and-combinatorics/formal/AllPolicies/Values.lean) |
-| [The Schrijver–Seymour inequality for representable matroids](basis-weights/paper/paper.pdf) | [Paper 12](basis-weights/README.md) | [Theorem index](basis-weights/README.md#theorem-index) · [Matrix statements](shared/control-and-combinatorics/formal/Weights/MatrixInput.lean) |
-| [Common forest covers under two labellings of a simple graph](common-forests/paper/paper.pdf) | [Paper 13](common-forests/README.md) | [Theorem index](common-forests/README.md#theorem-index) · [Covering numbers](shared/control-and-combinatorics/formal/Design/Main.lean) |
+| [Entanglement improves the fully Gaussian vector Witsenhausen problem](gaussian-control/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25655941) | [Paper 11](gaussian-control/README.md) | [Theorem index](gaussian-control/README.md#theorem-index) · [All-policy comparison](shared/control-and-combinatorics/formal/AllPolicies/Values.lean) |
+| [The Schrijver–Seymour inequality for representable matroids](basis-weights/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25656108) | [Paper 12](basis-weights/README.md) | [Theorem index](basis-weights/README.md#theorem-index) · [Matrix statements](shared/control-and-combinatorics/formal/Weights/MatrixInput.lean) |
+| [Common forest covers under two labellings of a simple graph](common-forests/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25656139) | [Paper 13](common-forests/README.md) | [Theorem index](common-forests/README.md#theorem-index) · [Covering numbers](shared/control-and-combinatorics/formal/Design/Main.lean) |
 
 ## Optimal Degrees for Local Polynomial Reconstruction on the Boolean Cube
 

@@ -1,5 +1,5 @@
 #import "style.typ": *
-#show: paper.with("Basis weights of representable matroids", "The Schrijver–Seymour inequality for representable matroids", [
+#show: paper.with("10.5281/zenodo.25656108", "Basis weights of representable matroids", "The Schrijver–Seymour inequality for representable matroids", [
 We prove the stabilizer form of the Schrijver–Seymour basis-weight conjecture for matroids representable in characteristic zero, allowing finite lists of weights in any abelian group. In characteristic $p>0$ the proof applies when the effective label differences modulo the stabilizer generate a group without $p$-torsion. The main step is a dimension bound for determinants over a product of fields. Perturbing one column at a time links the kernel of a maximal-rank determinant map to the multiplicative stabilizer of its image.
 ])
 

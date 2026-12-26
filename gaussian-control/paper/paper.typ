@@ -1,5 +1,5 @@
 #import "style.typ": *
-#show: paper.with("Entanglement in Gaussian control", "Entanglement improves the fully Gaussian vector Witsenhausen problem", [
+#show: paper.with("10.5281/zenodo.25655941", "Entanglement in Gaussian control", "Entanglement improves the fully Gaussian vector Witsenhausen problem", [
 We consider two controllers with an isotropic Gaussian source, additive Gaussian noise and Euclidean quadratic cost. In dimension four, at every sufficiently large fixed source variance and all sufficiently small positive effort weights, the optimal nonsignalling, quantum and classical costs are strictly ordered. A pure state of Schmidt rank five suffices for the quantum improvement. The first nonlinear gain over affine control has a classical coefficient given by a spherical code. A conjugate representation of the 600-cell beats that coefficient. A dimension-independent bound on the receiver's quantum states separates the quantum and nonsignalling gains.
 ])
 #let tr = math.op("Tr")

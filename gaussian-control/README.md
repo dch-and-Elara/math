@@ -1,5 +1,7 @@
 # Entanglement improves the fully Gaussian vector Witsenhausen problem
 
+Chuhang Ding · Peking University · 26 December 2026 · [DOI 10.5281/zenodo.25655941](https://doi.org/10.5281/zenodo.25655941)
+
 [Paper (PDF)](paper/paper.pdf) · [Typst source](paper/paper.typ) · [Lean statements](../shared/control-and-combinatorics/formal/Statements.lean) · [Verification](../shared/control-and-combinatorics/README.md)
 
 In dimension four, fix a sufficiently large source standard deviation $\sigma$. For every sufficiently small positive effort weight $t$, the costs satisfy

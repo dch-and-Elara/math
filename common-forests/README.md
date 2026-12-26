@@ -1,5 +1,7 @@
 # Common forest covers under two labellings of a simple graph
 
+Chuhang Ding · Peking University · 26 December 2026 · [DOI 10.5281/zenodo.25656139](https://doi.org/10.5281/zenodo.25656139)
+
 [Paper (PDF)](paper/paper.pdf) · [Typst source](paper/paper.typ) · [Lean statements](../shared/control-and-combinatorics/formal/Statements.lean) · [Verification](../shared/control-and-combinatorics/README.md)
 
 For each integer $k\ge2$ and $t>3k(k-1)/2$, two labellings of a single simple 2-connected graph on $6kt+4$ edges have individual covering number $k$, common covering number $k+1$, and common fractional covering number
