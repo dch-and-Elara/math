@@ -15,3 +15,7 @@ The formal proofs were checked with each paper’s pinned toolchain. See the the
 ## Gaussian control, basis weights and common forests
 
 The project owner supplied the research manuscripts. AI assistants prepared the three English editions, developed and checked proofs, implemented the Lean formalizations and ran the recorded checks. The shared [verification guide](shared/control-and-combinatorics/README.md) describes the scope of the axiom audit and kernel replay.
+
+## Basis weights, version 2
+
+AI assistants also contributed to developing the corollaries, checking their hypotheses, writing the expanded paper and constructing its standalone Lean proof project. The [external results](basis-weights/REFERENCES.md) used for geometric and Lorentzian interpretations are cited separately.

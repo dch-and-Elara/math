@@ -1,0 +1,40 @@
+{
+  "title": "The Schrijver–Seymour inequality for representable matroids",
+  "author": "Chuhang Ding",
+  "edition": "Version 2",
+  "first_edition_doi": "10.5281/zenodo.25656108",
+  "lean": "leanprover/lean4:v4.37.1",
+  "lean_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "counts": {
+    "files": 185,
+    "physical_lines": 16982,
+    "modules": 183,
+    "proof_module_lines": 16809,
+    "declarations": 1936,
+    "theorem_declarations": 1640,
+    "selected_entries": 79,
+    "extension": {
+      "files": 54,
+      "physical_lines": 5796,
+      "declarations": 792,
+      "theorem_declarations": 673
+    }
+  },
+  "project_axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "skipped_declarations": 0,
+  "proof_modules_covered": true,
+  "external_modules": 5434,
+  "pdf_sha256": "5945cd90e7dd4b109d9ceb767ef0b88de055d5aea320906897737ac6c0643dab",
+  "pages": 11,
+  "compiled": "isolated lean -j1",
+  "verification": "Verify.lean followed by Lean kernel replay in import order",
+  "second_build": "lake build Extension",
+  "second_audit_and_replay": "identical to first",
+  "doi": "10.5281/zenodo.25661254",
+  "all_versions_doi": "10.5281/zenodo.25656106"
+}

@@ -10,7 +10,7 @@
       line(length: 100%,stroke: .45pt+rgb("#bdcbd1"))
     } else {
       set text(size: 9pt, fill: accent)
-      [#smallcaps[Preprint] #h(4pt) · #h(4pt) 26 December 2026 #h(1fr) #link("https://doi.org/" + doi)[doi:#doi]]
+      [#smallcaps[Preprint · Version 2] #h(4pt) · #h(4pt) 26 December 2026 #h(1fr) #link("https://doi.org/" + doi)[DOI #doi]]
       v(-4pt)
       line(length: 100%, stroke: .45pt + rgb("#bdcbd1"))
     },
@@ -22,7 +22,7 @@
   show heading.where(level:1):set text(size:15pt,fill:ink)
   show heading.where(level:2):set text(size:12pt,fill:accent)
   show link:set text(fill:accent)
-  block(width: 100%, height: 76.94pt, above: 0pt, below: 0pt)[
+  block(width: 100%, height: 69pt, above: 0pt, below: 0pt)[
     #set par(justify: false)
     #align(center, text(19pt, hyphenate: false, weight: "bold", fill: ink, title))
     #v(5pt)
@@ -40,6 +40,6 @@
 #let refs(body) = [#heading(numbering:none)[References] #set text(size:10pt)
 #set par(hanging-indent:1.4em,spacing:.7em)
 #body]
-
-
-
+#let refno(n) = box[\[#n\]]
+#let close = h(1fr) + qed
+#let tag(t) = text(fill:ink,weight:"bold",t)

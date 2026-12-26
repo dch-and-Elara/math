@@ -1,0 +1,245 @@
+ℹ [2414/2454] Built Weights.Choices (883ms)
+info: Weights/Choices.lean:74:0: 'Journal.Weights.choiceValues_eq_singleValues_copies' depends on axioms: [propext, Quot.sound]
+info: Weights/Choices.lean:75:0: 'Journal.Weights.choiceValues_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Choices.lean:76:0: 'Journal.Weights.singleValues_image' depends on axioms: [propext, Quot.sound]
+ℹ [2436/2478] Built Weights.Periods (2.6s)
+info: Weights/Periods.lean:160:0: 'Journal.Weights.finite_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Periods.lean:161:0: 'Journal.Weights.aperiodic_image_periodQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Periods.lean:162:0: 'Journal.Weights.ncard_eq_card_periods_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Periods.lean:163:0: 'Journal.Weights.aperiodic_image_of_injOn_periodTestSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2726/2786] Built SS3.Defs (2.3s)
+✔ [2737/2786] Built SS3.Reduction (2.4s)
+✔ [2753/2796] Built SS3.Count (2.7s)
+✔ [2768/2804] Built SS3.Contract (2.9s)
+✔ [2908/2948] Built SS3.Model (2.2s)
+✔ [2920/2956] Built SS3.Local (2.3s)
+✔ [3210/3246] Built SS3.Cover (2.3s)
+✔ [3491/3568] Built SS3.BasisPeriod (2.3s)
+ℹ [3850/3888] Built Weights.Represented (3.1s)
+info: Weights/Represented.lean:181:0: 'Journal.Weights.IsColumnBasis.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Represented.lean:182:0: 'Journal.Weights.basisSums_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Represented.lean:183:0: 'Journal.Weights.basisSums_eq_singleBasisSums_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Represented.lean:184:0: 'Journal.Weights.basisSums_projectedLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Represented.lean:185:0: 'Journal.Weights.fibreRankSum_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Represented.lean:186:0: 'Journal.Weights.fibreRankSum_single_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Represented.lean:187:0: 'Journal.Weights.basisSums_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Represented.lean:188:0: 'Journal.Weights.fibreRankSum_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5174/5220] Built Weights.FiniteQuotient (3.4s)
+info: Weights/FiniteQuotient.lean:116:0: 'Journal.Weights.prime_not_dvd_card_of_noNTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/FiniteQuotient.lean:117:0: 'Journal.Weights.isAddFG_closure_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/FiniteQuotient.lean:118:0: 'Journal.Weights.exists_finite_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/FiniteQuotient.lean:119:0: 'Journal.Weights.exists_aperiodic_finite_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5632/5670] Built Weights.Reduction (3.4s)
+info: Weights/Reduction.lean:161:0: 'Journal.Weights.singleBasisSums_nonloops' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Reduction.lean:162:0: 'Journal.Weights.fibreRankSum_nonloops' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Reduction.lean:163:0: 'Journal.Weights.range_nonloop_copy_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Reduction.lean:164:0: 'Journal.Weights.fibreRankSum_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Reduction.lean:165:0: 'Journal.Weights.finite_single_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6001/6218] Built Weights.MainReduction (3.2s)
+info: Weights/MainReduction.lean:101:0: 'Journal.Weights.basisWeightBound_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/MainReduction.lean:102:0: 'Journal.Weights.finite_list_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/MainReduction.lean:103:0: 'Journal.Weights.basisWeightBound_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6008/6274] Built Determinant.FiniteChoice (894ms)
+info: Determinant/FiniteChoice.lean:27:0: 'Journal.Determinant.exists_maximum_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6011/6274] Built Determinant.Stabilizer (2.3s)
+info: Determinant/Stabilizer.lean:72:0: 'Journal.Determinant.exists_separating_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6012/6274] Built Determinant.Line (3.1s)
+info: Determinant/Line.lean:156:0: 'Journal.Determinant.direction_maps_ker_to_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6013/6274] Built Weights.GroupAlgebra (2.8s)
+info: Weights/GroupAlgebra.lean:121:0: 'Journal.Weights.det_weightedColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/GroupAlgebra.lean:122:0: 'Journal.Weights.supported_multiplier_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/GroupAlgebra.lean:123:0: 'Journal.Weights.finrank_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/GroupAlgebra.lean:124:0: 'Journal.Weights.span_generator_determinants' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6014/6274] Built SS3.Small (2.2s)
+✔ [6015/6274] Built SS3.Flat (2.2s)
+✔ [6016/6274] Built SS3.OnePartial (2.2s)
+✔ [6017/6274] Built SS3.Inside (2.1s)
+✔ [6018/6274] Built SS3.Restore (2.2s)
+✔ [6019/6274] Built SS3.Shift (2.2s)
+✔ [6020/6274] Built SS3.LatticeArithmetic (886ms)
+✔ [6021/6274] Built SS3.Divisor (2.2s)
+✔ [6022/6274] Built SS3.CoreContribution (2.2s)
+✔ [6023/6274] Built SS3.MinimalOrder (1.9s)
+✔ [6024/6274] Built SS3.UniqueHole (2.2s)
+✔ [6025/6274] Built SS3.ProductSum (2.4s)
+✔ [6043/6300] Built SS3.Rado (3.1s)
+✔ [6046/6300] Built SS3.Prime (2.6s)
+✔ [6047/6300] Built SS3.Rectangle (2.3s)
+✔ [6049/6300] Built Extension.Linear (2.3s)
+✔ [6058/6322] Built Apps.PrimeSize (2.6s)
+✔ [6062/6322] Built Extension.OptimalSplit (2.6s)
+✔ [6063/6322] Built SS3.MixedBase (2.4s)
+✔ [6064/6322] Built Apps.FiniteImage (3.2s)
+✔ [6065/6322] Built Determinant.Space (3.5s)
+✔ [6066/6322] Built SS3.Ceiling (2.2s)
+✔ [6067/6322] Built SS3.OrbitMass (2.3s)
+✔ [6068/6322] Built SS3.CoreOrbit (2.3s)
+✔ [6069/6322] Built SS3.CoreCount (2.3s)
+✔ [6070/6322] Built SS3.Composition (2.5s)
+✔ [6071/6322] Built SS3.RestorationCost (2.4s)
+✔ [6080/6322] Built SS3.JoinSize (2.3s)
+✔ [6086/6322] Built SS3.HighTriple (2.3s)
+✔ [6088/6322] Built SS3.RadoReverse (2.4s)
+✔ [6090/6322] Built Apps.Direct (2.7s)
+✔ [6091/6322] Built Extension.Transversal (2.9s)
+✔ [6092/6322] Built Extension.LinearDual (3.9s)
+✔ [6096/6322] Built Extension.LinearMatroid (2.0s)
+✔ [6103/6322] Built Extension.Multiplicity (2.7s)
+ℹ [6104/6322] Built Weights.FieldChange (3.3s)
+info: Weights/FieldChange.lean:78:0: 'Journal.Weights.isColumnBasis_extend_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/FieldChange.lean:79:0: 'Journal.Weights.singleBasisSums_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/FieldChange.lean:80:0: 'Journal.Weights.fibreRankSum_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6105/6322] Built Extension.Optimal (2.8s)
+✔ [6106/6322] Built Apps.LocalPair (2.4s)
+✔ [6107/6322] Built Apps.TorsionModel (3.3s)
+ℹ [6110/6322] Built Weights.WeightedSpace (3.3s)
+info: Weights/WeightedSpace.lean:140:0: 'Journal.Weights.map_weightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/WeightedSpace.lean:141:0: 'Journal.Weights.finrank_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/WeightedSpace.lean:142:0: 'Journal.Weights.splitWeightedSpace_coordinate_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6117/6322] Built Determinant.Split (3.8s)
+info: Determinant/Split.lean:217:0: 'Journal.Determinant.finrank_le_detSpace_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Determinant/Split.lean:218:0: 'Journal.Determinant.split_determinant_space_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6120/6322] Built SS3.PartStructure (2.2s)
+✔ [6124/6326] Built Apps.Sigma (2.1s)
+✔ [6126/6326] Built Extension.Subspaces (2.5s)
+✔ [6128/6326] Built Extension.Directions (2.3s)
+ℹ [6144/6366] Built Determinant.Transfer (3.0s)
+info: Determinant/Transfer.lean:79:0: 'Journal.Weights.detSpace_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Determinant/Transfer.lean:80:0: 'Journal.Weights.finrank_detSpace_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Determinant/Transfer.lean:81:0: 'Journal.Weights.scalar_stabilizer_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6154/6402] Built Determinant.BaseChange (3.7s)
+info: Determinant/BaseChange.lean:226:0: 'Journal.Determinant.split_determinant_space_dimension_all_fields' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [6173/6410] Built Extension.GramCauchyBinet (2.6s)
+ℹ [6179/6416] Built Weights.AlgebraSplit (3.6s)
+info: Weights/AlgebraSplit.lean:80:0: 'Journal.Weights.characterEval_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/AlgebraSplit.lean:81:0: 'Journal.Weights.splitWeightAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/AlgebraSplit.lean:82:0: 'Journal.Weights.splitWeightAlgebra_of_card_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6187/6416] Built Extension.GraphicRank (2.9s)
+✔ [6192/6416] Built Extension.Gram (3.3s)
+ℹ [6239/6480] Built Weights.Theorems (3.6s)
+info: Weights/Theorems.lean:78:0: 'Journal.Weights.finite_single_aperiodic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Theorems.lean:79:0: 'Journal.Weights.schrijverSeymour_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Theorems.lean:80:0: 'Journal.Weights.schrijverSeymour_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6255/6484] Built Extension.Graphic (2.5s)
+✔ [6256/6484] Built Apps.Represented (3.6s)
+ℹ [6258/6484] Built Weights.MatrixInput (4.2s)
+info: Weights/MatrixInput.lean:189:0: 'Journal.Weights.normalizedColumns_basis_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/MatrixInput.lean:190:0: 'Journal.Weights.normalizedColumns_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/MatrixInput.lean:191:0: 'Journal.Weights.matrixFibreRankSum_eq_finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/MatrixInput.lean:192:0: 'Journal.Weights.matrixWeightBound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/MatrixInput.lean:193:0: 'Journal.Weights.schrijverSeymour_matrix_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/MatrixInput.lean:194:0: 'Journal.Weights.schrijverSeymour_matrix_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6269/6490] Built SS3.Kneser (3.7s)
+ℹ [6278/6500] Built SS3.Two (3.9s)
+info: SS3/Two.lean:234:0: 'SS3.fineBound_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6284/6503] Built Extension.Bridge (3.6s)
+✔ [6290/6506] Built Apps.InfiniteSum (3.6s)
+✔ [6291/6508] Built SS3.Lower (3.6s)
+✔ [6301/6508] Built Extension.LinearMatroidSums (3.5s)
+✔ [6326/6554] Built Extension.LinearMinor (3.4s)
+✔ [6706/6920] Built SS3.Budget (3.7s)
+✔ [6714/6924] Built SS3.Join (4.0s)
+✔ [6715/6924] Built SS3.Envelope (4.7s)
+✔ [6721/6930] Built SS3.PrimeBound (4.8s)
+✔ [6875/7073] Built SS3.CoarseFlat (3.8s)
+✔ [6877/7073] Built SS3.OrderTwo (3.7s)
+✔ [6879/7073] Built SS3.Gap (4.7s)
+✔ [6881/7073] Built SS3.Singleton (4.8s)
+✔ [6882/7073] Built SS3.Grid (3.8s)
+✔ [6885/7073] Built SS3.OneCompletion (4.4s)
+✔ [6887/7073] Built SS3.MeetCost (4.6s)
+✔ [6889/7073] Built SS3.Hole (3.8s)
+✔ [6891/7073] Built SS3.CoreGain (3.6s)
+✔ [6892/7073] Built SS3.CompletionGain (3.6s)
+✔ [6894/7073] Built SS3.MeetExact (3.9s)
+✔ [6897/7073] Built SS3.Minimum (3.8s)
+✔ [6899/7073] Built SS3.MultiHole (4.0s)
+✔ [6901/7073] Built SS3.Defect (3.9s)
+✔ [6903/7073] Built SS3.CoreMeet (3.8s)
+✔ [6905/7073] Built SS3.OrderBound (3.8s)
+✔ [6907/7073] Built SS3.MinRestore (3.6s)
+✔ [6909/7073] Built SS3.Lattice (3.8s)
+✔ [6911/7073] Built SS3.Descent (3.8s)
+✔ [6913/7073] Built SS3.Tight (4.5s)
+✔ [6914/7073] Built SS3.LowIndex (4.7s)
+✔ [6915/7073] Built SS3.TypeBasis (3.7s)
+✔ [6916/7073] Built SS3.MinimalPair (3.8s)
+✔ [6921/7073] Built SS3.Realized (3.8s)
+✔ [6923/7073] Built SS3.LowJoin (3.9s)
+✔ [6925/7073] Built SS3.OneUpper (3.8s)
+✔ [6926/7073] Built SS3.TypeIndicator (3.7s)
+✔ [6929/7073] Built SS3.Layer (3.5s)
+✔ [6931/7073] Built SS3.CoreEqual (3.0s)
+✔ [6933/7073] Built SS3.PurePair (4.0s)
+✔ [6935/7073] Built SS3.Dip (3.5s)
+✔ [6937/7073] Built SS3.Force (3.3s)
+✔ [6939/7073] Built SS3.TypeThree (4.4s)
+✔ [6941/7073] Built SS3.PureDip (4.5s)
+✔ [6943/7073] Built SS3.DipPair (3.7s)
+✔ [6945/7073] Built SS3.Rows (3.1s)
+✔ [6947/7073] Built SS3.PureHigh (3.1s)
+✔ [6949/7073] Built SS3.Finish (3.1s)
+✔ [6951/7073] Built Apps.Forbidden (3.9s)
+✔ [6953/7073] Built SS3.Theorem (4.6s)
+✔ [6955/7073] Built Apps.Coverage (4.0s)
+✔ [6956/7073] Built Apps.Resilience (3.0s)
+✔ [6957/7073] Built SS3 (3.8s)
+✔ [6958/7073] Built Extension.GramMatroid (3.8s)
+✔ [6959/7073] Built Extension.Grouped (4.0s)
+✔ [6960/7073] Built Extension.Convex (4.1s)
+✔ [6961/7073] Built Extension.Exchange (3.8s)
+✔ [6962/7073] Built Extension.TrimRestriction (3.9s)
+✔ [6966/7073] Built Extension.Copies (3.9s)
+✔ [6973/7073] Built Apps.Dual (3.8s)
+✔ [6974/7073] Built Apps.Localization (4.0s)
+✔ [6975/7073] Built Apps.Packing (3.9s)
+✔ [6976/7073] Built Apps.BasePacking (3.9s)
+✔ [6981/7073] Built Extension.ConvexRanks (3.8s)
+✔ [6983/7073] Built Extension.Polynomial (3.8s)
+✔ [6984/7073] Built Extension.Pencil (4.6s)
+✔ [6985/7073] Built Apps.Symmetric (3.6s)
+✔ [6986/7073] Built Apps.ManyKneser (3.5s)
+✔ [6989/7073] Built Extension.TrimMinor (4.0s)
+✔ [6993/7073] Built Apps.Ambient (3.7s)
+✔ [6995/7073] Built Extension.Tame (3.8s)
+✔ [6996/7073] Built Extension.Profile (3.9s)
+✔ [6997/7073] Built Apps.TorsionQuotient (3.6s)
+✔ [6998/7073] Built Apps.Corank (3.0s)
+✔ [7003/7073] Built Extension.Trim (4.2s)
+✔ [7004/7073] Built Apps.Shape (3.8s)
+✔ [7007/7073] Built Extension.Extrema (3.7s)
+✔ [7008/7073] Built Extension.ExampleTame (3.7s)
+✔ [7010/7073] Built Apps.Assembly (3.8s)
+✔ [7012/7073] Built Apps.Odd (3.6s)
+✔ [7015/7073] Built Apps.Proper (3.7s)
+✔ [7017/7073] Built Apps.Strict (4.1s)
+✔ [7019/7073] Built Extension.ExampleCycle (4.7s)
+✔ [7021/7073] Built Apps.PrimeGap (3.9s)
+✔ [7023/7073] Built Apps.TorsionGap (3.8s)
+✔ [7025/7073] Built Extension.TwoSided (4.4s)
+✔ [7027/7073] Built Apps.Avoidance (4.6s)
+✔ [7029/7073] Built Extension.GramBounds (4.1s)
+✔ [7031/7073] Built Apps (4.4s)
+✔ [7033/7073] Built Extension.Unrestricted (4.8s)
+✔ [7035/7073] Built Extension.Blocks (4.8s)
+✔ [7037/7073] Built Extension.PolynomialBound (4.0s)
+✔ [7038/7073] Built Extension.Survival (4.0s)
+✔ [7041/7073] Built Extension.Optimum (4.4s)
+✔ [7043/7073] Built Extension.RankProfile (4.6s)
+✔ [7045/7073] Built Extension.SingleLoss (4.1s)
+✔ [7046/7073] Built Extension.TreeCounts (3.9s)
+✔ [7047/7073] Built Extension.GraphicCost (4.2s)
+✔ [7048/7073] Built Extension.AvoidOpt (4.2s)
+✔ [7050/7073] Built Extension.Geometry (3.0s)
+✔ [7055/7073] Built Extension.PencilProfile (4.5s)
+✔ [7056/7073] Built Extension.Chords (4.1s)
+✔ [7058/7073] Built Extension.CutDifference (3.9s)
+✔ [7061/7073] Built Extension.ExampleCost (4.0s)
+✔ [7063/7073] Built Extension.Projection (4.2s)
+✔ [7065/7073] Built Extension.Specializations (4.1s)
+✔ [7067/7073] Built Extension.ExampleCostThreshold (4.5s)
+✔ [7069/7073] Built Extension.Consequences (3.6s)
+✔ [7071/7073] Built Extension (3.6s)
+Build completed successfully (7073 jobs).

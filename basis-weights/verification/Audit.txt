@@ -1,0 +1,263 @@
+CHECKED Weights.Periods 21 17
+CHECKED SS3.Defs 10 0
+CHECKED SS3.Count 9 8
+CHECKED SS3.Model 20 6
+CHECKED SS3.Contract 10 10
+CHECKED SS3.Reduction 8 8
+CHECKED SS3.Local 7 7
+CHECKED SS3.Cover 6 6
+CHECKED SS3.BasisPeriod 5 4
+CHECKED Weights.Choices 6 3
+CHECKED Weights.Represented 28 19
+CHECKED Weights.FiniteQuotient 8 7
+CHECKED Weights.Reduction 16 11
+CHECKED Weights.MainReduction 13 7
+CHECKED Weights.AlgebraSplit 22 18
+CHECKED Weights.FieldChange 7 4
+CHECKED Determinant.FiniteChoice 2 2
+CHECKED Determinant.Line 11 9
+CHECKED Determinant.Space 19 13
+CHECKED Determinant.Stabilizer 12 10
+CHECKED Determinant.Split 18 12
+CHECKED Determinant.BaseChange 21 18
+CHECKED Weights.GroupAlgebra 10 7
+CHECKED Weights.WeightedSpace 16 11
+CHECKED Determinant.Transfer 8 8
+CHECKED Weights.Theorems 3 3
+CHECKED SS3.Two 27 24
+CHECKED SS3.Small 7 7
+CHECKED SS3.Kneser 16 14
+CHECKED SS3.Lower 5 5
+CHECKED SS3.Flat 5 5
+CHECKED SS3.Ceiling 2 2
+CHECKED SS3.Budget 21 16
+CHECKED SS3.CoarseFlat 5 5
+CHECKED SS3.OnePartial 17 16
+CHECKED SS3.Inside 6 6
+CHECKED SS3.Restore 10 10
+CHECKED SS3.Envelope 13 13
+CHECKED SS3.Shift 1 1
+CHECKED SS3.Divisor 5 5
+CHECKED SS3.OrderTwo 9 9
+CHECKED SS3.Gap 13 13
+CHECKED SS3.Grid 4 4
+CHECKED SS3.CompletionGain 2 2
+CHECKED SS3.Composition 6 6
+CHECKED SS3.CoreContribution 6 6
+CHECKED SS3.CoreCount 6 5
+CHECKED SS3.RestorationCost 2 2
+CHECKED SS3.MeetCost 6 6
+CHECKED SS3.MeetExact 2 2
+CHECKED SS3.Defect 11 10
+CHECKED SS3.CoreMeet 4 4
+CHECKED SS3.LatticeArithmetic 5 5
+CHECKED SS3.MinimalOrder 2 2
+CHECKED SS3.Lattice 21 14
+CHECKED SS3.LowJoin 11 8
+CHECKED SS3.CoreEqual 6 3
+CHECKED SS3.CoreGain 5 5
+CHECKED SS3.CoreOrbit 3 3
+CHECKED SS3.UniqueHole 1 1
+CHECKED SS3.Hole 6 6
+CHECKED SS3.Minimum 6 5
+CHECKED SS3.MinRestore 2 2
+CHECKED SS3.Descent 6 6
+CHECKED SS3.Realized 6 5
+CHECKED SS3.MinimalPair 7 7
+CHECKED SS3.LowIndex 12 6
+CHECKED SS3.Layer 17 14
+CHECKED SS3.Dip 25 13
+CHECKED SS3.ProductSum 5 5
+CHECKED SS3.DipPair 13 13
+CHECKED SS3.TypeIndicator 9 7
+CHECKED SS3.TypeBasis 2 2
+CHECKED SS3.MixedBase 4 4
+CHECKED SS3.Tight 4 4
+CHECKED SS3.Force 6 6
+CHECKED SS3.Rows 2 2
+CHECKED SS3.TypeThree 2 2
+CHECKED SS3.PureDip 6 3
+CHECKED SS3.PureHigh 3 3
+CHECKED SS3.PurePair 10 10
+CHECKED SS3.Rado 23 23
+CHECKED SS3.HighTriple 3 3
+CHECKED SS3.Prime 4 4
+CHECKED SS3.PrimeBound 5 5
+CHECKED SS3.Finish 6 6
+CHECKED SS3.Join 4 4
+CHECKED SS3.JoinSize 9 9
+CHECKED SS3.Singleton 6 6
+CHECKED SS3.MultiHole 5 5
+CHECKED SS3.OrbitMass 7 6
+CHECKED SS3.OneCompletion 3 3
+CHECKED SS3.PartStructure 5 5
+CHECKED SS3.OneUpper 12 12
+CHECKED SS3.OrderBound 5 5
+CHECKED SS3.RadoReverse 3 3
+CHECKED SS3.Rectangle 8 8
+CHECKED SS3.Theorem 7 6
+CHECKED SS3 0 0
+CHECKED Apps.FiniteImage 5 5
+CHECKED Apps.Localization 11 11
+CHECKED Apps.LocalPair 6 6
+CHECKED Apps.Ambient 16 14
+CHECKED Apps.Dual 10 10
+CHECKED Apps.Symmetric 9 8
+CHECKED Apps.Corank 6 6
+CHECKED Apps.Coverage 26 24
+CHECKED Apps.Represented 17 11
+CHECKED Apps.Direct 28 25
+CHECKED Apps.Sigma 1 1
+CHECKED Apps.InfiniteSum 3 3
+CHECKED Apps.ManyKneser 4 4
+CHECKED Apps.Assembly 19 13
+CHECKED Apps.Shape 12 10
+CHECKED Apps.Strict 2 2
+CHECKED Apps.PrimeSize 3 3
+CHECKED Apps.PrimeGap 7 7
+CHECKED Apps.TorsionModel 3 3
+CHECKED Apps.TorsionQuotient 1 1
+CHECKED Apps.TorsionGap 20 20
+CHECKED Apps.Forbidden 14 13
+CHECKED Apps.Avoidance 10 9
+CHECKED Apps.Resilience 6 6
+CHECKED Apps.BasePacking 4 4
+CHECKED Apps.Odd 6 6
+CHECKED Apps.Packing 10 9
+CHECKED Apps.Proper 6 6
+CHECKED Apps 0 0
+CHECKED Weights.MatrixInput 30 22
+CHECKED Extension.OptimalSplit 12 10
+CHECKED Extension.Optimal 43 37
+CHECKED Extension.Copies 22 18
+CHECKED Extension.Linear 1 0
+CHECKED Extension.Profile 20 16
+CHECKED Extension.LinearDual 12 12
+CHECKED Extension.Bridge 6 6
+CHECKED Extension.LinearMinor 1 1
+CHECKED Extension.Tame 4 3
+CHECKED Extension.TwoSided 15 13
+CHECKED Extension.TrimRestriction 20 16
+CHECKED Extension.TrimMinor 41 38
+CHECKED Extension.Trim 10 10
+CHECKED Extension.Unrestricted 11 11
+CHECKED Extension.Exchange 7 6
+CHECKED Extension.Blocks 12 11
+CHECKED Extension.Optimum 10 8
+CHECKED Extension.AvoidOpt 10 10
+CHECKED Extension.Directions 5 4
+CHECKED Extension.Transversal 17 16
+CHECKED Extension.Grouped 13 10
+CHECKED Extension.RankProfile 16 12
+CHECKED Extension.LinearMatroid 12 11
+CHECKED Extension.Subspaces 19 16
+CHECKED Extension.Chords 4 4
+CHECKED Extension.Multiplicity 12 10
+CHECKED Extension.Convex 36 27
+CHECKED Extension.Polynomial 10 8
+CHECKED Extension.Geometry 6 5
+CHECKED Extension.Survival 12 10
+CHECKED Extension.LinearMatroidSums 1 1
+CHECKED Extension.Specializations 7 6
+CHECKED Extension.Projection 11 8
+CHECKED Extension.Consequences 10 10
+CHECKED Extension.ConvexRanks 5 5
+CHECKED Extension.GraphicRank 36 24
+CHECKED Extension.Graphic 19 14
+CHECKED Extension.TreeCounts 13 11
+CHECKED Extension.CutDifference 3 2
+CHECKED Extension.GraphicCost 26 23
+CHECKED Extension.ExampleCost 19 14
+CHECKED Extension.ExampleCostThreshold 40 38
+CHECKED Extension.Extrema 10 8
+CHECKED Extension.ExampleCycle 55 51
+CHECKED Extension.ExampleTame 23 20
+CHECKED Extension.GramCauchyBinet 10 6
+CHECKED Extension.Gram 23 20
+CHECKED Extension.GramMatroid 1 1
+CHECKED Extension.GramBounds 1 1
+CHECKED Extension.Pencil 14 11
+CHECKED Extension.PencilProfile 8 8
+CHECKED Extension.PolynomialBound 25 20
+CHECKED Extension.SingleLoss 13 12
+CHECKED Extension 0 0
+AXIOM AUDIT FINISHED 183 modules 1936 declarations 1640 theorems
+'Journal.Weights.schrijverSeymour_matrix_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.schrijverSeymour_matrix_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.matrixWeightBound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.isGreatest_basisLabelCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.isLeast_basisLabelCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.sums_eq_basisSums_copyMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.LinearModel.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.LinearModel.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.LinearModel.twoSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.matrix_twoSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.LinearModel.twoSided_tame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.tame_connected_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.tame_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.spread_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.differenceGroup_image_eq_basisSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.colourTrimMinor_eq_delete_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.colourTrimMinor_rank_corank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.basisSums_colourTrimMinor_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.twoSided_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.twoSided_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.exampleCycle_strict_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.minCostSums_eq_sum_costLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.LinearModel.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.LinearModel.optimum_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.LinearModel.optimum_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.costBlocks_low_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.exists_minCostSpanningTree_with_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.ExampleCost.treeSums_eq_univ_via_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.LinearModel.robust_of_coatom_deletion_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.LinearModel.robust_of_singleWeight_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.Robust.succ_le_ncard_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.Robust.choose_le_ncard_hits_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.Robust.pack_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.CutMargin.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.CutMargin.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.CutMargin.zero_singleton_iff_differenceGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.exists_independent_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.groupedFeasible_image_eq_basisSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.dimensionProfile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.profile_full_of_coatoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.det_mul_eq_sum_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.weightedGram_det_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.pencil_support_eq_profileImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.pencil_profileBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.convexCopyMatroid_basisSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.polynomialGroupGrade_support_eq_basisSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.polynomialTwoSided_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.polynomialTwoSided_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.polynomialTwoSided_torsion_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.minkowski_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.projectionProfile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.exists_independent_chords_iff_mem_profileCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.colourTrimMinor_count_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.colourTrimMinor_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.colourTrimMinor_dual_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.ExampleTame.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.ExampleTame.global_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.ExampleTame.total_aperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.ExampleTame.total_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.ExampleTame.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.Robust.budget_le_corank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.ExampleCost.every_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.ExampleCost.costGain_eq_quotient_card_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.CostBlocks.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.incidenceMatrix_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.isMinCostBase_iff_costLayerBases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.minCostTreeSums_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.singleWeight_deletion_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.exampleCycle_statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.projectionRankProfile_eq_dimensionProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.polynomialTwoSided_gap_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.TwoSided.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.Robust.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.LinearModel.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.profileBound.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.dimensionProfile_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.projections_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.chords_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.profile_polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

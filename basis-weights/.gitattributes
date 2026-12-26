@@ -1,1 +1,3 @@
 paper/*.typ -text
+formal/** -text
+verification/** -text
