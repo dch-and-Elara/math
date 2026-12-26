@@ -2,11 +2,11 @@
 
 Research papers and Lean proofs by Chuhang Ding (Peking University). The collection covers stochastic control, combinatorics, polynomial reconstruction, exact counting, sparse interpolation and parity projections. [AI contribution disclosure](AI_DISCLOSURE.md)
 
-**New papers** · [Quantum advantage in Gaussian control](gaussian-control/paper/paper.pdf) · [Basis weights of representable matroids](basis-weights/paper/paper.pdf) · [Common forest covers](common-forests/paper/paper.pdf)
+**New papers** · [Quantum advantage in Gaussian control](gaussian-control/paper/paper.pdf) · [Basis weights of representable matroids](basis-weights/paper/paper.pdf) · [Common forest covers](common-forests/paper/paper.pdf) · [Rank three and arbitrary rank](rank-three-matroids/paper/paper.pdf)
 
-Cite the three preprints with [BibTeX](preprints-11-13.bib). The archived PDFs are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Cite preprints 11–14 with [BibTeX](preprints-11-14.bib). The archived PDFs are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The [new shared proof project](shared/control-and-combinatorics/README.md) uses Lean 4.37.1. See the [mathematical statements](shared/control-and-combinatorics/formal/Statements.lean) and [kernel replay](shared/control-and-combinatorics/verification/Kernel.txt).
+The [shared proof project for Papers 11–13](shared/control-and-combinatorics/README.md) uses Lean 4.37.1. See the [mathematical statements](shared/control-and-combinatorics/formal/Statements.lean) and [kernel replay](shared/control-and-combinatorics/verification/Kernel.txt). [Paper 14](rank-three-matroids/README.md) has an independent Lean 4.37.1 build and [kernel replay](rank-three-matroids/verification/Replay.txt).
 
 Several counting papers study ideas from OpenAI’s [ETH preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026), giving time upper bounds for specified machines and lower bounds for specified representations or executions. Papers 2 and 3 share a [Lean project](shared/reconstruction/README.md). [Cross-paper verification records](shared/README.md) are kept separately.
 
@@ -14,7 +14,7 @@ Several counting papers study ideas from OpenAI’s [ETH preprint](https://githu
 
 After changing a PDF, paper source or README that a hash record covers, run `python check_release_hashes.py` to check `EDITORIAL_BUILDS.json` and the `SHA256SUMS.txt` manifests.
 
-**Lean source inventory:** [19,619 tracked files and 1,740,462 physical lines](#lean-source-inventory), counted by repository path. See [declaration counts and audit scope](#lean-declaration-counts-and-audit-scope) for proof-environment statistics.
+**Lean source inventory:** [19,749 tracked files and 1,751,418 physical lines](#lean-source-inventory), counted by repository path. See [declaration counts and audit scope](#lean-declaration-counts-and-audit-scope) for proof-environment statistics.
 
 | Paper (PDF) | Directory | Lean verification |
 | --- | --- | --- |
@@ -31,6 +31,7 @@ After changing a PDF, paper source or README that a hash record covers, run `pyt
 | [Entanglement improves the fully Gaussian vector Witsenhausen problem](gaussian-control/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25655941) | [Paper 11](gaussian-control/README.md) | [Theorem index](gaussian-control/README.md#theorem-index) · [All-policy comparison](shared/control-and-combinatorics/formal/AllPolicies/Values.lean) |
 | [The Schrijver–Seymour inequality for representable matroids](basis-weights/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25656108) | [Paper 12](basis-weights/README.md) | [Theorem index](basis-weights/README.md#theorem-index) · [Matrix statements](shared/control-and-combinatorics/formal/Weights/MatrixInput.lean) |
 | [Common forest covers under two labellings of a simple graph](common-forests/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25656139) | [Paper 13](common-forests/README.md) | [Theorem index](common-forests/README.md#theorem-index) · [Covering numbers](shared/control-and-combinatorics/formal/Design/Main.lean) |
+| [The Schrijver–Seymour inequality in rank three and bounds in arbitrary rank](rank-three-matroids/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25658913) | [Paper 14](rank-three-matroids/README.md) | [Theorem index](rank-three-matroids/README.md#theorem-index) · [Rank-three theorem](rank-three-matroids/formal/SS3/Theorem.lean) · [Arbitrary rank](rank-three-matroids/formal/Apps/TorsionGap.lean) |
 
 ## Optimal Degrees for Local Polynomial Reconstruction on the Boolean Cube
 
@@ -138,6 +139,12 @@ Two labellings of one simple 2-connected graph can each admit a partition into $
 
 [Paper (PDF)](common-forests/paper/paper.pdf) · [Typst source](common-forests/paper/paper.typ) · [Theorem index](common-forests/README.md#theorem-index)
 
+## The Schrijver–Seymour inequality in rank three and bounds in arbitrary rank
+
+The full stabilizer bound holds in rank at most three for finite nonempty lists in any abelian group. A two-coset obstruction gives a torsion-dependent bound in every rank. For single weights the full inequality holds in corank at most six, rising to twelve in the absence of involutions.
+
+[Paper (PDF)](rank-three-matroids/paper/paper.pdf) · [Typst source](rank-three-matroids/paper/paper.typ) · [Theorem index](rank-three-matroids/README.md#theorem-index) · [Zenodo](https://doi.org/10.5281/zenodo.25658913)
+
 ## Lean declaration counts and audit scope
 
 These figures are taken from the audit record linked in each row. Some records cover frozen or historical builds; they are not a fresh audit of every tracked file in the current source inventory. A declaration count is a count of Lean declaration records in the indicated audit, generally keyed by module and declaration name. It can include private helpers and compiler-generated declarations. The theorem column counts Lean theorem declarations, not independent mathematical results or the number of prose claims covered. A named axiom check is a different metric.
@@ -157,6 +164,7 @@ These figures are taken from the audit record linked in each row. Some records c
 | 9 · Sharp ETH upper bounds, 4,063-module standalone replay | 91,516 | 55,099 | Standard only | [Full audit](eth-sharp-upper-bounds/rebuild/full-declaration-audit/README.md) |
 | 10 · 2CNF parity projections, 959 modules covered by source replays across two isolated proof projects | 27,573 | 17,343 | Standard only | [Replay and full audit](2cnf-constant-derivatives/VERIFICATION.md#release-replay-and-axiom-audit) |
 | 11–13 · Gaussian control, basis weights and common forests, shared 477-module project | 8,981 | 6,542 | Standard only | [Audit and kernel replay](shared/control-and-combinatorics/README.md#recorded-results) · [Counts](shared/control-and-combinatorics/verification/Counts.txt) |
+| 14 · Rank three and arbitrary rank, 128 modules including 18 reused support modules | 1,114 | 945 | Standard only | [Audit and kernel replay](rank-three-matroids/README.md#recorded-results) · [Counts](rank-three-matroids/verification/Counts.txt) |
 
 - **Separate replay scopes.** Paper 1's 165 named checks and earlier inventory of 216 public theorem declarations use different inclusion criteria from its full audit. Paper 6's current C1 and J8 replays separately report 461 / 232 and 135 / 28 declaration / theorem rows. Paper 7's integrated claim modules have their own receipts; the frozen row does not count the entire current source tree. Paper 8's paper-only audit accounts for 837 declaration rows and 719 theorem rows; the one-module editorial check adds two theorem rows. Paper 9's later [official-interface crosswalk](eth-sharp-upper-bounds/THEOREM_CROSSWALK.md#checked-transport) is separate from the standalone inventory.
 - **Paper 5’s historical count.** The [earlier 643-module audit](rank-budget-barriers/verification/joint-kernel.txt) counted 12,664 declarations and 8,370 theorem declarations with the merged-environment owner filter. The current row also counts the stored variants whose names resolve to a different owner; the two counting scopes are not interchangeable.
@@ -180,9 +188,10 @@ The table counts every tracked regular file whose path ends in `.lean` in this r
 | [Sparse interpolation](sparse-interpolation/) | 49 | 6,777 |
 | [Sharp ETH upper bounds](eth-sharp-upper-bounds/) | 4,692 | 391,029 |
 | [2CNF parity projections](2cnf-constant-derivatives/) | 960 | 114,345 |
-| **Repository total** | **19,619** | **1,740,462** |
+| [Rank three and arbitrary rank](rank-three-matroids/) | 130 | 10,956 |
+| **Repository total** | **19,749** | **1,751,418** |
 
-These are source-tree metrics, not counts of independent proofs or recompiled modules. In particular, Papers 2 and 3 share a proof project, and the upper-bound directory includes reused source files. The audit table above gives a separate measure.
+These are source-tree metrics, not counts of independent proofs or recompiled modules. In particular, Papers 2 and 3 share a proof project, and the upper-bound directory and Paper 14 include reused source files. The audit table above gives a separate measure.
 
 ## Lean source layout
 

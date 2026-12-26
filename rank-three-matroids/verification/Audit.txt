@@ -1,0 +1,193 @@
+CHECKED Weights.Periods 21
+CHECKED SS3.Defs 10
+CHECKED SS3.Count 9
+CHECKED SS3.Model 20
+CHECKED SS3.Contract 10
+CHECKED SS3.Reduction 8
+CHECKED SS3.Local 7
+CHECKED SS3.Cover 6
+CHECKED SS3.BasisPeriod 5
+CHECKED Weights.Choices 6
+CHECKED Weights.Represented 28
+CHECKED Weights.FiniteQuotient 8
+CHECKED Weights.Reduction 16
+CHECKED Weights.MainReduction 13
+CHECKED Weights.AlgebraSplit 22
+CHECKED Weights.FieldChange 7
+CHECKED Determinant.FiniteChoice 2
+CHECKED Determinant.Line 11
+CHECKED Determinant.Space 19
+CHECKED Determinant.Stabilizer 12
+CHECKED Determinant.Split 18
+CHECKED Determinant.BaseChange 21
+CHECKED Weights.GroupAlgebra 10
+CHECKED Weights.WeightedSpace 16
+CHECKED Determinant.Transfer 8
+CHECKED Weights.Theorems 3
+CHECKED SS3.Two 27
+CHECKED SS3.Small 7
+CHECKED SS3.Kneser 16
+CHECKED SS3.Lower 5
+CHECKED SS3.Flat 5
+CHECKED SS3.Ceiling 2
+CHECKED SS3.Budget 21
+CHECKED SS3.CoarseFlat 5
+CHECKED SS3.OnePartial 17
+CHECKED SS3.Inside 6
+CHECKED SS3.Restore 10
+CHECKED SS3.Envelope 13
+CHECKED SS3.Shift 1
+CHECKED SS3.Divisor 5
+CHECKED SS3.OrderTwo 9
+CHECKED SS3.Gap 13
+CHECKED SS3.Grid 4
+CHECKED SS3.CompletionGain 2
+CHECKED SS3.Composition 6
+CHECKED SS3.CoreContribution 6
+CHECKED SS3.CoreCount 6
+CHECKED SS3.RestorationCost 2
+CHECKED SS3.MeetCost 6
+CHECKED SS3.MeetExact 2
+CHECKED SS3.Defect 11
+CHECKED SS3.CoreMeet 4
+CHECKED SS3.LatticeArithmetic 5
+CHECKED SS3.MinimalOrder 2
+CHECKED SS3.Lattice 21
+CHECKED SS3.LowJoin 11
+CHECKED SS3.CoreEqual 6
+CHECKED SS3.CoreGain 5
+CHECKED SS3.CoreOrbit 3
+CHECKED SS3.UniqueHole 1
+CHECKED SS3.Hole 6
+CHECKED SS3.Minimum 6
+CHECKED SS3.MinRestore 2
+CHECKED SS3.Descent 6
+CHECKED SS3.Realized 6
+CHECKED SS3.MinimalPair 7
+CHECKED SS3.LowIndex 12
+CHECKED SS3.Layer 17
+CHECKED SS3.Dip 25
+CHECKED SS3.ProductSum 5
+CHECKED SS3.DipPair 13
+CHECKED SS3.TypeIndicator 9
+CHECKED SS3.TypeBasis 2
+CHECKED SS3.MixedBase 4
+CHECKED SS3.Tight 4
+CHECKED SS3.Force 6
+CHECKED SS3.Rows 2
+CHECKED SS3.TypeThree 2
+CHECKED SS3.PureDip 6
+CHECKED SS3.PureHigh 3
+CHECKED SS3.PurePair 10
+CHECKED SS3.Rado 23
+CHECKED SS3.HighTriple 3
+CHECKED SS3.Prime 4
+CHECKED SS3.PrimeBound 5
+CHECKED SS3.Finish 6
+CHECKED SS3.Join 4
+CHECKED SS3.JoinSize 9
+CHECKED SS3.Singleton 6
+CHECKED SS3.MultiHole 5
+CHECKED SS3.OrbitMass 7
+CHECKED SS3.OneCompletion 3
+CHECKED SS3.PartStructure 5
+CHECKED SS3.OneUpper 12
+CHECKED SS3.OrderBound 5
+CHECKED SS3.RadoReverse 3
+CHECKED SS3.Rectangle 8
+CHECKED SS3.Theorem 7
+CHECKED SS3 0
+CHECKED Apps.FiniteImage 5
+CHECKED Apps.Localization 11
+CHECKED Apps.LocalPair 6
+CHECKED Apps.Ambient 16
+CHECKED Apps.Dual 10
+CHECKED Apps.Symmetric 9
+CHECKED Apps.Corank 6
+CHECKED Apps.Coverage 26
+CHECKED Apps.Represented 17
+CHECKED Apps.Direct 28
+CHECKED Apps.Sigma 1
+CHECKED Apps.InfiniteSum 3
+CHECKED Apps.ManyKneser 4
+CHECKED Apps.Assembly 19
+CHECKED Apps.Shape 12
+CHECKED Apps.Strict 2
+CHECKED Apps.PrimeSize 3
+CHECKED Apps.PrimeGap 7
+CHECKED Apps.TorsionModel 3
+CHECKED Apps.TorsionQuotient 1
+CHECKED Apps.TorsionGap 20
+CHECKED Apps.Forbidden 14
+CHECKED Apps.Avoidance 10
+CHECKED Apps.Resilience 6
+CHECKED Apps.BasePacking 4
+CHECKED Apps.Odd 6
+CHECKED Apps.Packing 10
+CHECKED Apps.Proper 6
+CHECKED Apps 0
+AXIOM AUDIT FINISHED 128 modules 1114 declarations
+def SS3.sums.{u_1, u_2} : {E : Type u_1} → {G : Type u_2} → [AddCommGroup G] → Matroid E → (E → Set G) → Set G :=
+fun {E} {G} [AddCommGroup G] M W => {s | ∃ B, M.IsBase ↑B ∧ ∃ f, (∀ e ∈ B, f e ∈ W e) ∧ ∑ e ∈ B, f e = s}
+def SS3.Bound.{u_1, u_2} : {E : Type u_1} → {G : Type u_2} → [AddCommGroup G] → Matroid E → (E → Set G) → Prop :=
+fun {E} {G} [AddCommGroup G] M W =>
+  have S := SS3.sums M W;
+  have H := Journal.Weights.periods S;
+  Nat.card ↥H * (1 + SS3.mass M (SS3.project (Journal.Weights.periodQuotient S) W)) ≤ S.ncard + Nat.card ↥H * SS3.rank M
+def SS3.basisSums.{u_1, u_2} : {G : Type u_1} → {E : Type u_2} → [AddCommGroup G] → Matroid E → (E → G) → Set G :=
+fun {G} {E} [AddCommGroup G] M w => {s | ∃ B, M.IsBase ↑B ∧ ∑ e ∈ B, w e = s}
+def Journal.Weights.periods.{u_1} : {G : Type u_1} → [inst : AddCommGroup G] → Set G → AddSubgroup G :=
+fun {G} [AddCommGroup G] S =>
+  { carrier := {h | ∀ (x : G), x + h ∈ S ↔ x ∈ S}, add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+SS3.schrijverSeymour_rank_le_three.{u_1, u_2} {G : Type u_1} {E : Type u_2} [AddCommGroup G] [Finite G] [Finite E]
+  (M : Matroid E) (W : E → Set G) (hr : SS3.rank M ≤ 3) : SS3.Bound M W
+SS3.list_weight_bound.{u_1, u_2} {G : Type u_1} {E : Type u_2} [AddCommGroup G] [Finite G] [Finite E] (M : Matroid E)
+  (W : E → Set G) (hr : M.eRank.toNat ≤ 3) :
+  have S := SS3.sums M W;
+  have H := Journal.Weights.periods S;
+  have A := fun q => {e | e ∈ M.E ∧ ∃ g ∈ W e, (QuotientAddGroup.mk' H) g = q};
+  ↑(Nat.card ↥H) * (1 - ↑M.eRank.toNat + ↑(∑ᶠ (q : G ⧸ H), (M.eRk (A q)).toNat)) ≤ ↑S.ncard
+SS3.singleton_weight_bound.{u_1, u_2} {G : Type u_1} {E : Type u_2} [AddCommGroup G] [Finite G] [Finite E]
+  (M : Matroid E) (w : E → G) (hr : M.eRank.toNat ≤ 3) :
+  have S := SS3.basisSums M w;
+  have H := Journal.Weights.periods S;
+  have A := fun q => {e | e ∈ M.E ∧ (QuotientAddGroup.mk' H) (w e) = q};
+  ↑(Nat.card ↥H) * (1 - ↑M.eRank.toNat + ↑(∑ᶠ (q : G ⧸ H), (M.eRk (A q)).toNat)) ≤ ↑S.ncard
+'SS3.no_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.schrijverSeymour_rank_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.list_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.singleton_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.rank_three_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.symmetric_singleton_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.StableFamily.sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.StableFamily.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.StableFamily.corank_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.bound_sigma_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.obstruction_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.bound_of_weakSidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.bound_of_proper_quotient_subgroups_cyclic_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.bound_of_period_quotient_card_lt_minFac_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.minFac_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.torsion_gap_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.torsion_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.bound_torsion_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.seven_value_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.singleton_bound_torsion_corank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.singleton_failure_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.singleton_failure_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.singleton_failure_odd_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.forbidden_sums_ncard_of_forall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.outside_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.outside_weakSidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.many_outside_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.sums_eq_univ_of_forall_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.QuotientCoverage.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.sums_eq_univ_of_removal_rank_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.pack_target_sums_rank_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.pack_target_bases_rank_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.many_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.WeakSidon.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.bound_excess_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.TwoCosets.strict_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.bound_of_torsion_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.bound_of_torsion_excess' depends on axioms: [propext, Classical.choice, Quot.sound]

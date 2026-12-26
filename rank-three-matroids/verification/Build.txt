@@ -1,0 +1,183 @@
+BUILT Weights.Periods
+'Journal.Weights.finite_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.aperiodic_image_periodQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.ncard_eq_card_periods_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.aperiodic_image_of_injOn_periodTestSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT SS3.Defs
+BUILT SS3.Count
+BUILT SS3.Model
+BUILT SS3.Contract
+BUILT SS3.Reduction
+BUILT SS3.Local
+BUILT SS3.Cover
+BUILT SS3.BasisPeriod
+BUILT Weights.Choices
+'Journal.Weights.choiceValues_eq_singleValues_copies' depends on axioms: [propext, Quot.sound]
+'Journal.Weights.choiceValues_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.singleValues_image' depends on axioms: [propext, Quot.sound]
+BUILT Weights.Represented
+'Journal.Weights.IsColumnBasis.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.basisSums_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.basisSums_eq_singleBasisSums_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.basisSums_projectedLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.fibreRankSum_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.fibreRankSum_single_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.basisSums_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.fibreRankSum_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Weights.FiniteQuotient
+'Journal.Weights.prime_not_dvd_card_of_noNTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.isAddFG_closure_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.exists_finite_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.exists_aperiodic_finite_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Weights.Reduction
+'Journal.Weights.singleBasisSums_nonloops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.fibreRankSum_nonloops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.range_nonloop_copy_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.fibreRankSum_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.finite_single_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Weights.MainReduction
+'Journal.Weights.basisWeightBound_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.finite_list_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.basisWeightBound_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Weights.AlgebraSplit
+'Journal.Weights.characterEval_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.splitWeightAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.splitWeightAlgebra_of_card_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Weights.FieldChange
+'Journal.Weights.isColumnBasis_extend_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.singleBasisSums_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.fibreRankSum_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Determinant.FiniteChoice
+'Journal.Determinant.exists_maximum_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Determinant.Line
+'Journal.Determinant.direction_maps_ker_to_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Determinant.Space
+BUILT Determinant.Stabilizer
+'Journal.Determinant.exists_separating_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Determinant.Split
+'Journal.Determinant.finrank_le_detSpace_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Determinant.split_determinant_space_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Determinant.BaseChange
+'Journal.Determinant.split_determinant_space_dimension_all_fields' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BUILT Weights.GroupAlgebra
+'Journal.Weights.det_weightedColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.supported_multiplier_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.finrank_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.span_generator_determinants' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Weights.WeightedSpace
+'Journal.Weights.map_weightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.finrank_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.splitWeightedSpace_coordinate_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Determinant.Transfer
+'Journal.Weights.detSpace_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.finrank_detSpace_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.scalar_stabilizer_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT Weights.Theorems
+'Journal.Weights.finite_single_aperiodic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.schrijverSeymour_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.schrijverSeymour_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT SS3.Two
+'SS3.fineBound_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT SS3.Small
+BUILT SS3.Kneser
+BUILT SS3.Lower
+BUILT SS3.Flat
+BUILT SS3.Ceiling
+BUILT SS3.Budget
+BUILT SS3.CoarseFlat
+BUILT SS3.OnePartial
+BUILT SS3.Inside
+BUILT SS3.Restore
+BUILT SS3.Envelope
+BUILT SS3.Shift
+BUILT SS3.Divisor
+BUILT SS3.OrderTwo
+BUILT SS3.Gap
+BUILT SS3.Grid
+BUILT SS3.CompletionGain
+BUILT SS3.Composition
+BUILT SS3.CoreContribution
+BUILT SS3.CoreCount
+BUILT SS3.RestorationCost
+BUILT SS3.MeetCost
+BUILT SS3.MeetExact
+BUILT SS3.Defect
+BUILT SS3.CoreMeet
+BUILT SS3.LatticeArithmetic
+BUILT SS3.MinimalOrder
+BUILT SS3.Lattice
+BUILT SS3.LowJoin
+BUILT SS3.CoreEqual
+BUILT SS3.CoreGain
+BUILT SS3.CoreOrbit
+BUILT SS3.UniqueHole
+BUILT SS3.Hole
+BUILT SS3.Minimum
+BUILT SS3.MinRestore
+BUILT SS3.Descent
+BUILT SS3.Realized
+BUILT SS3.MinimalPair
+BUILT SS3.LowIndex
+BUILT SS3.Layer
+BUILT SS3.Dip
+BUILT SS3.ProductSum
+BUILT SS3.DipPair
+BUILT SS3.TypeIndicator
+BUILT SS3.TypeBasis
+BUILT SS3.MixedBase
+BUILT SS3.Tight
+BUILT SS3.Force
+BUILT SS3.Rows
+BUILT SS3.TypeThree
+BUILT SS3.PureDip
+BUILT SS3.PureHigh
+BUILT SS3.PurePair
+BUILT SS3.Rado
+BUILT SS3.HighTriple
+BUILT SS3.Prime
+BUILT SS3.PrimeBound
+BUILT SS3.Finish
+BUILT SS3.Join
+BUILT SS3.JoinSize
+BUILT SS3.Singleton
+BUILT SS3.MultiHole
+BUILT SS3.OrbitMass
+BUILT SS3.OneCompletion
+BUILT SS3.PartStructure
+BUILT SS3.OneUpper
+BUILT SS3.OrderBound
+BUILT SS3.RadoReverse
+BUILT SS3.Rectangle
+BUILT SS3.Theorem
+BUILT SS3
+BUILT Apps.FiniteImage
+BUILT Apps.Localization
+BUILT Apps.LocalPair
+BUILT Apps.Ambient
+BUILT Apps.Dual
+BUILT Apps.Symmetric
+BUILT Apps.Corank
+BUILT Apps.Coverage
+BUILT Apps.Represented
+BUILT Apps.Direct
+BUILT Apps.Sigma
+BUILT Apps.InfiniteSum
+BUILT Apps.ManyKneser
+BUILT Apps.Assembly
+BUILT Apps.Shape
+BUILT Apps.Strict
+BUILT Apps.PrimeSize
+BUILT Apps.PrimeGap
+BUILT Apps.TorsionModel
+BUILT Apps.TorsionQuotient
+BUILT Apps.TorsionGap
+BUILT Apps.Forbidden
+BUILT Apps.Avoidance
+BUILT Apps.Resilience
+BUILT Apps.BasePacking
+BUILT Apps.Odd
+BUILT Apps.Packing
+BUILT Apps.Proper
+BUILT Apps
