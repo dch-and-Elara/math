@@ -1,0 +1,16 @@
+name = "journal"
+version = "0.1.0"
+allowNonModules = true
+moreLeanArgs = ["-j1"]
+defaultTargets = ["Journal"]
+
+[[lean_lib]]
+name = "Journal"
+globs = ["Journal", "Complete", "Achieve.+", "ActiveBins.+", "AllPolicies.+", "Annulus.+", "AxisCode.+", "AxisGain.+", "BinEffort.+", "BinTail.+", "Blocks.+", "CapPacking.+", "CapsReady.+", "Cell.+", "CentralReadout.+", "CentralReceiver.+", "ClassicalAchieve.+", "ClassicalSets.+", "Clipping.+", "ClusterTest.+", "Coarse.+", "Comparison.+", "ComparisonBound.+", "Concentration.+", "Correction.+", "CostErrors.+", "Design.+", "Determinant.+", "Ensembles.+", "ExactSteering.+", "Exclusion.+", "ExtendEars.+", "FineCaps.+", "FineLoss.+", "FineTests.+", "FineWindows.+", "Forests.+", "Fractional.+", "GainExponent.+", "Gaussian.+", "GeneralRate.+", "GeneralSteering.+", "HigherNS.+", "InnerCorrection.+", "KernelBound.+", "Lenses.+", "LiftReadout.+", "LinearControl.+", "Localization.+", "LongEars.+", "ModeCharge.+", "ModeDirections.+", "ModeEffort.+", "ModeGroups.+", "ModeReplace.+", "ModeUpper.+", "NSGain.+", "NSMiss.+", "NSTracking.+", "Ordinary.+", "OuterReceiver.+", "OuterSource.+", "PackedSum.+", "Partition.+", "Planar.+", "PlanarNS.+", "Posterior.+", "Profitable.+", "PureFive.+", "QuantumBins.+", "QuantumCaps.+", "QuantumConclusion.+", "QuantumCost.+", "QuantumGeometry.+", "QuantumOrder.+", "QuantumScalar.+", "QuantumTest.+", "QuantumWindows.+", "RareReadout.+", "RateBridge.+", "Readout.+", "ReadoutSum.+", "Receiver.+", "Replacement.+", "ResidualBound.+", "SectorEffort.+", "SectorGrid.+", "SeparatedCells.+", "Separation.+", "Shorting.+", "SignalGrid.+", "SourceBins.+", "SourceDecay.+", "SourceUpper.+", "SteeringGain.+", "Testing.+", "ThreePoint.+", "Threshold.+", "TotalEffort.+", "Tree.+", "TripleSum.+", "UniformScatter.+", "Weights.+", "Window.+", "WindowProjection.+", "WindowSeparation.+", "WindowSum.+", "Zonal.+", "Zonal3.+"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+

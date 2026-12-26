@@ -1,16 +1,18 @@
-# Some Research Inspired by OpenAI’s ETH Preprint
+# Mathematics
 
-This repository collects papers on polynomial reconstruction, interpolation-based exact counting, sparse interpolation, and parity projections. Several of the counting papers study the algorithmic ideas in OpenAI’s [ETH preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026), giving time upper bounds for specified machines and lower bounds for specified representations or executions.
+Research papers and Lean proofs by Chuhang Ding (Peking University). The collection covers stochastic control, combinatorics, polynomial reconstruction, exact counting, sparse interpolation and parity projections. [AI contribution disclosure](AI_DISCLOSURE.md)
 
-**Author:** Chuhang Ding (Peking University). [AI contribution disclosure](AI_DISCLOSURE.md).
+**New papers** · [Quantum advantage in Gaussian control](gaussian-control/paper/paper.pdf) · [Basis weights of representable matroids](basis-weights/paper/paper.pdf) · [Common forest covers](common-forests/paper/paper.pdf)
 
-Each paper has its own directory. Papers 2 and 3 share a [Lean project](shared/reconstruction/README.md). [Cross-paper verification records](shared/README.md) are kept separately.
+The [new shared proof project](shared/control-and-combinatorics/README.md) uses Lean 4.37.1. See the [mathematical statements](shared/control-and-combinatorics/formal/Statements.lean) and [kernel replay](shared/control-and-combinatorics/verification/Kernel.txt).
+
+Several counting papers study ideas from OpenAI’s [ETH preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026), giving time upper bounds for specified machines and lower bounds for specified representations or executions. Papers 2 and 3 share a [Lean project](shared/reconstruction/README.md). [Cross-paper verification records](shared/README.md) are kept separately.
 
 [Editorial editions (PDF and LaTeX)](EDITORIAL_EDITIONS.md) are available alongside the original verification editions and reuse the same Lean projects.
 
-After changing a PDF, TeX source or README that a hash record covers, run `python check_release_hashes.py` to check `EDITORIAL_BUILDS.json` and the `SHA256SUMS.txt` manifests.
+After changing a PDF, paper source or README that a hash record covers, run `python check_release_hashes.py` to check `EDITORIAL_BUILDS.json` and the `SHA256SUMS.txt` manifests.
 
-**Lean source inventory:** [19,137 tracked files and 1,680,330 physical lines](#lean-source-inventory), counted by repository path. See [declaration counts and audit scope](#lean-declaration-counts-and-audit-scope) for proof-environment statistics.
+**Lean source inventory:** [19,619 tracked files and 1,740,462 physical lines](#lean-source-inventory), counted by repository path. See [declaration counts and audit scope](#lean-declaration-counts-and-audit-scope) for proof-environment statistics.
 
 | Paper (PDF) | Directory | Lean verification |
 | --- | --- | --- |
@@ -24,6 +26,9 @@ After changing a PDF, TeX source or README that a hash record covers, run `pytho
 | [Sharp Time Upper Bounds for Exact Counting of Bounded-Width CNFs](eth-sharp-upper-bounds/paper.pdf) | [Sharp upper bounds](eth-sharp-upper-bounds/README.md) | [Theorem correspondence](eth-sharp-upper-bounds/THEOREM_CROSSWALK.md) |
 | [Sharp Sample Bounds for Sparse Interpolation on Prescribed Arithmetic Progressions](sparse-interpolation/paper/Grenet.pdf) | [Sparse interpolation](sparse-interpolation/README.md) | [Theorem index](sparse-interpolation/COVERAGE.md) · [Verification record](sparse-interpolation/VERIFICATION.md) |
 | [Width Lower Bounds for Bounded Constant Derivatives on 2CNF](2cnf-constant-derivatives/paper.pdf) | [2CNF parity projections](2cnf-constant-derivatives/README.md) | [Theorem crosswalk](2cnf-constant-derivatives/VERIFICATION.md) · [Lean source replay](2cnf-constant-derivatives/formal/README.md) |
+| [Entanglement improves the fully Gaussian vector Witsenhausen problem](gaussian-control/paper/paper.pdf) | [Paper 11](gaussian-control/README.md) | [Theorem index](gaussian-control/README.md#theorem-index) · [All-policy comparison](shared/control-and-combinatorics/formal/AllPolicies/Values.lean) |
+| [The Schrijver–Seymour inequality for representable matroids](basis-weights/paper/paper.pdf) | [Paper 12](basis-weights/README.md) | [Theorem index](basis-weights/README.md#theorem-index) · [Matrix statements](shared/control-and-combinatorics/formal/Weights/MatrixInput.lean) |
+| [Common forest covers under two labellings of a simple graph](common-forests/paper/paper.pdf) | [Paper 13](common-forests/README.md) | [Theorem index](common-forests/README.md#theorem-index) · [Covering numbers](shared/control-and-combinatorics/formal/Design/Main.lean) |
 
 ## Optimal Degrees for Local Polynomial Reconstruction on the Boolean Cube
 
@@ -95,7 +100,7 @@ Which information survives finite-precision interpolation, and how much does it 
 
 This paper studies what finite-precision interfaces can compute and what their actual executions cost. The O2 theorem gives a two-way equivalence: under the stated source-table assumptions, the specified family of addressed values has a fixed polynomial-time evaluator exactly when exact Boolean witness counting is in FP. Section 30.14 gives an ordinary-machine exact counting bound for the clone layout numbered in input clause order, with a separate endpoint for the full high-precision word.
 
-[Paper (PDF)](paper-vii/Exact_Computation_at_Finite_Precision.pdf) · [LaTeX](paper-vii/Exact_Computation_at_Finite_Precision.tex) · [Lean sources](paper-vii/formal/) · [Verification scope](paper-vii/verification/SCOPE.md) · [Abstract and introduction (revised PDF)](https://github.com/dch-and-Elara/some-research-inspired-by-openais-eth-preprint/blob/b31d4b60847453e8f40d493470855064200d31c7/paper-vii/Exact_Computation_at_Finite_Precision.pdf#page=2)
+[Paper (PDF)](paper-vii/Exact_Computation_at_Finite_Precision.pdf) · [LaTeX](paper-vii/Exact_Computation_at_Finite_Precision.tex) · [Lean sources](paper-vii/formal/) · [Verification scope](paper-vii/verification/SCOPE.md) · [Abstract and introduction (revised PDF)](https://github.com/dch-and-Elara/math/blob/b31d4b60847453e8f40d493470855064200d31c7/paper-vii/Exact_Computation_at_Finite_Precision.pdf#page=2)
 
 ## Sharp Time Upper Bounds for Exact Counting of Bounded-Width CNFs
 
@@ -112,6 +117,24 @@ A clean project replay on Lean 4.24.0 with pinned Mathlib built all 4,063 source
 For polynomials with at most $t$ terms and unbounded degree, how many consecutive evaluations on a prescribed arithmetic progression determine the polynomial? Over a nonzero commutative ring with identity and torsion-free additive group, every progression with a non-zero-divisor step succeeds after $4t$ evaluations. For each such ring and step, some start requires all $4t$. The paper also determines the exact minimum for each rational normalized start.
 
 [Paper (PDF)](sparse-interpolation/paper/Grenet.pdf) · [LaTeX source](sparse-interpolation/paper/Grenet.tex) · [Lean and reproduction instructions](sparse-interpolation/README.md) · [Full declaration audit](sparse-interpolation/verification/full-declaration-audit/README.md)
+
+## Entanglement improves the fully Gaussian vector Witsenhausen problem
+
+In four dimensions, for every sufficiently large fixed source standard deviation and all sufficiently small positive effort weights, the optimal nonsignalling cost is strictly below the quantum cost, which is strictly below the classical cost. One fixed pure state of Schmidt rank five suffices to beat every classical policy. In the plane the leading quantum and classical gains agree.
+
+[Paper (PDF)](gaussian-control/paper/paper.pdf) · [Typst source](gaussian-control/paper/paper.typ) · [Theorem index](gaussian-control/README.md#theorem-index)
+
+## The Schrijver–Seymour inequality for representable matroids
+
+The stabilizer bound for basis sums holds for characteristic-zero representations with finite nonempty weight lists in any abelian group. In characteristic $p>0$ the result assumes that the effective label differences modulo the stabilizer generate a group without $p$-torsion.
+
+[Paper (PDF)](basis-weights/paper/paper.pdf) · [Typst source](basis-weights/paper/paper.typ) · [Theorem index](basis-weights/README.md#theorem-index)
+
+## Common forest covers under two labellings of a simple graph
+
+Two labellings of one simple 2-connected graph can each admit a partition into $k$ forests while requiring $k+1$ common forests. In the 52-edge example the common fractional optimum is $24/13$ and the integral optimum is $3$. Along the constructed family the gap tends to $11/9$.
+
+[Paper (PDF)](common-forests/paper/paper.pdf) · [Typst source](common-forests/paper/paper.typ) · [Theorem index](common-forests/README.md#theorem-index)
 
 ## Lean declaration counts and audit scope
 
@@ -131,6 +154,7 @@ These figures are taken from the audit record linked in each row. Some records c
 | 8 · Sparse interpolation, 47 paper modules + 1 editorial module | 839 | 721 | Standard only | [Full audit](sparse-interpolation/verification/full-declaration-audit/README.md) |
 | 9 · Sharp ETH upper bounds, 4,063-module standalone replay | 91,516 | 55,099 | Standard only | [Full audit](eth-sharp-upper-bounds/rebuild/full-declaration-audit/README.md) |
 | 10 · 2CNF parity projections, 959 modules covered by source replays across two isolated proof projects | 27,573 | 17,343 | Standard only | [Replay and full audit](2cnf-constant-derivatives/VERIFICATION.md#release-replay-and-axiom-audit) |
+| 11–13 · Gaussian control, basis weights and common forests, shared 477-module project | 8,981 | 6,542 | Standard only | [Audit and kernel replay](shared/control-and-combinatorics/README.md#recorded-results) · [Counts](shared/control-and-combinatorics/verification/Counts.txt) |
 
 - **Separate replay scopes.** Paper 1's 165 named checks and earlier inventory of 216 public theorem declarations use different inclusion criteria from its full audit. Paper 6's current C1 and J8 replays separately report 461 / 232 and 135 / 28 declaration / theorem rows. Paper 7's integrated claim modules have their own receipts; the frozen row does not count the entire current source tree. Paper 8's paper-only audit accounts for 837 declaration rows and 719 theorem rows; the one-module editorial check adds two theorem rows. Paper 9's later [official-interface crosswalk](eth-sharp-upper-bounds/THEOREM_CROSSWALK.md#checked-transport) is separate from the standalone inventory.
 - **Paper 5’s historical count.** The [earlier 643-module audit](rank-budget-barriers/verification/joint-kernel.txt) counted 12,664 declarations and 8,370 theorem declarations with the merged-environment owner filter. The current row also counts the stored variants whose names resolve to a different owner; the two counting scopes are not interchangeable.
@@ -146,7 +170,7 @@ The table counts every tracked regular file whose path ends in `.lean` in this r
 | [Boolean cube](boolean-cube/) | 39 | 6,107 |
 | [Node-dependent reconstruction](node-dependent-reconstruction/) | 11 | 1,439 |
 | [Ternary local recovery](ternary-local-recovery/) | 7 | 1,247 |
-| [Shared proof sources](shared/) | 107 | 18,735 |
+| [Shared proof sources](shared/) | 589 | 78,867 |
 | [Root separation](root-separation/) | 190 | 26,633 |
 | [Rank-budget barriers](rank-budget-barriers/) | 676 | 78,056 |
 | [Retained execution](checked-retained-execution/) | 3,208 | 345,397 |
@@ -154,7 +178,7 @@ The table counts every tracked regular file whose path ends in `.lean` in this r
 | [Sparse interpolation](sparse-interpolation/) | 49 | 6,777 |
 | [Sharp ETH upper bounds](eth-sharp-upper-bounds/) | 4,692 | 391,029 |
 | [2CNF parity projections](2cnf-constant-derivatives/) | 960 | 114,345 |
-| **Repository total** | **19,137** | **1,680,330** |
+| **Repository total** | **19,619** | **1,740,462** |
 
 These are source-tree metrics, not counts of independent proofs or recompiled modules. In particular, Papers 2 and 3 share a proof project, and the upper-bound directory includes reused source files. The audit table above gives a separate measure.
 

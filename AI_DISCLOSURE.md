@@ -11,3 +11,7 @@ The project owner supplied the v0.2 manuscript of *Optimal Degrees for Local Pol
 For the unrestricted revision the project owner supplied a review proposing the input-coordinate square certificate and an extension to bilinear tests. The assistant checked the orientation of the two inputs, developed the explicit independence proof in Section 7.2, implemented the Lean proofs and prepared the revised exposition.
 
 The formal proofs were checked with each paper’s pinned toolchain. See the theorem indexes and verification records linked in the README for the scope of those checks.
+
+## Gaussian control, basis weights and common forests
+
+The project owner supplied the research manuscripts. AI assistants prepared the three English editions, developed and checked proofs, implemented the Lean formalizations and ran the recorded checks. The shared [verification guide](shared/control-and-combinatorics/README.md) describes the scope of the axiom audit and kernel replay.

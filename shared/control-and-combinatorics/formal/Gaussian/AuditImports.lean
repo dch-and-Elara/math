@@ -1,0 +1,30 @@
+
+import Gaussian.SeparatedClusters
+import Gaussian.PhysicalLaw
+import Gaussian.ClassicalTarget
+import Gaussian.PhysicalCode
+import Gaussian.ScalarEscape
+import Gaussian.PenaltyRescaling
+
+namespace Journal.Gaussian
+
+#print axioms separatedClusterRepresentatives
+#print axioms actualLaw_lintegral_sender_noise
+#print axioms actualLaw_probability
+#print axioms nonsignalingValue_le_deterministicValue
+#print axioms deterministicValue_le_affineValue
+#print axioms compact_closedCode_gap
+#print axioms sphericalCodeNumber_spec
+#print axioms four_dimensional_closedCode_twenty_four
+#print axioms physical_sphericalCodeNumber_four_of_no_twenty_five
+#print axioms firstGainScale_eventually_pos
+#print axioms crossoverConstant_pos
+#print axioms gaussianScalarMaximum_spec
+#print axioms scalarEscape_exponent_gap
+#print axioms steering_maximum_of_scalar_maximum
+#print axioms scalarModeGain_rescale_penalty
+#print axioms quantumAveragingFactor_eq
+#print axioms quantum_upper_remove_core_loss
+#print axioms eventually_cost_trichotomy_of_gain_gaps
+
+end Journal.Gaussian

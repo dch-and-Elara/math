@@ -1,0 +1,1092 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+BUILT 477 modules
+Serial Lean build with isolated project outputs
+Build completed successfully for Journal
+CHECKED Forests.Graph 52
+CHECKED ExtendEars.Integer 33
+CHECKED Forests.Ears 56
+CHECKED Forests.Incidence 17
+CHECKED Forests.Split 63
+CHECKED Forests.Fractional 77
+CHECKED ExtendEars.Fractional 46
+CHECKED LongEars.Basic 31
+CHECKED Forests.Colouring 79
+CHECKED Blocks.Model 227
+CHECKED Blocks.Counting 68
+CHECKED Blocks.Damage 22
+CHECKED Forests.BlockBridge 145
+CHECKED Forests.Assembly 68
+CHECKED LongEars.Graph 112
+CHECKED ExtendEars.Assembly 18
+CHECKED Weights.Choices 6
+CHECKED Weights.Periods 21
+CHECKED Weights.Represented 28
+CHECKED Weights.FiniteQuotient 8
+CHECKED Weights.Reduction 16
+CHECKED Weights.MainReduction 13
+CHECKED Weights.AlgebraSplit 22
+CHECKED Weights.FieldChange 7
+CHECKED Determinant.FiniteChoice 2
+CHECKED Determinant.Line 11
+CHECKED Determinant.Space 19
+CHECKED Determinant.Stabilizer 12
+CHECKED Determinant.Split 18
+CHECKED Determinant.BaseChange 21
+CHECKED Weights.GroupAlgebra 10
+CHECKED Weights.WeightedSpace 16
+CHECKED Determinant.Transfer 8
+CHECKED Weights.Theorems 3
+CHECKED Weights.MatrixInput 30
+CHECKED Design.Template 3
+CHECKED Design.Counts 34
+CHECKED Design.Schedule 6
+CHECKED Ordinary.Assignment 29
+CHECKED Tree.SpecialForest 101
+CHECKED Design.Uniform 1
+CHECKED Ordinary.Gap 28
+CHECKED Design.Main 4
+CHECKED Design.Spanning 4
+CHECKED Blocks.Density 64
+CHECKED Blocks.Graphs 92
+CHECKED Blocks.Components 35
+CHECKED Blocks.ForestBudget 1
+CHECKED Blocks.SplitObstruction 60
+CHECKED Forests.Axioms 0
+CHECKED Complete 0
+CHECKED Gaussian.GaussianModel 58
+CHECKED Gaussian.FiniteQuantumModel 84
+CHECKED Gaussian.PhysicalLaw 7
+CHECKED Gaussian.AffineBaseline 24
+CHECKED Gaussian.QuantumValueFinite 14
+CHECKED AllPolicies.Moments 4
+CHECKED Shorting.Variational 46
+CHECKED Shorting.Operators 28
+CHECKED Shorting.Caps 11
+CHECKED Shorting.Reference 16
+CHECKED KernelBound.PositiveMatrices 15
+CHECKED Testing.MatrixTrace 19
+CHECKED Testing.Gentle 8
+CHECKED Testing.Measurements 16
+CHECKED Testing.Bins 35
+CHECKED Testing.Dilation 28
+CHECKED Testing.Allocation 13
+CHECKED KernelBound.KernelComparison 9
+CHECKED KernelBound.Steering 19
+CHECKED Testing.Conflict 7
+CHECKED Testing.Moments 9
+CHECKED Testing.TraceNorm 4
+CHECKED Testing.Windows 7
+CHECKED Gaussian.QuantumBornMeasure 41
+CHECKED Testing.ContinuousMoments 12
+CHECKED Testing.ActualMoments 6
+CHECKED Testing.Clipping 13
+CHECKED Testing.ReadoutCosts 3
+CHECKED Testing.Retained 9
+CHECKED Testing.Strategy 9
+CHECKED Planar.Arcs 20
+CHECKED Planar.OperatorBound 14
+CHECKED Planar.ArcBound 15
+CHECKED Planar.PairCorrection 23
+CHECKED Planar.Correction 49
+CHECKED Planar.Repair 26
+CHECKED Planar.MatrixRepair 13
+CHECKED Planar.Angles 9
+CHECKED Planar.Upper 4
+CHECKED Gaussian.SphericalCode 12
+CHECKED Gaussian.CodeCardinality 6
+CHECKED Planar.Code 8
+CHECKED Gaussian.GainComparison 8
+CHECKED Gaussian.QuantumLimit 5
+CHECKED Planar.Gain 4
+CHECKED Planar.TestOverlap 10
+CHECKED Planar.SectorTests 2
+CHECKED Planar.Audit 0
+CHECKED QuantumCaps.Arithmetic 12
+CHECKED ExactSteering.Basic 2
+CHECKED QuantumCaps.Mass 1
+CHECKED QuantumCaps.Reference 2
+CHECKED QuantumCaps.Dilation 15
+CHECKED LiftReadout.Quadratic 13
+CHECKED Clipping.Projection 10
+CHECKED LiftReadout.Moments 13
+CHECKED LiftReadout.Along 2
+CHECKED LiftReadout.Row 8
+CHECKED Gaussian.NoiseLaw 4
+CHECKED Gaussian.Randomization 50
+CHECKED Gaussian.RareParameters 17
+CHECKED Gaussian.ProjectedSource 8
+CHECKED Gaussian.SteeringGain 21
+CHECKED Gaussian.SaddleMaximum 2
+CHECKED Gaussian.CrossoverIntegral 10
+CHECKED Threshold.Profiles 56
+CHECKED Gaussian.ExcessLaw 8
+CHECKED Gaussian.Trigger 25
+CHECKED Gaussian.DoubleTrigger 4
+CHECKED Gaussian.RareRate 7
+CHECKED Gaussian.SourceMoment 4
+CHECKED Gaussian.Assignment 10
+CHECKED Gaussian.Plateau 13
+CHECKED Gaussian.WeightedMoment 3
+CHECKED Gaussian.TrimEffort 13
+CHECKED Gaussian.SenderImprovement 11
+CHECKED Cell.Coordinates 132
+CHECKED Cell.Geometry 64
+CHECKED Cell.Steering 71
+CHECKED Cell.LocalState 24
+CHECKED Cell.Certificate 25
+CHECKED Receiver.ComplexWitness 37
+CHECKED Receiver.Offers 57
+CHECKED Gaussian.QuantumTensorApproximation 4
+CHECKED Gaussian.QuantumBornKernel 12
+CHECKED Receiver.BornPolicy 101
+CHECKED Receiver.BornLaw 3
+CHECKED Gaussian.ClassicalTarget 4
+CHECKED Gaussian.CellObjective 6
+CHECKED Receiver.CellPolicy 18
+CHECKED Gaussian.CellSelection 14
+CHECKED Gaussian.CellEffort 6
+CHECKED Gaussian.AffineSlope 22
+CHECKED Receiver.Moments 5
+CHECKED Receiver.Admissibility 4
+CHECKED Gaussian.WitnessEffort 29
+CHECKED Gaussian.Pushforward 9
+CHECKED Gaussian.OverlapProjection 14
+CHECKED Gaussian.CriticalMiss 15
+CHECKED Gaussian.RadiusMiss 4
+CHECKED Gaussian.Bisector 4
+CHECKED Receiver.Tracking 22
+CHECKED Receiver.Candidates 19
+CHECKED Gaussian.ReceiverMiss 7
+CHECKED Gaussian.MissCost 17
+CHECKED Gaussian.MissPenalty 8
+CHECKED Readout.Active 22
+CHECKED Gaussian.OfferWidth 35
+CHECKED Gaussian.ScalarMajorant 8
+CHECKED Gaussian.PenaltyRescaling 3
+CHECKED Threshold.Optimization 11
+CHECKED Threshold.Crossover 24
+CHECKED Achieve.Profiles 39
+CHECKED Achieve.Overlap 10
+CHECKED Achieve.ScalarPenalty 19
+CHECKED Gaussian.PenaltyLimit 11
+CHECKED Readout.TrackingBound 11
+CHECKED Readout.OfferedTracking 18
+CHECKED Posterior.Density 22
+CHECKED Posterior.Square 12
+CHECKED Posterior.Affine 12
+CHECKED Gaussian.ActualCost 9
+CHECKED LinearControl.Physical 1
+CHECKED LinearControl.HilbertSchmidt 22
+CHECKED LinearControl.Moments 5
+CHECKED LinearControl.Cost 14
+CHECKED LinearControl.Value 11
+CHECKED Gaussian.RealBound 9
+CHECKED Gaussian.FourDimensionalCode 16
+CHECKED Gaussian.PhysicalCode 4
+CHECKED Gaussian.CostBridge 4
+CHECKED Gaussian.RealGain 8
+CHECKED Gaussian.FixedFiveGain 2
+CHECKED Ensembles.FinitePureAssembly 24
+CHECKED Ensembles.MatrixSteering 65
+CHECKED Ensembles.NormalEnsemble 28
+CHECKED Ensembles.TensorCompression 44
+CHECKED Ensembles.PhysicalApproximation 29
+CHECKED Ensembles.ActionTruncation 28
+CHECKED Ensembles.FiniteTensorBorn 5
+CHECKED Ensembles.NormalStrategy 66
+CHECKED Ensembles.RectangleApproximation 5
+CHECKED Ensembles.FiniteMixedAssembly 16
+CHECKED Ensembles.FiniteRectangleModel 10
+CHECKED Ensembles.FiniteActionQuantization 14
+CHECKED Ensembles.FiniteOutcomeTests 3
+CHECKED Ensembles.NormalFiniteForward 8
+CHECKED Ensembles.FiniteTensorRealization 79
+CHECKED Ensembles.DensityEnsemble 47
+CHECKED Ensembles.NormalDensityBridge 49
+CHECKED Gaussian.PhysicalGain 4
+CHECKED ClassicalAchieve.Selection 26
+CHECKED ClassicalAchieve.Witness 32
+CHECKED ClassicalAchieve.Effort 11
+CHECKED ClassicalAchieve.Penalty 36
+CHECKED ClassicalAchieve.Tracking 19
+CHECKED ClassicalAchieve.Lower 30
+CHECKED ThreePoint.Polynomial 78
+CHECKED ThreePoint.Operations 118
+CHECKED PackedSum.Zero 4
+CHECKED ThreePoint.Packing 11
+CHECKED ThreePoint.Forms 8
+CHECKED ThreePoint.Data 18
+CHECKED ThreePoint.Pair 2
+CHECKED ThreePoint.Residual 1
+CHECKED ThreePoint.Rows0 74
+CHECKED ThreePoint.Rows1 53
+CHECKED ThreePoint.Rows2 36
+CHECKED ThreePoint.Rows3 23
+CHECKED ThreePoint.Rows4 35
+CHECKED ThreePoint.Triple 5
+CHECKED TripleSum.Exclude 25
+CHECKED TripleSum.Negative 12
+CHECKED Zonal.UltraNonneg 78
+CHECKED Zonal3.Kernels 114
+CHECKED Zonal3.Legendre 12
+CHECKED Zonal.Assembly 26
+CHECKED ThreePoint.Kissing 15
+CHECKED Gaussian.CodeGain 7
+CHECKED Gaussian.ClipLimit 11
+CHECKED Comparison.Law 41
+CHECKED Clipping.ReceiverMap 16
+CHECKED Comparison.Algebra 58
+CHECKED Comparison.Cross 16
+CHECKED Comparison.Cost 34
+CHECKED Clipping.Receiver 20
+CHECKED Clipping.Strategies 30
+CHECKED Gaussian.UniformBound 14
+CHECKED Fractional.Coupling 62
+CHECKED Fractional.Greedy 37
+CHECKED Fractional.Policy 84
+CHECKED Fractional.Admissibility 12
+CHECKED NSGain.Witness 42
+CHECKED NSGain.Effort 26
+CHECKED NSGain.Overlap 16
+CHECKED KernelBound.CapKernel 16
+CHECKED CapPacking.Geometry 20
+CHECKED KernelBound.StrictBound 5
+CHECKED Lenses.GeneralGeometry 44
+CHECKED Lenses.Geometry 23
+CHECKED Lenses.GeneralGain 34
+CHECKED Lenses.CapGain 7
+CHECKED CapPacking.Packing 20
+CHECKED Separation.Geometry 17
+CHECKED Separation.NoiseMoment 14
+CHECKED Separation.FractionalRejection 10
+CHECKED NSGain.Assembly 15
+CHECKED NSTracking.Core 19
+CHECKED NSTracking.Tracking 15
+CHECKED NSMiss.Miss 14
+CHECKED NSGain.Lower 3
+CHECKED Lenses.GeneralOverlap 14
+CHECKED Lenses.Overlap 9
+CHECKED Lenses.GeneralCoefficient 37
+CHECKED Lenses.StrictCoefficient 35
+CHECKED Gaussian.PhysicalLower 6
+CHECKED ComparisonBound.Gaussian 22
+CHECKED ComparisonBound.Absorption 22
+CHECKED Gaussian.Stationary 2
+CHECKED SourceDecay.Actual 27
+CHECKED ComparisonBound.Physical 17
+CHECKED ComparisonBound.Baseline 9
+CHECKED Gaussian.UniformComparison 7
+CHECKED Gaussian.LogBudget 3
+CHECKED Coarse.Discarded 24
+CHECKED Coarse.Noise 12
+CHECKED Coarse.Source 2
+CHECKED Coarse.Estimate 19
+CHECKED Coarse.Uniform 6
+CHECKED Gaussian.NearGain 29
+CHECKED RateBridge.Asymptotics 19
+CHECKED Localization.Static 27
+CHECKED Localization.Bounds 28
+CHECKED Gaussian.MassLower 6
+CHECKED Exclusion.Geometry 52
+CHECKED Gaussian.Crossing 18
+CHECKED Localization.Asymptotic 47
+CHECKED Exclusion.Uniform 22
+CHECKED Gaussian.LocalBudget 3
+CHECKED Exclusion.Compact 11
+CHECKED Gaussian.Exclusion 5
+CHECKED Gaussian.EffortLower 13
+CHECKED SourceUpper.Tail 17
+CHECKED Gaussian.IntegratedLoss 1
+CHECKED Gaussian.CostDecomposition 6
+CHECKED Gaussian.Exponent 3
+CHECKED Correction.Likelihood 6
+CHECKED Correction.Finite 14
+CHECKED CentralReceiver.Finite 6
+CHECKED Gaussian.CorrectionSplit 3
+CHECKED CentralReceiver.Uniform 3
+CHECKED ResidualBound.Bounds 16
+CHECKED GainExponent.Scalar 14
+CHECKED GainExponent.NearGain 4
+CHECKED OuterSource.Posterior 14
+CHECKED OuterSource.Affine 8
+CHECKED OuterReceiver.Marginal 16
+CHECKED Correction.Source 1
+CHECKED Correction.Uniform 2
+CHECKED OuterReceiver.Affine 6
+CHECKED Gaussian.PhysicalMass 3
+CHECKED Gaussian.OuterCorrection 12
+CHECKED Concentration.Variance 21
+CHECKED Concentration.Policy 14
+CHECKED Replacement.Effort 9
+CHECKED Gaussian.Retention 15
+CHECKED Profitable.Events 24
+CHECKED SectorGrid.WeightedLaw 14
+CHECKED SignalGrid.Shift 5
+CHECKED SignalGrid.Grid 17
+CHECKED SectorGrid.Sectors 41
+CHECKED Gaussian.CentralMass 9
+CHECKED Window.Geometry 13
+CHECKED Gaussian.CentralScale 3
+CHECKED Gaussian.CentralArithmetic 11
+CHECKED Gaussian.RetainedCost 4
+CHECKED InnerCorrection.Absorption 21
+CHECKED Profitable.Geometry 10
+CHECKED Profitable.Retain 9
+CHECKED Gaussian.PhysicalRetention 1
+CHECKED Annulus.Reference 18
+CHECKED Annulus.Comparison 6
+CHECKED Annulus.Real 4
+CHECKED Gaussian.CentralTracking 2
+CHECKED Gaussian.PhysicalReduction 1
+CHECKED SectorGrid.Reduction 1
+CHECKED QuantumGeometry.Balls 12
+CHECKED QuantumGeometry.Sectors 11
+CHECKED QuantumBins.Actual 53
+CHECKED QuantumGeometry.Bins 8
+CHECKED SectorEffort.Reduction 39
+CHECKED FineTests.Marks 10
+CHECKED SourceBins.Grid 19
+CHECKED SourceBins.Trimming 19
+CHECKED SourceBins.Asymptotic 8
+CHECKED ActiveBins.Basic 14
+CHECKED FineCaps.Basic 39
+CHECKED CentralReadout.Moments 15
+CHECKED CentralReadout.Window 6
+CHECKED LiftReadout.Central 8
+CHECKED LiftReadout.Rare 5
+CHECKED BinTail.Halfspace 8
+CHECKED BinTail.Active 3
+CHECKED ActiveBins.Physical 6
+CHECKED QuantumOrder.Increments 28
+CHECKED QuantumOrder.Matrix 2
+CHECKED Threshold.PhysicalScalar 20
+CHECKED Window.Physical 21
+CHECKED QuantumOrder.Integral 11
+CHECKED QuantumOrder.Reduction 2
+CHECKED Threshold.Effort 13
+CHECKED QuantumScalar.Activation 23
+CHECKED Gaussian.ScalarEscape 1
+CHECKED Threshold.Escape 4
+CHECKED Threshold.Remainders 13
+CHECKED Threshold.ScalarLimit 14
+CHECKED Threshold.Compact 4
+CHECKED Threshold.Uniform 3
+CHECKED Threshold.Tail 25
+CHECKED Threshold.ScalarComparison 16
+CHECKED QuantumScalar.Finite 21
+CHECKED QuantumScalar.Uniform 21
+CHECKED ModeEffort.FirstMoment 11
+CHECKED ModeEffort.Physical 19
+CHECKED WindowProjection.Coordinates 16
+CHECKED WindowProjection.Overlap 26
+CHECKED WindowProjection.Normalized 10
+CHECKED QuantumScalar.Projection 11
+CHECKED QuantumOrder.Physical 6
+CHECKED FineLoss.Physical 34
+CHECKED WindowSum.Integral 2
+CHECKED LiftReadout.Integral 9
+CHECKED QuantumWindows.Geometry 14
+CHECKED QuantumWindows.Mass 4
+CHECKED QuantumWindows.Bounds 15
+CHECKED FineWindows.Bounds 29
+CHECKED LiftReadout.Budget 3
+CHECKED QuantumCost.Arithmetic 2
+CHECKED BinEffort.Mass 4
+CHECKED BinEffort.Physical 12
+CHECKED TotalEffort.Finite 23
+CHECKED TotalEffort.Physical 20
+CHECKED FineTests.Readout 10
+CHECKED QuantumTest.Static 9
+CHECKED QuantumTest.Rate 10
+CHECKED QuantumTest.SmallVariance 14
+CHECKED QuantumTest.Test 4
+CHECKED QuantumTest.Retained 16
+CHECKED FineTests.Tests 14
+CHECKED FineCaps.Lift 2
+CHECKED CapsReady.Lift 4
+CHECKED QuantumCost.Reduction 8
+CHECKED QuantumConclusion.Limit 7
+CHECKED CostErrors.Bounds 18
+CHECKED QuantumCost.Assembly 2
+CHECKED ReadoutSum.Finite 3
+CHECKED RareReadout.Moment 8
+CHECKED RareReadout.Window 24
+CHECKED RareReadout.WindowReal 13
+CHECKED ReadoutSum.Window 6
+CHECKED QuantumCost.Readout 1
+CHECKED ExactSteering.Geometry 2
+CHECKED ExactSteering.Higher 12
+CHECKED ExactSteering.Planar 1
+CHECKED Replacement.Physical 2
+CHECKED ClassicalSets.Source 12
+CHECKED ClassicalSets.Retention 2
+CHECKED WindowSeparation.Geometry 8
+CHECKED Gaussian.ClassicalReduction 7
+CHECKED ModeUpper.Finite 5
+CHECKED Gaussian.ModeConversion 2
+CHECKED Partition.Cells 4
+CHECKED Gaussian.Clusters 5
+CHECKED ClusterTest.Test 18
+CHECKED ClusterTest.Asymptotic 2
+CHECKED Gaussian.PhysicalClusters 1
+CHECKED ClusterTest.Converse 2
+CHECKED SeparatedCells.Classical 3
+CHECKED Concentration.Asymptotic 10
+CHECKED Concentration.Discarded 1
+CHECKED UniformScatter.Actual 7
+CHECKED ModeGroups.Classical 3
+CHECKED ModeDirections.Mass 3
+CHECKED ModeDirections.Geometry 10
+CHECKED WindowSeparation.Tracking 4
+CHECKED ModeCharge.Sum 13
+CHECKED ModeReplace.Actual 13
+CHECKED ModeUpper.Uniform 14
+CHECKED Gaussian.ClassicalAssembly 2
+CHECKED Gaussian.StrictAdvantage 3
+CHECKED QuantumConclusion.Targets 4
+CHECKED Gaussian.Main 5
+CHECKED PureFive.Main 13
+CHECKED AllPolicies.Values 8
+CHECKED AxisCode.Cardinality 27
+CHECKED AxisGain.NonTensorization 10
+CHECKED Ensembles.DensityTrace 3
+CHECKED Ensembles.NormalBornLocality 9
+CHECKED Ensembles.GaussianNormalReduction 0
+CHECKED Gaussian.SeparatedClusters 1
+CHECKED Gaussian.AuditImports 0
+CHECKED HigherNS.Theorem2 2
+CHECKED Partition.Classical 2
+CHECKED PlanarNS.Packing 16
+CHECKED PlanarNS.Comparison 2
+CHECKED QuantumGeometry.TestInputs 8
+CHECKED Replacement.Limit 13
+CHECKED SourceBins.Testing 2
+CHECKED GeneralSteering.Offers 67
+CHECKED GeneralSteering.Candidates 20
+CHECKED GeneralRate.Miss 13
+CHECKED GeneralRate.Source 13
+CHECKED GeneralSteering.Weights 49
+CHECKED GeneralSteering.Policy 56
+CHECKED GeneralSteering.Construction 10
+CHECKED GeneralSteering.LowerBoundModel 6
+CHECKED GeneralRate.Witness 11
+CHECKED GeneralRate.Cost 18
+CHECKED GeneralRate.Physical 9
+CHECKED GeneralRate.Assembly 18
+CHECKED SteeringGain.Retained 39
+CHECKED SteeringGain.Penalty 20
+CHECKED SteeringGain.Effort 24
+CHECKED SteeringGain.Lower 23
+CHECKED Threshold.Axioms 0
+CHECKED Journal 0
+AXIOM AUDIT FINISHED 477 modules 8981 declarations
+Journal.Weights.schrijverSeymour_matrix_charZero.{u_1, u_2, u_3, u_4} {K : Type u_1} {E : Type u_2} {J : Type u_3}
+  {G : Type u_4} [Field K] [Finite J] [AddCommGroup G] [Finite E] [CharZero K] (A : Matrix J E K) (W : E → Set G)
+  (hfin : ∀ (e : E), (W e).Finite) (hne : ∀ (e : E), (W e).Nonempty) : Journal.Weights.matrixWeightBound A.col W
+Journal.Weights.schrijverSeymour_matrix_tame_charP.{u_1, u_2, u_3, u_4} {K : Type u_1} {E : Type u_2} {J : Type u_3}
+  {G : Type u_4} [Field K] [Finite J] [AddCommGroup G] [Finite E] {p : ℕ} (hp : 0 < p) [CharP K p] (A : Matrix J E K)
+  (W : E → Set G) (hfin : ∀ (e : E), (W e).Finite) (hne : ∀ (e : E), (W e).Nonempty)
+  (ht : 0 < Journal.Weights.columnRank A.col → Journal.Weights.matrixTame p A.col W) :
+  Journal.Weights.matrixWeightBound A.col W
+def Journal.Weights.matrixWeightBound.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  {E : Type u_2} → {J : Type u_3} → {G : Type u_4} → [Field K] → [AddCommGroup G] → (E → J → K) → (E → Set G) → Prop :=
+fun {K} {E} {J} {G} [Field K] [AddCommGroup G] v W =>
+  have S := Journal.Weights.matrixBasisSums v W;
+  have H := Journal.Weights.periods S;
+  Nat.card ↥H *
+      (1 + Journal.Weights.matrixFibreRankSum v (Journal.Weights.projectedLists (Journal.Weights.periodQuotient S) W)) ≤
+    S.ncard + Nat.card ↥H * Journal.Weights.columnRank v
+Journal.Weights.matrixWeightBound_iff.{u_1, u_2, u_3, u_4} {K : Type u_1} {E : Type u_2} {J : Type u_3} {G : Type u_4}
+  [Field K] [AddCommGroup G] (v : E → J → K) (W : E → Set G) :
+  Journal.Weights.matrixWeightBound v W ↔
+    have S := Journal.Weights.matrixBasisSums v W;
+    have H := Journal.Weights.periods S;
+    ↑(Nat.card ↥H) *
+        (1 - ↑(Journal.Weights.columnRank v) +
+          ↑(Journal.Weights.matrixFibreRankSum v
+              (Journal.Weights.projectedLists (Journal.Weights.periodQuotient S) W))) ≤
+      ↑S.ncard
+Journal.Forests.commonForestCover {k t : ℕ} (hk : 2 ≤ k) (ht : 3 * k * (k - 1) / 2 < t) :
+  Journal.Forests.RelabelResult hk t
+structure Journal.Forests.RelabelResult {k : ℕ} (hk : 2 ≤ k) (t : ℕ) : Prop
+number of parameters: 3
+fields:
+  Journal.Forests.RelabelResult.labels : Fintype.card (Journal.Forests.EarLabel (Journal.Forests.SplitLabel k t)) =
+      6 * k * t + 4
+  Journal.Forests.RelabelResult.simpleG : (Journal.Forests.relabelG hk t).Simple
+  Journal.Forests.RelabelResult.simpleH : (Journal.Forests.relabelH hk t).Simple
+  Journal.Forests.RelabelResult.connectedG : (Journal.Forests.relabelG hk t).TwoConnected
+  Journal.Forests.RelabelResult.connectedH : (Journal.Forests.relabelH hk t).TwoConnected
+  Journal.Forests.RelabelResult.isomorphic : Journal.Forests.UnderlyingIso (Journal.Forests.relabelG hk t)
+      (Journal.Forests.relabelH hk t)
+  Journal.Forests.RelabelResult.commonInteger : (Journal.Forests.relabelG hk t).ExactColouring
+      (Journal.Forests.relabelH hk t) (k + 1)
+  Journal.Forests.RelabelResult.individualG : (Journal.Forests.relabelG hk t).ExactColouring
+      (Journal.Forests.relabelG hk t) k
+  Journal.Forests.RelabelResult.individualH : (Journal.Forests.relabelH hk t).ExactColouring
+      (Journal.Forests.relabelH hk t) k
+  Journal.Forests.RelabelResult.commonFractional : Journal.Forests.FractionalExact (Journal.Forests.relabelG hk t)
+      (Journal.Forests.relabelH hk t) (Journal.Forests.splitValue k t)
+constructor:
+  Journal.Forests.RelabelResult.mk {k : ℕ} {hk : 2 ≤ k} {t : ℕ}
+    (labels : Fintype.card (Journal.Forests.EarLabel (Journal.Forests.SplitLabel k t)) = 6 * k * t + 4)
+    (simpleG : (Journal.Forests.relabelG hk t).Simple) (simpleH : (Journal.Forests.relabelH hk t).Simple)
+    (connectedG : (Journal.Forests.relabelG hk t).TwoConnected)
+    (connectedH : (Journal.Forests.relabelH hk t).TwoConnected)
+    (isomorphic : Journal.Forests.UnderlyingIso (Journal.Forests.relabelG hk t) (Journal.Forests.relabelH hk t))
+    (commonInteger : (Journal.Forests.relabelG hk t).ExactColouring (Journal.Forests.relabelH hk t) (k + 1))
+    (individualG : (Journal.Forests.relabelG hk t).ExactColouring (Journal.Forests.relabelG hk t) k)
+    (individualH : (Journal.Forests.relabelH hk t).ExactColouring (Journal.Forests.relabelH hk t) k)
+    (commonFractional :
+      Journal.Forests.FractionalExact (Journal.Forests.relabelG hk t) (Journal.Forests.relabelH hk t)
+        (Journal.Forests.splitValue k t)) :
+    Journal.Forests.RelabelResult hk t
+Journal.Forests.commonForestGap {k t : ℕ} (hk : 2 ≤ k) (ht : 3 * k * (k - 1) / 2 < t) :
+  (Journal.Forests.relabelG hk t).ExactColouring (Journal.Forests.relabelH hk t) (k + 1) ∧
+    Journal.Forests.FractionalExact (Journal.Forests.relabelG hk t) (Journal.Forests.relabelH hk t)
+        (Journal.Forests.splitValue k t) ∧
+      Journal.Forests.splitValue k t + 1 < ↑(k + 1)
+Journal.Forests.splitGap_minimum_tendsto :
+  Filter.Tendsto (fun k => Journal.Forests.splitGap k (Journal.Forests.splitMinimumT k)) Filter.atTop (nhds (11 / 9))
+Journal.Gaussian.cell_objective_strict :
+  ∃ σ₀ > 1 / 2,
+    ∀ σ > σ₀,
+      Journal.Cell.SteeringCertificate (Journal.Gaussian.signalRadius σ) ∧
+        ∃ m > 0, ∃ z, 24 * Journal.Gaussian.gaussianScalarMaximum σ < Journal.Gaussian.cellObjective σ m z
+def Journal.Gaussian.GaussianTrichotomyFixedFiveTarget : Prop :=
+∃ ρ,
+  Matrix.PosDef ρ ∧
+    ∃ σ₀ > 1 / 2,
+      ∀ σ > σ₀,
+        ∃ ε > 0,
+          ∀ (t : ℝ),
+            0 < t →
+              t < ε →
+                Journal.Gaussian.nonsignalingValue 4 σ t < Journal.Gaussian.quantumValue 4 σ t ∧
+                  ∃ p,
+                    p.rho = ρ ∧
+                      Journal.Gaussian.FiniteActionMoments σ p.toNonSignaling ∧
+                        Journal.Gaussian.policyCost σ t p.toNonSignaling < Journal.Gaussian.deterministicValue 4 σ t
+'Journal.Gaussian.gaussianTrichotomyFixedFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Gaussian.gaussianTrichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Gaussian.classicalFirstGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Gaussian.planarQuantumFirstGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Gaussian.kissing_number_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Gaussian.fixedFive_realised_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Gaussian.fixedFive_beats_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Gaussian.strict_advantage_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Gaussian.fixedFive_strict_advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Gaussian.quantumGainUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.SteeringGain.normal_quantum_gain_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Gaussian.nonsignalingGainLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.schrijverSeymour_matrix_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.schrijverSeymour_matrix_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Forests.commonForestCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Forests.commonForestGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Forests.uniform_spanning_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Forests.splitGap_minimum_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Gaussian.gaussianTrichotomyFixedPureFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Gaussian.gaussianPhysicalTrichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.HigherNS.theorem2_higher_nonsignaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.PlanarNS.eventually_nonsignalingValue_lt_quantumValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Journal.AllPolicies.gaussianPhysicalTrichotomy_allPolicies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.ExtendEars.lemma6' depends on axioms: [propext, Classical.choice, Quot.sound]
+STATEMENTS VERIFIED
+EXTERNAL 5935 modules
+REPLAYED Forests.Graph 52
+REPLAYED ExtendEars.Integer 33
+REPLAYED Forests.Ears 56
+REPLAYED Forests.Incidence 17
+REPLAYED Forests.Split 63
+REPLAYED Forests.Fractional 77
+REPLAYED ExtendEars.Fractional 46
+REPLAYED LongEars.Basic 31
+REPLAYED Forests.Colouring 79
+COMPILER COMPANION Blocks.Model Journal.Blocks.Matching.ctorIdx._impl
+COMPILER COMPANION Blocks.Model Journal.Blocks.EdgeType.ctorIdx._impl
+COMPILER COMPANION Blocks.Model Journal.Blocks.Vertex.ctorIdx._impl
+REPLAYED Blocks.Model 224
+REPLAYED Blocks.Counting 68
+REPLAYED Blocks.Damage 22
+REPLAYED Forests.BlockBridge 145
+REPLAYED Forests.Assembly 68
+REPLAYED LongEars.Graph 112
+REPLAYED ExtendEars.Assembly 18
+REPLAYED Weights.Choices 6
+REPLAYED Weights.Periods 21
+REPLAYED Weights.Represented 28
+REPLAYED Weights.FiniteQuotient 8
+REPLAYED Weights.Reduction 16
+REPLAYED Weights.MainReduction 13
+REPLAYED Weights.AlgebraSplit 22
+REPLAYED Weights.FieldChange 7
+REPLAYED Determinant.FiniteChoice 2
+REPLAYED Determinant.Line 11
+REPLAYED Determinant.Space 19
+REPLAYED Determinant.Stabilizer 12
+REPLAYED Determinant.Split 18
+REPLAYED Determinant.BaseChange 21
+REPLAYED Weights.GroupAlgebra 10
+REPLAYED Weights.WeightedSpace 16
+REPLAYED Determinant.Transfer 8
+REPLAYED Weights.Theorems 3
+REPLAYED Weights.MatrixInput 30
+REPLAYED Design.Template 3
+REPLAYED Design.Counts 34
+REPLAYED Design.Schedule 6
+REPLAYED Ordinary.Assignment 29
+COMPILER COMPANION Tree.SpecialForest _private.Tree.SpecialForest.0.Journal.Forests.climb._unsafe_rec
+REPLAYED Tree.SpecialForest 100
+REPLAYED Design.Uniform 1
+REPLAYED Ordinary.Gap 28
+REPLAYED Design.Main 4
+REPLAYED Design.Spanning 4
+REPLAYED Blocks.Density 64
+REPLAYED Blocks.Graphs 92
+REPLAYED Blocks.Components 35
+REPLAYED Blocks.ForestBudget 1
+REPLAYED Blocks.SplitObstruction 60
+REPLAYED Forests.Axioms 0
+REPLAYED Complete 0
+REPLAYED Gaussian.GaussianModel 58
+REPLAYED Gaussian.FiniteQuantumModel 84
+REPLAYED Gaussian.PhysicalLaw 7
+REPLAYED Gaussian.AffineBaseline 24
+REPLAYED Gaussian.QuantumValueFinite 14
+REPLAYED AllPolicies.Moments 4
+REPLAYED Shorting.Variational 46
+REPLAYED Shorting.Operators 28
+REPLAYED Shorting.Caps 11
+REPLAYED Shorting.Reference 16
+REPLAYED KernelBound.PositiveMatrices 15
+REPLAYED Testing.MatrixTrace 19
+REPLAYED Testing.Gentle 8
+REPLAYED Testing.Measurements 16
+REPLAYED Testing.Bins 35
+REPLAYED Testing.Dilation 28
+REPLAYED Testing.Allocation 13
+REPLAYED KernelBound.KernelComparison 9
+REPLAYED KernelBound.Steering 19
+REPLAYED Testing.Conflict 7
+REPLAYED Testing.Moments 9
+REPLAYED Testing.TraceNorm 4
+REPLAYED Testing.Windows 7
+REPLAYED Gaussian.QuantumBornMeasure 41
+REPLAYED Testing.ContinuousMoments 12
+REPLAYED Testing.ActualMoments 6
+REPLAYED Testing.Clipping 13
+REPLAYED Testing.ReadoutCosts 3
+REPLAYED Testing.Retained 9
+REPLAYED Testing.Strategy 9
+REPLAYED Planar.Arcs 20
+REPLAYED Planar.OperatorBound 14
+REPLAYED Planar.ArcBound 15
+REPLAYED Planar.PairCorrection 23
+REPLAYED Planar.Correction 49
+REPLAYED Planar.Repair 26
+REPLAYED Planar.MatrixRepair 13
+REPLAYED Planar.Angles 9
+REPLAYED Planar.Upper 4
+REPLAYED Gaussian.SphericalCode 12
+REPLAYED Gaussian.CodeCardinality 6
+REPLAYED Planar.Code 8
+REPLAYED Gaussian.GainComparison 8
+REPLAYED Gaussian.QuantumLimit 5
+REPLAYED Planar.Gain 4
+REPLAYED Planar.TestOverlap 10
+REPLAYED Planar.SectorTests 2
+REPLAYED Planar.Audit 0
+REPLAYED QuantumCaps.Arithmetic 12
+REPLAYED ExactSteering.Basic 2
+REPLAYED QuantumCaps.Mass 1
+REPLAYED QuantumCaps.Reference 2
+REPLAYED QuantumCaps.Dilation 15
+REPLAYED LiftReadout.Quadratic 13
+REPLAYED Clipping.Projection 10
+REPLAYED LiftReadout.Moments 13
+REPLAYED LiftReadout.Along 2
+REPLAYED LiftReadout.Row 8
+REPLAYED Gaussian.NoiseLaw 4
+REPLAYED Gaussian.Randomization 50
+REPLAYED Gaussian.RareParameters 17
+REPLAYED Gaussian.ProjectedSource 8
+REPLAYED Gaussian.SteeringGain 21
+REPLAYED Gaussian.SaddleMaximum 2
+REPLAYED Gaussian.CrossoverIntegral 10
+REPLAYED Threshold.Profiles 56
+REPLAYED Gaussian.ExcessLaw 8
+REPLAYED Gaussian.Trigger 25
+REPLAYED Gaussian.DoubleTrigger 4
+REPLAYED Gaussian.RareRate 7
+REPLAYED Gaussian.SourceMoment 4
+REPLAYED Gaussian.Assignment 10
+REPLAYED Gaussian.Plateau 13
+REPLAYED Gaussian.WeightedMoment 3
+REPLAYED Gaussian.TrimEffort 13
+REPLAYED Gaussian.SenderImprovement 11
+COMPILER COMPANION Cell.Coordinates _private.Cell.Coordinates.0.Journal.Cell.pairCheck._unsafe_rec
+REPLAYED Cell.Coordinates 131
+REPLAYED Cell.Geometry 64
+REPLAYED Cell.Steering 71
+REPLAYED Cell.LocalState 24
+REPLAYED Cell.Certificate 25
+REPLAYED Receiver.ComplexWitness 37
+REPLAYED Receiver.Offers 57
+REPLAYED Gaussian.QuantumTensorApproximation 4
+REPLAYED Gaussian.QuantumBornKernel 12
+REPLAYED Receiver.BornPolicy 101
+REPLAYED Receiver.BornLaw 3
+REPLAYED Gaussian.ClassicalTarget 4
+REPLAYED Gaussian.CellObjective 6
+REPLAYED Receiver.CellPolicy 18
+REPLAYED Gaussian.CellSelection 14
+REPLAYED Gaussian.CellEffort 6
+REPLAYED Gaussian.AffineSlope 22
+REPLAYED Receiver.Moments 5
+REPLAYED Receiver.Admissibility 4
+REPLAYED Gaussian.WitnessEffort 29
+REPLAYED Gaussian.Pushforward 9
+REPLAYED Gaussian.OverlapProjection 14
+REPLAYED Gaussian.CriticalMiss 15
+REPLAYED Gaussian.RadiusMiss 4
+REPLAYED Gaussian.Bisector 4
+REPLAYED Receiver.Tracking 22
+REPLAYED Receiver.Candidates 19
+REPLAYED Gaussian.ReceiverMiss 7
+REPLAYED Gaussian.MissCost 17
+REPLAYED Gaussian.MissPenalty 8
+REPLAYED Readout.Active 22
+REPLAYED Gaussian.OfferWidth 35
+REPLAYED Gaussian.ScalarMajorant 8
+REPLAYED Gaussian.PenaltyRescaling 3
+REPLAYED Threshold.Optimization 11
+REPLAYED Threshold.Crossover 24
+REPLAYED Achieve.Profiles 39
+REPLAYED Achieve.Overlap 10
+REPLAYED Achieve.ScalarPenalty 19
+REPLAYED Gaussian.PenaltyLimit 11
+REPLAYED Readout.TrackingBound 11
+REPLAYED Readout.OfferedTracking 18
+REPLAYED Posterior.Density 22
+REPLAYED Posterior.Square 12
+REPLAYED Posterior.Affine 12
+REPLAYED Gaussian.ActualCost 9
+REPLAYED LinearControl.Physical 1
+REPLAYED LinearControl.HilbertSchmidt 22
+REPLAYED LinearControl.Moments 5
+REPLAYED LinearControl.Cost 14
+REPLAYED LinearControl.Value 11
+REPLAYED Gaussian.RealBound 9
+REPLAYED Gaussian.FourDimensionalCode 16
+REPLAYED Gaussian.PhysicalCode 4
+REPLAYED Gaussian.CostBridge 4
+REPLAYED Gaussian.RealGain 8
+REPLAYED Gaussian.FixedFiveGain 2
+REPLAYED Ensembles.FinitePureAssembly 24
+REPLAYED Ensembles.MatrixSteering 65
+REPLAYED Ensembles.NormalEnsemble 28
+REPLAYED Ensembles.TensorCompression 44
+REPLAYED Ensembles.PhysicalApproximation 29
+REPLAYED Ensembles.ActionTruncation 28
+REPLAYED Ensembles.FiniteTensorBorn 5
+REPLAYED Ensembles.NormalStrategy 66
+REPLAYED Ensembles.RectangleApproximation 5
+REPLAYED Ensembles.FiniteMixedAssembly 16
+REPLAYED Ensembles.FiniteRectangleModel 10
+REPLAYED Ensembles.FiniteActionQuantization 14
+REPLAYED Ensembles.FiniteOutcomeTests 3
+REPLAYED Ensembles.NormalFiniteForward 8
+REPLAYED Ensembles.FiniteTensorRealization 79
+REPLAYED Ensembles.DensityEnsemble 47
+REPLAYED Ensembles.NormalDensityBridge 49
+REPLAYED Gaussian.PhysicalGain 4
+REPLAYED ClassicalAchieve.Selection 26
+REPLAYED ClassicalAchieve.Witness 32
+REPLAYED ClassicalAchieve.Effort 11
+REPLAYED ClassicalAchieve.Penalty 36
+REPLAYED ClassicalAchieve.Tracking 19
+REPLAYED ClassicalAchieve.Lower 30
+COMPILER COMPANION ThreePoint.Polynomial Journal.Packed.Poly.weight._unsafe_rec
+COMPILER COMPANION ThreePoint.Polynomial Journal.Packed.Poly.ctorIdx._impl
+COMPILER COMPANION ThreePoint.Polynomial Journal.Packed.Poly.degree._unsafe_rec
+COMPILER COMPANION ThreePoint.Polynomial Journal.Packed.Poly.pack._unsafe_rec
+REPLAYED ThreePoint.Polynomial 74
+COMPILER COMPANION ThreePoint.Operations Journal.Packed.Poly.cross._unsafe_rec
+COMPILER COMPANION ThreePoint.Operations Journal.Packed.Poly.rotate._unsafe_rec
+COMPILER COMPANION ThreePoint.Operations Journal.Packed.Poly.flip._unsafe_rec
+COMPILER COMPANION ThreePoint.Operations Journal.Packed.Poly.squares._unsafe_rec
+COMPILER COMPANION ThreePoint.Operations Journal.Packed.Poly.univ._unsafe_rec
+REPLAYED ThreePoint.Operations 113
+REPLAYED PackedSum.Zero 4
+REPLAYED ThreePoint.Packing 11
+REPLAYED ThreePoint.Forms 8
+REPLAYED ThreePoint.Data 18
+REPLAYED ThreePoint.Pair 2
+REPLAYED ThreePoint.Residual 1
+REPLAYED ThreePoint.Rows0 74
+REPLAYED ThreePoint.Rows1 53
+REPLAYED ThreePoint.Rows2 36
+REPLAYED ThreePoint.Rows3 23
+REPLAYED ThreePoint.Rows4 35
+REPLAYED ThreePoint.Triple 5
+REPLAYED TripleSum.Exclude 25
+REPLAYED TripleSum.Negative 12
+REPLAYED Zonal.UltraNonneg 78
+REPLAYED Zonal3.Kernels 114
+REPLAYED Zonal3.Legendre 12
+REPLAYED Zonal.Assembly 26
+REPLAYED ThreePoint.Kissing 15
+REPLAYED Gaussian.CodeGain 7
+REPLAYED Gaussian.ClipLimit 11
+REPLAYED Comparison.Law 41
+REPLAYED Clipping.ReceiverMap 16
+REPLAYED Comparison.Algebra 58
+REPLAYED Comparison.Cross 16
+REPLAYED Comparison.Cost 34
+REPLAYED Clipping.Receiver 20
+REPLAYED Clipping.Strategies 30
+REPLAYED Gaussian.UniformBound 14
+REPLAYED Fractional.Coupling 62
+REPLAYED Fractional.Greedy 37
+REPLAYED Fractional.Policy 84
+REPLAYED Fractional.Admissibility 12
+REPLAYED NSGain.Witness 42
+REPLAYED NSGain.Effort 26
+REPLAYED NSGain.Overlap 16
+REPLAYED KernelBound.CapKernel 16
+REPLAYED CapPacking.Geometry 20
+REPLAYED KernelBound.StrictBound 5
+REPLAYED Lenses.GeneralGeometry 44
+REPLAYED Lenses.Geometry 23
+REPLAYED Lenses.GeneralGain 34
+REPLAYED Lenses.CapGain 7
+REPLAYED CapPacking.Packing 20
+REPLAYED Separation.Geometry 17
+REPLAYED Separation.NoiseMoment 14
+REPLAYED Separation.FractionalRejection 10
+REPLAYED NSGain.Assembly 15
+REPLAYED NSTracking.Core 19
+REPLAYED NSTracking.Tracking 15
+REPLAYED NSMiss.Miss 14
+REPLAYED NSGain.Lower 3
+REPLAYED Lenses.GeneralOverlap 14
+REPLAYED Lenses.Overlap 9
+REPLAYED Lenses.GeneralCoefficient 37
+REPLAYED Lenses.StrictCoefficient 35
+REPLAYED Gaussian.PhysicalLower 6
+REPLAYED ComparisonBound.Gaussian 22
+REPLAYED ComparisonBound.Absorption 22
+REPLAYED Gaussian.Stationary 2
+REPLAYED SourceDecay.Actual 27
+REPLAYED ComparisonBound.Physical 17
+REPLAYED ComparisonBound.Baseline 9
+REPLAYED Gaussian.UniformComparison 7
+REPLAYED Gaussian.LogBudget 3
+REPLAYED Coarse.Discarded 24
+REPLAYED Coarse.Noise 12
+REPLAYED Coarse.Source 2
+REPLAYED Coarse.Estimate 19
+REPLAYED Coarse.Uniform 6
+REPLAYED Gaussian.NearGain 29
+REPLAYED RateBridge.Asymptotics 19
+REPLAYED Localization.Static 27
+REPLAYED Localization.Bounds 28
+REPLAYED Gaussian.MassLower 6
+REPLAYED Exclusion.Geometry 52
+REPLAYED Gaussian.Crossing 18
+REPLAYED Localization.Asymptotic 47
+REPLAYED Exclusion.Uniform 22
+REPLAYED Gaussian.LocalBudget 3
+REPLAYED Exclusion.Compact 11
+REPLAYED Gaussian.Exclusion 5
+REPLAYED Gaussian.EffortLower 13
+REPLAYED SourceUpper.Tail 17
+REPLAYED Gaussian.IntegratedLoss 1
+REPLAYED Gaussian.CostDecomposition 6
+REPLAYED Gaussian.Exponent 3
+REPLAYED Correction.Likelihood 6
+REPLAYED Correction.Finite 14
+REPLAYED CentralReceiver.Finite 6
+REPLAYED Gaussian.CorrectionSplit 3
+REPLAYED CentralReceiver.Uniform 3
+REPLAYED ResidualBound.Bounds 16
+REPLAYED GainExponent.Scalar 14
+REPLAYED GainExponent.NearGain 4
+REPLAYED OuterSource.Posterior 14
+REPLAYED OuterSource.Affine 8
+REPLAYED OuterReceiver.Marginal 16
+REPLAYED Correction.Source 1
+REPLAYED Correction.Uniform 2
+REPLAYED OuterReceiver.Affine 6
+REPLAYED Gaussian.PhysicalMass 3
+REPLAYED Gaussian.OuterCorrection 12
+REPLAYED Concentration.Variance 21
+REPLAYED Concentration.Policy 14
+REPLAYED Replacement.Effort 9
+REPLAYED Gaussian.Retention 15
+REPLAYED Profitable.Events 24
+REPLAYED SectorGrid.WeightedLaw 14
+REPLAYED SignalGrid.Shift 5
+REPLAYED SignalGrid.Grid 17
+REPLAYED SectorGrid.Sectors 41
+REPLAYED Gaussian.CentralMass 9
+REPLAYED Window.Geometry 13
+REPLAYED Gaussian.CentralScale 3
+REPLAYED Gaussian.CentralArithmetic 11
+REPLAYED Gaussian.RetainedCost 4
+REPLAYED InnerCorrection.Absorption 21
+REPLAYED Profitable.Geometry 10
+REPLAYED Profitable.Retain 9
+REPLAYED Gaussian.PhysicalRetention 1
+REPLAYED Annulus.Reference 18
+REPLAYED Annulus.Comparison 6
+REPLAYED Annulus.Real 4
+REPLAYED Gaussian.CentralTracking 2
+REPLAYED Gaussian.PhysicalReduction 1
+REPLAYED SectorGrid.Reduction 1
+REPLAYED QuantumGeometry.Balls 12
+REPLAYED QuantumGeometry.Sectors 11
+REPLAYED QuantumBins.Actual 53
+REPLAYED QuantumGeometry.Bins 8
+REPLAYED SectorEffort.Reduction 39
+REPLAYED FineTests.Marks 10
+REPLAYED SourceBins.Grid 19
+REPLAYED SourceBins.Trimming 19
+REPLAYED SourceBins.Asymptotic 8
+REPLAYED ActiveBins.Basic 14
+REPLAYED FineCaps.Basic 39
+REPLAYED CentralReadout.Moments 15
+REPLAYED CentralReadout.Window 6
+REPLAYED LiftReadout.Central 8
+REPLAYED LiftReadout.Rare 5
+REPLAYED BinTail.Halfspace 8
+REPLAYED BinTail.Active 3
+REPLAYED ActiveBins.Physical 6
+REPLAYED QuantumOrder.Increments 28
+REPLAYED QuantumOrder.Matrix 2
+REPLAYED Threshold.PhysicalScalar 20
+REPLAYED Window.Physical 21
+REPLAYED QuantumOrder.Integral 11
+REPLAYED QuantumOrder.Reduction 2
+REPLAYED Threshold.Effort 13
+REPLAYED QuantumScalar.Activation 23
+REPLAYED Gaussian.ScalarEscape 1
+REPLAYED Threshold.Escape 4
+REPLAYED Threshold.Remainders 13
+REPLAYED Threshold.ScalarLimit 14
+REPLAYED Threshold.Compact 4
+REPLAYED Threshold.Uniform 3
+REPLAYED Threshold.Tail 25
+REPLAYED Threshold.ScalarComparison 16
+REPLAYED QuantumScalar.Finite 21
+REPLAYED QuantumScalar.Uniform 21
+REPLAYED ModeEffort.FirstMoment 11
+REPLAYED ModeEffort.Physical 19
+REPLAYED WindowProjection.Coordinates 16
+REPLAYED WindowProjection.Overlap 26
+REPLAYED WindowProjection.Normalized 10
+REPLAYED QuantumScalar.Projection 11
+REPLAYED QuantumOrder.Physical 6
+REPLAYED FineLoss.Physical 34
+REPLAYED WindowSum.Integral 2
+REPLAYED LiftReadout.Integral 9
+REPLAYED QuantumWindows.Geometry 14
+REPLAYED QuantumWindows.Mass 4
+REPLAYED QuantumWindows.Bounds 15
+REPLAYED FineWindows.Bounds 29
+REPLAYED LiftReadout.Budget 3
+REPLAYED QuantumCost.Arithmetic 2
+REPLAYED BinEffort.Mass 4
+REPLAYED BinEffort.Physical 12
+REPLAYED TotalEffort.Finite 23
+REPLAYED TotalEffort.Physical 20
+REPLAYED FineTests.Readout 10
+REPLAYED QuantumTest.Static 9
+REPLAYED QuantumTest.Rate 10
+REPLAYED QuantumTest.SmallVariance 14
+REPLAYED QuantumTest.Test 4
+REPLAYED QuantumTest.Retained 16
+REPLAYED FineTests.Tests 14
+REPLAYED FineCaps.Lift 2
+REPLAYED CapsReady.Lift 4
+REPLAYED QuantumCost.Reduction 8
+REPLAYED QuantumConclusion.Limit 7
+REPLAYED CostErrors.Bounds 18
+REPLAYED QuantumCost.Assembly 2
+REPLAYED ReadoutSum.Finite 3
+REPLAYED RareReadout.Moment 8
+REPLAYED RareReadout.Window 24
+REPLAYED RareReadout.WindowReal 13
+REPLAYED ReadoutSum.Window 6
+REPLAYED QuantumCost.Readout 1
+REPLAYED ExactSteering.Geometry 2
+REPLAYED ExactSteering.Higher 12
+REPLAYED ExactSteering.Planar 1
+REPLAYED Replacement.Physical 2
+REPLAYED ClassicalSets.Source 12
+REPLAYED ClassicalSets.Retention 2
+REPLAYED WindowSeparation.Geometry 8
+REPLAYED Gaussian.ClassicalReduction 7
+REPLAYED ModeUpper.Finite 5
+REPLAYED Gaussian.ModeConversion 2
+REPLAYED Partition.Cells 4
+REPLAYED Gaussian.Clusters 5
+REPLAYED ClusterTest.Test 18
+REPLAYED ClusterTest.Asymptotic 2
+REPLAYED Gaussian.PhysicalClusters 1
+REPLAYED ClusterTest.Converse 2
+REPLAYED SeparatedCells.Classical 3
+REPLAYED Concentration.Asymptotic 10
+REPLAYED Concentration.Discarded 1
+REPLAYED UniformScatter.Actual 7
+REPLAYED ModeGroups.Classical 3
+REPLAYED ModeDirections.Mass 3
+REPLAYED ModeDirections.Geometry 10
+REPLAYED WindowSeparation.Tracking 4
+REPLAYED ModeCharge.Sum 13
+REPLAYED ModeReplace.Actual 13
+REPLAYED ModeUpper.Uniform 14
+REPLAYED Gaussian.ClassicalAssembly 2
+REPLAYED Gaussian.StrictAdvantage 3
+REPLAYED QuantumConclusion.Targets 4
+REPLAYED Gaussian.Main 5
+REPLAYED PureFive.Main 13
+REPLAYED AllPolicies.Values 8
+REPLAYED AxisCode.Cardinality 27
+REPLAYED AxisGain.NonTensorization 10
+REPLAYED Ensembles.DensityTrace 3
+REPLAYED Ensembles.NormalBornLocality 9
+REPLAYED Ensembles.GaussianNormalReduction 0
+REPLAYED Gaussian.SeparatedClusters 1
+REPLAYED Gaussian.AuditImports 0
+REPLAYED HigherNS.Theorem2 2
+REPLAYED Partition.Classical 2
+REPLAYED PlanarNS.Packing 16
+REPLAYED PlanarNS.Comparison 2
+REPLAYED QuantumGeometry.TestInputs 8
+REPLAYED Replacement.Limit 13
+REPLAYED SourceBins.Testing 2
+REPLAYED GeneralSteering.Offers 67
+REPLAYED GeneralSteering.Candidates 20
+REPLAYED GeneralRate.Miss 13
+REPLAYED GeneralRate.Source 13
+REPLAYED GeneralSteering.Weights 49
+REPLAYED GeneralSteering.Policy 56
+REPLAYED GeneralSteering.Construction 10
+REPLAYED GeneralSteering.LowerBoundModel 6
+REPLAYED GeneralRate.Witness 11
+REPLAYED GeneralRate.Cost 18
+REPLAYED GeneralRate.Physical 9
+REPLAYED GeneralRate.Assembly 18
+REPLAYED SteeringGain.Retained 39
+REPLAYED SteeringGain.Penalty 20
+REPLAYED SteeringGain.Effort 24
+REPLAYED SteeringGain.Lower 23
+REPLAYED Threshold.Axioms 0
+REPLAYED Journal 0
+GENERATED 14 executable companions
+KERNEL REPLAY FINISHED 477 modules 8967 declarations
+VERIFIED Journal with 477 imported project modules

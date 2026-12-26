@@ -1,0 +1,131 @@
+Lean (version 4.37.1, x86_64-w64-windows-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+BUILT 477 modules
+Serial Lean build with isolated project outputs
+Build completed successfully for +Complete
+CHECKED Forests.Graph 52
+CHECKED ExtendEars.Integer 33
+CHECKED Forests.Ears 56
+CHECKED Forests.Incidence 17
+CHECKED Forests.Split 63
+CHECKED Forests.Fractional 77
+CHECKED ExtendEars.Fractional 46
+CHECKED LongEars.Basic 31
+CHECKED Forests.Colouring 79
+CHECKED Blocks.Model 227
+CHECKED Blocks.Counting 68
+CHECKED Blocks.Damage 22
+CHECKED Forests.BlockBridge 145
+CHECKED Forests.Assembly 68
+CHECKED LongEars.Graph 112
+CHECKED ExtendEars.Assembly 18
+CHECKED Weights.Choices 6
+CHECKED Weights.Periods 21
+CHECKED Weights.Represented 28
+CHECKED Weights.FiniteQuotient 8
+CHECKED Weights.Reduction 16
+CHECKED Weights.MainReduction 13
+CHECKED Weights.AlgebraSplit 22
+CHECKED Weights.FieldChange 7
+CHECKED Determinant.FiniteChoice 2
+CHECKED Determinant.Line 11
+CHECKED Determinant.Space 19
+CHECKED Determinant.Stabilizer 12
+CHECKED Determinant.Split 18
+CHECKED Determinant.BaseChange 21
+CHECKED Weights.GroupAlgebra 10
+CHECKED Weights.WeightedSpace 16
+CHECKED Determinant.Transfer 8
+CHECKED Weights.Theorems 3
+CHECKED Weights.MatrixInput 30
+CHECKED Design.Template 3
+CHECKED Design.Counts 34
+CHECKED Design.Schedule 6
+CHECKED Ordinary.Assignment 29
+CHECKED Tree.SpecialForest 101
+CHECKED Design.Uniform 1
+CHECKED Ordinary.Gap 28
+CHECKED Design.Main 4
+CHECKED Design.Spanning 4
+CHECKED Blocks.Density 64
+CHECKED Blocks.Graphs 92
+CHECKED Blocks.Components 35
+CHECKED Blocks.ForestBudget 1
+CHECKED Blocks.SplitObstruction 60
+CHECKED Forests.Axioms 0
+CHECKED Complete 0
+AXIOM AUDIT FINISHED 51 modules 1847 declarations
+Journal.Weights.schrijverSeymour_matrix_charZero.{u_1, u_2, u_3, u_4} {K : Type u_1} {E : Type u_2} {J : Type u_3}
+  {G : Type u_4} [Field K] [Finite J] [AddCommGroup G] [Finite E] [CharZero K] (A : Matrix J E K) (W : E → Set G)
+  (hfin : ∀ (e : E), (W e).Finite) (hne : ∀ (e : E), (W e).Nonempty) : Journal.Weights.matrixWeightBound A.col W
+Journal.Weights.schrijverSeymour_matrix_tame_charP.{u_1, u_2, u_3, u_4} {K : Type u_1} {E : Type u_2} {J : Type u_3}
+  {G : Type u_4} [Field K] [Finite J] [AddCommGroup G] [Finite E] {p : ℕ} (hp : 0 < p) [CharP K p] (A : Matrix J E K)
+  (W : E → Set G) (hfin : ∀ (e : E), (W e).Finite) (hne : ∀ (e : E), (W e).Nonempty)
+  (ht : 0 < Journal.Weights.columnRank A.col → Journal.Weights.matrixTame p A.col W) :
+  Journal.Weights.matrixWeightBound A.col W
+def Journal.Weights.matrixWeightBound.{u_1, u_2, u_3, u_4} : {K : Type u_1} →
+  {E : Type u_2} → {J : Type u_3} → {G : Type u_4} → [Field K] → [AddCommGroup G] → (E → J → K) → (E → Set G) → Prop :=
+fun {K} {E} {J} {G} [Field K] [AddCommGroup G] v W =>
+  have S := Journal.Weights.matrixBasisSums v W;
+  have H := Journal.Weights.periods S;
+  Nat.card ↥H *
+      (1 + Journal.Weights.matrixFibreRankSum v (Journal.Weights.projectedLists (Journal.Weights.periodQuotient S) W)) ≤
+    S.ncard + Nat.card ↥H * Journal.Weights.columnRank v
+Journal.Weights.matrixWeightBound_iff.{u_1, u_2, u_3, u_4} {K : Type u_1} {E : Type u_2} {J : Type u_3} {G : Type u_4}
+  [Field K] [AddCommGroup G] (v : E → J → K) (W : E → Set G) :
+  Journal.Weights.matrixWeightBound v W ↔
+    have S := Journal.Weights.matrixBasisSums v W;
+    have H := Journal.Weights.periods S;
+    ↑(Nat.card ↥H) *
+        (1 - ↑(Journal.Weights.columnRank v) +
+          ↑(Journal.Weights.matrixFibreRankSum v
+              (Journal.Weights.projectedLists (Journal.Weights.periodQuotient S) W))) ≤
+      ↑S.ncard
+Journal.Forests.commonForestCover {k t : ℕ} (hk : 2 ≤ k) (ht : 3 * k * (k - 1) / 2 < t) :
+  Journal.Forests.RelabelResult hk t
+structure Journal.Forests.RelabelResult {k : ℕ} (hk : 2 ≤ k) (t : ℕ) : Prop
+number of parameters: 3
+fields:
+  Journal.Forests.RelabelResult.labels : Fintype.card (Journal.Forests.EarLabel (Journal.Forests.SplitLabel k t)) =
+      6 * k * t + 4
+  Journal.Forests.RelabelResult.simpleG : (Journal.Forests.relabelG hk t).Simple
+  Journal.Forests.RelabelResult.simpleH : (Journal.Forests.relabelH hk t).Simple
+  Journal.Forests.RelabelResult.connectedG : (Journal.Forests.relabelG hk t).TwoConnected
+  Journal.Forests.RelabelResult.connectedH : (Journal.Forests.relabelH hk t).TwoConnected
+  Journal.Forests.RelabelResult.isomorphic : Journal.Forests.UnderlyingIso (Journal.Forests.relabelG hk t)
+      (Journal.Forests.relabelH hk t)
+  Journal.Forests.RelabelResult.commonInteger : (Journal.Forests.relabelG hk t).ExactColouring
+      (Journal.Forests.relabelH hk t) (k + 1)
+  Journal.Forests.RelabelResult.individualG : (Journal.Forests.relabelG hk t).ExactColouring
+      (Journal.Forests.relabelG hk t) k
+  Journal.Forests.RelabelResult.individualH : (Journal.Forests.relabelH hk t).ExactColouring
+      (Journal.Forests.relabelH hk t) k
+  Journal.Forests.RelabelResult.commonFractional : Journal.Forests.FractionalExact (Journal.Forests.relabelG hk t)
+      (Journal.Forests.relabelH hk t) (Journal.Forests.splitValue k t)
+constructor:
+  Journal.Forests.RelabelResult.mk {k : ℕ} {hk : 2 ≤ k} {t : ℕ}
+    (labels : Fintype.card (Journal.Forests.EarLabel (Journal.Forests.SplitLabel k t)) = 6 * k * t + 4)
+    (simpleG : (Journal.Forests.relabelG hk t).Simple) (simpleH : (Journal.Forests.relabelH hk t).Simple)
+    (connectedG : (Journal.Forests.relabelG hk t).TwoConnected)
+    (connectedH : (Journal.Forests.relabelH hk t).TwoConnected)
+    (isomorphic : Journal.Forests.UnderlyingIso (Journal.Forests.relabelG hk t) (Journal.Forests.relabelH hk t))
+    (commonInteger : (Journal.Forests.relabelG hk t).ExactColouring (Journal.Forests.relabelH hk t) (k + 1))
+    (individualG : (Journal.Forests.relabelG hk t).ExactColouring (Journal.Forests.relabelG hk t) k)
+    (individualH : (Journal.Forests.relabelH hk t).ExactColouring (Journal.Forests.relabelH hk t) k)
+    (commonFractional :
+      Journal.Forests.FractionalExact (Journal.Forests.relabelG hk t) (Journal.Forests.relabelH hk t)
+        (Journal.Forests.splitValue k t)) :
+    Journal.Forests.RelabelResult hk t
+Journal.Forests.commonForestGap {k t : ℕ} (hk : 2 ≤ k) (ht : 3 * k * (k - 1) / 2 < t) :
+  (Journal.Forests.relabelG hk t).ExactColouring (Journal.Forests.relabelH hk t) (k + 1) ∧
+    Journal.Forests.FractionalExact (Journal.Forests.relabelG hk t) (Journal.Forests.relabelH hk t)
+        (Journal.Forests.splitValue k t) ∧
+      Journal.Forests.splitValue k t + 1 < ↑(k + 1)
+Journal.Forests.splitGap_minimum_tendsto :
+  Filter.Tendsto (fun k => Journal.Forests.splitGap k (Journal.Forests.splitMinimumT k)) Filter.atTop (nhds (11 / 9))
+'Journal.Weights.schrijverSeymour_matrix_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.schrijverSeymour_matrix_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Forests.commonForestCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Forests.commonForestGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Forests.splitGap_minimum_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+VERIFIED +Complete with 51 imported project modules
