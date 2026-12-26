@@ -6,7 +6,7 @@ Chuhang Ding · Peking University · 26 December 2026 · **Version 2**
 
 A finite matroid of rank $r$ has finite nonempty weight lists in an abelian group. Let $S$ be its attainable basis sums and $H$ their stabilizer. For each coset $C$ modulo $H$ let $u_C$ and $l_C$ be the maximum and minimum occurrences of that colour on a labelled basis. For a characteristic-zero representation we obtain
 
-$$|S|\ge |H|\left(1+\max\left\{\sum_C u_C-r,\ r-\sum_C l_C\right\}\right).$$
+$$|S| \ge |H|\left(1+\max\left\lbrace \sum_C u_C-r,\quad r-\sum_C l_C \right\rbrace\right).$$
 
 The first term recovers the first edition. On a family of cycles the second raises the bound from three to the exact value $n$. Version 2 treats local torsion tests in positive characteristic, a reduction by minors, labels at global minimum cost, multiplicity and packing, and graded polynomial supports.
 
