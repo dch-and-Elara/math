@@ -879,16 +879,16 @@ is well-defined and perfect. One has
 \[
                      2R^\perp=(R\cap V)^{\perp_\beta}.         \tag{6}\label{eq:beta}
 \]
-For the reverse inclusion, let \(2x\) be orthogonal to
-\(R\cap V\). The functional \(\langle x,\cdot\rangle\)
-on \(R\) vanishes on \(R\cap V\) and therefore has values of
-order at most two. It descends to the binary space
-\(2R\simeq R/(R\cap V)\). Extend the functional to \(V\).
-By perfectness of \(\beta\) it is \(\beta(v,\cdot)\) for
-some \(v\in V\). Since \(\langle v,r\rangle=\beta(v,2r)\)
-for \(r\in R\), \(x-v\) belongs to \(R^\perp\) and
-has double \(2x\). The forward inclusion is immediate
-from the definition of \(\beta\).
+Indeed, for \(u=2x\in V\) and \(y\in S\) we have
+\(\beta(u,2y)=2\langle x,y\rangle=\langle u,y\rangle\)
+under the same identification. Thus \(u\) is orthogonal
+to \(2(R^\perp)\) in \(V\) precisely when it annihilates
+\(R^\perp\) in \(S\). By perfectness on the finite group \(S\),
+\[
+ (2(R^\perp))^{\perp_\beta}=V\cap(R^\perp)^\perp=V\cap R .
+\]
+Taking the orthogonal complement in \(V\) and using
+perfectness of \(\beta\) proves \eqref{eq:beta}.
 
 \begin{lemma}\label{lem:labels}
 The labels \(19,79,h\) remain independent in
@@ -1344,10 +1344,11 @@ and the corresponding archived local rows.
 \item \nolinkurl{Inputs/pairings.py} and
 \nolinkurl{Inputs/pairings.json} give exact rational
 scalar and residue data for Table~\ref{tab:ap}.
-The script uses Python and SymPy for resultants,
-subresultants, Hensel inequalities and exact rational
-interval arithmetic. The script writes its companion
-JSON. See \nolinkurl{Mumford/Curve.lean} for the polynomial
+The script uses SymPy to check resultants, Hensel
+inequalities and rational intervals. It lists the seed
+places explicitly, so reproducing the JSON alone does
+not verify every local pairing.
+See \nolinkurl{Mumford/Curve.lean} for the polynomial
 identities and \nolinkurl{Mumford/HalfData.lean} and
 \nolinkurl{Mumford/Scalars.lean} for the scalar coefficients.
 The residue and valuation tests give local norm obstructions
@@ -1419,8 +1420,8 @@ It does not give the entire cyclic decomposition at arbitrary
 height. The biquadratic primary type and orbit count are
 proved in Proposition~\ref{prop:biquad}.
 
-The formal theorem has the following groups of explicit
-literature and model-comparison arguments.
+The twelve explicit arguments of the formal theorem
+fall into the following groups.
 \begin{enumerate}
 \item \emph{Prime selection.}
 Section~\ref{sec:prime} uses the ramification rules and
