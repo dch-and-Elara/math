@@ -1,0 +1,1013 @@
+\section{Model and statements}
+
+Fix a finite directed acyclic network. Source group \(s\) consists of \(d_s\)
+real scalar coordinates, and wire \(e\) has width \(b_e\). A terminal requests
+specified complete source groups. A local map reads its actual incoming
+wires and its authorized raw source coordinates. Terminal maps include the
+decoding operation. We use the sup norm on every concatenated port tuple
+unless another norm is specified. In a single-broadcast unicast index code
+the encoder reads every group, and receiver \(i\) reads the broadcast and
+the groups in its side-information set \(S_i\), which excludes \(i\).
+
+An exact code recovers all demands at every input in the independent
+product of the compact scalar support \(K\). For a compactly supported
+probability law \(\mu\), a robust code uses independent \(\mu\)-distributed
+scalars. Its total squared error, summed over all requested coordinates
+with repetitions counted, is averaged over the input and divided by
+\(\sum_s d_s\). Robust sequences have this normalized mean-square error
+tending to zero. Widths are divided by a common positive scale \(N\to
+\infty\), with \(d_s/N\to a_s\) and \(b_e/N\to c_e\). Every local map has a
+Lipschitz bound fixed along a given sequence. The rate regions are the
+closures of the sets of such limits, so an approximating rate may use a
+different fixed gain bound. Groups of zero limiting rate may be fixed in
+converse arguments, by averaging for robust codes, and represented by
+empty messages. Rates with all source coordinates zero have no demands
+at positive asymptotic width. Maps on reached tuples have coordinatewise
+McShane extensions in the sup norm. Translations leave gains unchanged,
+and parallel repetition of a fixed code preserves its sup gains.
+
+Let \(\mathcal R_0\) and \(\mathcal R_\epsilon\) denote the closed discrete
+zero-error and vanishing-block-error regions on the same graph. Source
+messages are independent and uniform. Their rates and wire budgets are
+measured in bits, with padding allowed. A block error means that at least
+one requested message is wrong. Equivalently one can use finite alphabets
+and charge the base-two logarithm of each alphabet size. Fixed block
+repetition and binary packing remove integer rounding in the closure.
+The real linear region is the closure of the normalized widths of finite
+real linear diagrams exact on the whole source space. Write
+\[
+ D_\alpha(a,c)=(\alpha a,c).
+\]
+Only source rates are multiplied by \(\alpha\). At unit rate for each
+source, the analog broadcast cost \(b/d\) is therefore \(\alpha\) times the
+corresponding discrete cost whenever the region is given by this scaling.
+
+\par\medskip\noindent\textbf{Theorem 1 (Exact support dichotomy).}\enspace
+Let \(K\subset\mathbb R\) be nonempty and compact and let
+\(\alpha_A=\dim_A K\).
+\begin{itemize}
+\item If \(0<\alpha_A<1\), the exact region is \(D_{\alpha_A}^{-1}\mathcal R_0\).
+\item If \(\alpha_A=1\), the exact region is the real linear region. At
+fixed finite dimensions, linearization of an exact ambient Lipschitz
+diagram on a full-dimensional weak tangent preserves each given local
+gain. The open-set linearization works for arbitrary finite-dimensional
+norms on the ports and outputs.
+\end{itemize}
+The first assertion holds for any uniformly disconnected compact subset of
+\(\mathbb R^m\) with positive Assouad dimension, using rates per vector
+source symbol and a fixed norm within that symbol. Full dimension \(m\)
+gives the second assertion, with each source symbol contributing \(m\)
+real scalar coordinates to the linear region. At dimension zero, any
+feasible finite discrete transmission diagram yields arbitrarily small
+positive budgets on its used wires with prescribed finite analog source
+rates. This formulation respects the authorization and reachability of the
+original topology.
+
+\par\medskip\noindent\textbf{Theorem 2 (Robust sliding entropy).}\enspace
+Let \(K\) be compact and uniformly disconnected. Fix nested finite
+partitions \(\mathcal C_j\) whose atoms have diameter at most \(C\lambda^j\),
+whose distinct atoms have distance at least \(c\lambda^j\), and whose atoms
+have at most \(M\) children, where \(0<\lambda<1\) and \(c>0\).
+For a scalar of law \(\mu\) supported on \(K\), let \(C_j\) be its atom label.
+With entropy measured in bits, set
+\[
+ s_*=\lim_{m\to\infty}
+ \frac{\sup_{n\ge0}H(C_{n+m}\mid C_n)}{m\log_2(1/\lambda)}.
+\]
+The limit exists, and if \(s_*>0\) the robust region is
+\(D_{s_*}^{-1}\mathcal R_\epsilon\). If \(s_*=0\), a feasible discrete
+transmission diagram gives arbitrarily small positive budgets on its
+used wires as in Theorem~1.
+
+The required partitions exist when \(0<\alpha_A<1\). If the information
+dimension of \(\mu\) exists and equals \(\alpha_A\), then \(s_*=\alpha_A\).
+In this case analog exact and robust regions agree precisely when the two
+corresponding discrete regions agree. For ordinary index coding that
+discrete equality holds by Langberg--Effros \cite[Section IV, Theorem 2]{p1:r5};
+the comparison for general distributed-source DAGs returns to the
+discrete zero-error versus vanishing-error question.
+
+\par\medskip\noindent\textbf{Theorem 3 (Uniform-source robust row spaces).}\enspace
+Fix a finite single-broadcast unicast index code topology and take
+independent uniform \([0,1]\) scalar sources. For every robust sequence of
+fixed gains with limiting source and broadcast widths \((a_i,b)\), there
+is an exact row-module diagram over the affiliated ring of a complex
+matricial tracial ultraproduct. The source coordinate corners have
+rescaled trace dimensions \(a_i\), the broadcast corner has dimension
+\(b\), and the rows of each demanded projection belong to the sum of
+the broadcast and authorized side row modules. In particular the
+corresponding column image of source \(i\) has dimension \(a_i\) and is
+disjoint from the sum of interfering column images. Every closed
+constraint on the rate vector that holds for these diagrams holds on
+the robust closed region. The construction uses the standard Gaussian,
+spectral, and affiliated-ring results specified in Section~4.
+
+\par\medskip\noindent\textbf{Theorem 4 (Examples and separation).}\enspace
+Let \(\mathsf F\) be the directed seven-message instance whose interfering
+lists, in receiver order, are
+\[
+ 235,\quad 347,\quad 456,\quad 157,\quad 267,\quad 124,\quad 136.
+\]
+Each receiver knows the other messages outside its list. These side
+sets are the first seven in Eq.~(15) of \cite{p1:r8}. For a fixed \(q\geq1\)
+let \(\mathsf F^{\circ q}\) be the lexicographic power, with \(7^q\) users.
+Its discrete zero-error and vanishing-block-error symmetric broadcast
+costs are both \(3^q\). Its real linear and uniform-source robust costs
+are at least \(L_q=(58/19)^q\). For every \(0<\alpha<1\) the following
+statements hold on this graph.
+\begin{enumerate}
+\item The fair separated binary Cantor law of dimension \(\alpha\) has
+exact and robust costs \(\alpha3^q\).
+\item Two compactly supported atomless singular scalar laws have
+\[
+ (\dim_H\operatorname{supp}\mu,\ \dim_{\mathrm{info}}\mu,\
+       \dim_A\operatorname{supp}\mu)=(\alpha,\alpha,1).
+\]
+The first has robust cost \(\alpha3^q\), the second has robust cost at
+least \(L_q\), and both have exact cost at least \(L_q\).
+\item A separated mixture of an interval-uniform law of mass \(p\) and the
+fair Cantor law of mass \(1-p\) has exact cost at least \(L_q\) and robust
+cost at most \(p7^q+(1-p)\alpha3^q\). Taking \(p=(3/7)^q/2\) gives an
+exact-to-robust ratio at least \((58/57)^q/2\), a positive power of the
+user count up to the factor \(1/2\).
+\end{enumerate}
+Symmetric costs use the all-one source-rate section of the closed
+vector region. These bounds are for each fixed graph, with gains
+allowed to depend on \(q\).
+
+\section{Compact supports and exact codes}
+
+\subsection{Assouad packing lower bound}
+
+The Assouad dimension is the infimum of exponents \(u\) for which the number of \(r\)-balls needed to cover \(K\cap B(x,R)\) is at most \(A(R/r)^u\), uniformly over \(x\) and \(0<r<R\). For every \(0<u<\alpha_A\) there are pairs of scales with \(R/r\to\infty\) and an \(r\)-separated finite subset \(P\subset K\cap B(x,R)\) of size at least \(c(R/r)^u\) (separated and covering conventions change constants only).
+
+Restrict each input scalar to \(P\). At given dimensions and finite gain, all actual reached wire coordinates vary in intervals of length \(O(R)\), by propagation through the fixed DAG. Quantize each wire coordinate to a mesh \(c' r\), where \(c'\) depends only on the actual gains and graph. Apply each original map to the previously quantized coordinates, not to an uncharged true wire value. The worst sup perturbation at each terminal is less than \(r/3\) if \(c'\) is small enough. Thus demanded labels in \(P\) are exactly identifiable. Take a binary-size subset of the product alphabet at each source, losing at most one bit per group. Source \(s\) carries at least \(d_s\log_2 |P|-1\) bits; edge \(e\) uses at most \(b_e[\log_2(R/r)+O(1)]+1\) bits. The constants are independent of the ratio \(R/r\). After normalization and closure, \(D_u(a,c)\in\mathcal R_0\). Let \(u\uparrow\alpha_A\). This is a lower bound on exact widths for any compact support and needs no dimension regularity of a probability measure.
+
+\subsection{Uniform disconnectedness gives a separated tree}
+
+For a compact \(K\) with \(\alpha_A<1\), uniform disconnectedness is classical (David--Semmes and Mackay--Tyson, as cited explicitly by Badger--Vellis \cite{p1:r1}, p.11). The following elementary argument gives the precise version needed. Choose an Assouad upper exponent \(u<1\). If a chain of \(\delta R\)-jumps from \(x\in K\) can leave \(B(x,R)\), take first crossings of radial levels spaced \(3\delta R\) apart. The crossing positions are pairwise at least \(\delta R\) apart and contained in \(B(x,2R)\). There are at least \(c/\delta\) such positions, contradicting the bound \(A'(1/\delta)^u\) for sufficiently small fixed \(\delta\). Consequently chain components at jump length \(\lambda^j\) have diameter at most \(C\lambda^j\). They are nested as \(j\) increases, and distinct components at level \(j\) have distance at least \(\lambda^j\). Compactness makes each partition finite and its atoms compact. Normalize the diameter of \(K\) to at most one.
+
+For any \(u>\alpha_A\) the number of children of an atom is at most \(A''\lambda^{-u}\): select one point per child at mutual distance at least \(\lambda^{j+1}\) inside a parent of diameter \(O(\lambda^j)\). Fix a small \(\lambda\) so the branch bound \(M_\lambda\) satisfies
+\[
+ \log_2 M_\lambda\le(u+\eta)\log_2(1/\lambda)
+\]
+for arbitrarily small chosen \(\eta>0\). An element of \(K\) corresponds uniquely to its nested path; each infinite valid path determines a point by diameter decay and compactness.
+
+\subsection{Digit representation and exact converse}
+
+Use an output scalar digit alphabet \(\{0,1,\ldots,A_\lambda-1\}\) with \(A_\lambda=\lfloor(4\lambda)^{-1}\rfloor\), represented by the convergent series \(\sum_{j\ge1}z_j\lambda^j\). If two represented streams first differ at level \(j\), their gap is between \(c_1\lambda^j\) and \(C_1\lambda^{j-1}\): the leading digit gap is at least \(\lambda^j\), and all subsequent differences have total at most
+\[
+ (A_\lambda-1)\lambda^{j+1}/(1-\lambda)<\lambda^j/2
+\]
+when \(\lambda\) is small. In particular the representation is unique. Here \(\log_2 A_\lambda=\log_2(1/\lambda)-O(1)\).
+
+Take any finite exact discrete diagram, repeated a fixed large number of times if needed. At each input digit level, every scalar's child label is one of at most \(M_\lambda\) symbols in its known parent, with an arbitrary fixed enumeration. Encode a vector of these labels inside the discrete source message alphabet; run the same finite discrete diagram on each level. Pack each finite wire message alphabet of size \(A_e\) into \(b_e=\lceil\log A_e/\log A_\lambda\rceil\) integer digits. The scalar source counts can use \(d_s=\lfloor\log A_s/\log M_\lambda\rfloor\) for source alphabet size \(A_s\).
+
+Each relay's local map on reached streams is Lipschitz. Indeed if all incoming prefixes through level \(j-1\) agree, the output prefixes agree through that level. A first input disagreement at level \(j\) has sup gap \(\ge c_0\lambda^j\), whereas the entire output disagreement is at most \(C_0\lambda^{j-1}\). The bounds depend on \(\lambda\) and the support geometry, not the number of coordinates. Terminals decode the child labels recursively in their decoded parent contexts; exact discrete recovery at every level gives the correct path. On arbitrary received streams one may choose valid defaults for nonsensical labels, retaining the same prefix-consistency property. McShane extension in the outgoing real coordinates gives ambient maps of the same sup gain. Repetition of this fixed finite analog diagram yields arbitrary block lengths while preserving gains. Let the fixed repetition grow to remove rounding loss, choose \(u\downarrow\alpha_A\), \(\eta\downarrow0\) and \(\lambda\) sufficiently small in the outer rate closure. This proves the converse in Theorem 1 for \(0<\alpha_A<1\). If \(\alpha_A=0\), the same argument for every \(u>0\) gives the stated positive-budget interpretation.
+
+For a uniformly disconnected compact set of vector symbols, use the
+chain condition directly in place of the one-dimensional crossing
+argument. The chain components still give the separated tree, the
+Assouad bound counts children in the fixed symbol metric, and the source
+quantization recovers whole vector symbols from their separation.
+Finite-dimensional norm equivalence in the symbol space has a
+distortion independent of the spatial block count when the product
+uses a sup norm. Thus the comparisons preserve the closed regions for
+either Euclidean or sup distance inside the symbols.
+
+\subsection{Full Assouad dimension and exact linearization}
+
+Fraser--Yu \cite[Theorem 2.4 and Section 3.1]{p1:r2} show that a nonempty subset of a finite-dimensional real normed space with full Assouad dimension has the unit ball as a weak tangent. On the line this gives an interval. In particular there are intervals \(I_j=a_j+r_j[-1,1]\) such that the normalized support portions become Hausdorff-dense in \([-1,1]\). Fix any finite-dimensional exact Lipschitz diagram on \(K\). Rescale each source around \(a_j\) by \(r_j\) (using a nearby true support point as origin gives an equivalent tangent). At every internal wire center the corresponding local map at the actual wire value of the chosen base input and divide by \(r_j\). All original separate Lipschitz gains are unchanged; the rescaled maps vanish at their base tuples. On fixed finite-dimensional compact sets these centered ambient maps form equicontinuous, bounded families. Arzelà--Ascoli and a finite diagonal extraction give a limiting diagram. Density of normalized source products, fixed gains and exact recovery give exact demands throughout an open interval product in this limiting diagram.
+
+For completeness, we recall why exact ambient Lipschitz computation on an open source set can be linearized with the same dimensions and local gains, even with arbitrary finite-dimensional norms. The realized maps from the source to all wires/terminals are Lipschitz, so take one common differentiability point. At a node write \(A(x)\) for its stacked actual incoming tuple and \(B(x)=g(A(x))\), with derivatives \(J,K\). The gain bounds imply \(K h=0\) whenever \(J h=0\). Hence \(T(Jh)=Kh\) is a well-defined linear map on the incoming derivative image \(S\). Rescale the ambient local \(g\) at \(A(x)\): take a locally uniform limit of \([g(A(x)+t z)-g(A(x))]/t\) as \(t\downarrow0\). This limit \(h_0\) agrees with \(T\) on \(S\), by the realized derivatives and the Lipschitz bound. It preserves all componentwise/separate gain bounds.
+
+The Lipschitz-to-linear extension principle is classical \cite[Proposition 1]{p1:r3}. We give the averaging proof for the separate local gains. average
+\[
+ h_R(z)=\frac1{|B_R^S|}\int_{B_R^S}[h_0(z+s)-T(s)]\,ds
+\]
+over expanding balls in the finite-dimensional vector space \(S\). All such maps vanish at zero, respect every separate gain, and equal \(T\) on \(S\). Since the integrand after subtracting \(T(s)\) is bounded in norm by \(C\|z\|\) independently of \(s\), the vanishing relative volume of the symmetric difference of translated large balls gives a subsequential locally uniform limit \(h_\infty\) satisfying \(h_\infty(z+s)=h_\infty(z)+T(s)\). Differentiate \(h_\infty\) at any ambient differentiability point. Its derivative is a linear extension of \(T\) with all the same separate gain bounds. Apply this construction at each node and propagate from the common source derivative point. The terminal derivatives are the exact demanded coordinate projections, so the resulting diagram is precisely a real linear code. This proof is an application of the classical extension principle, not a new Banach-space extension theorem.
+
+Conversely any finite exact real linear diagram restricts to \(K\), and repeat the same finite diagram if asymptotic dimensions are desired. This proves the full-dimensional clause of Theorem 1 with gains at fixed dimensions. A concrete further corollary of Fraser--Henderson--Olson--Robinson \cite{p1:r4}, Theorem 1.3, is that for a self-similar set on the line satisfying the weak separation property and \(\dim_H K<1\), the first clause uses \(\dim_H K\). If the weak separation property fails, \(\dim_A K=1\), and the second clause applies even in examples with \(\dim_H K<1\). No new weak-separation theorem is being claimed.
+
+\section{Sliding entropy and robust rates on uniformly disconnected supports}
+
+Normalize the UD partitions as in Theorem 2. Put \(a_m=\sup_n[H(C_{n+m})-H(C_n)]\). The partitions are nested, so this is the stated supremum of conditional entropy. Chain rule gives \(a_{m+\ell}\le a_m+a_\ell\); \(a_m\le m\log_2 M\). Fekete's lemma proves existence of \(s_*\).
+
+We use the following elementary discrete conversion fact. Suppose independent coordinates have finite (possibly nonidentical) distributions on alphabets of cardinality at most \(A\), with average per-coordinate entropy \(h\). For fixed \(A\) the self-information has uniformly bounded second moment, since \(\Pr(-\log_2 p(Z)>t)\le A2^{-t}\). Hence the product distribution has probability tending to one on words with probability at most \(2^{-d(h-\delta)}\), by concentration. Select random outer codewords independently with that restricted distribution; a transmitted uniform message then has the restricted product distribution on average. If after some channel or diagram the expected Hamming error fraction tends to zero, Markov gives a radius \(\gamma d\) containing the true word with probability tending to one, with \(\gamma\downarrow0\) slowly. Every competing outer word is independent of the selected word, the channel randomness and the reconstructed vector in the random-code ensemble. Its probability of lying in that radius is bounded by
+\[
+ 2^{-d(h-\delta)}\,2^{d[h_2(\gamma)+\gamma\log_2 A]}.
+\]
+Thus any fixed positive entropy slack suffices to make block error tend to zero at codebook rate slightly below \(h\), then let the slack decrease. This is an existence proof via averaging, not a computational construction or efficiency guarantee. It applies simultaneously to finitely many source groups and sinks; independent codebooks and any auxiliary sampled tails can be fixed after averaging. If the input product distribution was restricted to a high-probability event, total variation changes failure probabilities by \(o(1)\).
+
+\subsection{Robust lower conversion at a chosen window}
+
+Suppose a fixed-gain analog sequence achieves vanishing RMS at the claimed rate vector. Fix \(m\) large and choose \(n\) attaining the entropy-window supremum to any desired accuracy. For each source group, condition the independent scalar coordinates on a deterministic typical vector of coarse contexts \(C_n\). The conditional fine entropies average close to \(H(C_{n+m}\mid C_n)\), by the law of large numbers. The sum of conditional normalized mean-square terminal errors still tends to zero for a suitable joint choice of all context vectors: concentration of the entropy averages and Markov on the nonnegative conditional total error give a common choice. Contexts are fixed as functions of the code dimensions, not communicated as free side information.
+
+Every actual input coordinate now lies within \(C\lambda^n\) of its context reference. Propagating sup gain along the DAG bounds every reached wire coordinate's oscillation by \(O(\lambda^n)\). Quantize each wire to a mesh \(c'\lambda^{n+m}\), and actually run local maps on the quantized incoming values. Fix \(c'>0\) small (depending on graph, gains and gap constant) so terminal perturbation is less than one quarter of the fine-cell separation. Infer the fine cell in its known coarse context by nearest-cluster assignment. The average Hamming error fraction tends to zero as dimensions grow at the fixed window, since conditional RMS tends to zero. To realize these fine labels as a discrete source, sample scalar values conditionally on each chosen label, independently in the coordinates and source groups; after the random-code averaging just described, fix the sampled tails. The analog network can then be run deterministically on every selected codeword. Unused outer codewords remain independent of the active ones in the averaging proof.
+
+The wire counts in bits are at most \(b_e[m\log_2(1/\lambda)+O(1)]+1\); the input entropy rates approach \(d_s H(C_{n+m}\mid C_n)\) with arbitrarily small per-coordinate loss by the conversion fact. First take dimensions to infinity for this fixed window, and then let window length \(m\to\infty\) to eliminate fixed graph/gain overhead. This proves \(D_{s_*}(a,c)\in\mathcal R_\epsilon\). The order of limits matters: arbitrarily fine windows at large \(n\) cannot be replaced merely by a limiting information dimension at \(n=0\).
+
+\subsection{Converse: uniform conditional typicality at every depth}
+
+Fix \(\delta>0\). Choose a large chunk length \(m\) so
+\[
+ H(C_{n+m}\mid C_n)\le (s_*+\delta)m\log_2(1/\lambda)
+ \quad\text{for every }n\ge0.
+\]
+Use chunk scale \(\rho=\lambda^m\) and output digit alphabet \(A_\rho=\lfloor(4\rho)^{-1}\rfloor\) as in Section 2.3. At chunk depth \(j\), the input scalar's next label has at most \(M^m\) possibilities conditional on its true parent. For a group of \(d_s\) spatially iid scalars the conditional self-information of the next label vector given the parent vector is a sum of independent scalar terms before averaging over the random context. The mean per term is at most the displayed uniform entropy bound; tails satisfy \(\Pr(-\log_2 p>t)\le M^m2^{-t}\) uniformly over all parent contexts after restricting to positive probabilities. Consequently the probability of a sum exceeding \(d_s(s_*+2\delta)m\log_2(1/\lambda)\) tends to zero uniformly in chunk depth as spatial dimension grows. This follows directly from the uniform variance bound (Chebyshev suffices). In each fixed context vector, the child words below that self-information threshold form a set of cardinality at most \(2^{d_s(s_*+2\delta)m\log_2(1/\lambda)}\).
+
+Start from a discrete vanishing-block-error sequence with enough source bits for these cardinalities, using the small rate slack and fixed \(m\). For each depth and each possible source parent vector choose a random injection of its conditional typical child words into the discrete message alphabet. The source's own map knows its prefix. If \(\mathcal C_0\) is nontrivial,
+first communicate its finite labels to each terminal requesting the
+group. Every positive-rate demanded group has an authorized path in a
+feasible discrete diagram. Route the coarse labels on these paths and
+pack their finite-alphabet words in blocks of a fixed large size into
+separated real symbols. The resulting rate overhead is arbitrarily
+small. At fixed packing size the coarse maps have finite sup gains,
+and the fine decoder uses the recovered coarse context. Subsequent
+prefixes follow from the preceding chunks. Assign an arbitrary valid default to atypical words. Averaged over these injections, each typical realized word has uniform image in the discrete alphabet. The source groups' injections are independent, so the probability of any demanded discrete decoding error, on typical words, is at most the original unconditional discrete block-error bound in this average. At each depth choose and fix injections with low total error, averaging over the true context law; the theoretical choice can be made for every countably many depths. Bounds are uniform in depth. The relays perform the same finite per-chunk discrete operation, packing outputs into separated integer digit streams. Terminals decode the child word in the context recursively inferred from previous chunks; invalid labels produce valid default children.
+
+The local sup gain is finite independently of spatial dimension by the first-differing-chunk estimate of Section 2.3. In particular the source-dependent chosen injection tables cannot introduce a disagreement before the first differing input chunk, because parent contexts and labels before that chunk agree. For terminals, identical incoming digit prefixes entail identical decoded prefixes, including identical chosen defaults. When a demanded source's first incorrectly decoded chunk occurs at depth \(j\), that source and its reconstruction still belong to the same parent at depth \((j-1)m\), so each coordinate error is at most \(C\rho^{j-1}\). The probability of the first such error is bounded by the uniformly small probability of atypicality or discrete decoding error with the true context at that chunk. Therefore the expected normalized squared error is bounded by a constant (depending on fixed \(m\)) times this uniformly vanishing error probability, using summability of \(\rho^{2(j-1)}\). No independence of errors of different chunks is needed.
+
+One can use finite schedules of increasing depth. After the last
+communicated chunk, output a fixed representative of the decoded
+atom. On a correctly decoded prefix of depth \(J\) this adds
+\(O(\rho^{2J})\) to the normalized squared error. The same
+first-disagreement bound works for all truncation depths.
+
+The number of discrete source bits per analog coordinate is bounded by
+\((s_*+2\delta)m\log_2(1/\lambda)\). Each packed wire coordinate carries
+\[
+ \log_2 A_\rho=m\log_2(1/\lambda)-O(1)
+\]
+bits. Integer rounding disappears at growing dimensions. For every
+desired rate slack, the choice of \(m\) and the sup gains are fixed
+before dimensions increase. Let \(\delta\downarrow0\) and increase \(m\)
+only in the rate closure. This proves achievability in Theorem~2.
+When \(s_*=0\), the ratio of the source-bit count to the packed-wire
+bit count can be made arbitrarily small. Apply the same construction
+to repetitions of a feasible finite exact discrete routing or coding
+diagram, along with the coarse labels on its authorized routes. This
+gives the stated small positive budgets.
+
+\subsection{Consequences and a finite-window gain price}
+
+Suppose \(0<\alpha_A<1\) and the information dimension exists and equals \(\alpha_A\). The UD tree's partition entropy differs by \(O(1)\) from uniform grid entropy at comparable scales: atoms have bounded diameter and mutual gap, so each grid cell meets only a bounded number of atoms, and each atom meets only a bounded number of grid cells. Thus \(H(C_m)/(m\log_2(1/\lambda))\to\alpha_A\), giving \(s_*\ge\alpha_A\). Assouad covering bounds the number of descendants after \(m\) levels by \(C_u\lambda^{-mu}\) for every \(u>\alpha_A\), giving \(s_*\le\alpha_A\). Theorem 2 and Theorem 1 therefore give exact and robust analog comparisons with the respective discrete regions, equivalence of their equality for any positive \(\alpha_A\) of this kind. This extends the homogeneous Cantor comparison to a broad compact class. Langberg--Effros \cite{p1:r5}, Section IV, Theorem 2 already proves the discrete equality for index coding (and Section III treats co-located sources, following Chan--Grant). The same comparison on the vector index region follows by the translate-cover
+argument behind their theorem. In the product group of binary messages, a
+success set of density \(p>0\) has a cover by
+\(1+\lceil p^{-1}\log |{\cal X}|\rceil\) translates, where \({\cal X}\) is
+the complete message space and the logarithm here is natural. Independent
+uniform translates miss a particular input with probability at most
+\(e^{-p k}\) after \(k\) trials, so the union bound proves the cover.
+The encoder announces a translate carrying the input into the success set,
+uses the original broadcast for the translated messages, and every receiver
+translates its authorized side messages and inverts the translation on its
+decoded message. This costs \(O(\log N)\) extra bits when \(p\) is bounded
+away from zero and the rates are finite, including when some message groups
+are empty. In a general distributed-source DAG the encoder may lack access
+to the entire message vector.
+
+Ordinary information dimension may be zero even when \(s_*>0\). In a separated fair-binary geometric Cantor tree, make independent digit probabilities fair on arbitrarily long runs, with extremely long intervening runs whose positive binary probabilities have entropy tending to zero. Make the fair-run density tend to zero along all initial prefixes while their lengths grow unboundedly. The law is atomless with full Cantor support (infinitely many fair independent digits, every finite label probability positive). Its initial-prefix entropy divided by depth tends to zero, yet the supremum of conditional entropy over every prescribed finite window is its full fair value. Hence \(s_*=\alpha_A>0\). This proves fixed-gain robust cost can differ from an information-dimension-only prediction.
+
+For a single link the window argument gives a finite-dimensional necessary inequality. If positive sup gains of encoder and decoder are \(K,L\) and RMS is \(\varepsilon\) at width ratio \(\beta=b/d\), condition on the random vector of coarse contexts at level \(n\) and average the conditional inequalities; each fixed context vector has the same range bound. (Zero gain is a constant-map degenerate case.) Encode with mesh \(c'\lambda^{n+m}/L\) and reconstruct fine labels within that context. The conditional entropy of the broadcast is at most \(b\log_2(1+C KL\lambda^{-m})\), since its conditional coordinate range is at most \(CK\lambda^n\). The actual average fine-cell error probability \(p\) is at most \(C\varepsilon^2\lambda^{-2(n+m)}\). Conditional Fano and concavity give
+\[
+ H(C_{n+m}\mid C_n)
+ \le \beta\log_2(1+C KL\lambda^{-m})+h_2(p)+p m\log_2 M .
+\]
+Use \(p\) itself, or its upper bound only where the Fano expression is increasing. For any fixed \(0<\beta_0<s_*\), choose \(a\in(\beta_0,s_*)\) and, for every
+sufficiently large \(m\), a window of entropy at least
+\(a m\log_2(1/\lambda)\). Put
+\(\delta=(a-\beta_0)\log_2(1/\lambda)/(2\beta_0)>0\).
+If \(\beta\le\beta_0\) and the actual Fano term is at most
+\(\beta_0\delta m\), rearranging gives
+\(C KL\ge 2^{\delta m}-\lambda^m\).
+The estimate applies to the actual chosen window and its actual
+cell error.
+
+\section{A robust row-space lemma for product uniform sources}
+
+This section proves Theorem~3 for the single-broadcast index topology.
+We use four standard inputs. Gaussian orthogonal expansion and Poincar\'e
+apply to the finite-dimensional Gaussian product and to the Lipschitz
+rows below \cite[Chapter 11]{p1:odonnell}\cite[Theorem 3.20]{p1:blm}.
+Orthogonal projections of a standard Gaussian have independent
+complementary components, and the variance of a linear functional
+\(\langle v,Z\rangle\) is \(\|v\|_2^2\). Finite real matrices admit the
+singular-value decomposition and positive square roots used below
+\cite[Chapter 2]{p1:hansen}. Finally we use the finite-trace matrix
+ultraproduct, the measure topology on its affiliated ring, and the
+projection-dimension theory \cite[Proposition 5.4.1 and Section 7.2]{p1:popa}
+\cite[Section 5.2]{p1:bhl}\cite[Section 2]{p1:r7}.
+Here and in Section~5 a projective module and its finitely generated
+submodules are measured by the additive trace dimension. The trace can
+be rescaled by a fixed positive constant. The affiliated ring is von
+Neumann regular, so finitely generated submodules of finite projectives
+split, and images, intersections and quotients in the proof are finite
+projectives. This uses finite traces on a concrete matrix ultraproduct.
+For the group von Neumann algebra setting of the dimension theory,
+see L\"uck \cite[Chapter 8]{p1:r6}.
+
+\subsection{Multiscale Gaussian affine coefficients}
+
+Write \(n=\sum_i d_i\) for the total number of input scalars in a block,
+so \(n,b=O(N)\), where \(b\) now denotes the finite broadcast width.
+Let \(X,Z\) be independent standard Gaussian vectors in \(\mathbb R^n\),
+put \(X_t=\sqrt{1-t^2}\,X+tZ\), and apply the standard Gaussian CDF
+\(\Phi\) coordinatewise. Then \(\Phi(X_t)\) has product uniform law.
+Each realized wire or terminal map composed with \(\Phi\) has scalar
+rows of bounded sup-Lipschitz constant. The Euclidean norm of a row
+gradient is at most that constant by the \(\ell^1\) gradient bound.
+Consequently the resulting vector map \(f\) satisfies
+\(\mathbb E\|Df\|_F^2=O(N)\). For fixed \(X\), decompose in the Gaussian
+variable \(Z\) as
+\[
+ f(X_t)=\mu_f(X)+tJ_f(X)Z+tR_f(X,Z),\qquad
+ tJ_f(X)=\mathbb E_Z[f(X_t)Z^{\mathsf T}],
+\]
+where \(\mu_f=\mathbb E_Z f(X_t)\) and the remainder is orthogonal to
+constants and linear functions of \(Z\).
+
+For the degree-\(\ell\) Gaussian chaos let \(a_\ell\) be its squared
+\(L^2\) energy, summed over the rows of \(f\). The Hermite addition
+formula \cite[Eq.~18.18.11]{p1:dlmf}, with the standard-normal
+orthonormal polynomials \(h_k(x)=H_k(x/\sqrt{2})/\sqrt{2^k k!}\),
+splits that energy between bidegrees \((\ell-k,k)\) with weights
+\(\binom{\ell}{k}(1-t^2)^{\ell-k}t^{2k}\).
+Indeed the formula is a product over coordinates, and the
+multi-index coefficients of fixed \(Z\)-degree sum by the binomial
+identity. Orthogonality first proves the assertion on polynomials.
+The rotation is an \(L^2\)-isometry and conditional projections are
+contractions, so it extends by \(L^2\) approximation. Terms of
+\(Z\)-degree at least two give
+\[
+ \mathbb E\|R_f\|_2^2
+ \le \sum_{\ell\ge1}\ell a_\ell
+       \min\{\ell t^2,\,1/(\ell t^2)\}.
+\]
+For this bound, divide
+\(\Pr(\mathrm{Bin}(\ell,t^2)\ge2)
+ \le \min\{1,\ell(\ell-1)t^4/2\}\) by \(t^2\).
+Since \(\sum_\ell\ell a_\ell=\mathbb E\|Df\|_F^2\), summing this bound
+over dyadic values of \(t^2\) gives \(O(N)\). The scalar minimum sums to
+a uniform constant by two geometric series.
+
+Along the robust sequence let \(\varepsilon_N\downarrow0\) upper-bound
+the normalized RMS. Choose a common dyadic scale with
+\(\sqrt{\varepsilon_N}\le t\le\varepsilon_N^{1/4}\), after ignoring
+finitely many blocks. The number of such scales grows, so one choice
+has \(N^{-1}\sum_f\mathbb E\|R_f\|^2\to0\). Also the normalized mean
+terminal error for perturbations divided by \(t^2\) tends to zero,
+since it is bounded by \(O(\varepsilon_N^2/t^2)\). Conditional
+first-chaos projection is a contraction, so the same small quantity
+bounds the normalized squared difference of the terminal first
+coefficient and that of its demanded source projection. Conditional
+averaging and Markov's inequality select one actual base point \(X\)
+per block with that error and the conditional remainder energies
+\(o(N)\), and with \(\|X\|_2^2=O(N)\). For example one may require
+\(\|X\|^2\le 4n\) and let the thresholds for the nonnegative small
+quantities tend to zero slowly. The number of maps and receiver groups
+is fixed. At these points Gaussian Poincar\'e in \(Z\) gives
+\(\mathbb E_Z\|f(X_t)-\mu_f\|_2^2/t^2=O(N)\).
+Here each row has Euclidean Lipschitz constant \(O(t)\) as a function
+of \(Z\), and the maps are square-integrable by their linear growth.
+Bessel's inequality gives \(\|J_f\|_F^2=O(N)\).
+
+\subsection{Entropic alignment for arbitrary sup gains}
+
+We first give the finite-scale estimate for an actual local
+composition. Let \(A\) be its stacked incoming tuple and \(J\) its
+first coefficient. Write \(f_v=g(A)\), and let \(P_\tau\) be the
+right row-space projection of \(J_\tau\), obtained by retaining the
+singular values of \(J\) at least \(\tau\). Take \(\eta=\sqrt{\tau}\)
+and round
+\[
+ Q=\operatorname{round}\big((R+(J-J_\tau)Z)/\eta\big)
+\]
+coordinatewise to integers, where \(R=R_A\). At fixed \(\tau\) we have
+\(\mathbb E\|Q\|_2^2/N=O(\tau)+o(1)\) using
+\(\|J-J_\tau\|_{\rm op}\le\tau\) and
+\(|\operatorname{round}(u)|\le2|u|\). Comparing the law of \(Q\) to a
+product of weights \(\exp(-a k^2)\), \(k\in\mathbb Z\), gives
+\[
+ H_{\rm nat}(Q)\le a\mathbb E\|Q\|_2^2
+          +(\dim Q)\log\!\sum_{k\in\mathbb Z} e^{-a k^2}.
+\]
+The comparison follows by nonnegativity of relative entropy and the
+finite quadratic moment. With \(a=\log(1/\tau)\) and \(\tau\) small,
+the logarithm of the partition sum is \(O(\tau)\).
+
+Define \(g_0=g(\mu_A+tJ_\tau Z+t\eta Q)\). It differs from the true
+output in sup norm by at most \(Kt\eta/2\) for local gain \(K\), hence
+\(\mathbb E\|g_0-\mathbb E g_0\|_2^2=O(Nt^2)\).
+The Gaussian \(Z_\perp=(I-P_\tau)Z\) in the discarded subspace is
+independent of \(J_\tau Z\). For any observation \(Y\) its posterior
+mean satisfies
+\(\mathbb E\|\mathbb E[Z_\perp\mid Y]\|_2^2\le2I(Z_\perp;Y)\).
+To see this, relative entropy against the standard Gaussian on
+that subspace dominates \(\langle v,m\rangle-\|v\|^2/2\) for each
+linear test \(v\), where \(m\) is the posterior mean. Taking the
+supremum and averaging gives the bound. For \(Y=(J_\tau Z,Q)\) the
+information is at most \(H_{\rm nat}(Q)\) by independence and by the
+discrete entropy bound on additional information. Consequently the
+first coefficient of \(g_0\) on the discarded subspace has nuclear
+norm at most
+\[
+ t^{-1}\big(\mathbb E\|g_0-\mathbb E g_0\|_2^2\big)^{1/2}
+                 \big(2H_{\rm nat}(Q)\big)^{1/2}.
+\]
+This uses the triangle inequality for the nuclear norm of an
+average of rank-one matrices and Cauchy--Schwarz. Replacing \(g_0\)
+by the true output costs \(O(\eta\sqrt N)\) in the Frobenius norm
+of the coefficient by Bessel, and \(O(\eta N)\) in nuclear norm
+since the widths are \(O(N)\). Thus at fixed \(\tau\),
+\begin{equation}
+ \frac{\|J_v(I-P_\tau)\|_*}{N}
+ \le C\big(\sqrt{\tau}+\sqrt{\tau\log(1/\tau)}\big)+o(1).
+ \tag{4.1}
+\end{equation}
+This estimates a finite-scale local composition on real matrices.
+The exact row-space conclusion below concerns the broadcast and its
+actual index decoders.
+
+For that conclusion let \(J\) be the broadcast coefficient, set
+\(A_0=(I+JJ^{\mathsf T})^{1/2}\) and \(F=A_0^{-1}J\). Then
+\(\|F\|_{\rm op}\le1\) and \(\|A_0\|_F^2=b+\|J\|_F^2=O(N)\).
+Let \(E_i\) be the coordinate projection for demand \(i\), and \(U_i\)
+the projection onto the unknown coordinates, including \(i\).
+Cut \(FU_i\) on the domain \(\operatorname{ran}U_i\) at singular
+value \(\tau>0\). Let \(P\le U_i\) project onto the discarded directions,
+including the kernel in that domain. The truncated inverse \(T\)
+satisfies \(T F U_i=U_i-P\) and \(\|T\|_{\rm op}\le 1/\tau\). Moreover
+\(\|JP\|_F^2=\|A_0 F P\|_F^2\le \tau^2\|A_0\|_F^2\). These are
+statements about finite real matrices. In particular the entire
+sequence of matrices \(F\) is already bounded in operator norm.
+
+Now reveal \(Z_c=(I-P)Z\) and transmit to an auxiliary predictor
+\[
+ Q=\operatorname{round}((R+JPZ)/\eta),\qquad \eta>0,
+\]
+where \(R\) is the broadcast remainder. The predictor uses the
+approximate broadcast \(\mu+tJZ_c+t\eta Q\).
+Every authorized side value is a function of \(Z_c\), because the
+corresponding coordinate projection kills \(P\). Rounding changes
+each broadcast coordinate by at most \(t\eta/2\); hence the receiver's
+actual Lipschitz bound and the small normalized terminal error imply
+that \(\widehat u_i\), its output on this approximate broadcast and
+the true side values, satisfies
+\[
+ \mathbb E\|\widehat u_i-E_i\Phi(X_t)\|_2^2/(Nt^2)
+       \le C\eta^2+o(1).
+\]
+
+For \(B>0\) let \(\Psi_B=\Phi^{-1}\) clipped to \([-B,B]\),
+with constant extensions outside \([\Phi(-B),\Phi(B)]\).
+Its Lipschitz constant is at most
+\(L_B=\sqrt{2\pi}\,e^{B^2/2}\).
+Subtract \(\operatorname{clip}_B(\sqrt{1-t^2}\,E_iX)\) from
+\(\Psi_B(\widehat u_i)\) and divide by \(t\) to predict \(E_i Z\).
+If the base and perturbed Gaussian coordinates both lie in
+\([-B,B]\), clipping leaves their difference unchanged. Otherwise
+the error from clipping the difference is at most \(2|Z_j|\)
+after dividing by \(t\), and the exceptional event is contained in
+\(\{|\sqrt{1-t^2}X_j|+t|Z_j|>B\}\).
+The second and fourth Gaussian moments and \(\|X\|^2=O(N)\)
+bound the total expected squared clipping error by \(O(N/B^2)\).
+The predictor therefore has squared error per \(N\) at most
+\(C L_B^2\eta^2+O(B^{-2})+o(1)\) at fixed parameters.
+
+The unpredictable variance before observing \(Q\) is
+\(\|E_iP\|_F^2\). Since \(PZ\) is independent of \(Z_c\), observing
+\(Q\) can remove at most \(2H_{\rm nat}(Q)\) of that variance by
+the posterior mean bound just proved. The quadratic moment of
+the rounded word is \(O(N\tau^2/\eta^2)+o(N)\) with fixed \(\eta\).
+The same integer entropy calculation now gives, at fixed
+\(B,\eta,a,\tau\),
+\[
+ \frac{\|E_iP\|_F^2}{N}
+ \le C\!\left[
+ B^{-2}+L_B^2\eta^2
+ +\log\!\sum_{k\in\mathbb Z}e^{-a k^2}
+ +\frac{a\tau^2}{\eta^2}\right]+o(1).
+\]
+All constants here can be taken over the finitely many receivers.
+Take \(B\) and \(a\) large, then \(\eta\) small, then \(\tau\) small,
+before passing along the block sequence. This order gives arbitrary
+accuracy of the retained-space row approximation. The physical
+encoder and decoder gains have not changed during this comparison.
+
+\subsection{Passage to exact row spaces}
+
+Choose an integer \(L>0\) and pad each block into an \(m_N\)-dimensional
+matrix with \(m_N=L\lceil N\rceil\), so the input and broadcast
+corners fit disjointly. Work with complexified matrices, a free
+ultrafilter, and the normalized trace \(\operatorname{Tr}/m_N\).
+The tracial ultraproduct is the algebra of uniformly operator-bounded
+sequences modulo the ideal of sequences with normalized
+Hilbert--Schmidt norm tending to zero along the ultrafilter. A
+coordinate corner of width \(r_N\) has trace
+\(\lim_\omega r_N/m_N\). Rescaling the trace dimension by \(L\)
+therefore gives \(a_i\) and \(b\) for the indicated corners,
+including corners with width \(o(N)\). If all input rates vanish,
+the source projections are zero in this construction and the
+assertions impose no decoder constraint. With some positive source
+rate we use the preceding Gaussian preparation.
+
+The operator-bounded sequence \(F\) defines a single broadcast
+element in this ultraproduct. The same holds for the coordinate
+masks and, at each fixed cut, \(P\) and \(T\).
+The affiliated ring, denoted \(\mathcal U\), is Hausdorff for the
+measure topology and is a topological ring for that topology
+\cite[Section 5.2]{p1:bhl}. A uniform bound on normalized
+Hilbert--Schmidt squared norm controls measure neighborhoods by
+the spectral inequality
+\(\operatorname{tr}(1_{(\delta,\infty)}(|x|))\le
+ \operatorname{tr}(x^*x)/\delta^2\).
+The finite identity
+\[
+ E_i U_i=(E_iT) F U_i+E_iP
+\]
+and the preceding estimates thus put \(E_iU_i\) in the measure
+closure of the left ideal generated by \(F U_i\). To see exact
+membership, write \(C=F U_i\) and choose \(D\in\mathcal U\) with
+\(CDC=C\), by regularity. The continuous map
+\(x\mapsto x-xDC\) vanishes on that left ideal, so it also vanishes
+on its closure. Thus \(E_iU_i=E_iU_i D C\).
+Expanding \(I-U_i\) as the sum of the authorized coordinate masks
+expresses \(E_i\) as an algebraic combination of the broadcast
+rows and the authorized side rows. All receivers use the same
+broadcast element and the same trace on the same ring.
+
+Equivalently, let \(C_i\) be the broadcast column map restricted
+to input group \(i\). The row factor gives a left inverse on
+\(C_i\) that vanishes on each interfering \(C_j\). Therefore
+\(H_i=\operatorname{im} C_i\) has dimension \(a_i\) and is
+disjoint from the sum of interfering images. This proves
+Theorem~3 for sequence limits. A closed rate constraint transfers
+to the region by taking closures after applying the theorem to
+each fixed-gain sequence.
+
+\section{The Fano index graph and its lexicographic powers}
+
+Complementing the first seven side sets of Eq.~(15) in
+Sharififar--Sadeghi--Aboutorab \cite{p1:r8} within the other six messages
+gives the interfering lists above. Their ten-user instance has three
+additional users with empty side information and rate six
+\cite[Proposition 4]{p1:r8}. For the seven-user subinstance, over
+\(\mathbb F_2\) use the broadcast column vectors
+\[
+ c_1=100,\quad c_2=010,\quad c_3=001,\quad c_4=110,\quad
+ c_5=011,\quad c_6=101,\quad c_7=111
+\]
+in \(\mathbb F_2^3\). In receiver order the decoding rows are
+\(100,110,111,011,101,001,010\). Their dot products with the demanded
+column are one and with the three interfering columns are zero,
+as is verified by the displayed vectors and lists. A receiver
+subtracts the terms from its known messages. This gives cost three.
+
+An acyclic set of receivers gives the matching lower bound even
+under vanishing block error. Here \(\{1,2,3\}\) can be decoded in
+that order once the broadcast and messages outside the set are
+given. On the set of input words where every receiver succeeds,
+the map to this broadcast-plus-outside tuple is injective by that
+successive decoding. For accessible binary message lengths \(d_i\),
+broadcast length \(b\), and an acyclic set \(A\), counting gives
+\[
+ \Pr(\text{all demands correct})\le
+ 2^{b-\sum_{i\in A}d_i}.
+\]
+The power graph \(\mathsf F^{\circ q}\) has an acyclic set of size
+\(3^q\) from the Cartesian power of \(\{1,2,3\}\), ordered
+lexicographically. The binary diagram iterates by coding each
+inner cluster, then coding the corresponding inner broadcast bits
+across outer clusters. Receivers know the whole contents of each
+authorized outer cluster and can form its inner broadcast. They
+recover the inner broadcast of their own cluster and use their
+inner side information to finish. This gives \(3^q\) transmitted
+bits per bit of each message, and counting gives the same lower
+bound on the all-one source-rate section.
+
+For the real and affiliated cases, suppose each image \(H_i\)
+has dimension at least \(d>0\) in broadcast ambient dimension
+\(b\). The image \(H_i\) is disjoint from the sum of the images
+in its interfering list. In particular every pair is disjoint
+by inspection of the lists, and \(H_1+H_2+H_3\) is direct:
+receiver \(1\) excludes \(2,3\) and receiver \(2\) excludes \(3\).
+Write \(b=3d+\zeta\), where \(\zeta\ge0\). Each listed
+interfering sum has dimension at most \(2d+\zeta\).
+Set
+\[
+ H'_4=H_4\cap(H_1+H_2),\quad
+ H'_5=H_5\cap(H_2+H_3),\quad
+ H'_6=H_6\cap(H_1+H_3).
+\]
+Using the lines \(124,235,136\), each intersection loses at most
+\(\zeta\) from the dimension of \(H_4,H_5,H_6\), respectively.
+For example, \(\dim(H_1+H_2)\ge2d\) and
+\(\dim(H_1+H_2+H_4)\le2d+\zeta\).
+The lines \(347,157,267\) similarly give codimension at most
+\(2\zeta\) in \(H_7\) for its intersection with each of
+\(H_3+H'_4,\ H_1+H'_5,\ H_2+H'_6\).
+Indeed the smaller pair sum has dimension at least \(2d-\zeta\)
+and the larger triple has dimension at most \(2d+\zeta\).
+The common intersection \(W\) in \(H_7\) has dimension at least
+\(d-6\zeta\), by successive use of the dimension formula for sums
+and intersections. It lies in \(H_1\oplus H_2\oplus H_3\).
+
+Write \(\pi_i\) for its ambient coordinate projections and
+\(\pi_{ij}=\pi_i+\pi_j\). Each \(\pi_i|_W\) is injective.
+For example \(\pi_1 w=0\) gives \(\pi_2 w\in H'_4\cap H_2=0\)
+and then \(w\in H_3\cap H_7=0\). For \(\pi_2\) use \(H'_4\cap H_1=0\);
+for \(\pi_3\) use \(H'_6\cap H_1=0\) and \(H_2\cap H_7=0\).
+Further, \(\pi_{12}W\subset H'_4\),
+\(\pi_{23}W\subset H'_5\), and \(\pi_{13}W\subset H'_6\).
+Their sum is direct. If
+\(\pi_{12}u+\pi_{23}v+\pi_{13}w=0\) for \(u,v,w\in W\),
+the first two coordinates and injectivity give \(w=v=-u\).
+The third gives \(2\pi_3u=0\), hence \(u=v=w=0\).
+The affiliated rings used here are complex algebras, so
+multiplication by two is invertible just as over \(\mathbb R\).
+Using the actual interference list \(456\),
+\[
+ 2d+\zeta\ \ge\ \dim(H_4+H_5+H_6)\
+ \ge 3\dim W\ \ge 3d-18\zeta .
+\]
+Thus \(58d\le19b\).
+
+For the product induction \cite{p1:r9}, in a diagram for \(G\circ H\)
+write \(W_i\) for the sum of images in outer cluster \(i\) and
+\(U_i\) for the sum over unknown outer clusters. On quotienting
+by \(U_i\), the inner image diagram satisfies the interference
+conditions for \(H\). For a demanded inner image, its intersection
+with the sum of the other interfering inner images and \(U_i\)
+is zero by its original decoder, so its dimension and all required
+disjointness relations survive. If \(\lambda_H d\) is the inner lower
+bound, \(\dim W_i/(W_i\cap U_i)\ge\lambda_H d\). Split the quotient
+to get an image \(V_i\subset W_i\) disjoint from \(U_i\). The full
+split image has dimension at least \(\lambda_H d\), so the outer
+diagram uses lower bounds on image dimensions and needs no trimming.
+Because the sum of unknown outer \(V_j\)'s lies in \(U_i\), this is
+an outer diagram and gives \(b\ge\lambda_G\lambda_H d\).
+This proves the lower bound \(L_q\) for finite real linear
+diagrams, and Theorem~3 proves it for uniform-source robust codes.
+More generally these two bounds have \(b\ge L_q\min_i a_i\) on
+the closed vector region, with the zero minimum covered by
+\(b\ge0\). This completes the graph claims of Theorem~4.
+
+\section{Source-measure examples}
+
+\subsection{Separated Cantor and a general entropy lower bound}
+
+For \(r<1/2\), the fair binary Cantor support with similarities
+\(x\mapsto rx\) and \(x\mapsto 1-r+rx\) is separated and has Hausdorff,
+Assouad and information dimensions \(\alpha=\log 2/\log(1/r)\).
+At level \(n\) there are \(2^n\) intervals of length \(r^n\), and
+each interval has mass \(2^{-n}\). Intervals at that level are
+uniformly separated on the \(r^n\) scale, so the mass of a ball of
+that radius centered on the support is comparable to \(2^{-n}\).
+The covering and mass bounds give the Hausdorff dimension, and
+applying the same estimate between radii gives the Assouad
+dimension. Grid and interval entropies differ by \(O(1)\) at those
+scales by mutual bounded overlap. The sliding tree has one bit
+per level. Theorems~1 and~2 now give exact and robust costs
+\(\alpha3^q\).
+
+For a general compact scalar law, define its information dimension,
+when the limit exists, by
+\[
+ \dim_{\mathrm{info}}\mu=
+ \lim_{h\downarrow0}\frac{H(\lfloor X/h\rfloor)}{\log_2(1/h)},
+ \qquad X\sim\mu .
+\]
+On a fixed single-broadcast index graph we show that if this
+dimension is \(\alpha>0\) then
+\(D_\alpha(\mathcal R_{\mathrm{rob}})\subseteq\mathcal R_\epsilon\).
+The argument also permits unequal source rates. For mesh \(h\),
+quantize the input scalars with a common translated grid. Each
+translate overlaps the original grid in at most two cells per
+cell in either direction, so its label entropy \(H_h\) differs from
+the original by at most one bit. Quantize the broadcast coordinates
+to mesh \(c_h h\), where \(c_h=1/\log(2/h)\) for \(h\) sufficiently
+small. Their ranges are bounded uniformly in dimension after
+translations by the compact input support and the fixed gain.
+The broadcast cost in bits per coordinate is therefore at most
+\(\log_2(1/h)+o(\log(1/h))\).
+
+For a fixed analog block, run the real receiver on this quantized
+broadcast and its actual raw side information. For real numbers at
+distance \(u\), the probability, over a uniform grid shift, of
+different labels is at most \(\min(1,u/h)\). Cauchy--Schwarz and
+the Lipschitz gain bound make the average coordinate label error
+\(O(c_h)+o(1)\) as widths grow at fixed \(h\). Choose a shift
+controlling the sum of the error fractions over the finitely many
+positive-rate demands. For each such group the error bound remains
+\(O(c_h)+o(1)\) because its width is a positive fraction of the total.
+Groups of zero rate are fixed by averaging before this operation.
+
+To pass from this fixed-mesh error bound to vanishing block error,
+choose a sufficiently late finite analog block with average label
+error below a threshold \(\gamma_h\) in each demand, where
+\(\gamma_h\to0\) and \(c_h=o(\gamma_h)\). Repeat this block on
+independent input words. The bounded error fractions in the
+repeated blocks concentrate below \(\gamma_h\), by the law of large
+numbers. Use the outer code of Section~3 across these repetitions.
+The product label distribution has entropy \(H_h\) per coordinate
+and alphabet size \(A_h=O(1/h)\). For each selected outer codeword,
+sample once from the real conditional laws given its labels and
+fix all samples together with the codebook after averaging. The
+samples belong to that group's source message, so every authorized
+receiver knows the same side samples. In the ensemble the active
+word has the original repeated product law up to the typical-set
+restriction, while competitors are independent of the received
+word. Thus any rate per source coordinate below
+\[
+ H_h-h_2(\gamma_h)-\gamma_h\log_2 A_h
+\]
+by a fixed positive margin at that mesh permits vanishing block
+error as the repetition count grows. The entropy loss is
+\(o(\log(1/h))\) in the outer limit. Normalize all resulting
+discrete rates by the analog scale multiplied by \(\log_2(1/h)\).
+Choose late analog blocks at each mesh with the desired width
+ratios and let \(h\downarrow0\) in the closed region. This gives the
+asserted inclusion for robust sequence limits and then for their
+closure. In particular on \(\mathsf F^{\circ q}\) at equal unit
+source rates it gives the lower bound \(\alpha3^q\).
+
+\subsection{A singular measure with Assouad-one support and small robust cost}
+
+Fix \(\alpha\in(0,1)\) and the homogeneous Cantor above. In each of a sequence of disjoint small intervals \(I_j\) accumulating only at zero, place \(m_j\to\infty\) equally spaced scaled copies of that same Cantor, each of diameter much smaller than \(|I_j|/m_j\), all scales at most one. Let \(K_1\) be their union together with zero. It is compact, null and has Hausdorff dimension \(\alpha\) by countable stability. It has Assouad dimension one since the \(m_j\) nearly equally spaced selected points have size comparable to their enclosing-to-separation scale ratio, unboundedly large. Give each copy positive mass, choosing the discrete copy-index distribution \(J\) to have finite entropy; conditional law within a copy is its fair scaled Cantor. Give the limiting point zero mass. The resulting \(\mu_1\) is purely singular and atomless.
+
+For a fixed mesh \(h\), the conditional quantized entropy in each copy is bounded above by \(\alpha\log_2(1/h)+C\), uniformly in the copy scale \(\le1\). This follows from the homogeneous Cantor cover count and bounded overlap with intervals. For each fixed copy it is also bounded below by \(\alpha\log_2(1/h)-C_j\). Using only finitely many selected copies in the lower bound, their total mass can be arbitrarily close to one. Finally
+\[
+ H(Q_h\mid J)\le H(Q_h)\le H(Q_h\mid J)+H(J)
+\]
+gives information dimension exactly \(\alpha\).
+
+The robust rate on \(\mathsf F^{\circ q}\) is at least \(\alpha3^q\) by Section 6.1. Here is the converse, which also explains the mixture construction used shortly. Select finitely many copies carrying mass \(1-\delta\). For each source group, sort coordinates by the finitely many selected types, with the remainder treated as one residual type. All selected-type supports are separated from each other and from the complement by a positive fixed gap; each selected copy is compact in its own separated small interval. Choose coordinate budgets slightly above the type probabilities times group width. By concentration all type counts fit their padded budgets with probability tending to one. For good counts, normalize each selected portion into its homogeneous Cantor, then use a fixed-rate separated Cantor encoder on a common padded block size for that type in every group. Padded coordinates use fixed valid symbols. The receiver knows its side-group types and can sort and pad those in the same way. The remainder coordinates can be sent without compression. Send the finite type-mask labels for all groups, including the padding convention, by an additional small number of broadcast coordinates: partition each mask into blocks of a fixed large length \(b_0\); a whole finite-alphabet mask block is represented by one of finitely many separated real values. Overhead per coordinate \(O(1/b_0)\) at fixed type set and graph. Atypical overflow sends a special default tag and bounded default output; errors then tend to zero.
+
+These maps have fixed sup Lipschitz gains for each such scheme. If source type masks agree, sorting is just coordinate permutation/projection and padding, and the selected code has a fixed gain. If masks differ, some raw coordinate differs across positively separated type supports; all broadcast values are bounded independently of spatial dimension, so the encoder is Lipschitz across masks as well. At a receiver, different transmitted masks are separated in an explicit metadata coordinate; for identical masks, decoding, scalar unnormalization, and inverse sorting are uniformly Lipschitz. Use ambient sup-coordinate extensions. The tag and common rule for overflow also distinguish the cases by a separated broadcast value. The total normalized width tends to at most \((1-\delta)\alpha 3^q+\delta 7^q\) plus arbitrarily small padding/metadata costs. All choices are fixed before the dimension limit. Let \(\delta\downarrow0\) in the rate closure. Thus \(\mu_1\) has robust rate exactly \(\alpha3^q\). Because \(K_1\) has Assouad dimension one, its exact rate is at least \(L_q\).
+
+There is also a realization of the first law using translates. Let
+\(\nu\) be the fair Cantor law on \(A\), and take an independent
+offset with countable support consisting of increasingly long finite
+arithmetic progressions converging to zero, without an atom at zero.
+Choose positive masses of finite entropy on the shifts. The shifts
+can be chosen to satisfy \(\nu(A-t)=0\) at every nonzero shift \(t\):
+Fubini makes this condition true for almost every \(t\) since \(A\)
+is null. A progression of any prescribed finite length fits in
+an arbitrarily small interval near zero by choosing a sufficiently
+small common difference and selecting its initial point outside
+a finite union of translated null exceptional sets.
+The support of the sum law is the union of the translates and \(A\).
+It is compact, has Hausdorff dimension \(\alpha\), and has full
+Assouad dimension by the progression packs obtained from one point
+of \(A\). Conditional grid entropies under translations differ by
+at most one bit from the unshifted entropy. Finite entropy of the
+shift variable gives information dimension \(\alpha\) as above.
+
+The sum law gives \(A\) zero mass. For an arbitrarily small positive
+threshold \(t_0\), the points at distance at least \(t_0\) from \(A\)
+carry arbitrarily high mass in the limit \(t_0\downarrow0\), and meet
+only finitely many translates. Choose a threshold outside the image
+of the support under distance to \(A\), possible because this image
+has Hausdorff dimension at most \(\alpha<1\). The selected compact
+piece and its compact complement are then separated. The selected
+piece has Assouad dimension at most \(\alpha\) by the finite-union
+covering bound for these translates. Sort into the two pieces and
+use the exact upper construction of Section~2 on the selected
+piece, bounding its cost by \(\alpha3^q\); send the complementary
+coordinates uncoded. Its mass tends to zero in the rate closure.
+For the lower bound, freeze the independent offset vectors in
+each finite block by averaging. Subtract the same fixed offsets
+from the estimated demands. This gives a robust code for the fair
+Cantor law at the same widths and gains and proves the lower
+bound \(\alpha3^q\) for the sum law. The full Assouad dimension
+again gives the exact lower bound \(L_q\).
+
+\subsection{Measure tangents and a second singular law}
+
+Suppose positive common zoom scales \(r_j\), with offsets depending on
+a finite coarse context, make normalized conditional scalar laws
+\(W_\infty\)-close to uniform on \([0,1]\) outside contexts of total mass
+\(\delta_j\). Assume \(\delta_j\to0\) and the distances tend uniformly
+to zero on the retained contexts. Here \(W_\infty\) is the infimum
+over couplings of the essential supremum of the scalar distance.
+
+At fixed \(j\), condition on the coarse contexts of all source
+coordinates. Concentration supplies at least a fraction
+\(1-2\delta_j\) of good coordinates in each positive-rate group,
+with arbitrarily small extra trimming for integer rounding.
+Choose deterministic contexts with those counts and vanishing
+conditional mean-square error by Markov's inequality. Retain a
+common fraction in each group and freeze the other coordinates
+at values selected by conditional averaging. The retained
+conditional scalars remain independent. Subtract their context
+offsets at the source and divide by \(r_j\), and center the local
+maps about an actual base input and wire values using the same scale.
+Freezing and projecting preserve the local gains. The error scaling
+factor is fixed when \(j\) is fixed. Couple the retained scalars
+independently to uniform ones. The fixed graph and gains bound the
+change in each terminal output and true demand by a constant times the
+coupling distance. Diagonalizing over \(j\) gives the same limiting
+rates and vanishing error on the uniform law, because the retained
+fractions tend to one and wire widths are unchanged.
+This gives a robust region inclusion from \(\mu\) to the uniform law
+on the same DAG and hence the lower bound of Sections~4--5 on
+the index graph.
+
+Construct \(\mu_2\) by fair independent binary digits with level-dependent common contraction \(r_i<1/2\), fixed \(r=2^{-1/\alpha}\) except on a zero-density collection of arbitrarily long intervals of levels on which the contraction tends to \(1/2\). The intervals are separated so that their total density in every long initial prefix tends to zero, possible by inserting sufficiently long fixed-\(r\) runs. Choose increasingly long near-half blocks with their contraction values tending to \(1/2\). The two maps at a level place the child intervals at the two ends of the parent interval; level \(n\) thus has \(2^n\) equally long disjoint closed intervals of length \(\ell_n=\prod_{i\le n}r_i\), mass \(2^{-n}\). Since \(r\le r_i<1/2\),
+\[
+ -\log\ell_n/n\longrightarrow -\log r,\qquad
+ 2^n\ell_n\longrightarrow0 .
+\]
+All supported points form a compact null set \(K_2\); the law is atomless. The covering upper for Hausdorff dimension follows from these intervals. For the lower, a ball of radius \(h\) with \(\ell_n\le h<\ell_{n-1}\) meets at most a constant number of level-\(n\) intervals because their interiors are disjoint, equal length and \(\ell_n\ge r\ell_{n-1}\). Thus the measure bound \(\mu_2(B(x,h))\le C 2^{-n}=h^{\alpha+o(1)}\) gives the Hausdorff dimension \(\alpha\). The same interval/grid bounded overlap in both directions gives grid entropy \(n\log_2 2+O(1)\), and information dimension \(\alpha\).
+
+At the context immediately before a long near-half block, the zoom by that parent's common length gives the same distribution within every parent. Couple the fair binary labels to the ordinary dyadic expansion of a uniform variable. As the contraction in the succeeding block tends to \(1/2\) and its length tends to infinity, this coupling's sup distance tends to zero: the finite initial affine digit weights converge to the dyadic ones, and the remaining tails have geometrically small diameter uniformly. Thus these conditional zoom laws converge in \(W_\infty\) to uniform. They also give full Assouad dimension by interval weak tangents (or directly large separated almost-dyadic packs). It follows from the measure-tangent converse that the robust rate for \(\mu_2\) is at least \(L_q\). The exact rate is at least \(L_q\) by Section 2.4. Measures \(\mu_1,\mu_2\) therefore have the same three dimensions but different robust widths for each fixed \(q\), proving Theorem 4(2).
+
+A further sufficient criterion uses ordinary half-open dyadic
+partitions \(C_n\) of a compact scalar law. If
+\(\lim_m m^{-1}\sup_n H(C_{n+m}\mid C_n)=1\), the unnormalized
+supremum equals \(m\) for each \(m\) by subadditivity and Fekete's
+formula. Choose windows of growing length with entropy deficit
+tending to zero. In natural logarithms the mean conditional KL to
+the full-support uniform law on the \(2^m\) children is
+\((\log 2)(m-H(C_{n+m}\mid C_n))\), with \(0\log 0=0\).
+Finite Pinsker gives \(\mathrm{TV}^2\le D_{\rm KL}/2\)
+\cite[Lemma~2]{p1:pinsker}. Markov gives contexts of mass tending to
+one on which the child-law TV tends uniformly to zero. After
+zooming by the dyadic parent length, the scalar CDF differs from
+uniform by at most this TV plus \(2^{-m}\). At cell boundaries
+the discrepancy is at most the TV, and within a child use monotonicity
+and the variation of the uniform CDF. A CDF within \(u\) of the
+uniform CDF has its generalized inverse within \(u\) of the identity,
+by the two monotone inequalities. The quantile coupling thus also
+covers atom-bearing conditional laws. The measure-tangent criterion
+applies.
+
+\subsection{Same-source exact/robust gap and convergence to uniform}
+
+Take \(\mu=pU+(1-p)\nu_\alpha\) on separated compact intervals,
+where \(U\) is uniform on a nondegenerate interval and
+\(\nu_\alpha\) is the fair Cantor law. The interval in the support
+gives the real linear exact lower \(L_q\) by Theorem~1.
+Sorting and padding as in Section~6.2, send the interval component
+uncoded and use the Cantor code on the other component. The robust
+upper cost is \(p7^q+(1-p)\alpha3^q\). With \(p=(3/7)^q/2\) it is
+at most \(2\cdot3^q\), giving the ratio \((58/57)^q/2\) between
+the exact lower and robust upper costs. This is a power of the user
+count \(7^q\) with exponent \(\log_7(58/57)>0\), up to the constant.
+For each \(q\) both costs refer to the same graph and scalar law.
+
+As \(r\uparrow1/2\), the coupling of homogeneous Cantor and
+dyadic expansions by the same fair bits gives \(W_\infty\to0\).
+Indeed finitely many initial coefficient weights converge, and
+both tails are uniformly small. The Cantor costs \(\alpha3^q\)
+tend to \(3^q<L_q\) for \(q\ge1\). If any subsequence of schemes
+approaching those costs had uniformly bounded gains, the coupled
+uniform inputs would have terminal errors at most the Cantor error
+plus a fixed gain-and-graph constant times the coupling distance.
+Choosing a block from each scheme with suitable widths and error
+would give a robust uniform-source sequence below \(L_q\). This
+contradicts Theorem~3 and Section~5. Thus the maximum local gain
+of such achieving schemes tends to infinity. An exact real linear
+diagram on any of the nondegenerate iid Cantor laws already
+satisfies its terminal identities on the full source space:
+the supported product input has positive definite covariance,
+so a linear residual vanishing there has zero matrix. The real
+linear lower bound remains valid for these schemes.
+
+\section{Relation to prior work and limitations}
+
+The geometric ingredients are the uniform-disconnectedness criterion
+for subcritical subsets of the line \cite{p1:r1},
+the full-dimensional weak tangent theorem \cite{p1:r2}, and the
+weak separation dichotomy for line self-similar sets \cite{p1:r4}.
+The extension step uses the finite-dimensional form of the classical
+Lipschitz-to-linear extension principle \cite{p1:r3}.
+Wu--Verd\'u \cite{p1:r10} study information dimension under other
+regularity and error conventions. In the present model both the
+encoder and decoder gains are dimension independent, and conditioning
+at arbitrary fine metric windows leads to the sliding rather than
+initial-prefix entropy. Langberg--Effros \cite{p1:r5} establish the
+discrete equality for ordinary index coding and discuss its
+distributed-source and edge-removal counterparts. The Fano
+characteristic dependence and lexicographic amplification are discrete
+precedents \cite{p1:r8,p1:r9}. The source geometry and the lower-bound
+transfer to a trace-dimension diagram are the additional steps here.
+
+The exact scalar classification uses Assouad dimension of the support.
+Hausdorff dimension below one can occur in the full Assouad dimension
+case, as the two singular examples show. The robust sliding-entropy
+formula uses uniformly separated nested cells, and the arbitrary
+compact-law entropy comparison gives a lower bound on index codes.
+Intermediate Assouad dimensions without uniform disconnectedness in
+higher ambient dimension remain outside the exact classification.
+The affiliated diagram serves as a lower-bound argument for
+single-broadcast index codes with product uniform scalars. Its local
+linear factors have no physical gain guarantee. Sharpness of \(L_q\),
+uniform gain bounds across powers, and general robust formulas for
+other compact laws are open in this analysis. The analytic proofs use
+the stated Gaussian and operator-algebra results, and the dyadic
+criterion additionally uses finite-alphabet Pinsker's inequality.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{p1:r1}
+M.~Badger and V.~Vellis,
+\emph{Geometry of measures in real dimensions via H\"older
+parameterizations}, Definition~3.3 and the discussion preceding
+Corollary~3.5.
+\href{https://arxiv.org/abs/1706.07846}{arXiv:1706.07846}.
+
+\bibitem{p1:r2}
+J.~M.~Fraser and H.~Yu,
+\emph{Arithmetic patches, weak tangents, and dimension},
+Theorem~2.4 and Section~3.1.
+\href{https://arxiv.org/abs/1611.06960}{arXiv:1611.06960}.
+
+\bibitem{p1:r3}
+W.~B.~Johnson and J.~Lindenstrauss,
+\emph{Extensions of Lipschitz mappings into a Hilbert space},
+Contemporary Mathematics \textbf{26} (1984), Proposition~1,
+pp.~198--199.
+\href{https://web.stanford.edu/class/cs114/readings/JL-Johnson.pdf}{Author's text}.
+
+\bibitem{p1:r4}
+J.~M.~Fraser, A.~M.~Henderson, E.~J.~Olson, and J.~C.~Robinson,
+\emph{On the Assouad dimension of self-similar sets with overlaps},
+Definition~1.2 and Theorem~1.3.
+\href{https://arxiv.org/abs/1404.1016}{arXiv:1404.1016}.
+
+\bibitem{p1:r5}
+M.~Langberg and M.~Effros,
+\emph{Network coding: Is zero error always possible?},
+Sections III--V, especially Theorem~2.
+\href{https://arxiv.org/abs/1102.3162}{arXiv:1102.3162}.
+
+\bibitem{p1:r6}
+W.~L\"uck,
+\emph{\(L^2\)-Invariants: Theory and Applications to Geometry and K-Theory},
+Springer, 2002, Chapter~8.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/lueckl2.pdf}{Online text}.
+
+\bibitem{p1:r7}
+L.~Va\v{s},
+\emph{Torsion theories for algebras of affiliated operators of finite von
+Neumann algebras}, Rocky Mountain Journal of Mathematics \textbf{37}
+(2007), 2053--2075, Section~2.
+\href{https://arxiv.org/abs/math/0702528}{arXiv:math/0702528}.
+
+\bibitem{p1:r8}
+A.~Sharififar, P.~Sadeghi, and N.~Aboutorab,
+\emph{Broadcast rate requires nonlinear coding in a unicast index coding
+instance of size 36}, Section~IV, Eq.~(15) and Proposition~4.
+\href{https://arxiv.org/abs/2102.01526v2}{arXiv:2102.01526v2}.
+
+\bibitem{p1:r9}
+A.~Blasiak, R.~Kleinberg, and E.~Lubetzky,
+\emph{Lexicographic products and the power of non-linear network coding}.
+\href{https://www.cs.cornell.edu/~ablasiak/papers/bkl-lex.pdf}{Author's text}.
+
+\bibitem{p1:r10}
+Y.~Wu and S.~Verd\'u,
+\emph{R\'enyi information dimension: Fundamental limits of almost lossless
+analog compression}, IEEE Transactions on Information Theory \textbf{56}
+(2010), 3721--3748.
+\href{https://web.mit.edu/~6.454/www/papers/renyidim.pdf}{Article}.
+
+\bibitem{p1:odonnell}
+R.~O'Donnell, \emph{Analysis of Boolean Functions}, Cambridge University
+Press, 2014, Chapter~11.
+\href{https://www.cs.cmu.edu/~odonnell/papers/Analysis-of-Boolean-Functions-by-Ryan-ODonnell.pdf}{Online edition}.
+
+\bibitem{p1:blm}
+S.~Boucheron, G.~Lugosi, and P.~Massart,
+\emph{Concentration Inequalities: A Nonasymptotic Theory of Independence},
+Oxford University Press, 2013, Theorem~3.20.
+
+\bibitem{p1:hansen}
+P.~C.~Hansen, \emph{Rank-Deficient and Discrete Ill-Posed Problems:
+Numerical Aspects of Linear Inversion}, SIAM, 1998,
+\href{https://epubs.siam.org/doi/10.1137/1.9780898719697.ch2}{Chapter~2}.
+
+\bibitem{p1:popa}
+C.~Anantharaman and S.~Popa, \emph{An Introduction to \(\mathrm{II}_1\)
+Factors}, Proposition~5.4.1 and Section~7.2.
+\href{https://www.math.ucla.edu/~popa/Books/IIunV15.pdf}{Online text}.
+
+\bibitem{p1:bhl}
+L.~Bowen, B.~Hayes, and Y.~Lin,
+\emph{A multiplicative ergodic theorem for von Neumann algebra valued
+cocycles}, Section~5.2.
+\href{https://arxiv.org/abs/2006.13293}{arXiv:2006.13293}.
+
+\bibitem{p1:dlmf}
+NIST Digital Library of Mathematical Functions,
+\emph{Classical orthogonal polynomials}, Eq.~18.18.11.
+\href{https://dlmf.nist.gov/18.18.E11}{Hermite addition formula}.
+
+\bibitem{p1:pinsker}
+C.~L.~Canonne, \emph{A short note on an inequality between KL and TV},
+Lemma~2.
+\href{https://arxiv.org/abs/2202.07198}{arXiv:2202.07198}.
+
+\end{thebibliography}

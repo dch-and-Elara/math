@@ -1,12 +1,16 @@
 # Mathematics
 
-Research papers and Lean proofs by Chuhang Ding (Peking University). The collection covers stochastic control, combinatorics, polynomial reconstruction, exact counting, sparse interpolation and parity projections. [AI contribution disclosure](AI_DISCLOSURE.md)
+Research papers and Lean proofs by Chuhang Ding (Peking University). The collection covers combinatorics, probability, stochastic control, coding theory, quantum information, arithmetic geometry and computational complexity. [AI contribution disclosure](AI_DISCLOSURE.md)
 
-**New papers** · [Quantum advantage in Gaussian control](gaussian-control/paper/paper.pdf) · [Basis weights of representable matroids](basis-weights/paper/paper.pdf) · [Common forest covers](common-forests/paper/paper.pdf) · [Rank three and arbitrary rank](rank-three-matroids/paper/paper.pdf)
+**27 December 2026** · [Common forests v2](common-forests/v2/paper/paper.pdf) · [Ising reconstruction](ising-reconstruction/paper/paper.pdf) · [Zero-error coding](zero-error-width/paper/paper.pdf) · [Affine rigidity](affine-rigidity/paper/paper.pdf) · [Analog network coding](analog-index-coding/paper/paper.pdf) · [Noncommutative graphs](noncommutative-graphs/paper/paper.pdf) · [Rank-zero tower](rank-zero-tower/paper/paper.pdf)
 
-Cite preprints 11–14 with [BibTeX](preprints-11-14.bib). The archived PDFs are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Seven manuscripts and Lean verification](shared/seven-papers/README.md) · [BibTeX](papers-13v2-15-20.bib). Paper 13 v2 extends the first edition with two new sections. Papers 15–20 are new preprints.
 
-The [shared proof project for Papers 11–13, including the first edition of Paper 12](shared/control-and-combinatorics/README.md) uses Lean 4.37.1. See the [mathematical statements](shared/control-and-combinatorics/formal/Statements.lean) and [kernel replay](shared/control-and-combinatorics/verification/Kernel.txt). [Paper 12 v2](basis-weights/README.md) has a [standalone Lean project](basis-weights/formal/) and [kernel replay](basis-weights/verification/Replay.txt). [Paper 14](rank-three-matroids/README.md) has an independent Lean 4.37.1 build and [kernel replay](rank-three-matroids/verification/Replay.txt).
+**Zenodo editions** · [Quantum advantage in Gaussian control](gaussian-control/paper/paper.pdf) · [Basis weights of representable matroids](basis-weights/paper/paper.pdf) · [Common forest covers](common-forests/paper/paper.pdf) · [Rank three and arbitrary rank](rank-three-matroids/paper/paper.pdf)
+
+Cite the archived editions of preprints 11–14 with [BibTeX](preprints-11-14.bib). The archived PDFs are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The [shared proof project for Papers 11–13, including the first editions of Papers 12 and 13](shared/control-and-combinatorics/README.md) uses Lean 4.37.1. See the [mathematical statements](shared/control-and-combinatorics/formal/Statements.lean) and [kernel replay](shared/control-and-combinatorics/verification/Kernel.txt). [Paper 12 v2](basis-weights/README.md) has a [standalone Lean project](basis-weights/formal/) and [kernel replay](basis-weights/verification/Replay.txt). [Paper 14](rank-three-matroids/README.md) has an independent Lean 4.37.1 build and [kernel replay](rank-three-matroids/verification/Replay.txt).
 
 Several counting papers study ideas from OpenAI’s [ETH preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026), giving time upper bounds for specified machines and lower bounds for specified representations or executions. Papers 2 and 3 share a [Lean project](shared/reconstruction/README.md). [Cross-paper verification records](shared/README.md) are kept separately.
 
@@ -14,7 +18,7 @@ Several counting papers study ideas from OpenAI’s [ETH preprint](https://githu
 
 After changing a PDF, paper source or README that a hash record covers, run `python check_release_hashes.py` to check `EDITORIAL_BUILDS.json` and the `SHA256SUMS.txt` manifests.
 
-**Lean source inventory:** [19,934 tracked files and 1,768,400 physical lines](#lean-source-inventory), counted by repository path. See [declaration counts and audit scope](#lean-declaration-counts-and-audit-scope) for proof-environment statistics.
+**Lean source inventory** · [21,064 tracked files and 1,903,682 physical lines](#lean-source-inventory), counted by repository path. See [declaration counts and audit scope](#lean-declaration-counts-and-audit-scope) for proof-environment statistics.
 
 | Paper (PDF) | Directory | Lean verification |
 | --- | --- | --- |
@@ -30,8 +34,14 @@ After changing a PDF, paper source or README that a hash record covers, run `pyt
 | [Width Lower Bounds for Bounded Constant Derivatives on 2CNF](2cnf-constant-derivatives/paper.pdf) | [2CNF parity projections](2cnf-constant-derivatives/README.md) | [Theorem crosswalk](2cnf-constant-derivatives/VERIFICATION.md) · [Lean source replay](2cnf-constant-derivatives/formal/README.md) |
 | [Entanglement improves the fully Gaussian vector Witsenhausen problem](gaussian-control/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25655941) | [Paper 11](gaussian-control/README.md) | [Theorem index](gaussian-control/README.md#theorem-index) · [All-policy comparison](shared/control-and-combinatorics/formal/AllPolicies/Values.lean) |
 | [The Schrijver–Seymour inequality for representable matroids](basis-weights/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25661254) | [Paper 12](basis-weights/README.md) | [Theorem index](basis-weights/README.md#theorem-index) · [Two-sided bound](basis-weights/formal/Extension/TwoSided.lean) · [External hypotheses](basis-weights/REFERENCES.md) |
-| [Common forest covers under two labellings of a simple graph](common-forests/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25656139) | [Paper 13](common-forests/README.md) | [Theorem index](common-forests/README.md#theorem-index) · [Covering numbers](shared/control-and-combinatorics/formal/Design/Main.lean) |
+| [Fractional covering gaps for common forests and matroid intersections](common-forests/v2/paper/paper.pdf) · [First edition DOI](https://doi.org/10.5281/zenodo.25656139) | [Paper 13 v2](common-forests/v2/README.md) · [v1](common-forests/README.md) | [Theorem index](common-forests/v2/README.md#theorem-index) |
 | [The Schrijver–Seymour inequality in rank three and bounds in arbitrary rank](rank-three-matroids/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25658913) | [Paper 14](rank-three-matroids/README.md) | [Theorem index](rank-three-matroids/README.md#theorem-index) · [Rank-three theorem](rank-three-matroids/formal/SS3/Theorem.lean) · [Arbitrary rank](rank-three-matroids/formal/Apps/TorsionGap.lean) |
+| [Sparse Reconstruction in Ferromagnetic Ising Models: Susceptibility Bounds and Critical Thresholds](ising-reconstruction/paper/paper.pdf) | [Paper 15](ising-reconstruction/README.md) | [Theorem index](ising-reconstruction/README.md#theorem-index) · [Lean statements](shared/seven-papers/verification/Statements.md#paper-15-01) |
+| [Width obstructions in zero-error coding: Guard graphs, finite matrix products, and the Lovász bound](zero-error-width/paper/paper.pdf) | [Paper 16](zero-error-width/README.md) | [Theorem index](zero-error-width/README.md#theorem-index) · [Lean statements](shared/seven-papers/verification/Statements.md#paper-16-02) |
+| [Affine Rigidity of Monotone Functions and Sharp Spectral-Band Compression](affine-rigidity/paper/paper.pdf) | [Paper 17](affine-rigidity/README.md) | [Theorem index](affine-rigidity/README.md#theorem-index) · [Lean statements](shared/seven-papers/verification/Statements.md#paper-17-04) |
+| [Source regularity and decoder constraints in analog network coding](analog-index-coding/paper/paper.pdf) | [Paper 18](analog-index-coding/README.md) | [Theorem index](analog-index-coding/README.md#theorem-index) · [Lean statements](shared/seven-papers/verification/Statements.md#paper-18-05) |
+| [Entanglement Assistance and Intersection Bounds for Noncommutative Graphs](noncommutative-graphs/paper/paper.pdf) | [Paper 19](noncommutative-graphs/README.md) | [Theorem index](noncommutative-graphs/README.md#theorem-index) · [Lean statements](shared/seven-papers/verification/Statements.md#paper-19-06) |
+| [Unbounded two-primary Tate–Shafarevich exponent in a rank-zero tower](rank-zero-tower/paper/paper.pdf) | [Paper 20](rank-zero-tower/README.md) | [Theorem index](rank-zero-tower/README.md#theorem-index) · [Lean statements](shared/seven-papers/verification/Statements.md#paper-20-r01) |
 
 ## Optimal Degrees for Local Polynomial Reconstruction on the Boolean Cube
 
@@ -133,17 +143,55 @@ Version 2 uses the maximum and minimum number of occurrences of each coset on a 
 
 [Paper (PDF)](basis-weights/paper/paper.pdf) · [Typst source](basis-weights/paper/paper.typ) · [Theorem index](basis-weights/README.md#theorem-index)
 
-## Common forest covers under two labellings of a simple graph
+## Fractional covering gaps for common forests and matroid intersections
 
 Two labellings of one simple 2-connected graph can each admit a partition into $k$ forests while requiring $k+1$ common forests. In the 52-edge example the common fractional optimum is $24/13$ and the integral optimum is $3$. Along the constructed family the gap tends to $11/9$.
 
-[Paper (PDF)](common-forests/paper/paper.pdf) · [Typst source](common-forests/paper/paper.typ) · [Theorem index](common-forests/README.md#theorem-index)
+Version 2 adds an exact colouring threshold for two elongations and an 18-vertex, 30-edge witness with common optima $3$ and $13/7$.
+
+[Paper v2 (PDF)](common-forests/v2/paper/paper.pdf) · [Typst source](common-forests/v2/paper/paper.typ) · [Theorem index](common-forests/v2/README.md#theorem-index) · [First edition](common-forests/paper/paper.pdf)
 
 ## The Schrijver–Seymour inequality in rank three and bounds in arbitrary rank
 
 The full stabilizer bound holds in rank at most three for finite nonempty lists in any abelian group. A two-coset obstruction gives a torsion-dependent bound in every rank. For single weights the full inequality holds in corank at most six, rising to twelve in the absence of involutions.
 
 [Paper (PDF)](rank-three-matroids/paper/paper.pdf) · [Typst source](rank-three-matroids/paper/paper.typ) · [Theorem index](rank-three-matroids/README.md#theorem-index) · [Zenodo](https://doi.org/10.5281/zenodo.25658913)
+
+## Sparse Reconstruction in Ferromagnetic Ising Models: Susceptibility Bounds and Critical Thresholds
+
+At zero field, divergence of the correlation operator norm characterizes full-sequence sparse reconstruction. For magnetization in a critical square of side $n$, the optimal deterministic sample size has order $n^{1/4}$ for free and plus boundary conditions.
+
+[Paper (PDF)](ising-reconstruction/paper/paper.pdf) · [LaTeX source](ising-reconstruction/paper/paper.tex) · [Theorem index](ising-reconstruction/README.md#theorem-index)
+
+## Width obstructions in zero-error coding: Guard graphs, finite matrix products, and the Lovász bound
+
+Guard graphs turn the fixed-width growth problem for zero-error codes into a joint spectral radius. If the Lovász number has a conjugate of strictly larger modulus, a positive density of bounded-width cuts forces a uniform exponential gap below the Lovász bound.
+
+[Paper (PDF)](zero-error-width/paper/paper.pdf) · [LaTeX source](zero-error-width/paper/paper.tex) · [Theorem index](zero-error-width/README.md#theorem-index)
+
+## Affine Rigidity of Monotone Functions and Sharp Spectral-Band Compression
+
+Simultaneous matching of minors compares linear and coordinate observations of monotone functions. The paper classifies equality in several finite alphabets and proves sharp bounds on affine degree for functions with restricted Fourier support.
+
+[Paper (PDF)](affine-rigidity/paper/paper.pdf) · [LaTeX source](affine-rigidity/paper/paper.tex) · [Theorem index](affine-rigidity/README.md#theorem-index)
+
+## Source regularity and decoder constraints in analog network coding
+
+The position of a uniform Lipschitz constraint changes the attainable rates of a real-valued network. The two parts compare bounded gains throughout, bounded decoder gains with a Borel sender, and definable downstream maps.
+
+[Paper (PDF)](analog-index-coding/paper/paper.pdf) · [LaTeX source](analog-index-coding/paper/paper.tex) · [Theorem index](analog-index-coding/README.md#theorem-index)
+
+## Entanglement Assistance and Intersection Bounds for Noncommutative Graphs
+
+At every tensor power $n$ a family of noncommutative graphs has unassisted independence number one and generalized assisted independence number $d^n$. A second construction gives two amplified Lovász numbers equal to two and an intersection value equal to $d$.
+
+[Paper (PDF)](noncommutative-graphs/paper/paper.pdf) · [LaTeX source](noncommutative-graphs/paper/paper.tex) · [Theorem index](noncommutative-graphs/README.md#theorem-index)
+
+## Unbounded two-primary Tate–Shafarevich exponent in a rank-zero tower
+
+A fixed genus-two Jacobian has a nested multiquadratic tower with Mordell–Weil rank zero at each indicated level. At degree $2^n$ for $n\ge 2$, its two-primary Tate–Shafarevich group has exactly two cyclic factors of maximal order $2^{n+2}$.
+
+[Paper (PDF)](rank-zero-tower/paper/paper.pdf) · [LaTeX source](rank-zero-tower/paper/paper.tex) · [Theorem index](rank-zero-tower/README.md#theorem-index)
 
 ## Lean declaration counts and audit scope
 
@@ -166,6 +214,7 @@ These figures are taken from the audit record linked in each row. Some records c
 | 11–13 · Gaussian control, basis weights v1 and common forests, shared 477-module project | 8,981 | 6,542 | Standard only | [Audit and kernel replay](shared/control-and-combinatorics/README.md#recorded-results) · [Counts](shared/control-and-combinatorics/verification/Counts.txt) |
 | 12 v2 · Representable matroids, 183 modules including 129 reused proof modules | 1,936 | 1,640 | Standard only | [Audit and kernel replay](basis-weights/README.md#recorded-results) · [Counts](basis-weights/verification/verified.json) |
 | 14 · Rank three and arbitrary rank, 128 modules including 18 reused support modules | 1,114 | 945 | Standard only | [Audit and kernel replay](rank-three-matroids/README.md#recorded-results) · [Counts](rank-three-matroids/verification/Counts.txt) |
+| 13 v2 and 15–20 · 1,128 modules including 22 from Paper 13 v1 | 27,589 | 18,316 | Standard only | [Audit and kernel replay](shared/seven-papers/README.md#recorded-results) · [Counts](shared/seven-papers/verification/Counts.txt) |
 
 - **Separate replay scopes.** Paper 1's 165 named checks and earlier inventory of 216 public theorem declarations use different inclusion criteria from its full audit. Paper 6's current C1 and J8 replays separately report 461 / 232 and 135 / 28 declaration / theorem rows. Paper 7's integrated claim modules have their own receipts; the frozen row does not count the entire current source tree. Paper 8's paper-only audit accounts for 837 declaration rows and 719 theorem rows; the one-module editorial check adds two theorem rows. Paper 9's later [official-interface crosswalk](eth-sharp-upper-bounds/THEOREM_CROSSWALK.md#checked-transport) is separate from the standalone inventory.
 - **Paper 5’s historical count.** The [earlier 643-module audit](rank-budget-barriers/verification/joint-kernel.txt) counted 12,664 declarations and 8,370 theorem declarations with the merged-environment owner filter. The current row also counts the stored variants whose names resolve to a different owner; the two counting scopes are not interchangeable.
@@ -181,7 +230,7 @@ The table counts every tracked regular file whose path ends in `.lean` in this r
 | [Boolean cube](boolean-cube/) | 39 | 6,107 |
 | [Node-dependent reconstruction](node-dependent-reconstruction/) | 11 | 1,439 |
 | [Ternary local recovery](ternary-local-recovery/) | 7 | 1,247 |
-| [Shared proof sources](shared/) | 589 | 78,867 |
+| [Shared proof sources](shared/) | 1,719 | 214,149 |
 | [Root separation](root-separation/) | 190 | 26,633 |
 | [Rank-budget barriers](rank-budget-barriers/) | 676 | 78,056 |
 | [Retained execution](checked-retained-execution/) | 3,208 | 345,397 |
@@ -191,9 +240,9 @@ The table counts every tracked regular file whose path ends in `.lean` in this r
 | [2CNF parity projections](2cnf-constant-derivatives/) | 960 | 114,345 |
 | [Representable matroids v2](basis-weights/) | 185 | 16,982 |
 | [Rank three and arbitrary rank](rank-three-matroids/) | 130 | 10,956 |
-| **Repository total** | **19,934** | **1,768,400** |
+| **Repository total** | **21,064** | **1,903,682** |
 
-These are source-tree metrics, not counts of independent proofs or recompiled modules. In particular, Papers 2 and 3 share a proof project, and the upper-bound directory, Paper 12 v2 and Paper 14 include reused source files. The audit table above gives a separate measure.
+These are source-tree metrics, not counts of independent proofs or recompiled modules. In particular, Papers 2 and 3 share a proof project, and the upper-bound directory, Paper 12 v2, Paper 13 v2 and Paper 14 include reused source files. The audit table above gives a separate measure.
 
 ## Lean source layout
 

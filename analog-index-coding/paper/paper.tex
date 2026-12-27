@@ -1,0 +1,25 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Source regularity and decoder constraints in analog network coding},pdfauthor={Chuhang Ding}}
+\setlength{\emergencystretch}{2.5em}
+\title{Source regularity and decoder constraints\\in analog network coding}
+\author{Chuhang Ding\\Peking University}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much bandwidth does a real-valued network need when local maps must remain stable as block lengths grow? We compare two placements of a uniform Lipschitz constraint. With bounded gains throughout, the exact region for a common compact scalar support of Assouad dimension between zero and one is obtained by rescaling the discrete zero-error region. At dimension one the real linear region takes over. For uniformly disconnected supports, a sliding-window entropy controls the robust problem. With only the decoders constrained and a bounded Borel sender, the exact broadcast rate on an interval is the discrete rate, while the vanishing root-mean-square rate is scaled by upper information dimension. We characterize the zero-dimensional endpoint for distributed pure sources. A separate restriction to definable downstream maps yields local product sections and linear obstructions even for distributed encoders. Powers of a seven-message index instance illustrate how these distinctions affect the width required for a fixed source law.
+\end{abstract}
+\noindent Each part numbers its own sections, theorems and references. Part I bounds the gains of the source maps. Part II removes that bound and studies decoder stability and definability separately.
+\part*{I.\quad Bounded gains throughout the network}
+\input{part1.tex}
+\clearpage
+\setcounter{section}{0}
+\part*{II.\quad Tame execution and decoder-only regularity}
+\input{part2.tex}
+\end{document}

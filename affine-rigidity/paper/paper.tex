@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\linespread{0.97}
+\hypersetup{pdftitle={Affine Rigidity of Monotone Functions and Sharp Spectral-Band Compression},pdfauthor={Chuhang Ding}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Bbits}{\mathbb F_2}
+\allowdisplaybreaks[2]
+
+\title{Affine Rigidity of Monotone Functions\\and Sharp Spectral-Band Compression}
+\author{Chuhang Ding\\Peking University}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare posterior means of monotone functions under linear and coordinate observations on finite product alphabets. A simultaneous minor matching yields convex-order, noise-stability, and Fourier moment inequalities over finite commutative local rings. On the binary cube we prove affine rigidity and classify equality at an interior noise parameter. The Fourier degree-moment inequality holds universally for positive exponents at most one in characteristic two, and a fifth-moment counterexample exists over every finite field. Over prime alphabets, equality of first-level mass alone forces a coordinate and symbol permutation. Over general finite fields we prove the same classification under a translation-aperiodicity condition on the native orders. We determine the finite-ring boundary for arbitrary orders and the distinct first-moment boundary for Boolean functions in common-priority lexicographic orders. Finally, we obtain sharp affine degree bounds for Fourier support near the two ends of the binary spectrum and near separated frequency subspaces.
+\end{abstract}
+
+\section{Setup and the original questions}
+
+Let \(R\) be a finite field or a finite commutative ring with identity, and let \(X\) be uniform on \(R^n\). Each coordinate has a fixed total order on its alphabet. Monotonicity means nondecrease in each coordinate in its prescribed order. An affine transform \(g(x)=f(Lx+b)\), with \(L\) invertible over \(R\), preserves the uniform law. We call a ring local if it has exactly one maximal ideal, so the zero ring is treated separately.
+
+For a frequency \(\psi=(\psi_1,\ldots,\psi_n)\) in the product of the additive character groups, set \(S(\psi)=\{i:\psi_i\ne 1\}\) and \(\widehat f(\psi)=\E[f(X)\overline{\psi(X)}]\). Define
+\[
+ W_j(f)=\sum_{|S(\psi)|=j}|\widehat f(\psi)|^2,\qquad
+ N_\rho(f)=\sum_{j=0}^n\rho^jW_j(f),\qquad
+ M_\alpha(f)=\sum_{j=1}^n j^\alpha W_j(f).
+\]
+The noise statistic is \(\E[f(X)f(X')]\) when \(X'\) keeps each coordinate of \(X\) with probability \(\rho\), independently, and otherwise resamples it uniformly. Indeed the corresponding averaging operator multiplies \(\psi\) by \(\rho^{|S(\psi)|}\). The mass \(W_j\) is also the order-\(j\) Hoeffding mass, since each nontrivial coordinate character has zero mean. In particular,
+\[
+ W_1(f)=\sum_i\Var(\E[f\mid X_i]),\qquad
+ M_1(f)=\sum_i\E\Var(f\mid X_{[n]\setminus\{i\}}).
+\]
+For the first identity, the conditional mean retains precisely the constant and the \(i\)-th singleton frequencies. For the second, the conditional variance loses exactly the mass of frequencies containing \(i\). On the binary cube with sign-valued functions, \(M_1\) is the usual total influence. Changing Boolean values between \(\{0,1\}\) and \(\{-1,1\}\) scales positive-degree masses uniformly and does not affect the comparisons.
+
+Keller and Pilpel \cite[Conjecture~2 and Question~1]{KP} ask whether two monotone real-valued functions related by an invertible binary linear change coincide up to a coordinate permutation, and whether a binary linear change of a monotone Boolean function decreases noise stability and increases every positive Fourier degree moment. Their paper proves the triangular rigidity case. Its counterexample on cumulative Fourier levels concerns a different comparison. Christofides \cite{Christofides} proved their Conjecture~1, the total-influence inequality.
+
+\begin{theorem}\label{thm:binary-noise}
+Let \(f\) be real and monotone on the binary cube with its common usual order, and let \(g\) be an invertible affine transform. Then \(N_\rho(g)\le N_\rho(f)\) for \(0\le\rho\le1\) and \(M_\alpha(g)\ge M_\alpha(f)\) for \(0<\alpha\le1\). Equality in the noise inequality at any one \(0<\rho<1\) holds if and only if \(g\) is obtained from \(f\) by a signed coordinate permutation. For every \(\alpha>1\), the moment inequality fails for the same monotone three-variable Boolean function and linear change.
+\end{theorem}
+
+\begin{theorem}\label{thm:binary-rigidity}
+If \(f\) and \(g(x)=f(Lx+b)\) are both real and monotone in the common usual binary order, and \(L\) is invertible, then \(g\) equals \(f\) up to a coordinate permutation. If \(L\) has all diagonal entries equal to one, then \(g=f\) pointwise.
+\end{theorem}
+
+The next sections prove these assertions, extend the comparison and rigidity statements to larger alphabets, and describe the failure of the inequalities on decomposable alphabets. The final two sections treat high moments over finite fields and the optimal degree to which different classes of binary Fourier spectra can be compressed.
+
+\section{Convex order for linear reveals}
+
+\subsection{One observation}
+
+\begin{lemma}\label{lem:observation}
+Let \(R\) be a finite commutative ring and \(A\) a \(k\times n\) matrix with a unit-determinant \(k\)-column minor \(A_J\). If \(f:R^n\to\mathbb R\) is monotone in the prescribed total orders, then for any real convex \(\phi\) on the relevant range,
+\begin{equation}\label{eq:reveal}
+ \E\phi(\E[f(X)\mid AX])
+ \le \E\phi(\E[f(X)\mid X_J]).
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+Split \(X=(U,W)\), with \(U=X_J\). Relabel the observed vector by \(A_J^{-1}\); it becomes \(Y=U+MW\). Because \(U\) is uniform independent of \(W\), the same is true of \(Y\). Thus the observed posterior profile is
+\[
+ H(y)=\E_w f(y-Mw,w).
+\]
+For each exterior assignment \(w\), the function \(f(\cdot,w)\) is coordinatewise monotone, and the shift permutes the alphabet in each pivot coordinate. Remove one pivot-coordinate shift at a time. With all other observed coordinates fixed, the vectors mixed in this coordinate are permutations of nondecreasing vectors. The sum of the largest \(h\) entries of the mixture is at most the average of the largest-\(h\) sums of the vectors. With all vectors in the common increasing order, this upper bound is attained simultaneously for every \(h\), and the total sum is unchanged.
+
+For a list with decreasing entries \(z_1,\dots,z_m\), the hinge sum is
+\[
+ \sum_{i=1}^m(z_i-s)_+
+   =\max_{0\le h\le m}\left(\sum_{i=1}^h z_i-hs\right).
+\]
+The largest-entry comparison therefore bounds every hinge sum. On the finite set of values being compared, a convex function agrees with a piecewise linear interpolant, which is an affine function plus a nonnegative combination of hinges. This shows that alignment cannot decrease the sum of convex evaluations. Repeating in all pivot coordinates leaves the native posterior \(\E_w f(y,w)\) and proves \eqref{eq:reveal}. Affine offsets in the observation merely relabel \(Y\).
+\end{proof}
+
+There is a useful bilinear form: if \(f,h\) are both real monotone in these orders, then
+\begin{equation}\label{eq:bilinear}
+ \E[\E(f\mid AX)\E(h\mid AX)]
+ \le\E[\E(f\mid X_J)\E(h\mid X_J)].
+\end{equation}
+Expand the two posterior means using independent exterior samples \(w,w'\). For each such pair, the product average over \(y\) equals a correlation of two monotone functions with one relative coordinatewise permutation. Remove the permutation in one coordinate at a time, keeping all other coordinates fixed. The elementary rearrangement inequality for two ordered lists shows that alignment cannot decrease the product sum. Iterate and average.
+
+\subsection{Simultaneous matching of all reveals}
+
+Suppose \(R\) is a finite commutative local ring, including any finite field. A square matrix is invertible exactly when its determinant is a unit, or equivalently when its reduction modulo the unique maximal ideal is invertible. For \(g(x)=f(Lx+b)\), revealing \(k\) coordinates \(x_S\) is equivalent to observing \(k\) rows of \(L^{-1}\) on \(y=Lx+b\), up to an affine constant.
+
+Reduce \(L^{-1}\) modulo the maximal ideal. Its \(k\)-th exterior compound matrix is invertible over the residue field by Cauchy--Binet. Its determinant expansion gives a permutation \(\pi\) of the \(k\)-subsets, matching each row set \(S\) to a column set \(J=\pi(S)\) with nonzero minor modulo this ideal. Each matched determinant in \(R\) is a unit. Write \(C_k\) for the number of \(k\)-subsets of \([n]\). Applying \eqref{eq:reveal} and summing over the matching gives
+\begin{equation}\label{eq:averaged}
+ \frac{1}{C_k}\sum_{|S|=k}
+ \E\phi(\E[g\mid X_S])
+ \le
+ \frac{1}{C_k}\sum_{|J|=k}
+ \E\phi(\E[f\mid X_J]).
+\end{equation}
+The same matching gives the averaged bilinear version of \eqref{eq:bilinear}. Matching all \(k\)-sets simultaneously ensures that each coordinate set on the right occurs once.
+
+Apply \eqref{eq:averaged} to \(\phi(t)=t^2\). Conditional Fourier Parseval says that revealing \(J\) retains exactly the frequencies supported in \(J\). Reveal each coordinate independently with probability \(\rho\). Conditional on reveal size, the set is uniform. Mixing the inequalities for all sizes yields
+\[
+ N_\rho(g)\le N_\rho(f).
+\]
+For \(0<\alpha<1\) and \(x\ge0\), use
+\[
+ x^\alpha=c_\alpha\int_0^\infty(1-e^{-tx})t^{-1-\alpha}\,dt,
+ \qquad
+ c_\alpha^{-1}=\int_0^\infty(1-e^{-t})t^{-1-\alpha}\,dt.
+\]
+The integral defining the positive constant converges by the bounds \(1-e^{-t}\le \min(t,1)\), and rescaling proves the formula for \(x>0\). At \(x=0\) both sides vanish. Total squared mass is invariant under affine permutation. Subtract the noise inequality from total mass at \(\rho=e^{-t}\) and integrate to get \(M_\alpha(g)\ge M_\alpha(f)\). At \(\alpha=1\) divide the same noise deficit from total mass by \(1-\rho\) and let \(\rho\uparrow1\). These comparisons apply to real and Boolean targets over any finite local ring, with arbitrary coordinate orders.
+
+\subsection{Sharp binary high-moment counterexample}
+
+Let \(f\) be majority of three signs:
+\(f=(x_1+x_2+x_3-x_1x_2x_3)/2\).
+Its four nonzero squared coefficients equal \(1/4\), on three singles and the full triple. Let \(L^{\mathsf T}\) have binary columns \(110,101,010\). They are independent; the images of those four frequencies have weights \(2,2,1,1\) (the three-column sum is \(001\)). Hence
+\[
+ M_\alpha(f)-M_\alpha(f\circ L)
+ =\tfrac14(1+3^\alpha-2\cdot2^\alpha)>0
+\]
+for every \(\alpha>1\), by strict convexity at midpoint 2. This proves the negative half of Theorem~\ref{thm:binary-noise}, with the exact universal positive range \(0<\alpha\le1\) on the binary cube.
+
+\section{Binary rigidity and equality}
+
+\subsection{A direct diagonal-normalized proof}
+
+We prove Theorem~\ref{thm:binary-rigidity} by a strengthened induction, which also supplies its fixed-diagonal statement. First assume Boolean signs. For a set \(V\) of flipped input signs define \(J_V(f)=\Pr(f(y)\ne f(y^V))\). If \(i\in V\), the uniform change of variables \(y\mapsto y^V\) gives
+\[
+ \tfrac12\E[(f(y)-f(y^V))y_i]
+ =\E[f(y)y_i]=I_i(f)
+\]
+for monotone Boolean \(f\). Thus \(J_V(f)\ge I_i(f)\), with equality forcing every changed edge to align with sign \(y_i\). This is the influential comparison of Christofides~\cite{Christofides}. For a column \(j\) of \(L\), \(g\)'s coordinate influence equals \(J_{V_j}(f)\), where \(V_j\) is column support. Every support perfect matching gives \(I(g)\ge I(f)\). Applying to the inverse with \(g\) monotone forces equality, and every matched-edge inequality saturates for every perfect matching.
+
+Assume now \(L_{ii}=1\). Form the directed support graph \(j\to i\) if \(L_{ij}=1\). Every internal edge of a strongly connected component (SCC) lies in a directed cycle, and thus in a perfect matching (cycle plus the remaining diagonal). For any internal edge \(j\to i\), both \(i,j\) saturate the \(V_j\)-comparison. A \(V_j\)-disagreement is impossible with \(y_i\ne y_j\). Fix other signs \(z\), and put \(V'=V_j\setminus\{i,j\}\). This gives
+\[
+ f(+1,-1,z)=f(-1,+1,z^{V'}).
+\]
+The two original fibers are monotone in \(z\); the right fiber after flipping coordinates in \(V'\) is nonincreasing there. Equality forces invariance under those flips, hence equality without them. Thus \(f\) is invariant under swapping \(i,j\). Connected transpositions generate all permutations within an SCC.
+
+Choose a sink SCC \(B\), so its columns have no entries outside \(B\). In block order \(B,R\), \(L\) is triangular with invertible diagonal blocks having diagonal one. For any fixed exterior \(y_R\), \(f_B\) is symmetric monotone Boolean, hence constant or a symmetric threshold. If \(|B|=1\) all possible fibers are constant, AND or OR. If \(|B|\ge2\), all columns in this SCC have at least two ones and some column has odd weight (otherwise the all-ones row annihilates the block). Fix such column \(j\) of weight \(s\ge3\). If the threshold is interior, \(2\le k\le |B|-1\), choose \(t\in[0,|B|-s]\) with \(2\le k-t\le s-1\); the interval constraints intersect since \(k\le |B|-1\) and \(s\ge3\). Fix \(t\) positive exterior-to-column signs within \(B\), and just one positive in column \(V_j\). Flipping \(V_j\) changes the count from \(1\) to \(s-1\), hence changes the threshold on a mixed sign pattern. Every column entry here is an internal allowed matching edge, so changed edges would align with all column signs, impossible. Therefore each \(B\)-fiber is constant, AND or OR.
+
+For any fixed \(x_R\), \(y_R\) is independent of \(x_B\), and \(x_B\mapsto y_B\) a bijective affine map. The corresponding monotone \(g\)-fiber has the same number of positive inputs as the \(f\)-fiber. A monotone Boolean function with exactly one positive input is AND; one negative input is OR. Thus the two fibers agree as functions in their raw coordinate ranks (constants included), and
+\(g(x_B,x_R)=f(x_B,L_Rx_R+b_R)\).
+Induct on the remaining coordinates using the same diagonal-one hypothesis for each fixed \(x_B\). This proves \(g=f\), not merely a slice-dependent permutation. For arbitrary invertible \(L\), choose once a support-matching column permutation making its diagonal one. For real increasing \(f,g\), apply the Boolean statement to every superlevel threshold with that same chosen permutation. Equality of all thresholds proves real equality. This proves Theorem~\ref{thm:binary-rigidity} and the Keller and Pilpel's Conjecture~2 when affine shift is zero.
+
+\subsection{Equality in noise comparison}
+
+Suppose \(N_\rho(f)=N_\rho(g)\) at an interior \(\rho\), for monotone Boolean sign \(f\) and arbitrary affine image \(g\). We may assume \(n\ge1\), since the empty cube is trivial. All fixed-size reveal deficits in \eqref{eq:averaged} for \(\phi(t)=t^2\) are nonnegative with positive binomial weights, so all vanish. The size \(n-1\) equality gives \(I(f)=I(g)\). Size-one equality and a matching of observed parity rows to native coordinates give
+\[
+ |\widehat g(e_j)|=\widehat f(e_i)=I_i(f)
+\]
+on every matched edge, by equality in the squared comparison \eqref{eq:reveal}. Thus \(\sum_j|\widehat g(e_j)|=I(g)\). For any sign Boolean function, its first-level coefficient is the mean half difference of its two slices, and the influence is the mean absolute half difference. Thus \(|\widehat g(e_j)|\le I_j(g)\), with equality exactly when that derivative has a fixed weak sign. Hence \(g\) is unate. Orient its input signs once to make it monotone and apply Theorem~\ref{thm:binary-rigidity} to the resulting affine map. This proves the signed-coordinate-permutation conclusion.
+
+For real monotone \(f\), write its finite threshold decomposition as a constant plus a positive linear combination of monotone sign indicators \(f_t\), and use the same decomposition for \(g\) with indicators \(g_t\). The constant terms cancel in the noise deficits, and each threshold-pair deficit is nonnegative by the averaged bilinear comparison \eqref{eq:bilinear}. Equality for \(f\) implies equality for every diagonal threshold pair, so each \(g_t\) is unate. Use the same size-one matching for all thresholds. For each matched \(j,i\), the real and threshold size-one equalities give
+\[
+ \left|\sum_t c_t\widehat g_t(e_j)\right|
+ =\sum_t c_t\widehat f_t(e_i)
+ =\sum_t c_t|\widehat g_t(e_j)|,\qquad c_t>0.
+\]
+The nonzero signs agree across all \(t\); each threshold's derivative has that sign or is zero. One common orientation makes \(g\) real monotone. Theorem~\ref{thm:binary-rigidity} again gives equality up to signed coordinate permutation. Conversely signed permutations preserve degree weights exactly. This completes Theorem~\ref{thm:binary-noise}.
+
+\section{First-level rigidity over finite fields}\label{sec:field-rigidity}
+
+A total order on a finite field is \emph{translation-aperiodic} if every nonempty proper upper segment has trivial stabilizer under additive translations. In a finite set, closure under a translation implies invariance because the translation is injective.
+
+\begin{theorem}\label{thm:first-level}
+Let \(K\) be a finite field, let \(f:K^n\to\mathbb R\) be monotone in native orders \(O_i\), and put \(g(x)=f(Lx+b)\), with \(L\) invertible. Then \(W_1(g)\le W_1(f)\) for arbitrary native orders. Assume in addition that \(|K|\) is prime or that every \(O_i\) is translation-aperiodic. Equality holds if and only if \(g\) is obtained from \(f\) by a coordinate permutation and individual symbol permutations. If \(g\) is monotone in orders \(P_j\), the symbol permutations can be taken to identify equal ranks, from \(P_{\pi(i)}\) to \(O_i\), along a single coordinate matching \(i\mapsto\pi(i)\). A common alphabet order on all coordinates of both functions requires only a coordinate permutation.
+\end{theorem}
+
+\begin{proof}
+The comparison follows from the singleton matching in Section~2, and coordinate and symbol permutations preserve \(W_1\). For equality, write the inverse observation as \(x=Ay+c\), with \(A=L^{-1}\), so \(g(x)=f(y)\). A nonzero term of \(\det A\) gives a support matching. Reorder the observed rows so this matching is the diagonal. Call a nonzero entry \(A_{ij}\) allowed if it belongs to some perfect support matching.
+
+\paragraph{Aligned fibres.}
+Every perfect support matching gives a sum of nonnegative row comparison deficits, with total \(W_1(f)-W_1(g)=0\). Thus each allowed row-pivot pair saturates the squared comparison. For row \(i\) with pivot \(j\), and with all other native coordinates fixed, the profile in \(x_i\) is a permutation of an increasing native \(y_j\)-fibre. The squared norm of the average of these profiles is the average of the pairwise inner products. Each is bounded by the inner product of the two profiles sorted increasingly. Equality of the averages forces equality for each pair. A strictly opposite pair of differences in two positions would strictly improve the inner product by a transposition in one profile. Thus the profiles are pairwise comonotone.
+
+Let \(Q_i\) be an order that sorts the real posterior mean \(\E[g\mid x_i]\), with arbitrary tie breaking. For every allowed pivot \(j\), all the profiles are increasing in \(Q_i\). Indeed, at any two positions all their differences have the same weak sign, so the average identifies that sign whenever some difference is nonzero. A tie in the average forces equality in every profile. Consequently at any input \(y\), replacing \(y_j\) by the symbol of \(O_j\)-rank equal to the \(Q_i\)-rank of \(x_i=(Ay+c)_i\) preserves \(f(y)\). This identity also preserves every upper threshold \(F=\one_{\{f>t\}}\), with the same matching and the same \(Q_i\) for all \(t\).
+
+\paragraph{Rank symmetry.}
+Direct an edge \(i\to j\) when \(A_{ij}\ne0\). Each edge internal to a strongly connected component belongs to a perfect matching, by taking a directed cycle through that edge and the diagonal elsewhere. For such an edge with \(i\ne j\), fix all coordinates except \(y_i,y_j\) in a Boolean threshold \(F\). Order its table by native ranks. Observing \(x_i=A_{ii}y_i+A_{ij}y_j+\text{constant}\) and conditioning on a fixed observed symbol gives the native row mean at the same rank by the \(i\)-pivot identity, since \(y_j\) is then uniform. The \(j\)-pivot identity gives the native column mean at the same rank. Thus the table has equal row and column sums rank by rank. Each row of an increasing Boolean table is determined by its number of ones. Transposition therefore fixes the table. Connected transpositions generate every permutation of the ranks in a strongly connected component.
+
+\paragraph{Large source components.}
+Take a source component \(B\) of the directed graph. No exterior row uses a column of \(B\), so the outside observation depends only on the outside native coordinates. The block matrix is triangular in this split, and its diagonal blocks are invertible. Fix the exterior and let \(r=|B|\ge3\). Let \(\sigma_\ell(u)\) be the symbol of rank \(u\) at native coordinate \(\ell\). Suppose some nonconstant coordinate fibre has two distinct exterior ranks \(u,v\) within \(B\). Write \(d_\ell=\sigma_\ell(u)-\sigma_\ell(v)\ne0\) for all \(\ell\in B\). The matrix \(A_B\operatorname{diag}(d_\ell)\) is invertible. Some row has unequal entries, since otherwise every row is constant and the rank is at most one. Each row in the component has at least two supported entries, from the diagonal and an internal edge. In the unequal row \(i\), choose a supported pivot \(j\) leaving two unequal weighted entries, at \(\ell,h\), outside the pivot. If the row has exactly two supported entries, choose one as the pivot and use the other and a zero for the pair. With at least three supported entries, choose a supported pivot outside an unequal pair.
+
+Use rank symmetry to put the active fibre at \(j\) and the ranks \(u,v\) at \(\ell,h\). Exchanging these two exterior ranks keeps the native upper segment \(U\) of the active fibre unchanged, while shifting its image in the observed alphabet by
+\[
+ A_{i\ell}d_\ell-A_{ih}d_h\ne0.
+\]
+Both images are upper segments in the same order \(Q_i\), by alignment, and have the same cardinality. They coincide. Dividing the shift by the nonzero pivot would give a nonzero translation stabilizing \(U\). This contradicts aperiodicity. In prime cardinality the additive group is cyclic of prime order, so the orbit of any nonzero translation is the whole alphabet. This proves the required aperiodicity in that case.
+
+Every active fibre in \(B\) now has a homogeneous context within \(B\). We record the resulting Boolean classification. If an active context is homogeneous at an interior rank \(u\), raising one exterior rank and lowering one separately gives mixed contexts. Monotonicity and activity force their constant values to be one and zero, respectively. A tuple with one raised rank, one lowered rank and all others at \(u\) belongs to both types of constant fibres, by varying the lowered or raised coordinate as the pivot. This is a contradiction. If the active context is all-minimum, its fibre starts at zero and ends at one. In any context with one exterior rank above the minimum and all others minimal, the fibre is constant and is one at its maximum by monotonicity. Every singleton nonminimum rank therefore already gives one, and monotonicity gives the OR of nonminimum symbols. Reversing ranks and complementing \(F\) gives the AND of maximum symbols in the all-maximum case. If there is no active fibre the slice is constant, since single-coordinate changes connect the whole product.
+
+\paragraph{Simultaneous replacement of the block.}
+At each fixed exterior, let \(T\) take the vector of native block ranks \(z\) to the vector of observed block ranks \((\operatorname{rank}_{Q_i}(x_i))_{i\in B}\). It is a bijection because the block matrix is invertible. With other ranks fixed, the map \(z_i\mapsto (Tz)_i\) is also a bijection by the nonzero diagonal. The diagonal pivot identity preserves \(F\) when just \(z_i\) is replaced by \((Tz)_i\).
+
+For one coordinate this is the desired identity directly. For two coordinates an increasing Boolean table has a strict additive score: if \(m(v)\) is the first true rank in the first coordinate at second rank \(v\), with \(m(v)=|K|\) for an all-false column, take \(S(u,v)=u-m(v)+1/2\) using ranks \(0,\ldots,|K|-1\). Then \(F=\one_{\{S>0\}}\). For larger blocks the constant, OR and AND shapes just proved have strict additive scores as well. For example, use the count of nonminimal ranks minus \(1/2\) for OR, and the count of maximal ranks minus \(r-1/2\) for AND. For any such score \(S(z)=\sum_i s_i(z_i)-t_0\), the single-pivot identities and the single-coordinate bijections give
+\[
+ \sum_z F(z) s_i((Tz)_i)=\sum_z F(z)s_i(z_i),\qquad
+ \sum_z (F(Tz)-F(z))S(Tz)=0.
+\]
+The second identity sums the first over \(i\) and uses the bijection \(T\). Each summand is nonnegative, and is strictly positive if \(F(Tz)\ne F(z)\). Thus the entire block can be replaced by the native symbols corresponding to its observed ranks.
+
+Peel this component and repeat on the exterior. The remaining rows exclude the removed block, so their affine observations and their pivot identities are inherited after fixing the already replaced ranks. Within the remaining graph all internal component edges are still allowed, by taking their cycles and the original diagonal elsewhere. Induction therefore gives pointwise equality after replacing every native coordinate by the symbol at its matched observed rank. The orders \(Q_i\) and the matching were fixed for the real function, so the identity holds for every threshold with the same replacements and hence for \(f\) itself.
+
+Finally, if \(g\) is monotone in \(P_j\), the first-level comparison for the inverse implies equality. Both \(P_j\) and \(Q_j\) sort its posterior means, so they differ only within tied marginal values. Such ties identify identical fibres of \(g\): for a pair in \(P_j\)-order, their pointwise ordered difference is nonnegative and has mean zero. Consequently the coordinatewise rank bijection from \(P_j\) to \(Q_j\) preserves \(g\). Composing the formula using \(Q_j\) with that bijection gives precisely the canonical rank identification from \(P_{\pi(i)}\) to \(O_i\).
+\end{proof}
+
+Under the same aperiodicity hypothesis, equality in the noise comparison at any one interior \(\rho\) gives first-level equality because the singleton reveal deficit has a positive weight in the reveal mixture. Conversely a coordinate and symbol permutation preserves all noise values by preserving the law of the resampling pair.
+
+\begin{remark}
+A shared family of coordinate-dependent orders is insufficient for a bare coordinate permutation. On \(\F_2^2\), put \(0\) last at the first coordinate and \(1\) last at the second. The function \(f(x)=\one_{\{x_1=0\}}\) transforms to \(g(x)=\one_{\{x_2=1\}}\) under \(Lx+b=(x_2+1,x_1)\). Both are monotone in the same family, but they disagree at the zero vector, which every coordinate permutation fixes. The aperiodicity hypothesis is sufficient for the equality classification. In a nonprime field of characteristic two, a two-element upper segment is invariant under translation by the difference of its elements, so the hypothesis fails for every order there. The inequality itself requires no aperiodicity.
+\end{remark}
+
+\section{Exact boundary for finite commutative rings}
+
+Section 2 proves the reveal comparison, noise inequality and moment comparison for \(0<\alpha\le1\) over every finite commutative local ring. The restriction is exact if arbitrary total orders are permitted. Indeed every nonzero finite commutative ring is Artinian, since its ideals form a finite set. The Artinian Chinese remainder theorem gives a finite product of nonzero local rings \cite[Theorem~8.7]{AM}. For a nonlocal ring there are at least two factors. Grouping them, write \(R=R_1\times R_2\), with both factors nontrivial. An invertible \(R\)-linear transformation on two grouped coordinates swaps their second factors, leaving first factors fixed.
+
+Write \(x_j=(u_j,v_j)\) and take nonconstant indicators \(a\) on \(R_1\) and \(b\) on \(R_2\). Then \(f(x_1,x_2)=a(u_1)b(v_2)\) transforms under the swap into \(g(x_1,x_2)=a(u_1)b(v_1)\). Choose the first coordinate's order to place \(a\)-positive symbols last and, within them, symbols with \(b(v_1)=1\) last. Choose the second order to place \(b\)-positive symbols last. Both \(f\) and \(g\) are monotone in these orders. Expanding the centred product shows that mass \(\Var(a)\Var(b)>0\) moves from degree two to degree one. The original singleton terms retain degree one, and the mean and total squared mass are unchanged. Consequently
+\[
+ N_\rho(g)-N_\rho(f)=(\rho-\rho^2)\Var(a)\Var(b)>0,
+\]
+\[
+ M_\alpha(f)-M_\alpha(g)=(2^\alpha-1)\Var(a)\Var(b)>0
+\]
+for every \(\alpha>0\). The one-coordinate averaged convex comparison fails with \(\phi(t)=t^2\), since its value is the squared mean plus \(W_1/2\). Coordinate and symbol equivalence fails because one function depends on two coordinates and the other on one.
+
+For real monotone functions the same failure occurs even under a common lexicographic order on all coordinates. Enumerate each factor in an arbitrary increasing order, and take
+\(h(a,b)=|R_2|\operatorname{ord}_1(a)+\operatorname{ord}_2(b)\) (ordinal ranks). Then \(f=h(x_1)h(x_2)\) is real nonnegative increasing. Write \(h=\mu+u(a)+v(b)\) with centered factor functions. Its degree-one terms involve one factor only and stay degree one under the swap. Precisely the two degree-two product terms \(u(a_1)v(b_2)\) and \(v(b_1)u(a_2)\) become degree one; the same-factor pair terms remain degree two. Thus the above noise and moment differences now have positive moved mass \(2\Var(u)\Var(v)\). This includes failure of the first-moment inequality for real monotone functions even with lex order.
+
+In the additive version, allow all additive automorphisms of \(G^n\) for a nontrivial finite abelian group \(G\). The arbitrary-order reveal, noise and concave-moment comparisons hold universally if and only if \(G\) is cyclic of prime-power order. In that case every additive automorphism is \(\mathbb Z/p^e\mathbb Z\)-linear, since additive homomorphisms commute with integer multiplication, and the alphabet ring is local. Every nontrivial finite abelian group is a product of cyclic groups of prime-power order \cite[Theorem~1.1]{Conrad}. If \(G\) is not cyclic of prime-power order, group its cyclic factors into two nontrivial factors and use the same swap. In particular, allowing all additive maps on a nonprime field alphabet permits the counterexample. On the trivial group and the zero ring, every product alphabet is a singleton and all comparisons are equalities.
+
+\section{A different first-moment boundary for Boolean lexicographic orders}
+
+Write \(R=\prod_{t=1}^s R_t\) as a finite product of local rings, giving each factor alphabet an arbitrary total order in each coordinate, but use the same factor priority \(t=1,\ldots,s\) in the lexicographic order on every grouped \(R\)-coordinate.
+
+\begin{theorem}\label{thm:lex-moment}
+For Boolean \(f\) monotone in these common-priority lexicographic orders and any \(g(x)=f(Lx+b)\) with \(L\) invertible over \(R\), \(M_1(g)\ge M_1(f)\). The conclusion holds for every common factor priority and every family of factor orders, with no monotonicity requirement on \(g\).
+\end{theorem}
+
+\begin{proof}
+
+Each factor has its own invertible factor matrix. In the raw variables the affine offset only changes the base point of a uniform average, so the lines below are determined by the columns of these matrices.
+
+Decompose the grouped conditional variance of transformed coordinate \(j\) by successive averaging along the independent factor lines \(v_{t,j}\) in raw variables, the corresponding columns of its factor matrix. Let \(P_t\) average along that line. They commute across factors. With \(h_t=P_{t-1}\cdots P_1 f\), the grouped variance contribution is
+\[
+ \|f\|_2^2-\|P_s\cdots P_1f\|_2^2
+ =\sum_t(\|h_t\|_2^2-\|P_th_t\|_2^2).
+\]
+Each \(h_t\) remains increasing in the raw factor-\(t\) alphabet with all other slots fixed. The factor matrix over \(R_t\) has a perfect unit-entry matching of columns \(j\) to native rows \(i_t(j)\), by reduction modulo its maximal ideal. If the line \(v\) has a unit pivot \(v_i\), the transverse observation \(y_{\ne i}-v_{\ne i}v_i^{-1}y_i\) has fibres equal to cosets of the line. The observation has a unit pivot minor on the complement of \(i\). By \eqref{eq:reveal} with the square test, the corresponding conditional line variance of \(h_t\) is at least its native factor-axis \(i_t(j)\) variance.
+
+Let \(\ell_t=\prod_{u<t}|R_u|\). When replacing a native factor-\(t\) symbol, the difference of \(h_t\) is the mean of \(\ell_t\) original differences of \(f\) with the same weak sign by monotonicity. The square of their mean is at least \(1/\ell_t\) times the mean of their squares. A coordinate conditional variance equals half the mean squared difference between two independent uniform values of that coordinate. Write \(X_{\ne(i,t)}\) for all slots except factor \(t\) in coordinate \(i\). Averaging and summing the perfect matchings gives
+\begin{equation}\label{eq:lex-variance}
+ M_1(g)\ge\sum_t\ell_t^{-1}\sum_i
+ \E\Var(f\mid X_{\ne(i,t)}).
+\end{equation}
+
+For native grouping, decompose variance in exactly the same factor order along the native factor axes. The fibre of a Boolean monotone function in a grouped coordinate is a single upper interval in lex ranks. When changing a \(t\)-th factor symbol with later factors fixed, at most one earlier-factor prefix can yield a change, namely the prefix of the threshold. Thus at most one summand in the earlier-factor average of this native difference is nonzero. The square-of-mean inequality is now equality, and the right side of \eqref{eq:lex-variance} equals \(M_1(f)\). The common priority is used both in the native prefix calculation and in the order of the transformed averages. The real-valued example in Section~5 shows the role of the Boolean hypothesis.
+\end{proof}
+
+Even under this additional Boolean lex-order hypothesis, nonlocal rings fail the other comparisons, in the strongest two-sided form.
+
+\begin{theorem}\label{thm:strict-lex}
+Fix a nonzero finite commutative nonlocal ring and a decomposition into nonzero local factors. For every ordering of the factors and every choice of their internal orders, give all three grouped coordinates the resulting common lexicographic order. There exist monotone Boolean functions \(f,g\) related by an invertible ring-linear transform for which no coordinate and symbol permutation carries \(f\) to \(g\). They satisfy \(M_1(g)=M_1(f)\) and
+\[
+ N_\rho(g)>N_\rho(f)\quad\text{for every }0<\rho<1,\qquad
+ M_\alpha(g)<M_\alpha(f)\quad\text{for every }0<\alpha<1 .
+\]
+
+\end{theorem}
+
+\begin{proof}
+Let \(R_1\) be the first local factor in the given priority and \(R_2\) the product of the remaining factors, retaining their induced lexicographic order. Both factors are nonzero and have at least two elements. Put \(s=1/|R_1|\), let \(A_j\) be indicator of the unique maximum of first-factor symbol in group \(j\), \(C_j\) indicator of first-factor symbol above its minimum, and \(B_j\) any nontrivial increasing indicator of the second-factor symbol. Set \(z=A_3\) and define
+\[
+ f=\begin{cases}A_1 A_2 B_1,&z=0,\\
+                 C_1\vee(A_2 B_1),&z=1.\end{cases}
+\]
+Swap the second factors of groups 1 and 2 to get \(g\), which has the same formula with \(B_2\) replacing \(B_1\). Both are lex monotone: in \(f\), \(B_1\) is active only at first-factor maximum in branch \(z=0\) and first-factor minimum in branch \(z=1\) (then all higher first-factor symbols are true); in \(g\), \(B_2\) is active only at group-2 first-factor maximum. Other coordinates have ordinary threshold dependence; the \(z=1\) branch dominates \(z=0\) because the first-factor maximum lies above the minimum. This uses unique extreme raw symbols, not arbitrary multi-symbol upper-sets.
+
+Let \(v_B=\Var(B_j)>0\). This is independent of \(j\) because the second-factor order and indicator are common. Compute first-level marginal changes. In group 1, \(f\)'s posterior mean has a baseline depending on its first-factor symbol, plus \(B_1\) times coefficient \((1-s)s\) at the maximum and \(s^2\) at the minimum, zero elsewhere. In \(g\), \(B_2\) is averaged out from this marginal. Thus the first-level variance loss is
+\(v_B s^3[(1-s)^2+s^2]\).
+In group 2, \(g\)'s posterior has a baseline depending on its first-factor symbol plus \(B_2\) times coefficient \((1-s)s+s^2=s\) at the maximum, zero elsewhere. In \(f\) the \(B\)-factor is averaged out. Its first-level gain is \(v_Bs^3\). Group 3 marginal is unchanged by the swap. Consequently
+\[
+ \Delta=W_1(g)-W_1(f)=2v_B s^4(1-s)>0.
+\]
+Theorem~\ref{thm:lex-moment} applied in both directions gives first-moment equality; the affine permutation preserves mean and variance. In three groups, the degree-mass differences therefore satisfy
+\[
+ \Delta W_1=\Delta,\qquad \Delta W_2=-2\Delta,\qquad\Delta W_3=\Delta.
+\]
+Their noise difference is \(\Delta\rho(1-\rho)^2>0\). Their moment difference is \(\Delta(1-2\cdot2^\alpha+3^\alpha)<0\) for \(0<\alpha<1\) by strict concavity. Since a coordinate/symbol permutation preserves \(W_1\), the functions are not equivalent. \end{proof}
+
+Among nonzero rings the noise and positive concave-power comparisons thus have the same local-ring boundary even for Boolean common-priority lexicographic orders and with both functions monotone. At \(\alpha=1\), Theorem~\ref{thm:lex-moment} applies to products of local rings in these orders. The zero ring admits the empty product decomposition and all its inequalities are equalities. These conclusions concern the specified factor orders, which can differ from the numerical order on composite cyclic residues.
+
+\section{High moments over arbitrary finite fields}
+
+\begin{theorem}\label{thm:high-field}
+For every finite field \(K\), there are a total order on \(K\), a monotone \(0,1\)-valued function on \(K^3\) in that common order, and an invertible linear change for which \(M_5\) strictly decreases. In characteristic three the construction gives strict decrease already at \(M_3\). In characteristic two, for \(\alpha>0\) the universal inequality \(M_\alpha(f\circ(L\,\cdot+b))\ge M_\alpha(f)\) for monotone Boolean \(f\) holds exactly when \(\alpha\le1\), with arbitrary coordinate orders and invertible affine changes in the positive direction.
+\end{theorem}
+
+\begin{proof}
+First let \(K=\F_p\) with \(p=2m+1\) odd. Let \(I=\{0,\ldots,m-1\}\) in \(\F_p\), \(b_0=\one_I\), \(a=m/p\), \(v=a(1-a)\), and \(h=b_0-a\). Choose the common order to place the zeros of \(b_0\) before its ones. Let \(f\) be majority of the three \(b_0\) values. In variables \(b_i=b_0(x_i)\), the majority is \(\sum_{i<j}b_i b_j-2b_1b_2b_3\). Expanding around \(a\), the coefficients of \(\prod_{i\in S}h(x_i)\) for \(|S|=1,2,3\) are \(2v,1/p,-2\), respectively. Since \(h\) is centred and has variance \(v\), Parseval gives the masses of each such support block:
+\[
+ m_1=4v^3,\qquad m_2=v^2/p^2=\frac{m_1}{p^2-1},\qquad m_3=4v^3.
+\]
+For \(s\ne0\), put \(\lambda_s=|\widehat h(s)|^2/v\), so \(\sum_{s\ne0}\lambda_s=1\) and \(\lambda_{-s}=\lambda_s\). Apply
+\[
+ L(x_1,x_2,x_3)=(x_1+x_2,x_1-x_2,x_3).
+\]
+Its determinant is \(-2\). In frequency space it applies \(L^{\mathsf T}=L\). On the first two coordinates it maps \((s,t)\) to \((s+t,s-t)\). If \(s,t\) are independent with law \(\lambda\), exactly one of the two new coordinates vanishes on the disjoint events \(s=t\) and \(s=-t\), of total probability \(c=2\sum_{s\ne0}\lambda_s^2\).
+
+The first two singleton blocks move from degree one to two. The pair on the first two coordinates moves from degree two to one with fraction \(c\), the other two pair blocks move from degree two to three, and the triple block moves from degree three to two with fraction \(c\). The third singleton stays unchanged. Thus for every \(\alpha>0\),
+\begin{align*}
+ \frac{M_\alpha(f)-M_\alpha(f\circ L)}{m_1}
+ &=\left(\frac{c}{p^2-1}-2\right)(2^\alpha-1)\\
+ &\quad+\left(c-\frac{2}{p^2-1}\right)(3^\alpha-2^\alpha).
+\end{align*}
+
+The collision fraction can be evaluated without estimates on trigonometric sums. Write \(r(t)=|I\cap(I+t)|/p\). The correlation \(\E_x[h(x)h(x+t)]\) is \(r(t)-a^2\), with Fourier coefficients \(|\widehat h(s)|^2\) by character orthogonality. The overlap sizes are \(m\) at zero, \(m-j\) at \(t=\pm j\) for \(1\le j<m\), and zero otherwise. Hence
+\[
+ \E_t r(t)=a^2,\qquad
+ \E_t r(t)^2=\frac{m^2+2\sum_{j=1}^{m-1}j^2}{p^3}
+             =\frac{2m^3+m}{3p^3}.
+\]
+By Parseval this gives
+\[
+ c=\frac{2}{v^2}\left(\frac{2m^3+m}{3p^3}-a^4\right)
+   =\frac23+\frac{2}{3m(m+1)}.
+\]
+At \(\alpha=5\), the displayed moment difference divided by \(m_1\) is at least \(-62+(2/3-1/4)\cdot211>0\), using \(p^2-1\ge8\). At \(p=3\), we have \(c=1\), and for \(\alpha=3\) the difference divided by \(m_1\) is \(9/8>0\).
+
+For any finite extension \(K/\F_p\), choose a nonzero \(\F_p\)-linear functional \(\ell:K\to\F_p\), which is surjective. Compose the prime-field function coordinatewise with \(\ell\). The orders on \(K\) can be chosen so the resulting indicator is increasing, by placing its zero fibre before its one fibre. The matrices used above, and the binary matrix of Section~2.3, have entries in \(\F_p\) and act on \(K^3\) invertibly. They commute with applying \(\ell\) to each coordinate. Under uniform input the images of the coordinates are independent uniform symbols. Every posterior obtained by revealing a coordinate subset is the corresponding prime-field posterior composed with \(\ell\) on those coordinates. Their squared norms are identical, so all support masses agree by subset inversion, since the squared norm for a reveal \(J\) is the sum of the masses on subsets of \(J\). Thus the strict inequalities lift. When \(p=2\), use the binary majority counterexample for every \(\alpha>1\). The general local-ring comparison gives the entire range \(0<\alpha\le1\) for every characteristic-two finite field.
+\end{proof}
+
+\section{Sharp compression of binary spectral bands}\label{sec:bands}
+
+Identify the binary Fourier characters with \(u\in\Bbits^n\) by \(\chi_u(x)=(-1)^{u\cdot x}\), and write \(\wt(u)\) for Hamming weight. A degree bound \(d\) means that every nonzero Fourier coefficient has \(\wt(u)\le d\). This includes constant and zero functions at degree bound zero. For a frequency subspace \(P\le\Bbits^n\), set
+\[
+ B_k=\{u:\wt(u)\le k\},\qquad
+ P+B_k=\{a+u:a\in P,\ u\in B_k\}.
+\]
+The two end bands of radius \(k\) are the case \(P=\langle\one\rangle\), where \(\one=(1,\ldots,1)\) and \(n>0\). A degree bound is \emph{uniformly achievable} for a class if each function in the class has some invertible affine change after which it has the stated bound. The change can depend on the function. For a change \(x\mapsto Lx+b\),
+\[
+ \chi_u(Lx+b)=\chi_u(b)\chi_{L^{\mathsf T}u}(x).
+\]
+Consequently frequency support is transformed bijectively by \(L^{\mathsf T}\), and translations only change signs. We freely construct invertible maps on frequencies and use the transpose as the input map, with zero translation for the upper bounds.
+
+\subsection{Boolean functions near a separated subspace}
+
+Write \(J_k=k2^{k-1}\) for \(k\ge1\) and \(J_0=0\). We give the relevant-coordinate bound from Nisan and Szegedy's degree argument \cite[\S2.3]{NS}.
+
+\begin{lemma}\label{lem:junta}
+A sign-valued function of real Fourier degree at most \(k\) depends on at most \(J_k\) binary coordinates.
+\end{lemma}
+
+\begin{proof}
+A nonzero multilinear real polynomial of degree at most \(d\) on the sign cube is nonzero on at least \(2^{-d}\) of the cube. For \(d=0\) this is immediate. Otherwise write the polynomial as \(p_0+x_i p_1\) with a nonzero coefficient polynomial \(p_1\) of degree at most \(d-1\), unless the original polynomial is constant. At every point where \(p_1\ne0\), at least one of the two values is nonzero. Induction gives the claim. For each relevant variable of a sign-valued function, the half difference between the two slices is a nonzero polynomial of degree at most \(k-1\) and has squared magnitude equal to the change indicator. Its mean square, the coordinate influence, is at least \(2^{-(k-1)}\). The sum of influences is \(M_1\), at most \(k\) by Parseval and the unit squared norm. This proves the bound for \(k\ge1\); a degree-zero function is constant.
+\end{proof}
+
+\begin{theorem}\label{thm:boolean-bands}
+Let \(P\le\Bbits^n\) have dimension \(r\), and let every nonzero element of \(P\) have weight strictly larger than
+\[
+ \max(4k,\,2^r J_k).
+\]
+For sign-valued functions with Fourier support in \(P+B_k\), the least uniformly achievable degree is \(\min(k,n)+r\). One can achieve the upper bound with a linear change for which the resulting function depends on at most \(2^r J_k+r\) coordinates.
+\end{theorem}
+
+\begin{proof}
+Since the radius-\(2k\) bands around distinct centres are disjoint, there is a unique decomposition by the radius-\(k\) bands
+\[
+ f=\sum_{a\in P}\chi_a h_a,\qquad \deg h_a\le k.
+\]
+Each \(h_a\) is obtained by moving the Fourier terms of its band by \(a\). On squaring and grouping by \(c=a+b\in P\), we get
+\(
+ f^2=\sum_{c\in P}\chi_c R_c
+\),
+where \(R_c=\sum_{a+b=c}h_a h_b\) has degree at most \(2k\). Since \(f^2=1\), disjointness gives \(R_0=1\) and \(R_c=0\) for \(c\ne0\). For each character \(\eta:P\to\{-1,1\}\), put \(q_\eta=\sum_{a\in P}\eta(a)h_a\). We have \(q_\eta^2=\sum_c\eta(c)R_c=1\) and \(\deg q_\eta\le k\). By Lemma~\ref{lem:junta}, the union \(J\) of the relevant coordinates of all \(2^r\) functions \(q_\eta\) has size at most \(2^rJ_k\). Character inversion on \(P\) shows that all \(h_a\) depend only on \(J\).
+
+The coordinate subspace spanned by \(\{e_i:i\in J\}\) meets \(P\) trivially, because every vector in it has weight at most \(|J|\). A basis of \(P\) together with these axes therefore extends to an ambient basis. Map this basis to coordinate axes. Each occupied frequency is the sum of a vector from \(P\) and a vector of weight at most \(k\) supported on \(J\). The image has weight at most \(k+r\), and is supported on at most \(|J|+r\) coordinates. For \(k>n\) the weight hypothesis forces \(P=0\). The identity change then achieves degree \(n\) and uses at most \(n\le J_k\) coordinates.
+
+For sharpness, put \(s=\min(k,n)\). Choose \(s\) distinct coordinate axes and put \(U\) equal to their span. Then \(U\cap P=0\), by the weight hypothesis, and every vector of \(Q=P\oplus U\) belongs to \(P+B_k\). Let
+\[
+ f(x)=1-2\one_{Q^\perp}(x),\qquad
+ \one_{Q^\perp}(x)=|Q|^{-1}\sum_{u\in Q}\chi_u(x).
+\]
+The character identity follows by cancellation in pairs whenever \(x\notin Q^\perp\), and is immediate otherwise. All nonzero frequencies of \(Q\) occur in \(f\). Under any invertible frequency map the image of \(Q\) has dimension \(s+r\), so there are \(s+r\) coordinate positions on which its projection is surjective, by choosing independent rows of a basis matrix. If \(s+r>0\), some nonzero vector projects to all ones there, and its weight is at least \(s+r\). For \(s+r=0\) the claimed lower bound is automatic. This proves sharpness for arbitrary invertible affine changes.
+\end{proof}
+
+\begin{corollary}\label{cor:boolean-ends}
+If \(n>\max(4k,k2^k)\), the least uniformly achievable degree for sign-valued functions on the two end bands of radius \(k\) is \(k+1\), with at most \(k2^k+1\) relevant coordinates after a linear change. The lower bound by itself holds when \(n>k\).
+\end{corollary}
+
+\begin{proof}
+Here \(r=1\) and the only nonzero centre has weight \(n\). Apply Theorem~\ref{thm:boolean-bands}, noting \(2J_k=k2^k\) also at zero. Its lower-bound construction only needs \(P\) to be disjoint from the span of \(k\) coordinate axes, which follows from \(n>k\).
+\end{proof}
+
+\subsection{Real-valued functions and block-constant bands}
+
+\begin{theorem}\label{thm:real-bands}
+Partition the coordinates into \(r\) nonempty blocks and let \(P\) be spanned by their indicator vectors. For real-valued functions supported in \(P+B_k\), degree \(d=2k+r\) is uniformly achievable. If
+\[
+ n>4rd+16d^2,
+\]
+then \(d\) is the least uniformly achievable degree. In particular, for the two end bands the real upper bound is \(2k+1\), and it is optimal under this condition with \(r=1\).
+\end{theorem}
+
+The upper bound for one block is the chain construction of Keller and Pilpel \cite[\S3.3, Proposition~1]{KP}. It does not require the size hypothesis. The argument below extends it blockwise and proves a quantitative sufficient size for optimality.
+
+\begin{proof}
+On each block, take the first bit of a frequency vector and then the differences of adjacent bits, using addition in \(\Bbits\). This is an invertible frequency map. A single axis goes to a vector of weight at most two, and a block indicator goes to the first axis of its block. Thus a vector in \(P+B_k\) goes to weight at most \(2k+r\).
+
+For the lower bound, use the real function \(\sum_{u\in P+B_k}\chi_u\), whose support is exactly the full band union. The argument uses only that \(P\) has dimension \(r\) and contains the all-ones vector. If \(k=0\), any image of \(P\) has a vector of weight at least \(r\), by independent coordinate projections as in the Boolean lower bound. Suppose \(k\ge1\), and let \(T\) be an invertible frequency map. Assume that \(\wt(T(u+a))<d\) for every \(\wt(u)\le k\) and \(a\in P\).
+
+Define \(A\) to be the set of coordinates that occur in the support of some member of \(T(P)\). Taking a basis of \(P\) shows \(|A|\le rd\). Every row of \(T\) outside \(A\) has even weight at least two, since it is nonzero and annihilates \(\one\in P\). Since all columns \(Te_i\) have weight at most \(d\), the sum of row weights is at most \(dn\). There are therefore at most \(n/4\) rows of weight greater than \(4d\). Let \(H\) be the rows outside \(A\) having weight at most \(4d\). Then
+\[
+ 2|H|\ \ge\ \frac{3n}{2}-2|A|\ >\ n+8d^2,
+\]
+where the strict inequality follows from the size hypothesis.
+
+We claim that from any current \(Tu\) with at most \(d\) ones on \(H\), one can add some column \(Te_i\) and gain at least two ones on \(H\). Otherwise each column gains at most one. Let \(D\subseteq H\) be the positions of the current ones. For each column its gain equals its number of ones on \(H\) minus twice its number of ones on \(D\). Summing over all columns, the gain sum is at least \(2|H|-2(4d)|D|\ge2|H|-8d^2>n\), a contradiction. Starting at zero, perform \(k\) such steps. Before step \(j\) the chosen vector \(u\) is a sum of at most \(j-1\) axes, so its image has weight at most \(d\) under the contradictory assumption. At the end, \(\wt(u)\le k\) and \(Tu\) has at least \(2k\) ones in \(H\).
+
+Choose \(r\) coordinates in \(A\) on which \(T(P)\) projects surjectively. Some \(a\in P\) makes \(T(u+a)\) all ones there, while it agrees with \(Tu\) on \(H\). Its weight is at least \(2k+r\), a contradiction. The lower bound holds for all invertible affine changes since the offset cannot remove a Fourier frequency.
+\end{proof}
+
+\paragraph{Scope.}
+The real upper bound concerns the stated block-constant subspaces. The dimension threshold for sharpness is sufficient. The Boolean result uses strict separation, and its radius correction includes the zero subspace and the empty cube. The moment results give the exact universal positive-exponent range in characteristic two and explicit failures in odd characteristic. They leave the sharp range in each odd characteristic open here.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{KP}
+N. Keller and H. Pilpel, Linear transformations of monotone functions on the discrete cube,
+\emph{Discrete Math.} \textbf{309} (2009), 4210--4214.
+\href{https://doi.org/10.1016/j.disc.2008.12.018}{doi:10.1016/j.disc.2008.12.018}.
+
+\bibitem{Christofides}
+D. Christofides, Influences of monotone Boolean functions,
+\emph{Discrete Math.} \textbf{310} (2010), 1401--1402.
+\href{https://doi.org/10.1016/j.disc.2009.12.017}{doi:10.1016/j.disc.2009.12.017}.
+
+\bibitem{AM}
+M. F. Atiyah and I. G. Macdonald, \emph{Introduction to Commutative Algebra},
+Addison-Wesley, 1969, Chapter~8.
+
+\bibitem{Conrad}
+K. Conrad, \emph{Decomposition of finite abelian groups},
+\href{https://kconrad.math.uconn.edu/blurbs/grouptheory/finite-abelian.pdf}{expository notes}.
+
+\bibitem{NS}
+N. Nisan and M. Szegedy, On the degree of Boolean functions as real polynomials,
+\emph{Comput. Complexity} \textbf{4} (1994), 301--313.
+\href{https://doi.org/10.1007/BF01263419}{doi:10.1007/BF01263419}.
+\end{thebibliography}
+\endgroup
+\end{document}

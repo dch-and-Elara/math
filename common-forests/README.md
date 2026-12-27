@@ -1,5 +1,9 @@
 # Common forest covers under two labellings of a simple graph
 
+**[Version 2](v2/README.md) · [Revised PDF](v2/paper/paper.pdf)** adds the exact elongation threshold and a 30-edge graphic witness. [Lean and certificates](v2/README.md#theorem-index)
+
+## First edition
+
 Chuhang Ding · Peking University · 26 December 2026 · [DOI 10.5281/zenodo.25656139](https://doi.org/10.5281/zenodo.25656139)
 
 [Paper (PDF)](paper/paper.pdf) · [Typst source](paper/paper.typ) · [Lean statements](../shared/control-and-combinatorics/formal/Statements.lean) · [Verification](../shared/control-and-combinatorics/README.md)

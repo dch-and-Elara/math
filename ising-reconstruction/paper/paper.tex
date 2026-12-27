@@ -1,0 +1,665 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sparse Reconstruction in Ferromagnetic Ising Models},pdfauthor={Chuhang Ding}}
+\allowdisplaybreaks[2]
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\clue}{\operatorname{clue}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{dist}}
+\DeclareMathOperator{\diag}{diag}
+
+\title{Sparse Reconstruction in Ferromagnetic Ising Models\\
+\large Susceptibility bounds and critical thresholds}
+\author{Chuhang Ding\\Peking University}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite ferromagnetic Ising model with arbitrary external fields and fixed spins, we bound the expected fraction of variance explained by a random observation set through a weighted zero-field correlation matrix. The weights are the single-site observation probabilities. At zero field, divergence of the correlation operator norm characterizes full-sequence sparse reconstruction, and the reconstructible targets can be chosen Boolean with uniformly positive variance and expected clue tending to one. In the critical square, the optimal deterministic sample size for nonvanishing magnetization clue is of order \(n^{1/4}\) in side length \(n\), for both free and plus boundary conditions. On the critical torus the same scale governs translation-invariant targets with deterministic masks, and arbitrary targets under a single-site revealment cap. On the free regular tree the clue vanishes uniformly below the Kesten--Stigum point. At equality, independently thinned spheres reconstruct tie-plus leaf majority with a positive uniform clue, and another sequence of Boolean targets has clue tending to one.
+\end{abstract}
+
+\section{Introduction}
+
+Sparse reconstruction asks which global observables can be inferred from a small sample of a dependent spin configuration. Galicza and Pete \cite{GP} formulate this question using the fraction of variance explained by the revealed spins, called the \emph{clue}. Their Questions~8.8 and~8.9(a) ask, respectively, about the sample scale at planar criticality and the absence of random sparse reconstruction for finite projections of the free Ising measure on a regular tree in the intermediate regime.
+
+Our finite-volume bound uses the entire zero-field correlation matrix, rather than a decay estimate involving the geometry of the graph. The proof averages conditional expectations over the masks, bounds their coordinate oscillations by a ferromagnetic comparison, and applies the resulting matrix inequality to eigenfunctions. The matrix also supplies a reconstructible linear statistic. A fourth-moment estimate and a threshold chosen from disjoint bands convert that statistic into a nondegenerate Boolean observable, including when the statistic has atoms.
+
+For planar models there are two different upper bounds. Translation symmetry permits randomizing a fixed mask by translations while preserving its clue for an invariant observable on the torus. In a box a martingale argument instead controls the magnetization for every prescribed mask. The lower bounds use uniform sampling without replacement and yield a deterministic mask of each prescribed size. On trees an explicit correlation-kernel bound yields a uniform estimate below the Kesten--Stigum point. At the endpoint the variance of the sphere sum per site diverges, and a direct linear predictor gives a quantitative majority result. Appendix~\ref{sec:anova} gives an independent proof of a strict-region bound using the level filtration and an entropy contraction.
+
+\section{The weighted susceptibility inequality}
+\label{sec:spectral}
+
+Let \(V\) be a finite set. Let \(J_{xy}=J_{yx}\ge0\) be finite interaction strengths for distinct sites, with \(J_{xx}=0\). Given a finite real field \(g\), a pin set \(B\subset V\), and prescribed spins \(\eta\) on \(B\), write \(\mu=\mu_{J,g,B,\eta}\) for the Gibbs law with weight \(\exp(H(\sigma))\) on configurations in \(\{-1,1\}^V\) that agree with \(\eta\) on \(B\), where
+\[
+ H(\sigma)=\frac12\sum_{x,y\in V}J_{xy}\sigma_x\sigma_y
+                   +\sum_{x\in V} g_x\sigma_x .
+\]
+Write \(\mu_0\) for the free zero-field law on the same full graph and set
+\[
+ K_{xy}=\E_{\mu_0}[\sigma_x\sigma_y],\qquad
+ \chi_x=\sum_{y\in V}K_{xy},\qquad
+ \chi_{\max}=\max_{x\in V}\chi_x .
+\]
+We use the zero-field, unpinned matrix even when the observed law has pins or a nonzero field. The matrix \(K\) is symmetric positive semidefinite as a matrix of second moments, and entrywise nonnegative by the ferromagnetic correlation inequalities.
+
+For a deterministic set \(U\), let \(P_U f=\E_\mu[f\mid\sigma_U]\). Define
+\[
+ \clue_\mu(f\mid U)=
+   \frac{\Var_\mu(P_U f)}{\Var_\mu(f)}
+\]
+when \(\Var_\mu(f)>0\), and assign clue zero to a constant observable. Random masks are independent of the spins and the observer knows \(U\). We write
+\(\mathcal C_\mu(f;U)=\E_U\clue_\mu(f\mid U)\).
+Set \(p_x=\Pp(x\in U)\), \(D=\diag(p_x)\), and \(\delta=\max_x p_x\). For the empty vertex set, take \(\delta=\chi_{\max}=\|K\|_{\mathrm{op}}=\rho(D^{1/2}KD^{1/2})=0\). The indicator variables of distinct sites need not be independent. For a positive semidefinite matrix, its spectral radius \(\rho\) equals its Euclidean operator norm \(\|\cdot\|_{\mathrm{op}}\).
+
+\subsection{Single-site influence and ordered coupling}
+
+We use the following consequence of the Ding--Song--Sun comparison \cite[Theorem~1.1, eq.~(1.3)]{DSS}. Under an arbitrary common field and common pins, choose an unpinned site \(x\), and let \(\mu^+\) and \(\mu^-\) impose the additional pin \(\sigma_x=+1\) and \(\sigma_x=-1\), respectively. Then
+\begin{equation}
+  0\le \E_{\mu^+}\sigma_y-\E_{\mu^-}\sigma_y\le 2K_{xy}.
+  \label{eq:dss-source}
+\end{equation}
+Indeed, in that theorem take the background field to be infinite with the prescribed signs on the common pin set and finite elsewhere. The nonnegative perturbation is \(+\infty\) at \(x\) and zero at all other sites. At every site the smaller of the background field's absolute value and the perturbation is finite. The right side of the comparison is the difference under the free zero-field law with the two alternative pins at \(x\). Spin-flip symmetry and \(\Pp_{\mu_0}(\sigma_x=\pm1)=1/2\) make that difference \(2K_{xy}\). The argument includes \(y=x\).
+
+The lower bound and an ordered coupling can be obtained by Holley's inequality and finite Strassen coupling \cite{Holley,Strassen}. See \cite[Theorems~4.2 and~4.4]{Grimmett} for the finite setting. For clarity, after removing the sites pinned in both experiments, the two positive Gibbs distributions have identical ferromagnetic pair couplings and ordered induced fields \(g^-\le g^+\). On the remaining Boolean lattice let \(H_\pm\) denote their log weights. For configurations \(s,t\),
+\[
+ H_-(s)+H_+(t)\le H_-(s\wedge t)+H_+(s\vee t).
+\]
+Each pair term is supermodular, as its only strict two-coordinate comparison is between the two opposite mixed assignments and the two aligned assignments. The field terms give equality at coordinates where \(s\le t\), and gain \(2(g^+_y-g^-_y)\) at a coordinate with \(s_y=+1,t_y=-1\). Exponentiating and dividing by the two partition functions gives the Holley lattice inequality. It implies stochastic order, so the configurations can be jointly sampled as \(Y^-\le Y^+\); restoring the pins preserves the order. In this coupling the mismatch probability at \(y\) is half the difference of the two spin means, hence at most \(K_{xy}\). The same lattice inequality gives ordered couplings for any ordered choices of the common pinned set. The proof below uses the single-site comparison and these ordered couplings as separate inputs.
+
+\begin{theorem}[Weighted susceptibility bound]
+\label{thm:weighted}
+For every finite model above, independent mask \(U\), and real observable \(f\),
+\begin{align}
+ \mathcal C_\mu(f;U)
+ &\le \min\{1,\rho(D^{1/2}KD^{1/2})\}\notag\\
+ &\le \min\{1,\delta\|K\|_{\mathrm{op}}\}
+ \le \min\{1,\delta\chi_{\max}\}.
+ \label{eq:weighted}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+On \(L^2(\mu)\), each \(P_U\) is a self-adjoint orthogonal projection. Their average \(P=\E_U P_U\) is a positive self-adjoint contraction preserving constants. For \(f_0=f-\E_\mu f\),
+\[
+ \E_U\Var_\mu(P_U f)=\langle f_0,Pf_0\rangle_\mu.
+\]
+It suffices to bound eigenvalues on the mean-zero subspace. If all sites are pinned, all observables on the resulting support are constant and the assertion follows from the convention above.
+
+For a free coordinate \(x\), define \(\osc_x h\) as the maximum of \(|h(s)-h(t)|\) over support configurations differing only at \(x\), and set it to zero at a pinned coordinate. The operator \(P_U\) resamples from \(\mu\) given the observed spins. To compare \(P_Uh\) at two configurations differing only at a free \(x\), use the same realization of \(U\) at both. If \(x\notin U\), the conditional laws are identical. If \(x\in U\), the observed pins other than \(x\) are common, and the ordered coupling above has mismatch probabilities bounded by \(K_{xy}\). A path flipping the differing coordinates one at a time stays in the original support, and gives
+\[
+ |h(Y^+)-h(Y^-)|\le\sum_y\osc_y h\;\one_{\{Y^+_y\ne Y^-_y\}} .
+\]
+Averaging and taking the maximum over adjacent inputs gives the coordinatewise bound
+\begin{equation}
+ \osc_x(Ph)\le p_x\sum_y K_{xy}\osc_y h .
+ \label{eq:osc}
+\end{equation}
+It is also true at pinned \(x\), where the left side is zero.
+
+For a nonzero mean-zero eigenfunction \(h\) with eigenvalue \(\lambda>0\), the vector \(\ell=(\osc_x h)_x\) is nonnegative and nonzero. The support is a connected cube and \(h\) is nonconstant. Equation~\eqref{eq:osc} gives \(\lambda\ell\le DK\ell\). Iteration using entrywise nonnegativity yields \(\lambda^m\ell\le (DK)^m\ell\). Taking norms and then \(m\)-th roots gives \(\lambda\le\rho(DK)\) by the finite-dimensional spectral-radius formula. The case \(\lambda=0\) is immediate. The matrices \(DK\) and \(D^{1/2}KD^{1/2}\) have the same nonzero eigenvalues by the \(AB,BA\) identity, with \(A=D^{1/2}\) and \(B=D^{1/2}K\), so zero observation probabilities require no inversion. Submultiplicativity bounds the latter operator norm by \(\delta\|K\|_{\mathrm{op}}\). The nonnegative matrix \(K\) has spectral radius at most its largest row sum. Taking the Rayleigh quotient on mean-zero functions and using the contraction bound proves \eqref{eq:weighted}.
+\end{proof}
+
+\begin{corollary}[Translation of a deterministic mask]
+\label{cor:translate}
+Suppose \(V\ne\varnothing\), a finite transitive group of graph symmetries preserves the free zero-field law, and \(f\) is invariant under this group. If the common row sum is \(\chi\), then every deterministic set \(U\) satisfies
+\[
+ \clue_{\mu_0}(f\mid U)\le \min\{1, |U|\chi/|V|\}.
+\]
+For any independent random mask with revealment at most \(\delta\), the bound \(\min\{1,\delta\chi\}\) holds for every real \(f\).
+\end{corollary}
+\begin{proof}
+The constant vector is an eigenvector of \(K\) with eigenvalue \(\chi\), and the row-sum bound gives \(\|K\|_{\mathrm{op}}=\chi\). A uniformly random group translate of a fixed \(U\) has revealment \(|U|/|V|\). The invariance of the target and the law makes its clue constant over the translates. The second statement follows directly from Theorem~\ref{thm:weighted}.
+\end{proof}
+
+\section{The zero-field converse}
+\label{sec:converse}
+
+We first give a quantitative construction. We use the finite zero-field Lebowitz inequality \cite[eq.~(2.3) and Remark~(i)]{Lebowitz} for nonnegative pair couplings and no pins:
+\begin{equation}
+ \E_{\mu_0}[\sigma_i\sigma_j\sigma_k\sigma_l]
+ \le K_{ij}K_{kl}+K_{ik}K_{jl}+K_{il}K_{jk}.
+ \label{eq:lebo}
+\end{equation}
+Repeated indices satisfy the same inequality: pair two equal indices, use \(\sigma_x^2=1\) and \(K_{xx}=1\) to match the left side with that pairing, and use nonnegativity of the other terms.
+
+\begin{proposition}[A finite Boolean reconstruction bound]
+\label{prop:boolean}
+Let \(a=(a_x)_{x\in V}\ge0\) have \(\sum_x a_x^2=1\), and suppose \(v=a^{\mathsf T}Ka>0\). For every \(0<p\le1\) and integer \(m\ge1\), a mask \(U\) obtained by independent Bernoulli-\(p\) sampling admits a Boolean target \(f\), of variance at least \(87/256\), such that
+\begin{equation}
+ \mathcal C_{\mu_0}(f;U)\ge
+ 1-\frac{1024}{87}\left(\frac{1}{m}
+              +\frac{144m^2(1-p)}{pv}\right).
+ \label{eq:quantboolean}
+\end{equation}
+The target is a threshold of \(F=\sum_xa_x\sigma_x\).
+\end{proposition}
+\begin{proof}
+Spin-flip symmetry gives \(\E F=0\) and \(\E F^2=v\). Expand \(F^4\) and multiply \eqref{eq:lebo} by \(a_i a_j a_k a_l\ge0\). Each of the three pairing sums is \(v^2\), hence \(\E F^4\le3v^2\). Paley--Zygmund applied to \(F^2\) gives the two-sided tail
+\[
+ \Pp(|F|\ge\tfrac12\sqrt v)\ge\frac{(1-1/4)^2}{3}=\frac3{16}.
+\]
+Each one-sided tail has probability at least \(3/32\) by symmetry.
+
+Write \(\widehat F=p^{-1}\sum_{x\in U}a_x\sigma_x\). Conditional on the full spin vector this is unbiased. Independence of the site indicators gives \(\E[(\widehat F-F)^2\mid\sigma]=(1-p)/p\) since \(\sum_xa_x^2=1\). To choose a threshold, put \(d=\sqrt v/(4m)\), \(b_*=d/3\), and take the \(m\) centers \(0,d,\ldots,(m-1)d\). Their closed bands of radius \(b_*\) are disjoint, so some center \(t\) has \(\Pp(|F-t|\le b_*)\le 1/m\). In particular \(0\le t\le \sqrt v/4\). Set \(f=+1\) when \(F\ge t\) and \(f=-1\) otherwise; define the prediction \(\widehat f\) by the same rule applied to \(\widehat F\). The two tails put \(q=\Pp(f=+1)\) in \([3/32,29/32]\), hence
+\[
+ \Var(f)=4q(1-q)\ge 4(3/32)(29/32)=87/256.
+\]
+An incorrect prediction entails \(|F-t|\le b_*\) or \(|\widehat F-F|\ge b_*\). Thus the probability of error is at most \(1/m+144m^2(1-p)/(pv)\). This argument includes equality at the threshold and makes no regularity assumption on the distribution of \(F\). For each realized mask, conditional expectation minimizes the squared loss among predictors based on the observed spins. Taking the mean over masks, and using that a Boolean error has squared loss \(4\), proves \eqref{eq:quantboolean}.
+\end{proof}
+
+Since \(K\) is symmetric positive semidefinite, a unit vector attains its largest Rayleigh quotient \(\lambda=\|K\|_{\mathrm{op}}\). Taking absolute values of its coordinates preserves its norm and cannot decrease the quotient, so Proposition~\ref{prop:boolean} applies with \(v=\lambda\) whenever \(\lambda>0\). One may also use any \(0<L<\lambda\) in the right-hand side of \eqref{eq:quantboolean}, replacing \(v\) by \(L\).
+
+\begin{theorem}[Full-sequence criterion]
+\label{thm:seq}
+Let \((J_n)\) be any sequence of finite ferromagnetic interactions and let \(\lambda_n\) be the free zero-field correlation operator norm. Then \(\lambda_n\to\infty\) if and only if there exist Bernoulli masks with site probabilities \(p_n\to0\) and Boolean observables \(f_n\) with variance eventually at least \(87/256\) and \(\mathcal C_{\mu_{0,n}}(f_n;U_n)\to1\). More generally, a positive lower bound on the \(\liminf\) of expected clue for any independent masks with \(\delta_n\to0\), even for real targets in arbitrary fields and with pins, forces \(\lambda_n\to\infty\). Uniform boundedness rules out such reconstruction on every subsequence. If the norms are unbounded, some subsequence admits the full Boolean conclusion.
+\end{theorem}
+\begin{proof}
+When \(\lambda_n\to\infty\) use \(p_n=\lambda_n^{-1/2}\) and \(m_n=\lfloor \lambda_n^{1/8}\rfloor\) once \(\lambda_n\ge1\). The second error term in \eqref{eq:quantboolean} is \(O(\lambda_n^{-1/4})\); the first tends to zero as well. On the remaining finitely many terms take arbitrary Boolean targets and valid sampling probabilities. Conversely, if the expected clue is eventually at least some \(\epsilon>0\), then \eqref{eq:weighted} implies \(\delta_n\lambda_n\ge\epsilon\) eventually. This yields divergence along the entire sequence under consideration. The subsequence alternatives follow by boundedness or by choosing successive indices with \(\lambda_n\) arbitrarily large.
+\end{proof}
+
+\section{Critical planar samples}
+\label{sec:planar}
+
+We use the nearest-neighbor coupling
+\(\beta_c=\tfrac12\log(1+\sqrt2)\) on the square lattice. The size \(n\) is side length and there are \(N=n^2\) sites. On both a box and a torus, \(S=\sum_x\sigma_x\) denotes total magnetization. When \(n\ge1\), total and average magnetization have the same clue. We separate bounds that need only finite comparison from the estimates specific to the critical planar model.
+
+\subsection{A deterministic magnetization bound and a sampling lower bound}
+
+\begin{proposition}[Revealing a prescribed set]
+\label{prop:doob}
+For the finite law \(\mu_{J,g,B,\eta}\) and any deterministic set \(U\),
+\[
+ \Var_\mu(\E_\mu[S\mid\sigma_U])\le\sum_{x\in U}\chi_x^2
+ \le |U|\chi_{\max}^2.
+\]
+\end{proposition}
+\begin{proof}
+Reveal the sites of \(U\) one at a time. Given a revealing history, the next site's spin is Bernoulli on \(\{-1,1\}\). If its positive outcome has conditional probability \(q\), and \(m_+,m_-\) are the corresponding conditional means of \(S\), the conditional variance of this step's martingale difference is \(q(1-q)(m_+-m_-)^2\). An already pinned site, or a degenerate conditional spin, contributes zero. For any other site \(x\), the history fixes common additional pins and \eqref{eq:dss-source} gives \(0\le m_+-m_-\le 2\sum_y K_{xy}=2\chi_x\). Since \(q(1-q)\le1/4\), this step contributes at most \(\chi_x^2\). Orthogonality of martingale differences gives the bound.
+\end{proof}
+
+\begin{proposition}[Sampling without replacement]
+\label{prop:population}
+Let \(\sigma\in\{-1,1\}^V\) have any law with \(v=\Var(S)>0\) and \(N=|V|\ge2\). Independently choose a uniform \(k\)-subset \(U\) with \(1\le k\le N\), and define \(\widehat S=(N/k)\sum_{x\in U}\sigma_x\). Then
+\begin{align}
+ \E[\widehat S\mid\sigma]&=S,\label{eq:unbiased-pop}\\
+ E_k:=\E[(\widehat S-S)^2]
+ &=\frac{N^2}{k}\frac{N-k}{N-1}
+     \left(1-\frac{\E[S^2]}{N^2}\right),\label{eq:pop-mse}\\
+ \mathcal C_\mu(S;U)&\ge \frac{v}{v+E_k}
+                      \ge \frac{v}{v+N^2/k}.\label{eq:pop-clue}
+\end{align}
+In particular, some deterministic set of size exactly \(k\) has clue at least \(v/(v+N^2/k)\).
+\end{proposition}
+
+\begin{proof}
+Write \(I_x=\one_{\{x\in U\}}\). Then \(\E I_x=k/N\) and
+\(\E I_x I_y=k(k-1)/(N(N-1))\) for \(x\ne y\). The first identity gives \eqref{eq:unbiased-pop}. Squaring the estimator uses \(\sum_x\sigma_x^2=N\) and \(\sum_{x\ne y}\sigma_x\sigma_y=S^2-N\); thus
+\[
+ \E[\widehat S^2\mid\sigma]=\frac{N^2}{k^2}
+ \left(k+\frac{k(k-1)}{N(N-1)}(S^2-N)\right).
+\]
+Subtracting \(S^2\) and averaging proves \eqref{eq:pop-mse}. Unbiasedness gives \(\Cov(S,\widehat S)=v\) and \(\Var(\widehat S)=v+E_k\). Because \(\widehat S\) is measurable with respect to the pair \((U,\sigma_U)\), Cauchy--Schwarz gives
+\[
+ v^2\le
+  \Var\bigl(\E[S\mid U,\sigma_U]\bigr)(v+E_k).
+\]
+Independence makes \(\E[S\mid U]\) constant, so the first variance on the right is the mask average of the conditional-expectation variances. This proves the first inequality of \eqref{eq:pop-clue}, and \eqref{eq:pop-mse} gives the second. At least one of the finitely many \(k\)-subsets attains the displayed lower bound.
+\end{proof}
+
+\subsection{The critical torus}
+\label{sec:torus}
+
+On \((\Z/n\Z)^2\), \(n\ge2\), take zero field, no pins, and a coupling \(\beta_c\) for each distinct nearest-neighbor pair in the periodic graph. Let \(\chi_n\) denote the common row sum. The critical geometric input is
+\begin{equation}
+ c_{\mathrm{tor}}n^{7/4}\le \chi_n\le C_{\mathrm{tor}}n^{7/4}
+ \quad\text{for all sufficiently large }n
+ \label{eq:torus-chi}
+\end{equation}
+for constants \(0<c_{\mathrm{tor}}\le C_{\mathrm{tor}}<\infty\). Here \(\chi_n\) is the mean size of the FK cluster of a fixed site, by the Ising--FK coupling. The periodic cluster-volume estimate in the proof of \cite[Corollary~1.13(2)]{GP} gives \eqref{eq:torus-chi}. This input concerns the periodic geometry, and does not require a torus spin-correlation scaling limit.
+
+For clarity consider first a finite torus, without using \eqref{eq:torus-chi}. In zero field \(v=\E S^2=\sum_{x,y}K_{xy}=N\chi_n\). For \(1\le k\le N\) put
+\[
+ a_k=\frac{k\chi_n}{N},\qquad
+ D_k=\frac{N-k}{N-1}\left(1-\frac{\chi_n}{N}\right).
+\]
+The uniform \(k\)-sample has exact mean-square error \(N^2D_k/k\). Its magnetization clue satisfies
+\begin{equation}
+ \frac{a_k}{a_k+D_k}\le \mathcal C_{\mu_0}(S;U)\le\min\{1,a_k\}.
+ \label{eq:tor-ratio}
+\end{equation}
+The lower bound is Proposition~\ref{prop:population}. The upper bound holds for all independent random masks with \(p_x\le k/N\) and all real targets by Theorem~\ref{thm:weighted}. For every fixed \(k\)-set it holds for each target invariant under a transitive group of torus symmetries, including the group of translations, by Corollary~\ref{cor:translate}.
+
+There is also a sharp first-order statement without an assumed critical exponent. Let \(\Gamma_n(\delta)\) be the supremum of \(\mathcal C_{\mu_0}(f;U)\) over real \(f\) and independent masks with revealment at most \(\delta\). Since \(0\le D_k\le1\), \eqref{eq:tor-ratio} gives
+\begin{equation}
+ \frac{1}{1+a_k}\le \frac{\Gamma_n(k/N)}{a_k}\le1 .
+ \label{eq:dilute}
+\end{equation}
+The same squeeze holds if \(\Gamma_n(k/N)\) is replaced by the maximum magnetization clue over deterministic \(k\)-sets: the lower bound follows by averaging, and the upper bound by translating a fixed set. Thus all these ratios, including the ratio of the uniform-sample magnetization clue to \(a_k\), tend to one along any sequence with \(1\le k\le N\) and \(a_k\to0\).
+
+With \eqref{eq:torus-chi}, the upper bound is \(O(k/n^{1/4})\). If \(k_n=o(n^{1/4})\), every sequence of deterministic \(k_n\)-masks has vanishing clue for every sequence of targets satisfying this transitive invariance. For arbitrary targets and independent masks, \(\delta_n=o(n^{-7/4})\) gives vanishing expected clue. If \(\liminf k_n/n^{1/4}>0\), uniform \(k_n\)-samples and some deterministic \(k_n\)-sets have nonvanishing magnetization clue. If \(k_n/n^{1/4}\to\infty\), these magnetization clues tend to one. These lower bounds select the target and, in the deterministic formulation, the sample set. For a deterministic mask and a general noninvariant target the symmetry argument is unavailable: for instance, observing a site recovers that site's spin exactly.
+
+\subsection{Free and plus squares}
+\label{sec:boxes}
+
+Let \(Q_n=\{0,\ldots,n-1\}^2\). Write \(K^{\mathrm f}_n(x,y)\) for the free zero-field correlations on \(Q_n\). Plus boundary means that all nearest neighbors outside \(Q_n\) that touch the box are fixed to \(+1\). On \(Q_n\) itself this is a nonnegative field, equal at each site to \(\beta_c\) times the number of its neighbors outside the box. The comparison matrix for Proposition~\ref{prop:doob} remains \(K^{\mathrm f}_n\) for both boundary conditions. We use \(\|x-y\|_\infty\) as distance and the minimum distance to a side of \(Q_n\) as the margin of a site.
+
+The following are the planar inputs and the comparisons used to specialize them.
+
+\begin{enumerate}
+ \item The critical infinite-plane two-point upper bound is \(A\|z\|_\infty^{-1/4}\) for \(z\ne0\), after adjusting \(A\) for the choice of norm \cite[Proposition~27, eq.~(5.9)]{DCHN}. Free finite-box two-point functions are bounded by the corresponding infinite-plane functions: enlarge free boxes by adding nonnegative couplings and use GKS monotonicity before taking the infinite-plane limit. The diagonal is one.
+ \item There exist \(a>0\) and \(n_0\) such that if \(n\ge n_0\), both margins and the mutual distance are at least \(\lfloor n/16\rfloor\), then
+ \begin{equation}
+   K^{\mathrm f}_n(x,y)\ge a n^{-1/4}.
+   \label{eq:bulk-two}
+ \end{equation}
+ For the square this follows from the \emph{free two-point} convergence of Chelkak--Hongler--Izyurov \cite[Theorem~1.1]{CHI}; see also the formulation in \cite[Sec.~7.2, eq.~(7.2)]{GP}. Rescale the box to the unit square and keep the two rescaled sites at a fixed positive distance from the boundary and from one another. The convergence is uniform on this compact set of pairs, and the free limiting two-point function is continuous and strictly positive there. The mesh convention only changes constants.
+ \item For a site \(x\) and an integer \(1\le r\le\operatorname{margin}(x)\), the plus mean \(m_n(x)=\E_+[\sigma_x]\) is bounded by the wired FK one-arm probability from the center to the boundary of the square of radius \(r\) around \(x\). Indeed the Ising--FK representation identifies plus magnetization with connection to the wired outer boundary. Such a connection entails an arm to the boundary of the local square. Conditional on its exterior edges, the local FK law has an induced boundary condition dominated by the wired condition, by the domain Markov property and FK boundary monotonicity. The one-arm bound is \(C r^{-1/8}\), with \(C\) independent of \(r\) and of the boundary condition \cite[Lemma~26, eq.~(5.8)]{DCHN}.
+ \item In an embedded translated square \(Q_m\subset Q_n\), the plus law on \(Q_n\) has raw two-point functions at least those of the free law on \(Q_m\), by turning on nonnegative couplings and fields in the GKS inequality. Pair covariances for the plus law are nonnegative by FKG. Both comparisons use finite ferromagnetic Gibbs laws with the indicated boundary and field, as in \cite[Theorems~3.20 and~3.21]{FV}.
+\end{enumerate}
+
+The first three inputs give, respectively, pointwise domination, a bulk lower bound, and a comparison with a uniform one-arm bound. We give the ensuing sums explicitly, since raw correlations in the plus box cannot be used as covariances without subtracting the means.
+
+At \(\ell^\infty\)-distance \(j\ge1\) there are at most \(8j\) sites. For each \(x\in Q_n\), the free row sum is therefore at most
+\begin{equation}
+ 1+8A\sum_{j=1}^{n-1}j^{3/4}\le (1+8A)n^{7/4}.
+ \label{eq:box-row}
+\end{equation}
+For a bulk lower bound, put \(h=\lfloor n/8\rfloor\), and take the two sets of integer sites in
+\([h,2h)\times[h,2h)\) and \([3h,4h)\times[h,2h)\). For sufficiently large \(n\), both have margins and mutual separation at least \(\lfloor n/16\rfloor\). There are \(h^4\) pairs, and \(h\ge n/16\) for \(n\ge16\). All other free two-point terms are nonnegative, so
+\begin{equation}
+ \Var_{\mathrm f}(S)=\sum_{x,y}K^{\mathrm f}_n(x,y)
+          \ge a_0 n^{15/4},\qquad a_0=a/16^4 .
+ \label{eq:free-norm}
+\end{equation}
+This uses the vanishing of the free mean.
+
+For the plus law, sites of margin at least \(\lfloor n/8\rfloor\) satisfy \(0\le m_n(x)\le C_0 n^{-1/8}\) for large \(n\), by the third input. Take a central subbox \(W\) of side \(m=\lfloor n/L\rfloor\), where \(L\ge4\) is a fixed integer. Its margin is at least \(\lfloor n/8\rfloor\) for all sufficiently large \(n\). Write \(S_W=\sum_{x\in W}\sigma_x\). By the fourth input and \eqref{eq:free-norm} at side \(m\),
+\begin{align*}
+ \Var_+(S_W)
+ &=\sum_{x,y\in W}\E_+[\sigma_x\sigma_y]
+                      -\left(\sum_{x\in W}m_n(x)\right)^2\\
+ &\ge a_0m^{15/4}-C_0^2m^4 n^{-1/4}
+ \ge \bigl(a_0-C_0^2 L^{-1/4}\bigr)m^{15/4}.
+\end{align*}
+Choose \(L\) so that \(C_0^2 L^{-1/4}\le a_0/2\). Since \(m\ge n/(2L)\) for large \(n\), and all plus spin covariances are nonnegative, \(\Var_+(S)\ge\Var_+(S_W)\ge a_+n^{15/4}\) with \(a_+=(a_0/2)(2L)^{-15/4}>0\). The argument uses a fixed fraction of the square, selected before taking \(n\) large.
+
+\begin{theorem}[The critical box sample threshold]
+\label{thm:box}
+There exist constants \(c,B>0\) and \(n_1<\infty\) that work for both the free and the plus law. For each \(n\ge n_1\), each of the two laws \(\mu\), and every deterministic \(U\subset Q_n\),
+\[
+  \clue_\mu(S\mid U)\le\min\{1,B|U|/n^{1/4}\}.
+\]
+For each \(n\ge n_1\), each boundary condition and every integer \(1\le k\le n^2\), there exists a deterministic \(k\)-set \(U\) with
+\[
+   \clue_\mu(S\mid U)\ge \frac{c}{c+n^{1/4}/k}.
+\]
+The same lower bound holds in expectation for a uniform \(k\)-subset independent of the spins.
+\end{theorem}
+
+\begin{proof}
+Take \(c=\min(a_0,a_+)\), and increase \(n_1\) to cover both variance lower bounds. Proposition~\ref{prop:doob} and \eqref{eq:box-row} give \(\Var_\mu(\E[S\mid\sigma_U])\le |U|(1+8A)^2n^{7/2}\). Divide by \(\Var_\mu(S)\ge cn^{15/4}\), and use the clue bound by one. Proposition~\ref{prop:population}, with \(N=n^2\), bounds the expected clue below by
+\[
+ \frac{\Var_\mu(S)}{\Var_\mu(S)+n^4/k}
+ \ge\frac{cn^{15/4}}{cn^{15/4}+n^4/k}.
+\]
+A mask of the required size attains at least the average.
+\end{proof}
+
+In particular all deterministic sets of size \(o(n^{1/4})\) fail to reconstruct the magnetization; at a fixed positive multiple of \(n^{1/4}\) there are witnesses, and at sizes much larger than \(n^{1/4}\) suitable witnesses have clue tending to one. The bound for every fixed box mask concerns magnetization. For general box observables the weighted bound instead rules out arbitrary spin-independent random sampling with \(\delta_n=o(n^{-7/4})\), using \eqref{eq:box-row}. Thus the magnetization conclusion of Question~8.8 of \cite{GP} applies to both boundary conditions and the torus. The transitive-target conclusion for fixed masks applies on the torus.
+
+\section{The free Ising model on the regular tree}
+\label{sec:tree}
+
+Let \(T_d\) be the infinite \(d\)-regular tree, \(d\ge3\), and put \(b=d-1\). Fix a root \(o\), let \(B_h\) be the ball of radius \(h\), and write \(\theta=\tanh\beta\) for the edge correlation at coupling \(\beta\ge0\). The free zero-field law is realized as a broadcast: take a fair sign at \(o\) and independent signs \(\xi_e\) of mean \(\theta\) on the edges, and let the spin at \(x\) be the root sign times the product of the edge signs on the root-to-\(x\) path. On each finite rooted ball the map from the root and edge signs to all spins is bijective, with inverse \(\xi_{(x,y)}=\sigma_x\sigma_y\) on oriented parent-to-child edges. A configuration has probability
+\[
+ \frac12\prod_{(x,y)\ \mathrm{edge\ of}\ B_h}
+            \frac{\exp(\beta\sigma_x\sigma_y)}{2\cosh\beta},
+\]
+which is the finite free-boundary Gibbs law on \(B_h\). The infinite product therefore gives compatible finite-ball marginals and realizes their free limit, as in \cite[Secs.~2.1--2.2]{EKPS}. In particular, common edges of two root paths cancel, giving on the full tree and its free balls
+\begin{equation}
+ K(x,y)=\theta^{\dd(x,y)}.
+ \label{eq:tree-kernel}
+\end{equation}
+These statements use free boundary, zero field and a constant nearest-neighbor coupling. We use the law of a finite projection of this infinite free measure for arbitrary finite sets of vertices.
+
+\subsection{The strict region and arbitrary finite projections}
+
+\begin{theorem}[Uniform bound below Kesten--Stigum]
+\label{thm:treestrict}
+Assume \(0\le\theta<1/\sqrt b\). For every finite set \(W\subset T_d\), real observable \(f\) of \(\sigma_W\), and independent random subset \(U\subset W\) with revealment at most \(\delta\), in the infinite free law,
+\begin{equation}
+ \mathcal C(f;U)\le
+ \min\left\{1,\ \delta\,\frac{1-\theta^2}{(1-\theta\sqrt b)^2}\right\}.
+ \label{eq:treestrict}
+\end{equation}
+The same bound holds on each finite ball for arbitrary finite external fields and fixed pins in the ball, with the same homogeneous coupling on the edges of the ball. In particular, for any sequence of finite sets, observables and spin-independent masks, \(\delta\to0\) implies \(\mathcal C\to0\). The sets may grow or vary without nesting or connectivity.
+\end{theorem}
+
+\begin{proof}
+For the kernel estimate orient the infinite tree towards a fixed end. Each vertex has a unique parent towards that end and \(b\) children. On \(\ell^2(T_d)\) let \(A f(x)=f(\operatorname{par}x)\). Counting children gives \(\|Af\|_2^2=b\|f\|_2^2\), so \(\|A\|=\sqrt b\). The adjoint sums over the children and satisfies \(A^*\one_{\{y\}}=\one_{\{\operatorname{par}y\}}\). Since \(\theta\|A\|<1\), both Neumann series below converge in operator norm, and
+\begin{equation}
+ K=(1-\theta^2)(I-\theta A)^{-1}(I-\theta A^*)^{-1}.
+ \label{eq:resolvent}
+\end{equation}
+To verify its entries, the \((x,y)\)-entry of \(A^i(A^*)^j\) is the indicator of \(\operatorname{par}^i(x)=\operatorname{par}^j(y)\). The two rays to the end meet at a first common vertex, at distances \(i_0,j_0\) from \(x,y\). The ancestor pairs are exactly \((i_0+t,j_0+t)\) for \(t\ge0\). Their weighted sum in \eqref{eq:resolvent} is
+\[
+ (1-\theta^2)\sum_{t\ge0}\theta^{i_0+j_0+2t}
+ =\theta^{i_0+j_0}=\theta^{\dd(x,y)}.
+\]
+This also covers \(\theta=0\) with the diagonal value one. Each finite principal restriction thus has norm at most \((1-\theta^2)/(1-\theta\sqrt b)^2\), since it is a compression of the bounded operator in \eqref{eq:resolvent}. Equivalently, a finite Schur estimate follows by assigning positive weights with factor \(\sqrt b\) towards the parent and \(b^{-1/2}\) towards a child. Both \(A\) and \(A^*\) act on these weights with eigenvalue \(\sqrt b\), in the entrywise sense. Summing the nonnegative series in \eqref{eq:resolvent} then bounds the weighted row sums on any finite restriction by the same constant.
+
+For a finite ball the reference matrix is \eqref{eq:tree-kernel}, even when the observed ball law has fields or pins. Theorem~\ref{thm:weighted} now proves the ball claim. For a finite projection of the free law, embed \(W\) in a rooted ball, keep \(U\) supported on \(W\), and extend \(f\) by ignoring other sites. The joint law of the observable and its revealed spins is unchanged and the added revealments are zero. The finite-ball estimate therefore gives \eqref{eq:treestrict} on every stated projection.
+\end{proof}
+
+The preceding estimate also implies a bound at each length scale. Put
+\[
+ M_R=1+(b+1)\sum_{j=0}^{R-2}b^j\qquad(R\ge1).
+\]
+It is the number of vertices at distances strictly less than \(R\) from a center in \(T_d\). In the setting of Theorem~\ref{thm:treestrict},
+\begin{equation}
+ \mathcal C(f;U)\le
+  \left(\sqrt{\delta M_R}+\sqrt{(b\theta^2)^R}\right)^2
+ \quad\text{for every integer }R\ge1.
+ \label{eq:range}
+\end{equation}
+Indeed, set \(q=\theta\sqrt b\) and \(t=\sqrt{\delta}/(1-q)\). Bernoulli's inequality gives \(1\le R(1-q)+q^R\). If \(t\le1\), then \(R\sqrt{\delta}+q^R\ge t[R(1-q)+q^R]\ge t\). If \(t\ge1\), the same quantity is at least \(R(1-q)+q^R\ge1\). Thus the bound \(\min(1,t^2)\), which dominates the right side of \eqref{eq:treestrict}, is at most \((R\sqrt\delta+q^R)^2\). Finally \(M_R\ge R^2\). For \(R=1\) this is equality, and the increment from \(R\) to \(R+1\) is \((b+1)b^{R-1}\ge 3R\ge2R+1\) since \(b\ge2\). This proves \eqref{eq:range}. Appendix~\ref{sec:anova} proves a related bound without using the spectral comparison.
+
+\subsection{The Kesten--Stigum endpoint}
+
+Assume \(b\theta^2=1\). Let \(L_{r+1}\) be the full sphere of depth \(r+1\), where \(r\ge0\), and put
+\[
+ N_r=(b+1)b^r,\qquad S_r=\sum_{x\in L_{r+1}}\sigma_x,\qquad
+ v_r=\Var(S_r).
+\]
+For each leaf and \(1\le j\le r\), exactly \((b-1)b^{j-1}\) other leaves have distance \(2j\) and share its first branch from the root. This counts the leaves diverging at the ancestor \(j\) steps upwards. Each shell contributes \((b-1)/b\) to the row sum by \eqref{eq:tree-kernel}. The diagonal contribution is one and all omitted terms are nonnegative. Thus
+\begin{equation}
+ v_r\ge N_r\bigl(1+r(b-1)\theta^2\bigr).
+ \label{eq:sphere-var}
+\end{equation}
+The mean is zero by spin-flip symmetry.
+
+The fourth moment satisfies \(\E S_r^4\le3v_r^2\) by \eqref{eq:lebo}, applied on the finite free ball with weights equal to one on the sphere and zero elsewhere. The same bound has a tree proof. In the product of four spins, the four root-sign factors cancel and an edge contributes \(\xi_e\) exactly if its multiplicity in the four root paths is odd. The resulting finite parity forest has odd-degree vertices exactly the endpoint sites appearing an odd number of times. Pair repeated endpoints at the same vertex by paths of length zero. The remaining odd endpoints can be paired by edge-disjoint paths covering the parity forest: decompose its edges into trails between odd vertices by pairing incident edges at even vertices and leaving one unpaired at each odd vertex. A forest has no closed nontrivial trail, so these trails are simple paths. The joint moment is \(\theta\) raised to the number of forest edges; by the pairing it equals one of the three products of two spin correlations, and hence is bounded by their sum. Summing over the ordered quadruples yields the stated fourth moment.
+
+\begin{theorem}[Specified majority at equality]
+\label{thm:maj}
+Set \(f_r=+1\) when \(S_r\ge0\), and \(f_r=-1\) otherwise. Observe only the sphere \(L_{r+1}\), with each of its sites independently included with probability
+\[
+ p_r=\bigl(1+r(b-1)\theta^2\bigr)^{-1}.
+\]
+Then \(p_r\to0\), and, for every \(r\ge0\),
+\[
+ \Var(f_r)\ge87/256,\qquad \mathcal C(f_r;U_r)\ge9/2048 .
+\]
+The same estimates hold if the target and the mask are regarded as an experiment on any finite projection containing the sphere.
+\end{theorem}
+
+\begin{proof}
+As in Proposition~\ref{prop:boolean}, Paley--Zygmund gives
+\(\Pp(|S_r|\ge\sqrt{v_r}/2)\ge3/16\), and symmetry assigns at least \(3/32\) to each sign tail. This proves the variance bound even when ties are assigned \(+1\), and also gives \(\E|S_r|\ge3\sqrt{v_r}/32\).
+
+Write \(\widehat S_r=p_r^{-1}\sum_{x\in U_r}\sigma_x\). Given the spins its mean is \(S_r\), and its mean-square error is
+\(e_r=N_r(1-p_r)/p_r\le v_r\) by \eqref{eq:sphere-var}. The predictor \(\E f_r+t\widehat S_r\) is a function of the observations. We have \(\E\widehat S_r=0\), \(\E\widehat S_r^2=v_r+e_r\), and
+\(\E[f_r\widehat S_r]=\E[f_r S_r]=\E|S_r|\).
+Consequently the reduction in squared loss relative to the constant predictor is
+\[
+ 2t\,\E|S_r|-t^2(v_r+e_r).
+\]
+At \(t=3/(64\sqrt{v_r})\) this is at least \(9/2048\). Conditional expectation can only improve the predictor, and \(\Var(f_r)\le1\), so normalization by \(\Var(f_r)\) preserves this lower bound. Projection preserves the observable, the observation law and their joint distribution. Finally \(p_r\to0\) since \(b\ge2\) and \(\theta^2=1/b\).
+\end{proof}
+
+The endpoint also meets the hypotheses of the general majority criterion of Galicza and Pete \cite[Proposition~3.6]{GP}. With \(a_r=\sqrt{v_r}/2\), \eqref{eq:sphere-var} gives \(a_r/\sqrt{N_r}\to\infty\). The two-tail estimate gives \(\Pp(|S_r|\ge a_r)\ge3/16>1/8\) and \(|\E f_r|\le13/16\). Their proposition therefore also gives Bernoulli masks of vanishing density with majority clue bounded below by a positive constant with probability tending to one over the masks.
+
+There is also a sequence at the endpoint with expected clue tending to one. In the ball \(B_{r+1}\), use weights \(a_x=N_r^{-1/2}\) on \(L_{r+1}\) and zero elsewhere. Their quadratic form is \(v_r/N_r\to\infty\). Proposition~\ref{prop:boolean} gives threshold targets of the normalized sphere sum with variance at least \(87/256\) and clue tending to one. It suffices to sample only that sphere because the predictor in the proof uses only coordinates with nonzero weight. This construction permits the threshold to vary with \(r\).
+
+For any sequence \(W_n\) of finite vertex sets that eventually contains each fixed vertex, each fixed ball is eventually contained in \(W_n\). To select spheres explicitly, fix \(n\), and among integers \(1\le h\le n\) for which \(B_h\subset W_n\) take the largest, whenever one exists. These depths tend to infinity and are defined for all sufficiently large \(n\). Thus both endpoint constructions apply on the entire tail of every such exhaustion by ignoring the other vertices. The strict theorem and the endpoint construction answer Question~8.9(a) of \cite{GP}: for \(1/b<\theta<1/\sqrt b\) all such projections have vanishing clue at vanishing revealment, while at equality they have random sparse reconstruction. The conclusion is about recovering a growing-support target from sparse observations under the free law. The usual tree broadcast problem asks instead about inferring a fixed root spin from a deep generation \cite{EKPS}.
+
+\appendix
+\section{A level-by-level proof of vanishing clue on trees}
+\label{sec:anova}
+
+We give a second proof of the strict tree result, using the conditional
+product structure of the broadcast. It works directly with any
+spin-independent random mask, including masks with dependent inclusion
+indicators. Keep \(b=d-1\), put \(q=b\theta^2<1\), and let
+\[
+ M_R=1+d\sum_{j=0}^{R-2}b^j,\qquad C_d=4(\log 2)d/b
+ \qquad(R\ge1),
+\]
+with the empty sum equal to zero. For any finite free ball, revealment
+\(\delta\) and positive-variance target \(f\), we will prove
+\begin{equation}
+ \label{eq:anova-bound}
+ \mathcal C(f;U)
+ \le\left(\sqrt{\delta M_R}+\sqrt{(R+1)C_dq^R}\right)^2 .
+\end{equation}
+Fixing \(R\), sending \(\delta\) to zero, and then sending \(R\) to
+infinity gives the claim uniformly in the ball radius.
+
+\paragraph{Orthogonal decomposition by levels.}
+Write \(X_v=\sigma_v\). Let \(\mathcal F_\ell\) be the spins through
+level \(\ell\) of the ball of height \(H\), with \(\mathcal F_{-1}\)
+trivial, and let
+\(D_\ell h=\E[h\mid\mathcal F_\ell]-\E[h\mid\mathcal F_{\ell-1}]\).
+Conditionally on \(\mathcal F_{\ell-1}\), the level-\(\ell\) coordinates
+have a product law. For each nonempty subset \(A\) of that level, set
+\[
+ h_{\ell,A}
+ =\sum_{B\subseteq A}(-1)^{|A|-|B|}
+     \E[D_\ell h\mid\mathcal F_{\ell-1},X_B].
+\]
+For fixed history, this term depends only on \(X_A\) and has zero
+average in each of these coordinates. The centering follows by pairing
+the two terms indexed by \(B\) and \(B\cup\{x\}\) for each \(x\in A\).
+This also gives orthogonality for distinct subsets. Summing over the
+subsets cancels every term except the conditional expectation given the
+full level, so the terms sum to \(D_\ell h\). Together with martingale
+orthogonality, this expresses variances and centered inner products as
+sums over \((\ell,A)\).
+
+For a fixed mask \(U\), call a level root near if it has a sampled
+descendant at distance less than \(R\), counting the root itself.
+A subset \(A\) is near if each of its roots is near, and is far
+otherwise. For a fixed nonempty \(A\), choose a root in \(A\). It has
+at most \(M_R\) descendants at distance less than \(R\). The union
+bound and revealment give \(\Pp_U(A\text{ is near})\le\delta M_R\).
+Since the components of \(f\) are fixed before drawing \(U\),
+\begin{equation}
+ \label{eq:near}
+ \E_U\sum_{\ell,A\text{ near}}\|f_{\ell,A}\|_2^2
+ \le \delta M_R\Var(f).
+\end{equation}
+
+\paragraph{Contraction across a depth-\(R\) boundary.}
+Consider first a uniform binary root \(X\), and observations \(Y\)
+below it. With mutual information in bits, let \(z=\E[X\mid Y]\).
+Then \(I(X;Y)=\E[\phi(z)]\), where
+\[
+ \phi(z)=1-h_2((1+z)/2)
+        =\frac{1}{\log 2}\sum_{j\ge1}\frac{z^{2j}}{2j(2j-1)}
+\]
+and \(h_2\) is binary entropy. Differentiating gives
+\(\phi'(z)=(2\log 2)^{-1}\log((1+z)/(1-z))\), so the series
+follows by integrating the power series on \((-1,1)\), and holds at
+the endpoints by continuity. If \(Y\) lies below a child \(X'\),
+then \(\E[X\mid Y]=\theta\E[X'\mid Y]\). Thus
+\(I(X;Y)\le\theta^2 I(X';Y)\) by the nonnegative series.
+For observations in multiple branches, conditional independence
+given \(X\) and entropy subadditivity give
+\(I(X;Y_1,\ldots,Y_m)\le\sum_{j=1}^m I(X;Y_j)\).
+Iteration, starting with information one for an observed vertex,
+bounds the information of the whole depth-\(R\) boundary by the
+number of its vertices times \(\theta^{2R}\). For \(R\ge1\) the
+number is at most \(d b^{R-1}\), even at the central root of the ball.
+Consequently
+\begin{equation}
+ \label{eq:unbiased-ratio}
+ \E_0[z^2]\le 2\log(2)\,(d/b)q^R,
+\end{equation}
+where subscript \(0\) denotes the uniform prior.
+
+Under the actual conditional law given the preceding level, the
+root can have mean \(t\), with \(t\in\{0,\theta,-\theta\}\). The laws
+of the boundary given the root are unchanged. Relative to the law
+under the uniform prior, the boundary has density \(1+tz\), and
+\(\E_t[X\mid Y]=(t+z)/(1+tz)\). Thus
+\begin{align*}
+ \frac{\Var_t(\E_t[X\mid Y])}{1-t^2}
+ &= (1-t^2)\E_0\!\left[\frac{z^2}{1+tz}\right]\\
+ &\le (1+|t|)\E_0[z^2]\le C_d q^R ,
+\end{align*}
+where \(|t|<1\) follows from \(q<1\) and \(b\ge2\).
+On centered variables this ratio is the squared operator norm of
+projection from functions of \(Y\) to functions of \(X\).
+Indeed the centered root space is spanned by
+\((X-t)/\sqrt{1-t^2}\), and the adjoint of the projection sends
+this unit vector to its conditional expectation given \(Y\).
+
+\paragraph{Energy of the far components of the predictor.}
+Center \(f\) and fix \(U\), writing \(g_U=\E[f\mid X_U]\).
+At level \(\ell\) put \(m=\min(H,\ell+R)\) and
+\(G_m=\E[g_U\mid\mathcal F_m]\). Conditional on
+\(\mathcal F_{\ell-1}\), the descendant blocks of the level roots,
+truncated at level \(m\), are independent. The value of \(G_m\)
+uses the sampled coordinates through level \(m\); if \(m<H\),
+it also uses the level-\(m\) spins to average over future
+observations by the tree Markov property. In a far block with
+\(m=\ell+R\), no sampled coordinate occurs before that boundary.
+Thus \(G_m\) uses only the depth-\(R\) boundary of that block.
+When \(m<\ell+R\), a far block has no sampled coordinate anywhere
+and there is no future to average, so \(G_m\) is independent of its
+coordinates as a function of the blocks.
+
+Decompose \(G_m\) in these blocks by the same alternating conditional
+expectations as above. Each centered component uses only its indexed
+blocks and retains the dependence on the depth-\(R\) boundary in
+each far block. Components indexed by a block it does not use are
+zero. Conditional expectation onto the level-\(\ell\) spins is the
+tensor product of block-to-root projections. This follows on product
+functions by independence and extends by linearity to the finite
+space. On a component indexed by \(A\), the projection preserves
+the index, since it preserves coordinatewise centering. Its squared
+norm is at most \(C_dq^R\) if \(A\) has a far block: apply the boundary
+contraction in one such coordinate, and use norm at most one in all
+others. If the block is short, the indexed component is zero as above.
+Projection of \(G_m\) followed by removal of the constant block term
+gives \(D_\ell g_U\) by the tower property. It follows that
+\[
+ \sum_{A\text{ far}}\|(g_U)_{\ell,A}\|_2^2
+ \le C_dq^R \,\E\!\left[\Var(G_m\mid\mathcal F_{\ell-1})\right]
+ = C_dq^R \sum_{i=\ell}^{m}\|D_i g_U\|_2^2.
+\]
+Each index \(i\) is counted at most \(R+1\) times on summing
+over \(\ell\), and hence
+\begin{equation}
+ \label{eq:far}
+ \sum_{\ell,A\text{ far}}\|(g_U)_{\ell,A}\|_2^2
+ \le (R+1)C_dq^R\Var(g_U).
+\end{equation}
+
+\paragraph{Combining the energy bounds.}
+Let \(V_*=\E_U\Var(g_U)=\E_U\langle f,g_U\rangle\).
+Use the component decomposition of the inner product and split into
+near and far terms. Cauchy--Schwarz in the masks and components,
+with \eqref{eq:near} on the \(f\) side of the near sum and
+\eqref{eq:far} on the \(g_U\) side of the far sum, yields
+\[
+ V_*\le \sqrt{\Var(f)V_*}
+         \left(\sqrt{\delta M_R}+\sqrt{(R+1)C_dq^R}\right).
+\]
+For \(V_*>0\) divide by \(\sqrt{\Var(f)V_*}\) and square,
+and for \(V_*=0\) the result is immediate. This proves
+\eqref{eq:anova-bound}. Any finite projection fits in a finite
+ball with the same marginal law, so the bound applies there also.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{CHI}
+D. Chelkak, C. Hongler, and K. Izyurov,
+Conformal invariance of spin correlations in the planar Ising model,
+\emph{Ann. of Math.} \textbf{181} (2015), 1087--1138.
+\href{https://annals.math.princeton.edu/2015/181-3/p05}{Journal article}.
+
+\bibitem{DSS}
+J. Ding, J. Song, and R. Sun,
+A new correlation inequality for Ising models with external fields,
+\emph{Probab. Theory Related Fields} \textbf{186} (2023).
+\href{https://doi.org/10.1007/s00440-022-01132-1}{Journal article}.
+
+\bibitem{DCHN}
+H. Duminil-Copin, C. Hongler, and P. Nolin,
+Connection probabilities and RSW-type bounds for the two-dimensional
+FK Ising model,
+\emph{Comm. Pure Appl. Math.} \textbf{64} (2011).
+\href{https://doi.org/10.1002/cpa.20370}{Journal article}.
+
+\bibitem{EKPS}
+W. Evans, C. Kenyon, Y. Peres, and L. J. Schulman,
+Broadcasting on trees and the Ising model,
+\emph{Ann. Appl. Probab.} \textbf{10} (2000), 410--433.
+\href{https://doi.org/10.1214/aoap/1019487349}{Journal article}.
+
+\bibitem{FV}
+S. Friedli and Y. Velenik,
+\emph{Statistical Mechanics of Lattice Systems: A Concrete
+Mathematical Introduction},
+Cambridge University Press, 2017.
+\href{https://www.unige.ch/~velenik/smbook/Ising_Model.pdf}{Chapter 3}.
+
+\bibitem{GP}
+P. Galicza and G. Pete,
+Sparse reconstruction in spin systems II: Ising and other factor of
+IID measures,
+\emph{Probab. Theory Related Fields} \textbf{195} (2026), 1359--1454.
+\href{https://doi.org/10.1007/s00440-025-01395-4}{Journal article}.
+
+\bibitem{Grimmett}
+G. Grimmett,
+\emph{Probability on Graphs: Random Processes on Graphs and Lattices},
+2nd ed., Cambridge University Press, 2018.
+\href{https://www.statslab.cam.ac.uk/~grg1000/books/pgs-rev3.pdf}{Author's text}.
+
+\bibitem{Holley}
+R. Holley,
+Remarks on the FKG inequalities,
+\emph{Comm. Math. Phys.} \textbf{36} (1974), 227--231.
+\href{https://math.bme.hu/~balint/oktatas/perkolacio/percolation_papers/holley.pdf}{Article}.
+
+\bibitem{Lebowitz}
+J. L. Lebowitz,
+GHS and other inequalities,
+\emph{Comm. Math. Phys.} \textbf{35} (1974), 87--92.
+\href{https://doi.org/10.1007/BF01646608}{Journal article}.
+
+\bibitem{Strassen}
+V. Strassen,
+The existence of probability measures with given marginals,
+\emph{Ann. Math. Statist.} \textbf{36} (1965), 423--439.
+\href{https://doi.org/10.1214/aoms/1177700153}{Journal article}.
+
+\end{thebibliography}
+\end{document}

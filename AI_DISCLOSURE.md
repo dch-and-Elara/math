@@ -19,3 +19,7 @@ The project owner supplied the research manuscripts. AI assistants prepared the 
 ## Basis weights, version 2
 
 AI assistants also contributed to developing the corollaries, checking their hypotheses, writing the expanded paper and constructing its standalone Lean proof project. The [external results](basis-weights/REFERENCES.md) used for geometric and Lorentzian interpretations are cited separately.
+
+## Common forests, version 2, and Papers 15–20
+
+AI assistants contributed to developing and revising the mathematical arguments, preparing English manuscripts, implementing Lean proofs, assembling finite certificates and running the checks. The [verification guide](shared/seven-papers/README.md) distinguishes formal declarations, compiler output and external mathematical inputs. The individual paper indexes identify hypotheses retained at each interface.

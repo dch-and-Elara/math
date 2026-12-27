@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spanC}{\operatorname{span}_{\C}}
+\newcommand{\opnorm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\thE}{\vartheta_{\mathrm e}}
+\newcommand{\aE}{\alpha_{\mathrm e}}
+\newcommand{\aU}{\alpha_{\mathrm e}^{\mathrm U}}
+\newcommand{\aB}{\alpha_{\mathrm b}}
+
+\title{Entanglement Assistance and Intersection Bounds\\
+for Noncommutative Graphs}
+\author{Chuhang Ding\\Peking University}
+\date{27 December 2026}
+\hypersetup{pdftitle={Entanglement Assistance and Intersection Bounds for Noncommutative Graphs},
+  pdfauthor={Chuhang Ding}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give two explicit constructions of finite-dimensional noncommutative graphs. For every \(d\ge3\), a family obtained by an invertible congruence of the constant-diagonal operator system in \(M_d(\C)\) has unassisted independence number \(1\) and generalized entanglement-assisted independence number \(d^n\) at every positive tensor power \(n\). Its ordinary unitary and ordinary entanglement-assisted independence numbers are both \(2\) at one shot. A bound of \(5/2\) on the amplified quantum Lov\'asz number gives an upper bound of \(\log_2(5/2)\) on the ordinary asymptotic rate, while the generalized rate is \(\log_2 d\). We also construct, for every \(d\ge5\), two hyperplane operator systems whose amplified Lov\'asz numbers equal \(2\) individually and \(d\) at their intersection. Thus the ratio in the proposed intersection inequality is unbounded.
+\end{abstract}
+
+\section{Introduction}
+
+Duan, Severini, and Winter \cite{DSW} introduced the amplified quantum Lov\'asz number as an upper bound on ordinary entanglement-assisted zero-error communication. It is multiplicative under tensor products of noncommutative graphs. Those authors ask how the ordinary and generalized notions of entanglement assistance compare after regularization. They also ask whether multiplying the values of two systems bounds the value of their intersection on a common input space.
+
+We treat both questions using matrix systems built from traceless diagonal directions. An invertible congruence transports generalized codes and preserves the exclusion of rank-one matrices from orthogonal complements. By making the congruence nearly singular, we retain those all-power properties while obtaining a uniformly small amplified number. The second construction keeps its defining matrices diagonal. Two traceless normal matrices with symmetric spectral extremes each give amplified number \(2\), while their sum is the normal direction of a feasible amplified vector attaining value \(d\) on the intersection.
+
+\section{Matrix framework and comparison results}
+
+Write \(M_d=M_d(\C)\). An operator system is a complex linear subspace \(S\subseteq M_d\) containing \(I_d\) and closed under adjoints. We use \(\langle X,Y\rangle_{\mathrm{HS}}=\Tr(X^{*}Y)\) and write \(S^\perp\) for the Hilbert--Schmidt orthogonal complement. The product \(S\otimes S'\) is the complex span of the elementary tensor products in the matrix algebra on the product space. We use the ordinary product basis, so the \(n\)-fold power \(S^{\otimes n}\) is an operator system in \(M_{d^n}\).
+
+The unassisted independence number \(\alpha(S)\) is the maximum number of unit vectors \(x_m\) with \(x_m x_\ell^{*}\in S^\perp\) for \(m\ne\ell\). The vectors are automatically orthogonal because \(I_d\in S\).
+
+For the assisted numbers, use the finite-dimensional Kraus criterion of \cite[Sec.~III]{DSW}. The reference space is \(\C^R\) with \(R\ge1\), and \(\rho\in M_R\) is a density matrix, so \(\rho\ge0\) and \(\Tr\rho=1\). Each message \(m\) has a finite family of operators \(E_{mj}\colon\C^R\to\C^d\). The wrong-message condition is
+\begin{equation}\label{eq:cross}
+ E_{mj}\rho E_{\ell k}^{*}\in S^\perp
+ \qquad(m\ne \ell,\ \text{all }j,k).
+\end{equation}
+The ordinary number \(\aE(S)\) maximizes the message count with
+\(\sum_j E_{mj}^{*}E_{mj}=I_R\) for every \(m\). Its unitary version \(\aU(S)\) restricts to \(R=d\) and one unitary operator per message. The generalized number \(\aB(S)\) uses the same condition \eqref{eq:cross} and requires \(\sum_j E_{mj}^{*}E_{mj}\) to be positive definite for each \(m\). In the generalized criterion we may assume \(\rho>0\) by restricting the reference space and every Kraus operator to the support of \(\rho\). This leaves all products in \eqref{eq:cross} unchanged and preserves positive definiteness of the compressed effects. Multiplication of the Kraus operators by a sufficiently small positive scalar makes all effects at most the identity if a trace-nonincreasing normalization is desired. This scalar rescaling preserves \eqref{eq:cross} and the strict positivity of the effects.
+
+For the ordinary criterion, the comparison with the channel formulation can be seen by taking a purification \(\Omega_\rho\) of \(\rho\) and channel Kraus operators \(A_p\) with confusability system \(S=\spanC\{A_p^*A_q\}_{p,q}\). The output support for message \(m\) is spanned by \((A_pE_{mj}\otimes I)\Omega_\rho\) over \(p,j\). Orthogonality for two different messages amounts to the vanishing of
+\[
+ \Tr(\rho E_{mj}^{*} A_p^{*} A_q E_{\ell k})
+   =\Tr(A_p^{*} A_q E_{\ell k}\rho E_{mj}^{*})
+\]
+for every \(p,q,j,k\), which is equivalent to \eqref{eq:cross} by adjoint closure and cyclicity of trace. The effect identity is precisely trace preservation for each ordinary encoding. For product channels the products of channel Kraus operators give the operator-system tensor product above.
+
+We use the amplified norm form of the quantum Lov\'asz number \cite[Def.~5, Eq.~(7)]{DSW}
+\begin{equation}\label{eq:theta}
+ \thE(S)=\sup_{h\ge1}\ \sup
+ \bigl\{\opnorm{I_{dh}+T}\,:\,
+    T=T^*\in S^\perp\otimes M_h,\ I_{dh}+T\ge0\bigr\},
+\end{equation}
+where the norm is the operator norm. The condition on the tensor product is equivalently that every matrix coefficient in the auxiliary factor belongs to \(S^\perp\) when viewed as a matrix in the input factor.
+
+The ordinary-assistance conclusions use the following two published comparisons in their finite-dimensional operator-system setting:
+\begin{align}
+ \aE(S)&\le \thE(S), &&\text{\cite[Lemma~7]{DSW}}, \label{eq:comparison}\\
+ \thE(S\otimes S')&=\thE(S)\thE(S'), &&\text{\cite[Cor.~10]{DSW}}. \label{eq:product}
+\end{align}
+Both systems in \eqref{eq:product} are unital and adjoint-closed, and the product is the complex span in the finite-dimensional tensor product matrix algebra. Equation \eqref{eq:comparison} is applied to the trace-preserving criterion. The two results enter the Lean statements about ordinary assistance as explicit comparison parameters. The one-shot equality uses only \eqref{eq:comparison}, and the ordinary all-power and rate upper bounds use both results.
+
+For the regularized rates, we write
+\begin{equation}\label{eq:rate}
+ R_{\mathrm e}(S)=\limsup_{n\to\infty}\frac{\log_2 \aE(S^{\otimes n})}{n},
+ \qquad
+ R_{\mathrm b}(S)=\limsup_{n\to\infty}\frac{\log_2 \aB(S^{\otimes n})}{n}.
+\end{equation}
+The generalized rate in our family is an ordinary limit, with exact normalized logarithms for every \(n\ge1\).
+
+\section{A family separating the assisted models}
+
+For an integer \(d\ge3\), let \((e_0,\ldots,e_{d-1})\) be the standard orthonormal basis of \(\C^d\). Put
+\[
+ W_0=\{\diag(z_0,\ldots,z_{d-1}) : z_i\in\C,\ \textstyle\sum_i z_i=0\},
+ \qquad S_0=W_0^\perp.
+\]
+Thus \(S_0\) consists of all matrices with constant diagonal and contains all off-diagonal matrix units. For \(0<\varepsilon\le 1/[4d(d-1)]\), define
+\begin{equation}\label{eq:columns}
+ v_0=e_0,\qquad v_i=\frac{e_0+\varepsilon e_i}{\sqrt{1+\varepsilon^2}}
+ \quad(1\le i\le d-1),\qquad
+ P=[\,v_0\ \cdots\ v_{d-1}\,].
+\end{equation}
+Set \(W_\varepsilon=PW_0P^*\) and \(S_\varepsilon=W_\varepsilon^\perp\).
+
+\begin{theorem}\label{thm:family}
+For the indicated \(d\) and \(\varepsilon\), the space \(S_\varepsilon\) is an operator system and for every integer \(n\ge1\),
+\begin{equation}\label{eq:exactpowers}
+ \alpha(S_\varepsilon^{\otimes n})=1,\qquad
+ \aB(S_\varepsilon^{\otimes n})=d^n.
+\end{equation}
+The amplified number is at most \(5/2\) and
+\begin{equation}\label{eq:one-shot}
+ \aU(S_\varepsilon)=\aE(S_\varepsilon)=2.
+\end{equation}
+At positive tensor powers \(\aE(S_\varepsilon^{\otimes n})\le (5/2)^n<d^n\), and the rate conclusions are
+\[
+ R_{\mathrm e}(S_\varepsilon)\le\log_2(5/2),
+ \qquad R_{\mathrm b}(S_\varepsilon)=\log_2 d.
+\]
+In particular, the difference \(R_{\mathrm b}(S_\varepsilon)-R_{\mathrm e}(S_\varepsilon)\) is unbounded as the input dimension increases.
+\end{theorem}
+
+The columns outside the first have linearly independent components perpendicular to \(e_0\). Thus \(P\) is invertible. The congruence preserves adjoint closure, and every \(Z\in W_0\) satisfies
+\[
+ \Tr(P ZP^*)=\sum_{i=0}^{d-1} Z_{ii}\opnorm{v_i}^2=0
+\]
+because the columns are unit vectors. It follows that \(I_d\in S_\varepsilon\), so \(S_\varepsilon\) is an operator system. Here and below the norm of a vector is its Euclidean norm.
+
+For any complex subspace \(W\subseteq M_d\) and invertible \(P\), cyclicity in
+\[
+ \langle P ZP^*,Y\rangle_{\mathrm{HS}}=\langle Z,P^*YP\rangle_{\mathrm{HS}}
+\]
+gives \((PWP^*)^\perp=(P^*)^{-1}W^\perp P^{-1}\). In particular, writing \(P_n=P^{\otimes n}\) and using the formula first on elementary tensors and then on their span gives
+\begin{equation}\label{eq:congruence}
+ S_\varepsilon^{\otimes n}=(P_n^*)^{-1}S_0^{\otimes n}P_n^{-1},
+ \qquad
+ (S_\varepsilon^{\otimes n})^\perp=P_n(S_0^{\otimes n})^\perp P_n^*.
+\end{equation}
+
+\subsection{Rank-one exclusion at every tensor power}
+
+Let \(x,y\) be two nonzero vectors of \((\C^d)^{\otimes n}\), indexed in the product basis by words of length \(n\). Among pairs of indices \(i,j\) with \(x_i\ne0\) and \(y_j\ne0\), choose one for which the Hamming distance is maximal. Let \(D\) be the positions where \(i\) and \(j\) differ and \(C\) the positions where they agree. For each position \(p\in D\) take the matrix unit \(e_{i_p}e_{j_p}^*\), and for \(p\in C\) take \(I_d\). Their tensor product \(Q\) belongs to \(S_0^{\otimes n}\).
+
+Write \(i(u)\) and \(j(u)\) for the words obtained by filling the positions \(C\) in both \(i\) and \(j\) with the same assignment \(u\), and keeping the positions \(D\) fixed. The contraction is
+\begin{equation}\label{eq:hamming}
+ \Tr(Q^*xy^*)=\sum_{u} x_{i(u)}\overline{y_{j(u)}}.
+\end{equation}
+The common assignment \(u_0\) of \(i\) and \(j\) gives a nonzero contribution. If \(u\ne u_0\) also gave a nonzero contribution, then \(x_i\ne0\) and \(y_{j(u)}\ne0\). The pair \(i,j(u)\) would differ in every position of \(D\) and in at least one position of \(C\). Its Hamming distance would be strictly larger. Hence \eqref{eq:hamming} has a single nonzero term. This also covers \(C=\varnothing\), in which case there is just one assignment. We have proved that \((S_0^{\otimes n})^\perp\) contains no nonzero rank-one matrix. Invertible congruence preserves rank in both directions, so \eqref{eq:congruence} gives the same exclusion for \((S_\varepsilon^{\otimes n})^\perp\). One message is always possible, which proves the first equality of \eqref{eq:exactpowers}.
+
+\subsection{Generalized codes under congruence}
+
+If \(E_{mj}\) is a generalized code whose wrong-message products belong to \(V\subseteq M_d\), replacing \(E_{mj}\) by \(P E_{mj}\) moves those products into \(PVP^*\) with the same shared density. To check the total effects, take \(\sigma=\lambda_{\min}(P^*P)>0\). Then
+\[
+ \sum_j E_{mj}^*P^*P E_{mj}
+ \ \ge\ \sigma \sum_j E_{mj}^{*}E_{mj}>0.
+\]
+The reverse transport uses \(P^{-1}\). Applied to \eqref{eq:congruence}, this proves that the generalized code sizes for \(S_0^{\otimes n}\) and \(S_\varepsilon^{\otimes n}\) coincide.
+
+Let \(\omega=\exp(2\pi\mathrm i/d)\). For \(m=0,\ldots,d-1\), take \(U_m=\diag(\omega^{mj})_{j=0}^{d-1}\) and the reference density \(I_d/d\). Each \(U_m\) is unitary. If \(m\ne\ell\), the cross product \(U_m (I_d/d)U_\ell^*\) is diagonal with trace \(d^{-1}\sum_{j=0}^{d-1}\omega^{(m-\ell)j}=0\), hence lies in \(W_0\). Thus these unitaries give \(d\) generalized messages for \(S_0\). Tensoring the codes gives \(d^n\) messages for \(S_0^{\otimes n}\). Indeed, distinct message words differ in at least one position, whose perpendicular factor makes the tensor product of the cross products orthogonal to every elementary tensor of \(S_0^{\otimes n}\). The tensor reference density and total effects are positive definite. The congruence transport then gives the same \(d^n\) messages for \(S_\varepsilon^{\otimes n}\).
+
+\subsection{A Fourier measurement upper bound}
+
+\begin{lemma}\label{lem:measurement}
+If \(S\subseteq M_D\) contains the rank-one projectors onto an orthonormal basis \(f_1,\ldots,f_D\) of \(\C^D\), then every generalized code for \(S\) has at most \(D\) messages.
+\end{lemma}
+
+\begin{proof}
+Take a generalized code with \(N\) messages and a faithful reference density \(\rho\) on \(\C^R\). For each basis index \(z\) and message \(m\), define the reference-space subspace
+\[
+ L_{zm}=\spanC\{\rho^{1/2}E_{mj}^{*} f_z : j\}.
+\]
+For distinct messages \(m,\ell\), the inner product between the corresponding defining vectors is
+\[
+ (\rho^{1/2}E_{mj}^{*}f_z)^*(\rho^{1/2}E_{\ell k}^{*}f_z)
+ =f_z^*E_{mj}\rho E_{\ell k}^{*} f_z
+ =\Tr(f_z f_z^* E_{mj}\rho E_{\ell k}^{*})=0.
+\]
+For fixed \(z\), the subspaces over the messages are pairwise orthogonal, so \(\sum_m \dim L_{zm}\le R\).
+
+For fixed \(m\), if \(v\in\C^R\) is orthogonal to each \(L_{zm}\), then \(f_z^*E_{mj}\rho^{1/2}v=0\) for every \(z,j\). Since the \(f_z\) form a basis, \(E_{mj}\rho^{1/2}v=0\) for every \(j\). Summing the squared norms gives
+\[
+ 0=v^*\rho^{1/2}\left(\sum_j E_{mj}^*E_{mj}\right)\rho^{1/2}v.
+\]
+The matrix in this quadratic form is positive definite. Thus \(v=0\), and the \(L_{zm}\) span the reference space as \(z\) varies. This gives \(\sum_z\dim L_{zm}\ge R\). Summing both dimension inequalities gives
+\[
+ NR\ \le\ \sum_{z,m}\dim L_{zm}\ \le\ DR.
+\]
+Since \(R>0\), we have \(N\le D\).
+\end{proof}
+
+The normalized Fourier vectors \(f_z=d^{-1/2}\sum_{j=0}^{d-1}\omega^{zj}e_j\), \(z=0,\ldots,d-1\), form an orthonormal basis by the same roots-of-unity identity. Each \(f_z f_z^*\) has diagonal identically \(1/d\), so belongs to \(S_0\). The tensor-product Fourier basis of \((\C^d)^{\otimes n}\) has all its rank-one projectors in \(S_0^{\otimes n}\). Apply Lemma~\ref{lem:measurement} with \(D=d^n\), and then use \eqref{eq:congruence} and the generalized transport. Together with the construction, this proves the second equality of \eqref{eq:exactpowers}.
+
+\subsection{The amplified norm bound}
+
+Fix an arbitrary auxiliary dimension \(h\). The matrices \(v_i v_i^*-v_0v_0^*\), \(1\le i\le d-1\), are an independent Hermitian basis of \(W_\varepsilon\), since they are the congruence images of \(e_i e_i^*-e_0e_0^*\). Every Hermitian \(T\in W_\varepsilon\otimes M_h\) therefore has a unique expansion
+\[
+ T=\sum_{i=1}^{d-1}(v_i v_i^*-v_0v_0^*)\otimes B_i,\qquad B_i=B_i^*.
+\]
+Set \(C_i=\varepsilon B_i/(1+\varepsilon^2)\), and let \(Y=I_{dh}+T\) be positive semidefinite. Computing from \eqref{eq:columns} gives the diagonal blocks
+\[
+ A_0=I_h-\varepsilon\sum_{i=1}^{d-1}C_i,\qquad
+ A_i=I_h+\varepsilon C_i\quad(1\le i\le d-1).
+\]
+The only off-diagonal blocks are \(C_i\) in positions \((0,i)\) and \((i,0)\). Each \(A_i\ge0\) and \(\sum_{i=0}^{d-1} A_i=dI_h\), so \(A_i\le dI_h\) for every \(i\). Positivity of the two-coordinate compression to positions \(0,i\), evaluated against any vectors \(x,y\) in the corresponding copies of \(\C^h\), implies
+\[
+ |x^*C_i y|^2\le (x^*A_0x)(y^*A_i y).
+\]
+This follows by taking the determinant of the positive semidefinite scalar \(2\times2\) compression with diagonal entries \(x^*A_0x,y^*A_i y\). Taking the supremum over unit \(x,y\) gives \(\opnorm{C_i}\le d\).
+
+Write \(Y=I_{dh}+F+X\), where \(F=\diag(A_0-I_h,\ldots,A_{d-1}-I_h)\) and \(X\) is the stated off-diagonal part. The block estimates give \(\opnorm{F}\le\varepsilon d(d-1)\). The unitary \(J=\diag(1,-1,\ldots,-1)\otimes I_h\) satisfies \(JXJ^*=-X\). Since \(Y\ge0\),
+\[
+ X\ge -I_{dh}-F\ge -(1+\opnorm{F})I_{dh}.
+\]
+Conjugation by \(J\) gives the corresponding upper bound \(X\le(1+\opnorm{F})I_{dh}\). Consequently
+\[
+ \opnorm{Y}\le 1+\opnorm{F}+\opnorm{X}
+    \le 2+2\varepsilon d(d-1)\le \frac52.
+\]
+This holds for every \(h\) and every feasible \(T\), as required by \eqref{eq:theta}.
+
+\subsection{Ordinary unitary codes and the regularized bound}
+
+Take
+\[
+ \Delta=P\diag(d-1,-1,\ldots,-1)P^*\in W_\varepsilon.
+\]
+It is invertible, Hermitian, and traceless. Define \(|\Delta|=(\Delta^2)^{1/2}\), \(U=\Delta|\Delta|^{-1}\), and \(\rho=|\Delta|/\Tr|\Delta|\). The spectral theorem shows that \(U\) is a Hermitian unitary and \(\rho\) a faithful density. With unitary encoders \(I_d,U\), the two cross products are \(U\rho=\Delta/\Tr|\Delta|\) and its adjoint. Both belong to \(S_\varepsilon^\perp\). Hence
+\[
+ 2\le \aU(S_\varepsilon)\le \aE(S_\varepsilon)
+   \le \thE(S_\varepsilon)\le 5/2.
+\]
+The middle comparison is \eqref{eq:comparison}, and integrality gives \eqref{eq:one-shot}.
+
+The systems \(S_\varepsilon^{\otimes n}\) are unital and adjoint-closed, so iteration of \eqref{eq:product} yields \(\thE(S_\varepsilon^{\otimes n})=\thE(S_\varepsilon)^n\). Applying \eqref{eq:comparison} at each \(n\) gives
+\[
+ \aE(S_\varepsilon^{\otimes n})\le (5/2)^n< d^n
+ \qquad(n\ge1),
+\]
+as \(d\ge3\). Normalizing the logarithms and taking the upper limit gives the stated bound on \(R_{\mathrm e}\). The exact generalized sizes give \(R_{\mathrm b}=\log_2 d\), and the exact unassisted sizes give unassisted rate zero. For example, taking \(\varepsilon=1/(4d^2)\) in each dimension, the gap in the assisted rates is at least \(\log_2 d-\log_2(5/2)\), which tends to infinity. This proves Theorem~\ref{thm:family}. The value of the ordinary rate and its possible equality with the unitary ordinary rate are left undetermined.
+
+\section{An unbounded violation of the intersection inequality}
+
+The amplified-number question in \cite[Sec.~VI]{DSW} asks whether \(\thE(S_1\cap S_2)\le \thE(S_1)\thE(S_2)\) when \(S_1,S_2\subseteq M_d\) are operator systems. In contrast to the tensor product formula \eqref{eq:product}, the proposed intersection bound fails with unbounded ratio, even for hyperplanes with diagonal normal matrices.
+
+\begin{theorem}\label{thm:intersection}
+For every integer \(d\ge5\), there are hyperplane operator systems \(S_1,S_2\subseteq M_d\) with
+\[
+ \thE(S_1)=\thE(S_2)=2,\qquad \thE(S_1\cap S_2)=d.
+\]
+The ratio \(\thE(S_1\cap S_2)/(\thE(S_1)\thE(S_2))\) is \(d/4\).
+\end{theorem}
+
+\begin{proof}
+Let \(a=(d-1)/2\). Define real diagonal matrices by
+\begin{align*}
+ \Delta_1&=\diag\!\bigl(a,-a,a-1,\underbrace{-1/2,\ldots,-1/2}_{d-3}\bigr),\\
+ \Delta_2&=\diag\!\bigl(a,a-1,-a,\underbrace{-1/2,\ldots,-1/2}_{d-3}\bigr).
+\end{align*}
+They are nonzero and traceless because \(a-1=(d-3)/2\). Their extreme eigenvalues are \(a\) and \(-a\). Their first coordinates agree and are nonzero, whereas their second coordinates differ, so the two matrices are linearly independent. For \(i=1,2\), take \(S_i=(\C\Delta_i)^\perp\). Tracelessness and self-adjointness of the normal matrix make \(S_i\) a hyperplane operator system.
+
+\begin{samepage}
+Fix \(i\) and an auxiliary dimension \(h\). Every Hermitian \(T\in S_i^\perp\otimes M_h\) is of the form \(\Delta_i\otimes B\) with \(B=B^*\), since the normal is nonzero and Hermitian. Positivity of \(I_{dh}+T\) forces its two blocks \(I_h+aB\) and \(I_h-aB\) to be positive. Thus \(-I_h/a\le B\le I_h/a\). Every other block has the form \(I_h+\lambda B\) with \(|\lambda|\le a\), and therefore \(0\le I_h+\lambda B\le 2I_h\). The direct sum \(I_{dh}+T\) has norm at most \(2\). Conversely, \(h=1\) and \(B=1/a\) give a positive semidefinite diagonal matrix with maximum eigenvalue \(2\). This proves \(\thE(S_i)=2\).
+\par
+\end{samepage}
+
+Put \(S=S_1\cap S_2\). By finite-dimensional orthogonal complement duality,
+\(S^\perp=S_1^\perp+S_2^\perp=\spanC\{\Delta_1,\Delta_2\}\). The sum of the normals is
+\[
+ \Delta_1+\Delta_2=\diag(d-1,-1,\ldots,-1).
+\]
+Thus \(T=\Delta_1+\Delta_2\) at \(h=1\) gives \(I_d+T=\diag(d,0,\ldots,0)\), a feasible matrix with norm \(d\).
+
+For the upper bound at every \(h\), any \(T\in S^\perp\otimes M_h\) is block diagonal in the input coordinates. Its diagonal blocks \(T_j\) sum to zero because both normals have trace zero. If \(T\) is feasible, the blocks \(Y_j=I_h+T_j\) are all positive semidefinite and sum to \(dI_h\). Therefore \(0\le Y_j\le dI_h\) individually, and the norm of their direct sum is at most \(d\). Together with the scalar witness this gives \(\thE(S)=d\). The ratio is \(d/4>1\) for \(d\ge5\), and it grows without bound.
+\end{proof}
+
+The intersection construction concerns the amplified invariant. The separation of assisted communication rates in Theorem~\ref{thm:family} uses the generalized code analysis and the ordinary comparisons independently of the intersection argument.
+
+\begin{thebibliography}{9}
+\bibitem{DSW}
+R.~Duan, S.~Severini, and A.~Winter,
+\emph{Zero-error communication via quantum channels, noncommutative graphs, and a quantum Lov\'asz number},
+IEEE Transactions on Information Theory \textbf{59} (2013), no.~2, 1164--1174.
+The section and result numbering used here is that of
+\href{https://arxiv.org/abs/1002.2514v2}{arXiv:1002.2514v2}.
+\end{thebibliography}
+
+\end{document}

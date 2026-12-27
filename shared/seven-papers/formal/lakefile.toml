@@ -1,0 +1,21 @@
+name = "seven"
+version = "0.1.0"
+allowNonModules = true
+defaultTargets = ["ForestBase", "Seven"]
+moreLeanArgs = ["-j1"]
+
+[[lean_lib]]
+name = "ForestBase"
+srcDir = "ForestBase"
+roots = ["Blocks", "Design", "Forests", "Ordinary", "Tree"]
+globs = ["Blocks.+", "Design.+", "Forests.+", "Ordinary.+", "Tree.+"]
+
+[[lean_lib]]
+name = "Seven"
+roots = ["Ising","Pins","Width","Generic","Marked","ThetaGauge","OddCycle","Persistence","Rate","Common","Elongation","Affine","Network","Patches","Quantum","Tower","Mumford","Characters","GuardGrowth","Descent"]
+globs = ["Generic.+","Marked.+","ThetaGauge.+","Persistence.+","Rate.+","Ising.+", "Pins.+", "Width.+", "OddCycle.+", "Common.+", "Elongation.+", "Affine.+", "Network.+", "Patches.+", "Quantum.+", "Tower.+", "Mumford.+", "Characters.+","GuardGrowth.+","Descent.+"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"

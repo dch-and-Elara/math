@@ -1,0 +1,507 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Width obstructions in zero-error coding},pdfauthor={Chuhang Ding}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ThetaBody}{\operatorname{TH}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+
+\title{Width obstructions in zero-error coding\\
+\large Guard graphs, finite matrix products, and the Lov\'asz bound}
+\author{Chuhang Ding\\Peking University}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study ordinary zero-error codes represented by time-varying layered automata. A guard graph at each cut records exactly which pairs of states can be reached by distinct confusable prefixes. Perfect guards give an independence-number bound, sharp at widths at most four, and weighted fractional clique covers yield a refinement at width five. At each fixed width, the maximum exponential growth rate is the joint spectral radius of an explicit finite family of nonnegative integer matrices, with a computable finite-length bracket. A semialgebraic monotone extremal gauge forces a maximizing product for a finite nonnegative matrix family. More generally, a countable family of common contractions admits a product of spectral radius one whenever its exact trajectories carry a shift-invariant probability law. Using this stationary statement, we prove a uniform exponential gap below the Lov\'asz number when a positive fraction of cuts have bounded active width and the Lov\'asz number has an algebraic conjugate of strictly larger modulus. All odd cycles of length at least seven meet the arithmetic hypothesis. In any sequence approaching the Lov\'asz bound, bounded-width cuts, bounded exact unfolding-rank cuts, and bounded Boolean rectangle-cover cuts have density zero.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite nonempty confusability graph \(G\), a length-\(n\) zero-error code is an independent set in the \(n\)-fold strong power \(G^{\boxtimes n}\). Its size to the power \(1/n\) is its multiplicative rate. Shannon's capacity \(\Theta(G)\) is the supremum of these rates \cite{Shannon}; the Lov\'asz number \(\vartheta(G)\) is an upper bound \cite{Lovasz79}. We ask which rates are possible when the code has a layered realization with small intermediate state sets. This allows nonlinear, partially nondeterministic, time-varying realizations. Unambiguity ensures that a count of accepting paths is a count of words. We also treat ambiguous automata when the count is of distinct accepted words.
+
+The cut invariant is an ordered pair of data: an active state set and a simple graph of witnessed confusability between its states. Together they form a finite state space once the active width is bounded. The integer path matrices of the resulting guard graph admit a finite block lift. An entrance-and-exit padding argument links its ordinary joint spectral radius to the optimum of the original zero-error problem, including nonperiodic choices of transitions. The proof gives certified finite-length lower and upper bounds at each fixed width.
+
+For the upper bound at irregular cuts, a weighted theta gauge transports prefix counts even across a block of unbounded intermediate width. The relevant labels are the block length and its integer path-count matrix. With a positive density of narrow cuts these discrete labels stay tight. If code rates approach \(\vartheta(G)\), the accumulated normalized loss is sublinear, so a weak limit has exact stationary dynamics. The finite-product attainment theorem then supplies an integer matrix product whose spectral radius is a positive integral power of \(\vartheta(G)\). The larger-modulus conjugate rules this out. The hypothesis compares algebraic conjugates of the Lov\'asz number and the conclusion concerns codes with the specified cut constraints. The unrestricted capacity can be the supremum of a sequence of strictly smaller fixed-width rates.
+
+Our cone argument is related to the algebraic-boundary finiteness criterion of Ahmadi and Jungers \cite[Theorem~6]{AJ}. Here coordinatewise nonnegativity and an order-monotone gauge permit a local algebraic argument on one support face. The countable-family assertion requires an invariant law on the \emph{discrete} label sequence and exact unit states. A compact closure of the normalized matrices by itself does not supply this law. For context, finite-automaton formulations of graph capacity, including fixed-machine growth and reversible or unitary models, are studied by Meiburg \cite{Meiburg}. Our finite guard graph tracks the validity of an arbitrary sequence of templates at a specified width. The block lift is an instance of the usual conversion of graph-constrained switching to unconstrained switching \cite{lifting}. The guard update, productive padding, and stationary limit are given explicitly below.
+
+\section{Guards and one-step bounds}\label{sec:guards}
+
+Write \(a\sim b\) when \(a=b\) or the vertices \(a,b\) are adjacent in \(G\). Extend this relation coordinatewise to words of equal length. Put \(v=|V(G)|\), \(\alpha=\alpha(G)\), and \(\tau=\vartheta(G)\). A layered realization of length \(n\) has edges labeled by \(V(G)\) from each layer \(i\) to \(i+1\). It has one initial and one terminal state. A state is \emph{active} if it is on a successful initial-to-terminal path. Trimming discards all other states and all edges outside successful paths. We count active states at all \(n+1\) cuts, including the initial and terminal cuts. For a nonempty language these two cuts have width one. We work with nonempty languages in statements about logarithms and normalized trajectories. Cardinality upper bounds also apply to the empty language.
+
+Throughout this section the realization is trimmed and unambiguous and its accepted language is independent. An outgoing letter may label more than one edge from a given state if the destinations are different. Identical parallel edges cannot occur, since a common prefix and suffix would give two accepting paths with the same word. Let \(S_i\) be the states at cut \(i\), and let \(p_i(s)\) be the number of prefix paths to \(s\in S_i\). Define the guard \(H_i\) on \(S_i\) by joining two different states whenever distinct confusable prefix paths reach them. There cannot be distinct confusable prefix paths to the same state. Appending a common productive suffix would violate independence if the words differed and unambiguity if the words agreed.
+
+For a labeled transition \((s,a,t)\) between two guards \(H,H'\), let \(T_{ts}\) count the number of its possible letters for each source and target pair. Matrices act on columns throughout. For two different triples \((s,a,t)\) and \((s',a',t')\), the following implication holds:
+\begin{equation}\label{eq:legal}
+(s=s'\text{ or }ss'\in E(H))\ \text{and}\ a\sim a'
+\quad\Longrightarrow\quad
+t\ne t'\text{ and }tt'\in E(H').
+\end{equation}
+For equal sources, use one common prefix followed by the two transitions. For adjacent sources, take a pair of witness prefixes and extend it by the two indicated transitions. A diagonal target is impossible by the preceding observation. We call a set of triples satisfying \eqref{eq:legal} a legal transition from \(H\) to \(H'\), also when it is specified independently of a realization.
+
+\subsection{The weighted theta contraction}\label{sec:weighted}
+
+For a simple graph \(H\), use the edge-orthogonal theta body of overlaps \(x_s=\langle c,u_s\rangle^2\) between real unit vectors, with \(u_s\perp u_{s'}\) on edges. For \(w\ge0\), define
+\[
+V_H(w)=\max_{x\in\ThetaBody(H)}\sum_{s\in S}w_s x_s .
+\]
+The unweighted value is \(\vartheta(H)\) in the confusability convention \cite[Theorem~4]{Lovasz79}\cite[Chapter~9]{GLS}. The body is compact: the Gram matrix of \(c,(u_s)\) ranges over positive semidefinite matrices with diagonal one and the specified zero entries. These matrices have bounded entries and sufficiently many Gram coordinates are available in \(\R^{|S|+1}\). The feasible overlaps lie in \([0,1]^S\) and contain every coordinate unit vector, by choosing mutually orthogonal \(u_s\). Thus \(\max_s w_s\le V_H(w)\le\sum_s w_s\) for \(w\ge0\). Taking the maximum of linear functions shows that \(V_H(|w|)\) is an absolute monotone norm. Its positive unit set is semialgebraic. The Gram constraints are polynomial, including the principal-minor inequalities for positive semidefiniteness. An attained feasible value of one and the absence of a feasible value greater than one express the unit set using finite-dimensional projections and complements. Apply Tarski--Seidenberg \cite[Theorem~2.3]{Coste}. This also gives semialgebraicity for the positive unit set of any finite direct-sum maximum of such gauges.
+
+For the alphabet we use a real orthonormal representation with unit vectors \(v_a\), orthogonal for distinct \emph{nonconfusable} letters, and a unit handle \(h\) with \(\langle h,v_a\rangle^2=1/\tau\) for every letter. Lov\'asz's minimum-handle characterization gives overlaps at least \(1/\tau\) at the optimum \cite[Definition and Theorem~3]{Lovasz79}. To equalize, attach private unit vectors \(e_a\) perpendicular to the original space and to one another. Replace \(v_a\) by \(\lambda_a v_a+(1-\lambda_a^2)^{1/2}e_a\), where \(\lambda_a=1/(\sqrt{\tau}\,|\langle h,v_a\rangle|)\). The same handle works and the required pairwise orthogonalities persist. In any use of the comparison below one may instead supply such a finite real representation at a specified \(\tau>0\).
+
+\begin{lemma}[Weighted transition]\label{lem:weighted}
+For a legal transition from \(H\) to \(H'\), with matrix \(T\) and \(w\ge0\),
+\[
+V_{H'}(Tw)\le \tau V_H(w).
+\]
+\end{lemma}
+\begin{proof}
+Choose an optimizing target witness for \(Tw\), with overlaps \(x_t=\langle c,u_t\rangle^2\). Associate \(u_t\otimes v_a\) to every outgoing transition \((s,a,t)\). Within the list for a single \(s\), two different vectors are orthogonal: if the letters are nonconfusable use their alphabet factors, and in the confusable case use \eqref{eq:legal} and the target factors. Lists associated to adjacent sources have mutually orthogonal spans for the same reason. Let \(b_s\) be the projection of \(c\otimes h\) onto the outgoing span for \(s\). Normalize it if nonzero. For a zero projection use a private extra unit direction orthogonal to the handle and all other directions. This produces an edge-orthogonal source representation. The squared overlap of its \(s\)-th unit vector is
+\[
+\lVert b_s\rVert^2=\frac{1}{\tau}\sum_t T_{ts}x_t ,
+\]
+by the orthonormality of the outgoing list. Multiplication by \(w_s\) and summation give the assertion.
+\end{proof}
+
+Let \(K_i\) replace each vertex \(s\) of \(H_i\) by \(p_i(s)\) independent clones and replace each guard edge by all cross edges. A cross edge encodes existence of a confusable witness between states. It does not assert that all actual prefix pairs are confusable. The value \(\vartheta(K_i)=V_{H_i}(p_i)\). One inequality follows by replicating every vector in a witness. For the other, in a witness for \(K_i\) choose in each cluster a vector with largest squared overlap. Complete cross edges preserve all required orthogonalities of the selected representatives. Their weighted sum is at least the full clone sum. Similarly \(\alpha(K_i)\) is the maximum weighted independence number on \(H_i\) with weights \(p_i(s)\). Initially \(K_0\) is a singleton. Finally \(K_n\) is independent, with \(|C|\) vertices, and the terminal guard is a singleton. Consequently iteration of Lemma~\ref{lem:weighted} gives \(|C|\le\tau^n\) and supplies the stronger inequalities for arbitrary nonnegative prefix vectors across every block.
+
+\subsection{Perfect guards and fractional covers}
+
+To compare independence numbers at consecutive cuts, form the induced subgraph \(Y_i\) of \(K_i\boxtimes G\) consisting of pairs \((P,a)\) for which the prefix \(P\) can be extended with \(a\). Replace \((P,a)\) by a clique with one copy per available transition and denote the resulting graph by \(X_i\). Its vertices identify with extended paths at cut \(i+1\). Clique replication leaves independence number unchanged: an independent set chooses at most one copy, and every original independent set has a lift. It leaves theta unchanged as well, by the induced-section inequalities and embedding the replicated graph as an induced subgraph of \(Y_i\boxtimes K_L\) for a large enough complete graph \(K_L\), using theta multiplicativity \cite[Theorem~7]{Lovasz79}. All edges of \(X_i\) are edges of \(K_{i+1}\) under the identification. Two copies of the same pair correspond to a shared prefix and confusable extensions. Two pairs with the same prefix and distinct confusable letters have the same property. An edge inherited from different prefix clones in \(K_i\) uses witness prefixes for their states; these can take the indicated transitions because outgoing choices depend only on the state. In each case the target states are different and adjacent. In particular
+\begin{equation}\label{eq:clone-step}
+\alpha(K_{i+1})\le\alpha(Y_i),\qquad
+\vartheta(K_{i+1})\le\vartheta(X_i)=\vartheta(Y_i)
+ \le\vartheta(K_i)\tau .
+\end{equation}
+
+If a guard is perfect, so is its independent-clone blowup. Indeed, complementing turns the blowup into clique replication, and the perfect graph theorem and replication lemma apply \cite{Lovasz72}. In a perfect graph the minimum size of a clique partition is its independence number by coloring the complement. If \(H_i\) is perfect, partition \(K_i\) into \(\alpha(K_i)\) cliques. Above any one clique, an independent set in \(Y_i\) has at most \(\alpha(G)\) vertices: its letter projection must be injective and independent. If \(H_{i+1}\) is also perfect, both endpoint theta values equal the independence numbers, by the Lov\'asz sandwich bound. We then have
+\begin{equation}\label{eq:perfect-step}
+\vartheta(K_{i+1})\le\alpha\,\vartheta(K_i).
+\end{equation}
+
+\begin{theorem}[Perfect guards]\label{thm:perfect}
+Let \(h\) be the number of nonperfect internal guards, and \(c\) the number of their consecutive runs. Then
+\[
+ |C|\le \alpha^{\,n-h-c}\tau^{h+c}
+ \le \alpha^n(\tau/\alpha)^{\min(2h,n)}.
+\]
+At every width \(1\le M\le4\) the maximum size is \(\alpha^n\). This upper bound also holds for a possibly ambiguous automaton of active width at most two accepting an independent language.
+\end{theorem}
+\begin{proof}
+A run of \(r\) nonperfect cuts touches \(r+1\) transitions. These transition sets are disjoint, and the other steps have two perfect guards. Multiply \eqref{eq:perfect-step} and \eqref{eq:clone-step} from the singleton initial guard to the independent terminal clone graph. The estimate \(h+c\le\min(2h,n)\) gives the second bound. The strong perfect graph theorem states that a finite simple graph is perfect exactly when it has no induced odd hole or odd antihole \cite{SPGT}. Neither obstruction fits on four vertices. The product of a maximum independent alphabet set realizes \(\alpha^n\) with one state per cut.
+
+For the ambiguous case, first trim and then use subsets of the active states as deterministic states at each cut. Retain nonempty productive subsets. There are at most \(2^2=4\) states at any cut, in fact at most three after the empty subset is removed. Accepting states at the final layer can be identified because they have the same empty continuation. The determinization preserves the language and makes the accepting path for each word unique, so the width-four result applies.
+\end{proof}
+
+If \(\tau>\alpha\) and a sequence with \(n\to\infty\) has rate tending to \(R>\alpha\), the theorem gives
+\[
+ \liminf \frac{h}{n}\ \ge\ \frac{\log(R/\alpha)}{2\log(\tau/\alpha)}.
+\]
+For a sequence tending to \(\tau\), this lower bound is \(1/2\). A sequence with \(h=o(n)\) has upper limiting rate at most \(\alpha\), and the product construction attains \(\alpha\) with no nonperfect guards.
+
+Write \(\kappa_f(K)\) for the fractional clique-cover number, using nonnegative weights on cliques that cover every vertex to weight at least one. An independent set in \(Y_i\) meets the fibers above any clique of \(K_i\) in at most \(\alpha\) vertices. Multiplying by feasible clique weights and summing proves
+\[
+a_{i+1}\le\alpha b_i,\qquad
+|C|\le \alpha^n\prod_{i=0}^{n-1}\frac{b_i}{a_i},
+\qquad
+a_i=\alpha(K_i),\quad b_i=\kappa_f(K_i),
+\]
+since \(a_0=1\). More precisely the same inequality holds with the cost of any feasible fractional cover at each cut. Perfect guards have \(b_i/a_i=1\).
+
+At width five a nonperfect guard must be a five-cycle, since the only odd hole or antihole fitting on five vertices is the five-cycle. With positive clone counts \(p_s\), the independence number is \(a_i=\max_{J\ {\rm independent}}\sum_{s\in J}p_s\). In the dual linear program for \(\kappa_f(K_i)\), a feasible assignment to vertices is nonnegative and has sum at most one on each clique. Average over permutations of clones in each cluster. The optimum is attained by a clone-symmetric assignment, with variables \(z_s\ge0\), constraints \(z_s+z_{s+1}\le1\) cyclically, and objective \(\sum_s p_sz_s\). Every vertex of this polytope is integral or has all entries \(1/2\). Indeed, the graph of tight sum constraints on fractional coordinates has no tight edges to an integral coordinate. A path component, including an isolated vertex, admits a sufficiently small alternating perturbation of either sign without losing feasibility. If a cycle component occurs it is the entire odd cycle and its tight equations force all entries \(1/2\). Thus
+\[
+ b_i=\max\{a_i,\tfrac12\textstyle\sum_s p_s\},\qquad
+ a_i\ge\tfrac25\sum_s p_s .
+\]
+The second inequality averages the five rotated independent pairs. It follows that at width five
+\[
+ |C|\le\alpha^n(5/4)^h.
+\]
+This bound and Theorem~\ref{thm:perfect} can be applied simultaneously. The use of weighted covers at a cut can also be phrased entirely on the guard: a clique cover projected from the clones meets each clone class in at most one vertex, and must cover state \(s\) to weight \(p_i(s)\). Conversely, choose one clone uniformly from each state of each guard clique; distributing that clique's weight over the selections gives the required clone cover. The optimum costs agree. The integer weighted perfect-graph form \cite[p.~227]{FM} used for perfect cuts is valid for nonnegative integer demands: zero-demand vertices may be deleted, and clique partition of the independent replication follows from the perfect graph theorem and replication.
+
+\section{The exact matrix problem at fixed width}\label{sec:lift}
+
+Fix \(M\ge1\) and write \(A_n(M)\) for the largest size of an independent length-\(n\) language admitted by a trimmed unambiguous realization of active width at most \(M\). Relabel each layer independently using the names \(1,\ldots,M\), with initial and terminal name \(1\). The alphabet and the set of possible transitions are finite, so for each \(n\) this is a maximum. Concatenation at the sole boundary state is unambiguous, preserves independence, and gives \(A_{n+m}(M)\ge A_n(M)A_m(M)\). A single-state realization exists at every length. Fekete's lemma gives the limit
+\[
+ R_M=\lim_{n\to\infty} A_n(M)^{1/n}=\sup_{n\ge1}A_n(M)^{1/n}.
+\]
+The same definition, denoted \(R_M^{\rm det}\), uses only deterministic partial realizations when each source and letter have at most one target. Both rate sequences are nondecreasing in \(M\) and \(R_M^{\rm det}\le R_M\le\tau\). Every finite independent language has a deterministic prefix-tree realization, with full words sent to a common terminal state. Consequently
+\begin{equation}\label{eq:sup-width}
+ \sup_{M\ge1}R_M^{\rm det}=\sup_{M\ge1}R_M=\Theta(G).
+\end{equation}
+
+\subsection{The guard update is exact}
+
+A finite guard node is \((S,B)\) where \(\varnothing\ne S\subseteq\{1,\ldots,M\}\) and \(B\subseteq S^2\) is a symmetric relation without diagonal. The distinguished node is \(g_0=(\{1\},\varnothing)\). Choose a template, a subset of triples \((s,a,t)\) with \(s\in S\), such that every \(s\) has an outgoing transition. Let \(S'\) be the set of target names reached by the template. Define \(B'\) from the following two rules, in both of which \(a\sim a'\):
+\begin{enumerate}
+\item send a pair \((s,s')\in B\) to \((t,t')\) whenever the template contains \((s,a,t)\) and \((s',a',t')\);
+\item also put \((t,t')\) in \(B'\) when \((s,a,t)\) and \((s,a',t')\) are different transitions from one source.
+\end{enumerate}
+Reject the template if \(B'\) meets the diagonal. The rules give exactly the states reached by distinct confusable prefixes whenever they are applied to actual prefix paths. Rule 1 uses a witness pair for the previous guard. Rule 2 uses one common prefix and permits equal labels on different outgoing transitions. Conversely, a distinct confusable pair of extended paths differs either in its previous prefixes, which reach distinct prior states, or in the last edge of a common prefix. This proves the description by induction from \(g_0\).
+
+Keep only guards reachable from \(g_0\) and able to return to \(g_0\), with the induced template edges. These form a finite directed multigraph. Write \(D\ge1\) for its number of nodes. A closed walk at \(g_0\) gives a trimmed layered realization: every active state is reached by construction, and all states can be completed because all rows of outgoing transitions are nonempty and the final layer is a singleton. The rejected diagonal pairs enforce both zero-error independence and unambiguity at its final cut. Conversely every trimmed unambiguous independent realization induces such a closed walk after relabeling. For the deterministic version impose the partial-function restriction on templates before trimming the guard graph. The same equivalence then holds with its own \(D\).
+
+\subsection{Lifting and effective brackets}
+
+For a template edge \(e:g\to h\), let \(T_e\) have entry \((t,s)\) equal to the number of possible letters on the transition from \(s\) to \(t\). Include zero rows and columns for inactive names. On the direct sum of one \(\R^M\) per guard node let \(L_e\) have its single possibly nonzero block \(T_e\) from the \(g\) summand to the \(h\) summand. A product of \(L_e\)'s is zero unless the edges are composable in chronological order, and in that case its block is the chronological path-count matrix, with later factors on the left. Such a path has a nonzero product since every active source has an outgoing edge at each step. Let \(B_n\) be the maximum total entry sum over all length-\(n\) lifted products. These maxima are positive integers for \(n\ge1\); a fixed letter at \(g_0\) supplies a repeated one-state template. On nonnegative matrices the entry sum \(\lVert P\rVert_\Sigma=\sum_{ij}P_{ij}\) is submultiplicative, by expansion of matrix multiplication, and is the restriction of the entrywise absolute-sum norm. Thus \(B_{n+m}\le B_n B_m\) and its \(n\)-th root tends to the joint spectral radius \(J\) of the lift, with \(J=\inf_{n\ge1}B_n^{1/n}\) \cite{RotaStrang}. Equivalent norms give the same root limit since the dimensions of the lift are fixed.
+
+\begin{theorem}[Bounded-width joint spectral radius]\label{thm:lift}
+For every \(n\ge1\),
+\begin{equation}\label{eq:bracket}
+ B_n^{1/(n+2D)}\le R_M=J\le B_n^{1/n}.
+\end{equation}
+Moreover \(B_n\le M(Mv)^n\), and the difference of the logarithms of the displayed upper and lower bounds is at most
+\[
+ \frac{2D\bigl(n\log(Mv)+\log M\bigr)}{n(n+2D)} .
+\]
+The deterministic restriction has the same statements with \(R_M^{\rm det}\), its own \(D,B_n\), and \(v\) in place of \(Mv\) in the count bound and logarithmic error.
+\end{theorem}
+\begin{proof}
+The matrix entry from initial to terminal of a closed walk counts accepting paths. Both end guards are singletons, so this entry is the whole sum of the nonzero block. Unambiguity identifies paths with accepted words. Hence \(A_n(M)\le B_n\), and \(R_M\le J\).
+
+Choose a path of \(n\) edges that achieves \(B_n>0\), from some \(g\) to some \(h\). Prefix it by a path from \(g_0\) to \(g\) and suffix it by one from \(h\) to \(g_0\). Each may have length at most \(D\) by removing loops from a connecting path. Every active state of \(g\) has a reachable prefix, and every active state of \(h\) has a productive suffix. The resulting closed walk therefore has at least \(B_n\) accepting paths, all carrying distinct words. For \(0\le e\le2D\) its length is \(n+e\), so \(R_M\ge B_n^{1/(n+e)}\ge B_n^{1/(n+2D)}\). Together with \(R_M\le J\le B_n^{1/n}\) and the root limit this proves \eqref{eq:bracket}.
+
+There are at most \(M\) starting states and at most \(Mv\) choices per step for any source state, giving the asserted bound on \(B_n\). A deterministic template gives at most \(v\) choices. The logarithmic bracket length is \(2D\log B_n/(n(n+2D))\), proving the two error bounds.
+\end{proof}
+
+This is an effective calculation for fixed \(G,M\), with a finite search at each length and a stated error as \(n\) increases. It gives neither a polynomial-time algorithm nor a convergence rate for the supremum over \(M\) in \eqref{eq:sup-width}. No finiteness property for a family of matrices is assumed in Theorem~\ref{thm:lift}.
+
+\section{Finite products from exact cone trajectories}\label{sec:cone}
+
+Let \(d\ge1\), and let \(V:\R_+^d\to\R_+\) be continuous, positive away from zero, homogeneous of degree one, and order-monotone in the coordinatewise order. We call \(V\) a cone gauge. Set \(\mathcal S=\{x\in\R_+^d:V(x)=1\}\). On the nonnegative simplex, compactness gives constants \(0<a\le b<\infty\) such that
+\begin{equation}\label{eq:gauge-equiv}
+ a\norm{x}_1\le V(x)\le b\norm{x}_1 \quad(x\ge0).
+\end{equation}
+In particular \(\mathcal S\) is compact. Assume \(\mathcal S\) is semialgebraic. Let \(L\) be a nonempty countable set, and let \(B_\ell\) be nonnegative \(d\times d\) matrices with \(V(B_\ell x)\le V(x)\) on the cone. The exact trajectory space is
+\[
+ \mathcal X=\bigl\{(\ell_t,x_t)_{t\in\Z}\in (L\times\mathcal S)^\Z:
+                    x_{t+1}=B_{\ell_t}x_t\text{ for all }t\bigr\}.
+\]
+Here \(L\) has the discrete topology. The space is closed in a Polish space and the left shift \(T\) is a homeomorphism of \(\mathcal X\).
+
+\begin{theorem}[Stationary attainment]\label{thm:stationary}
+If \(\mathcal X\) carries a \(T\)-invariant Borel probability measure, a nonempty finite product \(P\) of the \(B_\ell\)'s has a nonzero nonnegative fixed vector and \(\rho(P)=1\).
+\end{theorem}
+
+We first give the shared local part of the proof, then build the requisite return from the invariant law.
+
+\subsection{Coordinate ratios and algebraic localization}
+
+For \(x,y>0\) on the same nonempty coordinate set \(I\), with zeros outside \(I\), put
+\[
+ d_I(x,y)=\log\max_{i\in I}\frac{x_i}{y_i}-\log\min_{i\in I}\frac{x_i}{y_i}.
+\]
+This is a distance on rays: products of coordinate ratios give the triangle inequality. If \(x,y\in\mathcal S\), monotonicity and homogeneity force the minimum ratio to be at most one and the maximum at least one. Consequently \(d_I(x,y)\le\epsilon\) gives \(e^{-\epsilon}y\le x\le e^{\epsilon}y\).
+
+Under any nonnegative matrix, comparable vectors stay comparable whenever the base image is nonzero, and have equal supports there. Each output ratio is a convex average of the input ratios, with weights proportional to the base coordinates times the corresponding matrix entries. Thus the minimum ratio cannot decrease and the maximum cannot increase as a trajectory is followed. Suppose one intervening word is a fixed product \(Q\) whose base input and output lie in \(\mathcal S\) with support \(I\), and the input has \(j\)-th coordinate at least \(a_0>0\). Assume \(Q_{ij}>0\) for every \(i\in I\). For each output ratio the weight on the \(j\)-th input ratio is at least a constant \(c_0\in(0,1)\), chosen uniformly using \(a_0\), the entries \(Q_{ij}\), and compactness of \(\mathcal S\). Removing a common fraction \(c_0\) at that coordinate places all output ratios in
+\[
+ c_0 x_j/y_j + (1-c_0)[m,M],
+\]
+where \(m,M\) are the extrema at the input of this block and \(x,y\) here denote the two inputs. Each occurrence therefore contracts the range of ratios by at least the factor \(1-c_0\). All other steps cannot enlarge the range. For initial unit states with \(d_I(x,y)\le h\) the ratio bounds start in \([e^{-h},e^h]\), and a product \(P\) with \(s\) disjoint such occurrences satisfies
+\begin{equation}\label{eq:ratio}
+ d_I(Px,Py)\le e^h(1-c_0)^s(e^h-e^{-h})
+\end{equation}
+if the base output again has support \(I\). This follows from \(\log(M'/m')\le(M'-m')/m'\) and \(m'\ge e^{-h}\). Intermediate supports may vary.
+
+\begin{lemma}[Local return]\label{lem:local}
+Let \(Z\) be a real algebraic set in the coordinate subspace of \(I\), and let \(p\in Z\cap\mathcal S\) have support \(I\). Suppose that \(Z\cap B(p,\eta)\subseteq\mathcal S\) for some Euclidean ball. Choose \(\epsilon>0\) so that the coordinate box \([e^{-2\epsilon}p,e^{2\epsilon}p]\) lies in that ball. Suppose a finite product \(P\) preserves \(Z\) and along one exact base path from \(y\) to \(Py\), both endpoints have support \(I\) and lie within \(d_I\)-distance \(\epsilon/8\) of \(p\). If that word contains sufficiently many disjoint occurrences of the positive-column block just described, \(P\) has a nonzero nonnegative fixed vector and \(\rho(P)=1\).
+\end{lemma}
+\begin{proof}
+Let \(K=\{x\in Z\cap\mathcal S:\supp(x)=I,\ d_I(x,p)\le\epsilon\}\). For \(x\in K\), the initial distance to \(y\) is at most \(9\epsilon/8\). The coordinate comparison with \(Py\), which is within the unit box of relative exponent \(\epsilon/8\) around \(p\), places \(Px\) between \(e^{-2\epsilon}p\) and \(e^{2\epsilon}p\). Since \(Px\in Z\), the local assumption gives \(V(Px)=1\). By \eqref{eq:ratio}, sufficiently many occurrences give \(d_I(Px,Py)<\epsilon/2\), uniformly in \(x\). Hence \(d_I(Px,p)<\epsilon\), and \(PK\subseteq K\).
+
+The iterates \(P^k p\) are unit states and are bounded by \eqref{eq:gauge-equiv}. They are bounded below by \(e^{-\epsilon}p\). A convergent subsequence of their Ces\`aro averages gives a nonzero nonnegative fixed vector, since the difference between an average and its image under \(P\) tends to zero. Finally common contraction and \eqref{eq:gauge-equiv} bound the induced \(\ell^1\)-norm of \(P^k\): for arbitrary signed or complex \(u\), \(|P^ku|\le P^k|u|\) coordinatewise. Bounded powers imply \(\rho(P)\le1\), and the fixed vector gives equality.
+\end{proof}
+
+The local hypothesis of Lemma~\ref{lem:local} can be obtained as follows. Membership in \(\mathcal S\) is described by a fixed finite list of polynomial sign tests and a Boolean rule. If \(p\in Z\cap\mathcal S\) avoids the zeros of every test polynomial that does not vanish identically on \(Z\), take a neighborhood of \(p\) preserving the signs of those polynomials. The other test polynomials vanish everywhere on \(Z\), so all points of \(Z\) in this neighborhood satisfy the same membership rule. This only uses the semialgebraic unit set and holds without a global boundary polynomial.
+
+\subsection{A positive-column return of positive measure}\label{sec:stationary-proof}
+
+Use ergodic decomposition on the standard Borel shift system \cite{Walters}. Among ergodic invariant probabilities choose \(\mu\) for which a support event \(O=\{\supp x_0=I\}\) of positive measure has smallest possible cardinality \(|I|\). This is possible because there are finitely many nonempty supports. We claim that for one positive length \(k\), a fixed return word with product \(Q=B_{\ell_{k-1}}\cdots B_{\ell_0}\) has a column \(j\in I\) positive throughout \(I\) on a positive-measure event of returns from \(O\) to \(O\). Such a word has its \(I\)-columns zero outside \(I\), because it sends a vector positive on \(I\) to a vector supported on \(I\) and has nonnegative entries.
+
+Suppose the claim fails. There are countably many words, lengths and columns, so for almost every starting point in \(O\) every positive return to \(O\) fails the condition. Mark each time by \(m_t=\one_O(T^t z)\), and take a starting point \(z\in O\) with this failure and generic for its stationary marked law. Such genericity follows by the pointwise ergodic theorem on a countable convergence-determining class of bounded tests on the marked Polish sequence space \cite{Walters,Billingsley}. The marking is measurable and shift-equivariant, so the marked law remains ergodic.
+
+Write \(P_t=B_{\ell_{t-1}}\cdots B_{\ell_0}\) for \(t\ge1\), \(P_0=\mathrm{Id}\). The state \(x_t=P_tx_0\) is a positive combination of \(P_t e_j\) for \(j\in I\), with coefficients \(x_{0,j}\). Each \(V(P_t e_j)\) decreases to a limit, and some limit is positive. If all were zero, \eqref{eq:gauge-equiv} would force \(x_t\to0\). For a surviving \(j\), set \(y_t=P_te_j/V(P_te_j)\). These are unit states and satisfy
+\[
+ B_{\ell_t}y_t = \frac{V(P_{t+1}e_j)}{V(P_te_j)}\,y_{t+1},
+ \qquad
+ \frac{V(P_{t+1}e_j)}{V(P_te_j)}\longrightarrow 1 .
+\]
+At any positive time marked one, \(y_t\) belongs to the closed finite union of proper faces of \(I\) in \(\mathcal S\). The \(I\)-columns cannot leave \(I\) at a return, and the hypothesized failure forces a zero in some coordinate of \(I\).
+
+Extend the \(y_t\)'s at negative times arbitrarily in \(\mathcal S\), and average forward shifts of the combined marked base and component paths. The base empirical laws converge by genericity and are tight. The component space \(\mathcal S^\Z\) is compact, so the joint empirical laws are tight. Prokhorov's theorem gives a weak subsequential limit \cite[Chapters~1--2]{Billingsley}. It is invariant, as shifting an \(N\)-term empirical average changes the integral of a bounded test by at most \(2\lVert f\rVert_\infty/N\). The residual \(\lVert B_{\ell_0}y_0-y_1\rVert_1\) is continuous, with the label topology discrete, and uniformly bounded by \eqref{eq:gauge-equiv} and common contraction. Its mean tends to zero by the preceding ratio. Hence the component follows exact transitions at all integer times almost surely. The event that the zeroth mark is zero or the component lies in a proper \(I\)-face is closed in the marked space and has limit probability one by Portmanteau. In particular the component path's law on \(\mathcal X\) assigns probability at least \(\mu(O)>0\) to a proper \(I\)-face. Passing to an ergodic component with positive probability of one strictly smaller support contradicts minimality. The marks ensure that this argument uses a closed event despite possible discontinuity of exact support in the state space.
+
+This proves the claim. Refine the positive return event for the chosen word and column to an event \(D_0\) of positive measure where the base input satisfies \(x_{0,j}\ge a_0>0\). A countable union over positive thresholds justifies the refinement. By the ergodic theorem, \(D_0\) has positive frequency on almost every trajectory. Therefore arbitrarily long positive prefixes contain arbitrarily many disjoint copies of that fixed block, since a selected occurrence of length \(k\) overlaps at most \(2k-2\) other possible starts.
+
+\subsection{Essential algebraic support and recurrence}
+
+For a positive-measure Borel event \(E\subseteq O\), let
+\[
+\begin{aligned}
+ J_E&=\{f\in\R[X_1,\ldots,X_d]: f(x_0)=0\ \mu\text{-almost everywhere on }E\},\\
+ Z_E&=\{x:f(x)=0\text{ for all }f\in J_E\}.
+\end{aligned}
+\]
+The ideal is finitely generated by Hilbert's basis theorem. Thus almost every state from \(E\) lies in \(Z_E\). The vanishing ideal of \(Z_E\) is \(J_E\), because polynomials vanishing on \(Z_E\) vanish on these states almost everywhere, and the other direction is its definition. Positive-measure subsets of \(E\) can only have smaller essential algebraic support. The descending chain condition for algebraic sets now gives one positive-measure \(E_0\subseteq O\) for which \(Z=Z_{E_0}\) is inclusion-minimal. Every positive-measure Borel subset of \(E_0\) has the same support \(Z\). The set \(Z\) is contained in the coordinate subspace of \(I\), since the other coordinates vanish on \(O\). It is also irreducible: if a finite union of proper algebraic subsets covers it, at least one receives positive mass from \(E_0\), contradicting minimality.
+
+For each test polynomial of \(\mathcal S\) not identically zero on \(Z\), the subset of states from \(E_0\) where it vanishes has measure zero, by the same minimality. Choose \(p\in Z\cap\mathcal S\) of support \(I\) avoiding all such zeros and in the topological support of the pushforward of \(\mu|_{E_0}\) by \(x_0\). This is possible because the latter support has full measure. The sign argument preceding Section~\ref{sec:stationary-proof} gives the ball required by Lemma~\ref{lem:local}. Choose \(\epsilon\) as there. Let \(W_0\subseteq E_0\) restrict the zeroth state to \(Z\) and \(d_I(x_0,p)<\epsilon/8\). This event has positive measure, since \(p\) is in the support and the coordinate ratios are continuous near \(p\) on \(I\).
+
+For almost every point of \(W_0\), there are arbitrarily late returns to \(W_0\) by Poincar\'e recurrence. Along the same trajectories, the positive frequency of \(D_0\) gives arbitrary numbers of disjoint positive-column blocks completely within sufficiently long prefixes. Fix the number of blocks required in Lemma~\ref{lem:local}. The successful returns form a countable union over return times and word labels. Choose one positive-measure event \(E'\subseteq W_0\) of returns with that property, a fixed length, and a fixed word \(P\). Its initial and final states lie in \(Z\). For every polynomial \(f\) vanishing on \(Z\), \(f(Px_0)\) vanishes on \(E'\), so the polynomial \(f\circ P\) vanishes on \(Z\) since \(E'\) has the same essential algebraic support. Therefore \(PZ\subseteq Z\). Choose an actual base path in \(E'\). Lemma~\ref{lem:local} supplies the nonzero fixed vector and equality of spectral radius. This completes the proof of Theorem~\ref{thm:stationary}.
+
+Countability in this proof is used to choose an exact common return word on a positive-measure event. An invariant probability on exact trajectories also prevents escape of label mass. For example, the one-dimensional contractions \(B_j=1-1/(j+1)\), \(j\ge1\), have supremal normalized growth one. No finite product attains one and no exact unit trajectory exists.
+
+\subsection{Finite matrix families}
+
+\begin{theorem}[Semialgebraic extremal gauges]\label{thm:finite}
+Let \(\mathcal A\) be a nonempty finite family of nonnegative real \(d\times d\) matrices with joint spectral radius \(r>0\). Suppose there is a cone gauge with semialgebraic positive unit set and
+\(V(Ax)\le r V(x)\) for every \(A\in\mathcal A\) and \(x\ge0\).
+Then some product \(A_n\cdots A_1\) of positive length \(n\) has spectral radius \(r^n\).
+\end{theorem}
+\begin{proof}
+Scale the matrices by \(1/r\). For every \(n\) there is an \(n\)-step path entirely on \(\mathcal S\). Otherwise the maximum final gauge over all length-\(n\) words and all initial states in \(\mathcal S\) is \(c<1\), by finiteness and compactness. Homogeneity gives an upper bound of \(c\) for the ratio over all nonzero initial cone vectors. Repetition in \(n\)-blocks and contraction of the remaining factors give an upper bound \(c^{\lfloor m/n\rfloor}\) for the cone gauge ratio of each length-\(m\) word. By \eqref{eq:gauge-equiv} and the inequality \(|Pu|\le P|u|\) for each nonnegative product, this would force the joint spectral radius to be less than one. On the maximizing \(n\)-step path the nonincreasing gauge has unit endpoints, hence every state is a unit state.
+
+Center these arbitrarily long paths in the compact product of labels and states, padding outside each path, and take a convergent subsequence. Exact recurrence survives at every fixed integer time, giving a nonempty compact exact trajectory space. On this space the Ces\`aro averages of point masses along an orbit have a weakly convergent subsequence and an invariant limit, since the shift is continuous. Theorem~\ref{thm:stationary} gives a product of normalized matrices of spectral radius one. Undo scaling to obtain spectral radius \(r^n\).
+\end{proof}
+
+In particular an absolute monotone semialgebraic extremal norm is sufficient. The proof also works for gauges without a triangle inequality. The condition of a semialgebraic positive unit set permits, at the level of the proposed unit function, examples outside the global polynomial-boundary criterion \cite[Theorem~6]{AJ}. In the positive quadrant take
+\[
+ 0\le x\le1,\qquad 0\le y\le f(x),\qquad
+ f(x)=
+ \begin{cases}
+ 1,&0\le x\le1/2,\\
+ 4x(1-x),&1/2\le x\le1 .
+ \end{cases}
+\]
+The region is down-closed and convex because \(f\) is nonincreasing and concave. Its unconditional extension is a compact symmetric convex ball containing the origin in its interior, yielding an absolute monotone norm. A polynomial vanishing on its sphere vanishes on the open arc \((x,4x(1-x))\) for \(1/2<x<1\). Substitution yields an identically zero univariate polynomial, so the original polynomial vanishes at \((0,0)\). This example distinguishes admissible unit functions. Theorem~\ref{thm:finite} is a conditional finiteness result for nonnegative matrices, rather than a finiteness assertion for all real or rational families.
+
+\section{Algebraic obstruction and sparse narrow cuts}\label{sec:sparse}
+
+The alphabet comparison parameter in this section is the Lov\'asz number \(\tau\), or more generally a positive \(\tau\) supplied with the alphabet representation of Section~\ref{sec:weighted}. In either formulation the arithmetic hypothesis is
+\begin{equation}\label{eq:conjugate}
+  \tau \text{ is algebraic over }\Q\quad\text{and}\quad
+  |\tau'|>\tau \quad\text{for some algebraic conjugate }\tau'.
+\end{equation}
+
+\begin{lemma}[Integer products]\label{lem:arithmetic}
+Under \eqref{eq:conjugate}, no nonnegative integer matrix has spectral radius \(\tau^m\) for an integer \(m\ge1\).
+\end{lemma}
+\begin{proof}
+Perron--Frobenius for finite nonnegative matrices, allowing reducibility, gives the spectral radius as a real eigenvalue \cite{Perron}. If the radius were \(\tau^m\), the integer characteristic polynomial would vanish there. An embedding \(\Q(\tau)\hookrightarrow\mathbb C\) sending \(\tau\) to \(\tau'\) preserves that polynomial. It yields a root \((\tau')^m\) of larger modulus, which is impossible.
+\end{proof}
+
+\subsection{Finite guard families and fixed realizations}
+
+\begin{theorem}[Finite guard families]\label{thm:finite-guards}
+Assume \eqref{eq:conjugate} and the alphabet representation at \(\tau\). Fix a finite family of finite nonempty guard graphs. There are \(C>0\) and \(0<R<\tau\) such that every trimmed unambiguous zero-error realization whose guards belong to that family up to isomorphism accepts at most \(CR^n\) length-\(n\) words.
+\end{theorem}
+\begin{proof}
+Adjoin the singleton guard and use labeled representatives. Form the finite set of all legal transition matrices between the representatives and lift them to the corresponding blocks of a direct sum. This permits all legal triples, including transitions unused by actual realizations. The common gauge on nonnegative vectors is the maximum of the summand gauges \(V_H\). By Lemma~\ref{lem:weighted} every lifted step contracts this gauge after scaling by \(1/\tau\). The gauge has a semialgebraic positive unit set, and is equivalent to the \(\ell^1\)-norm on the cone. Thus the joint spectral radius \(r\) of the unscaled family satisfies \(r\le\tau\). If \(r=\tau\), Theorem~\ref{thm:finite} gives a product of positive length \(m\) with radius \(\tau^m\), contradicting Lemma~\ref{lem:arithmetic}. Hence \(r<\tau\).
+
+Pick \(0<R<\tau\) with \(r<R\). The root limit for maximum product norms gives one \(C\) bounding all products by \(CR^n\), after absorbing any finitely many lengths and the fixed norm-comparison factor. Along a realization the initial and final singleton coordinates are \(1\) and \(|C_n|\). The same norm bound therefore bounds the actual count. At fixed width one takes all simple graphs on at most that many names. In the finite family case the strictness can in principle be certified by finding a finite block length for which the maximum norm has \(n\)-th root less than a rational \(R<\tau\). For algebraic entries and a gauge specified by real-algebraic coefficients, an exact test of any fixed block-length inequality on the positive unit set can also be made by real quantifier elimination. These observations concern a finite set of matrices.
+\end{proof}
+
+A homogeneous finite unambiguous realization illustrates a distinction in the argument. Fix its initial and terminal states and trim to states lying on initial-to-terminal paths in the directed template. The accepted-word count over all lengths is a distinguished entry of its integer transition-count matrix \(A\) raised to the corresponding power. Its upper limiting \(n\)-th root equals \(\rho(A)\). The upper estimate follows from the Gelfand formula. For the lower estimate, in a strongly connected component attaining the largest spectral radius, some matrix entry of the component has upper limiting \(n\)-th root equal to the component's radius, since the entry sum does and there are finitely many entries. Use fixed connectors from the start to that entry's source and from its target to the terminal. The concatenation increases the length by a constant and yields the lower estimate along a subsequence. If there is no productive cycle the accepted language is finite and the rate is zero. A finite union over possible terminal states has limsup rate the maximum of the individual rates. A periodic realization is included by augmenting its states by the phase, with finitely many possible accepting phases. A regular language is included using its deterministic automaton, and independence is required separately in every length layer. Bounds are uniform over homogeneous automata on a fixed number of state names because there are finitely many templates and boundary choices. Lemma~\ref{lem:arithmetic} gives a strict gap in these fixed-machine cases by comparison with \(\tau\), independent of extremal gauges.
+
+There is also a direct product obstruction for the finite lift of Section~\ref{sec:lift}: no length-\(m\) product has spectral radius \(\tau^m\). Taken alone this gives a conditional statement. If its joint spectral radius were \(\tau\), the family would lack a maximizing product. Theorem~\ref{thm:finite-guards} establishes strictness for arbitrary time variation by using the extremal-gauge theorem at the proposed equality.
+
+\subsection{Perfect-module quotient extension}\label{sec:modules}
+
+The finite-family proof also has the following graph-theoretic extension. Suppose the guard at each cut is a substitution of nonempty perfect graphs into a quotient from a fixed finite family. This means that the modules partition the guard, each module induces a perfect graph, and cross edges between two modules are all present or all absent according to the quotient edge. No uniform bound is imposed on module sizes. A perfect guard can be treated as one module. The two end guards can be assigned the singleton quotient.
+
+At a source module \(A\), use the induced clone graph on the actual prefixes whose state is in \(A\), and set \(w_A\) equal to its independence number. It is perfect by independent replication. Partition it into \(w_A\) cliques. At each target module \(B\) choose one independent set of extended prefixes having its optimum cardinality \(w'_B\). Choose uniformly one source clique per module, and keep the extensions in the chosen target sets whose source prefix lies in the selected source clique. Project these retained extensions to triples \((A,a,B)\).
+
+These triples form a legal quotient transition. In one \(A\), the selected source clique contains at most one clone per original state. Two retained paths starting in the same clique thus have either the same prefix or prefixes from adjacent original states. For distinct quotient source modules with an edge, the original sources are adjacent by the substitution property. In either case, two different retained extensions with confusable letters have distinct adjacent original targets by \eqref{eq:legal}. Indeed, if they used the identical original transition, its source could provide only one selected prefix, so the extensions would coincide. The target states cannot lie in a single module \(B\) since its chosen clone subset is independent. Their distinct quotient targets must be adjacent. This also excludes duplicated projected triples, so matrix entries count exactly the retained extensions. For every chosen extension with source module \(A\), its source prefix is selected with probability \(1/w_A\). Thus, for the random legal quotient matrix \(T\),
+\[
+ w'_B=\sum_A w_A\,\mathbb E[T_{BA}].
+\]
+The quotient step is a convex combination of the finite lifted matrices used in Theorem~\ref{thm:finite-guards}. A sequence of convex combinations, even chosen using the actual weights at each cut, expands into a convex combination of ordinary products of the same length. The uniform product bound applies to this convex combination. At the end singleton weights the counts are \(1\) and \(|C_n|\). Consequently a fixed finite family of perfect-module quotients gives the same type of uniform strict gap, with constants depending on the family and the alphabet data.
+
+\subsection{Positive density of small cuts}
+
+\begin{theorem}[Narrow-cut density bound]\label{thm:density}
+Assume \eqref{eq:conjugate} and the alphabet representation at \(\tau\). Fix an integer \(W\ge1\) and \(\delta>0\). There exist \(C>0\) and \(0<R<\tau\), depending only on the alphabet data, \(W\), and \(\delta\), such that every length-\(n\) independent code with a trimmed unambiguous realization satisfying
+\[
+ \#\{0\le i\le n:\ |S_i|\le W\}\ \ge\ \delta(n+1)
+\]
+has \(|C_n|\le C R^n\). The other layers may have arbitrarily large widths, and the finite state type may vary from code to code.
+\end{theorem}
+\begin{proof}
+It suffices to exclude a sequence of such codes with \(n\to\infty\) and rates tending to \(\tau\). Indeed, all rates are at most \(\tau\), and for each \(n\) only finitely many code cardinalities are possible. If the asymptotic supremum for the specified constraint were \(\tau\), a sequence with these rates and unbounded lengths could be selected. Otherwise choose \(R\) strictly between the limsup and \(\tau\), positive, and absorb finitely many exceptional lengths using \(|C_n|\le v^n\). The case of bounded feasible lengths is immediate from the same finite bound.
+
+For a code in a putative sequence approaching \(\tau\), mark all cuts of width at most \(W\), and write them \(0=t_0<t_1<\cdots<t_k=n\). Both end cuts are marked. The density assumption ensures \(k/n\) is bounded away from zero for large \(n\), and the gap lengths \(\ell_j=t_{j+1}-t_j\ge1\) sum to \(n\). Use a single direct sum of coordinate spaces for all labeled guard graphs of order at most \(W\), including the singleton. Let \(M_j\) have one block from the guard at \(t_j\) to the guard at \(t_{j+1}\), equal to the matrix of path counts through the intervening layers. Composition of Lemma~\ref{lem:weighted} gives
+\[
+ B_j=M_j/\tau^{\ell_j},\qquad V(B_jz)\le V(z)\quad(z\ge0),
+ \qquad V(z)=\max_H V_H(z_H).
+\]
+This is a positive semialgebraic cone gauge on the fixed direct sum. For fixed endpoints and any specified length-\(\ell_j\) word there is at most one intervening path. Two such paths would extend, using common reachable prefix and productive suffix, to two successful paths with the same accepted word. Thus each block entry is an integer at most \(v^{\ell_j}\), regardless of widths inside the gap. The labels \((\ell,M)\) of all steps in the sequence form a countable set, with only finitely many labels of bounded \(\ell\). Retain these labels even when they define the same normalized matrix.
+
+Embed the actual prefix count at \(t_j\) into its summand and normalize it to a unit vector \(x_j\). For \(0\le j<k\) we have \(B_jx_j=b_j x_{j+1}\), where
+\[
+ b_j=\frac{V(p_{t_{j+1}})}{\tau^{\ell_j}V(p_{t_j})}\in(0,1].
+\]
+The values on boundary singleton cuts give
+\begin{equation}\label{eq:loss}
+ \sum_{j=0}^{k-1}-\log b_j=n\log\tau-\log|C_n|=o(n).
+\end{equation}
+Here prefix vectors inside \(V\) are understood with their summand embeddings. The average loss per compressed step tends to zero since \(k/n\) has a positive lower bound.
+
+Fill the label sequence outside its genuine indices with one fixed label of finite length, and the state sequence outside its genuine indices with one fixed unit state. Average the shifts at \(0,\ldots,k-1\) of this path in the full product of the discrete label space and the compact unit state space. The empirical measures are tight. For any fixed coordinate shift \(u\in\Z\), the probability that the label there has length exceeding \(L\), for \(L\) beyond the filler length, is at most \(n/(kL)\). This follows because each genuine gap is used at most once in that marginal and all genuine gap lengths sum to \(n\). Choose \(L_u\) so that these tail bounds are summable over \(u\) with sum arbitrarily small, uniformly along the sequence. The product of the resulting finite label cutoffs and the compact state factors is compact. The union bound proves tightness.
+
+Take a weak subsequential limit by Prokhorov's theorem. The shift is continuous and the shift difference of the empirical laws against a bounded test is at most \(2\lVert f\rVert_\infty/k\), hence the limit is invariant. Common contraction and \eqref{eq:gauge-equiv} bound the continuous residual \(\lVert B_{\ell_0,M_0}x_0-x_1\rVert_1\) on the full product. Its expectation in the empirical law is at most a constant times \(k^{-1}\sum_j(1-b_j)\), which tends to zero by \eqref{eq:loss}. Both state endpoints in this residual are genuine at all averaged positions. Its expectation in the limit is zero, so the recurrences are exact at time zero and, by invariance, at all integer times simultaneously. We have obtained exactly the stationary law of Theorem~\ref{thm:stationary}, with the original compressed labels.
+
+That theorem gives a finite product of normalized block matrices of spectral radius one. Undoing all the normalizations gives a nonnegative integer product of radius \(\tau^{\ell_1+\cdots+\ell_m}\) for positive gap lengths. This contradicts Lemma~\ref{lem:arithmetic} and finishes the proof.
+\end{proof}
+
+\subsection{Consequences at cuts}
+
+For any sequence as \(n\to\infty\) with \(|C_n|^{1/n}\to\tau\), each fixed bound \(W\) on active width can hold on only \(o(n+1)\) cuts. Otherwise a subsequence meets Theorem~\ref{thm:density} with a positive \(\delta\). It follows that the mean of the natural logarithms of the active widths diverges: for any \(L>0\) choose \(W\) with \(\log W>2L\), and eventually more than half the cuts have width greater than \(W\). Conversely if the mean log width is uniformly at most \(B\ge0\), choose \(W\) with \(\log W>2B\). By Markov's inequality at least half the cuts have width at most \(W\). Theorem~\ref{thm:density} gives a uniform exponential gap for this class, even without an a priori pointwise width bound.
+
+For a general nondeterministic layered automaton, allow sets of initial and terminal states, and count distinct words under Boolean existence semantics. At each cut a determinized state is the residual language after a prefix. It is the union of continuation languages from the original states reachable with that prefix and able to complete it. Thus at a cut of original active width at most \(W\) there are at most \(2^W\) nonempty residual languages. The deterministic prefix-to-residual transitions preserve the accepted language and use a single initial and a single terminal residual for a nonempty fixed-length language. Theorem~\ref{thm:density} at threshold \(2^W\) gives the analogous width-density bound and density-zero statement for these original active widths. For a nonnegative weighted automaton with a finite set of paths at each length, a word has strictly positive total sum-product weight exactly when there is an accepting path using strictly positive edges, including positive initial and final weights. Pass to that support graph and apply the same statement to the independent support language. Cancellation and positive thresholds above zero are outside this reduction.
+
+Fix a coordinate ordering and form the \(0\)--\(1\) indicator matrix at a cut, whose rows are prefix words and columns are suffix words. Over any field, if it has rank \(r\), select \(r\) columns spanning its column space. Each row is determined by its binary entries in these columns, so there are at most \(2^r\) distinct rows. The nonzero rows are the nonempty residual languages of the deterministic realization. The same bound follows from a cover by \(r\) all-one rectangles, even with overlaps: a row indicates the union of the right-hand sets of precisely those rectangles whose left-hand sets contain its prefix. Thus at a cut with exact unfolding rank at most \(r\), or rectangle-cover number at most \(r\), the residual realization has width at most \(2^r\). The uniform width theorem yields the corresponding uniform exponential gap when a positive fraction of cuts have bounded rank or bounded cover number. In a sequence approaching \(\tau\) such cuts have density zero. The field and ordering may vary with the code, since cardinality and independence are unchanged by coordinate permutations and the residual-width estimates do not depend on the field. These are statements about exact indicators and ordered cuts.
+
+\subsection{Odd cycles}
+
+For \(G=C_m\) with \(m\ge7\) odd, Lov\'asz's odd-cycle formula gives
+\[
+ \tau=\frac{m\cos(\pi/m)}{1+\cos(\pi/m)}
+\]
+\cite[Corollary~5]{Lovasz79}. Let \(\zeta=e^{\pi\mathrm i/m}\), a primitive \(2m\)-th root of unity. Since \(\gcd(m-2,2m)=1\) for odd \(m\), the cyclotomic automorphism \(\zeta\mapsto\zeta^{m-2}\) sends \(\cos(\pi/m)\) to \(-\cos(2\pi/m)\). Put \(u=\cos(2\pi/m)>1/2\). The resulting conjugate of \(\tau\) equals \(-mu/(1-u)\), of modulus greater than \(m>\tau\). This verifies \eqref{eq:conjugate}.
+
+For the seven-cycle one can see the obstruction over a cubic field. With \(x=2\cos(\pi/7)\), division of \(\Phi_{14}(\zeta)=0\) by \(\zeta^3\) gives
+\[
+ x^3-x^2-2x+1=0,\qquad \tau=\frac{7x}{x+2}.
+\]
+The cubic has no rational root and the fractional linear map gives \(\Q(x)=\Q(\tau)\). The conjugate \(y=2\cos(5\pi/7)<-1\) is the root in \((-5/4,-31/25)\): the cubic has opposite signs at these endpoints and is strictly increasing for \(x\le-1\). Hence the corresponding \(|7y/(y+2)|>11\), while \(\tau<7/2\). The integer obstruction applies to all positive powers of \(\tau\). Since \(\alpha(C_7)=3\), widths \(1,\ldots,4\) have exact size \(3^n\), width five satisfies the fractional bound of Section~\ref{sec:guards}, and every fixed width has a strict gap below \(\vartheta(C_7)\). In the pentagon case the two conjugates of \(\sqrt5\) have the same modulus; the arithmetic hypothesis here does not apply.
+
+\section{Scope of the bounds}
+
+The comparison parameter appears in two separate ways. The alphabet representation gives the weighted inequality and quantitative comparison with \(\tau\). The larger-modulus conjugate gives strictness through integer products. With only the first input the one-step and fractional bounds and the fixed-width computation still apply, but the conjugate argument does not provide a strict gap. The perfect-guard bounds use the perfect graph and replication theorems, and the width-four and width-five classifications use the strong perfect graph theorem. The finite guard graph and its padding bracket require none of these geometric or arithmetic inputs. The finite-matrix attainment theorem uses semialgebraicity of the given unit set; it does not assume that an arbitrary family admits such a unit set.
+
+The constants in Theorems~\ref{thm:finite-guards} and \ref{thm:density} are uniform over realizations with the prescribed constraints. They need not be uniform as \(W\) grows or \(\delta\) decreases. Equation~\eqref{eq:sup-width} remains compatible with \(\Theta(G)=\tau\) under these bounds. In particular the results neither determine \(\Theta(C_7)\) nor assert the existence of ordinary codes with rates approaching its Lov\'asz number.
+
+\appendix
+\section{A topological proof of finite-family attainment}\label{sec:topological}
+
+For a finite family one can obtain the return in Theorem~\ref{thm:finite} without ergodic decomposition. We give this argument to record how the support reduction works directly in the compact trajectory space. Normalize the matrices and construct the compact exact trajectory space as in the proof of Theorem~\ref{thm:finite}. Every nonempty compact invariant subsystem contains a minimal one by the nested compact-intersection argument. On a minimal system every forward orbit is dense, since its forward omega-limit is again nonempty, compact, and invariant. If \(U\) is nonempty relatively open, finitely many translates of \(U\) cover the system. Thus the visits to \(U\) have bounded gaps.
+
+Among all minimal subsystems \(\Omega\) and nonempty relatively open subsets \(O\subseteq\Omega\), choose a smallest set size \(|I|\) such that on \(O\) all zeroth states are supported in the same \(I\). An open subset of a compact metric space is Baire. If no point in \(O\) had full support \(I\), the finite closed sets imposing one coordinate zero would cover \(O\), and one would have interior in \(O\). This would contradict minimality. Restrict \(O\) to a nonempty open subset of full support \(I\).
+
+Fix \(z\in O\) and consider its positive returns to \(O\). Suppose all return products lack a column indexed by \(I\) that is positive on \(I\). As in Section~\ref{sec:stationary-proof}, some normalized component
+\[
+ y_t=\frac{P_te_j}{V(P_te_j)},\qquad
+ P_t=B_{\ell_{t-1}}\cdots B_{\ell_0},
+\]
+has exact transitions up to a scalar factor tending to one, and lies in the closed finite union of proper \(I\)-faces at all positive returns to \(O\). The expression is defined for all \(t\ge0\) because this component has positive limiting gauge. Extend the \(y_t\)'s arbitrarily for negative times. The forward omega-limit of the combined base and component path is compact and invariant in both shift directions. It consists of exact component trajectories over a base path in \(\Omega\), because every fixed shifted residual tends to zero. Take a minimal subsystem of this omega-limit. Its base image is all of \(\Omega\) and its component image is another minimal subsystem of \(\mathcal X\).
+
+The preimage of \(O\) under the base factor is nonempty and open. On it the zeroth component state lies in the proper \(I\)-face union: converging base paths are eventually in \(O\) because \(O\) is open, and the component face union is closed. For a continuous factor map of compact minimal systems the image of a nonempty open subset has nonempty interior. To see this, put a compact neighborhood with nonempty interior inside the open subset. Finitely many translates of its interior cover the source, hence the corresponding translates of its compact image cover the target. Baire's theorem implies that the image has nonempty interior. Apply this to the component factor on the preimage of \(O\). A further Baire argument on the resulting open subset of the component system makes one fixed coordinate vanish throughout a nonempty open subset, contradicting the original minimum. Some return product \(Q\) therefore has a positive column \(j\) throughout \(I\). Choose a nonempty open subcylinder about that return where the word is fixed, both endpoints lie in \(O\), and the initial \(j\)-th coordinate is larger than a common \(a_0>0\). Its bounded gaps give arbitrarily many disjoint occurrences in every sufficiently long prefix.
+
+For each nonempty relatively open \(U\subseteq O\), form the real Zariski closure of its zeroth-state projection. By the descending chain condition pick \(U_0\) with minimal closure \(Z\). Every nonempty relatively open subset of \(U_0\) has dense projection in \(Z\). The set \(Z\) is irreducible: a finite covering by proper algebraic subsets would pull back to a closed cover of \(U_0\), and Baire would give a nonempty relatively open subset with smaller closure. The sign tests for \(\mathcal S\) that are nonzero on \(Z\) therefore have zero sets whose union is a proper closed subset of \(Z\). Choose a projected point \(p\) outside the union and a witnessing path \(z_0\in U_0\). The sign argument gives \(Z\cap B(p,\eta)\subseteq\mathcal S\).
+
+Choose \(\epsilon\) as in Lemma~\ref{lem:local}, and an open neighborhood of \(z_0\) in \(U_0\) whose projected states are within distance \(\epsilon/8\) of \(p\). Recurrence supplies an arbitrarily long return of \(z_0\) to this neighborhood. Choose it long enough to include the requisite disjoint positive-column blocks. Its product \(P\) maps \(Z\) into itself: the open subset of starting paths in the neighborhood with the same finite label word and returning to the neighborhood is nonempty and has Zariski-dense projection in \(Z\). The polynomial \(f\circ P\) vanishes on this projection whenever \(f\) vanishes on \(Z\). Hence it vanishes on \(Z\). The return starting at \(p\) satisfies Lemma~\ref{lem:local}, giving an attained normalized product. Rescaling proves Theorem~\ref{thm:finite}.
+
+\begin{thebibliography}{99}
+
+\bibitem{AJ}
+A. A. Ahmadi and R. M. Jungers,
+\newblock Lower bounds on complexity of Lyapunov functions for switched linear systems,
+\newblock \emph{Nonlinear Analysis: Hybrid Systems} \textbf{21} (2016), 118--129.
+\newblock \href{https://arxiv.org/abs/1504.03761}{arXiv:1504.03761}.
+
+\bibitem{Billingsley}
+P. Billingsley,
+\newblock \emph{Convergence of Probability Measures}, second ed.,
+\newblock Wiley, 1999.
+\newblock \href{https://doi.org/10.1002/9780470316962}{Publisher edition}.
+
+\bibitem{SPGT}
+M. Chudnovsky, N. Robertson, P. Seymour, and R. Thomas,
+\newblock \href{https://annals.math.princeton.edu/2006/164-1/p02}{The strong perfect graph theorem},
+\newblock \emph{Annals of Mathematics} \textbf{164} (2006), 51--229.
+
+\bibitem{Coste}
+M. Coste,
+\newblock \href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf}{\emph{An Introduction to Semialgebraic Geometry}},
+\newblock lecture notes, 2002.
+
+\bibitem{FM}
+C. C. H. de Figueiredo and F. Maffray,
+\newblock \href{https://doi.org/10.1137/S0895480198339237}{Optimizing bull-free perfect graphs},
+\newblock \emph{SIAM Journal on Discrete Mathematics} \textbf{18} (2004), 226--240.
+
+\bibitem{GLS}
+M. Gr\"otschel, L. Lov\'asz, and A. Schrijver,
+\newblock \emph{Geometric Algorithms and Combinatorial Optimization}, second corrected ed.,
+\newblock Algorithms and Combinatorics, vol.~2, Springer, 1993.
+\newblock \href{https://doi.org/10.1007/978-3-642-78240-4}{Publisher edition}.
+
+\bibitem{Lovasz72}
+L. Lov\'asz,
+\newblock \href{https://doi.org/10.1016/0012-365X(72)90006-4}{Normal hypergraphs and the perfect graph conjecture},
+\newblock \emph{Discrete Mathematics} \textbf{2} (1972), 253--267.
+
+\bibitem{Lovasz79}
+L. Lov\'asz,
+\newblock \href{https://doi.org/10.1109/TIT.1979.1055985}{On the Shannon capacity of a graph},
+\newblock \emph{IEEE Transactions on Information Theory} \textbf{25} (1979), 1--7.
+
+\bibitem{Perron}
+C. R. MacCluer,
+\newblock \href{https://doi.org/10.1137/S0036144599359449}{The many proofs and applications of Perron's theorem},
+\newblock \emph{SIAM Review} \textbf{42} (2000), 487--498.
+
+\bibitem{Meiburg}
+A. Meiburg,
+\newblock \href{https://doi.org/10.1109/TIT.2025.3544970}{Bounding the graph capacity with quantum mechanics and finite automata},
+\newblock \emph{IEEE Transactions on Information Theory} \textbf{71} (2025), 3305--3316.
+
+\bibitem{RotaStrang}
+G.-C. Rota and W. G. Strang,
+\newblock \href{https://doi.org/10.1016/S1385-7258(60)50046-1}{A note on the joint spectral radius},
+\newblock \emph{Indagationes Mathematicae} \textbf{22} (1960), 379--381.
+
+\bibitem{Shannon}
+C. E. Shannon,
+\newblock \href{https://doi.org/10.1109/TIT.1956.1056798}{The zero error capacity of a noisy channel},
+\newblock \emph{IRE Transactions on Information Theory} \textbf{2} (1956), 8--19.
+
+\bibitem{Walters}
+P. Walters,
+\newblock \href{https://doi.org/10.1007/978-1-4612-5775-2}{\emph{An Introduction to Ergodic Theory}},
+\newblock Graduate Texts in Mathematics, vol.~79, Springer, 1982.
+
+\bibitem{lifting}
+X. Xu and B. A\c{c}{\i}kme\c{s}e,
+\newblock Approximation of the constrained joint spectral radius via algebraic lifting,
+\newblock \emph{IEEE Transactions on Automatic Control}, 2021.
+\newblock \href{https://arxiv.org/abs/1807.03965}{arXiv:1807.03965}.
+
+\end{thebibliography}
+
+\end{document}

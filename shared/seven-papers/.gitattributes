@@ -1,0 +1,3 @@
+formal/** -text whitespace=cr-at-eol
+verification/*.txt -text
+verification/*.json -text

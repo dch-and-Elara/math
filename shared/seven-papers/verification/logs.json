@@ -1,0 +1,4514 @@
+{
+ "Affine.Cube": [
+  24,
+  109
+ ],
+ "Affine.Minors": [
+  135,
+  219
+ ],
+ "Affine.Alignment": [
+  248,
+  336
+ ],
+ "Affine.Rearrange": [
+  365,
+  365
+ ],
+ "Affine.FiniteRearrange": [
+  401,
+  588
+ ],
+ "Affine.Bilinear": [
+  616,
+  708
+ ],
+ "Affine.FiniteObservation": [
+  745,
+  1058
+ ],
+ "Affine.Observation": [
+  1089,
+  1184
+ ],
+ "Affine.Walsh": [
+  1209,
+  1293
+ ],
+ "Affine.Support": [
+  1320,
+  1320
+ ],
+ "Affine.Symmetry": [
+  1349,
+  1349
+ ],
+ "Affine.Blocks": [
+  1376,
+  1376
+ ],
+ "Affine.Peeling": [
+  1404,
+  1491
+ ],
+ "Affine.Rigidity": [
+  1519,
+  1711
+ ],
+ "Affine.Noise": [
+  1736,
+  1920
+ ],
+ "Affine.SpectralMoment": [
+  1954,
+  2048
+ ],
+ "Affine.FiniteSpectrum": [
+  2082,
+  2390
+ ],
+ "Affine.Hoeffding": [
+  2419,
+  2635
+ ],
+ "Affine.Equality": [
+  2663,
+  2842
+ ],
+ "Affine.FirstLevel": [
+  2872,
+  3181
+ ],
+ "Affine.PrimePeriods": [
+  3213,
+  3318
+ ],
+ "Affine.GroupedMoment": [
+  3351,
+  3575
+ ],
+ "Affine.TwoGroup": [
+  3603,
+  3814
+ ],
+ "Affine.RingDecomposition": [
+  3851,
+  3965
+ ],
+ "Affine.ProductBoundary": [
+  4000,
+  4125
+ ],
+ "Affine.ObservedAlignment": [
+  4162,
+  4267
+ ],
+ "Affine.Ferrers": [
+  4294,
+  4510
+ ],
+ "Affine.BooleanBlock": [
+  4542,
+  4646
+ ],
+ "Affine.FullScore": [
+  4675,
+  4986
+ ],
+ "Affine.RankSymmetry": [
+  5018,
+  5226
+ ],
+ "Affine.FullMove": [
+  5254,
+  5462
+ ],
+ "Affine.FullMixed": [
+  5491,
+  5594
+ ],
+ "Affine.FullSlice": [
+  5623,
+  5822
+ ],
+ "Affine.SpectralInvariance": [
+  5860,
+  6079
+ ],
+ "Affine.FullRanks": [
+  6108,
+  6206
+ ],
+ "Affine.FullBlock": [
+  6235,
+  6439
+ ],
+ "Affine.FullEquality": [
+  6471,
+  6796
+ ],
+ "Affine.FullCanonical": [
+  6829,
+  7285
+ ],
+ "Affine.FullTheorem": [
+  7316,
+  7852
+ ],
+ "Affine.FactorEnergy": [
+  7884,
+  7987
+ ],
+ "Affine.CoordinateLoss": [
+  8021,
+  8238
+ ],
+ "Affine.ProductLoss": [
+  8269,
+  8577
+ ],
+ "Affine.LexPrefix": [
+  8606,
+  8829
+ ],
+ "Affine.LexLoss": [
+  8856,
+  8963
+ ],
+ "Affine.LexInduction": [
+  8995,
+  9333
+ ],
+ "Affine.LexTheorem": [
+  9363,
+  9692
+ ],
+ "Affine.LexCRT": [
+  9718,
+  9941
+ ],
+ "Affine.ThreeGroup": [
+  9971,
+  9971
+ ],
+ "Affine.LexSwitch": [
+  10001,
+  10106
+ ],
+ "Affine.LexMonotonicity": [
+  10141,
+  10250
+ ],
+ "Affine.LexBoundary": [
+  10281,
+  10400
+ ],
+ "Affine.FullLexPair": [
+  10431,
+  10644
+ ],
+ "Affine.FullLex": [
+  10671,
+  11013
+ ],
+ "Affine.FullScope": [
+  11042,
+  11726
+ ],
+ "Affine.Counterexample": [
+  11760,
+  11865
+ ],
+ "Affine.BandFourier": [
+  11896,
+  11896
+ ],
+ "Affine.BandChange": [
+  11927,
+  12102
+ ],
+ "Affine.BandJunta": [
+  12131,
+  12210
+ ],
+ "Affine.BandSplit": [
+  12239,
+  12324
+ ],
+ "Affine.BandBasis": [
+  12353,
+  12440
+ ],
+ "Affine.BandBoolean": [
+  12471,
+  12742
+ ],
+ "Affine.BandChain": [
+  12771,
+  12944
+ ],
+ "Affine.BandRows": [
+  12972,
+  13136
+ ],
+ "Affine.BandReal": [
+  13164,
+  13429
+ ],
+ "Affine.BandSubspace": [
+  13461,
+  13812
+ ],
+ "Affine.BandMasks": [
+  13841,
+  13937
+ ],
+ "Affine.BandInterval": [
+  13969,
+  14073
+ ],
+ "Affine.BandProfile": [
+  14104,
+  14204
+ ],
+ "Affine.BandOdd": [
+  14231,
+  14437
+ ],
+ "Affine.BandLift": [
+  14465,
+  14667
+ ],
+ "Affine.Moments": [
+  14694,
+  14872
+ ],
+ "Affine.BandBinary": [
+  14902,
+  15104
+ ],
+ "Affine.BandHigh": [
+  15132,
+  15443
+ ],
+ "Affine.BandCharacters": [
+  15477,
+  15672
+ ],
+ "Affine.BandFormula": [
+  15703,
+  15913
+ ],
+ "Affine.BandMass": [
+  15941,
+  16138
+ ],
+ "Affine.BandResults": [
+  16169,
+  16653
+ ],
+ "Affine.RingBoundary": [
+  16685,
+  16889
+ ],
+ "Affine.AdditiveBoundary": [
+  16925,
+  17032
+ ],
+ "Affine.RealLexEnergy": [
+  17065,
+  17274
+ ],
+ "Affine.RealLexBoundary": [
+  17309,
+  17635
+ ],
+ "Affine.Main": [
+  17659,
+  26406
+ ],
+ "Forests.Graph": [
+  26432,
+  26432
+ ],
+ "Forests.Split": [
+  26459,
+  26459
+ ],
+ "Forests.Colouring": [
+  26490,
+  26490
+ ],
+ "Forests.Incidence": [
+  26521,
+  26521
+ ],
+ "Blocks.Model": [
+  26547,
+  26864
+ ],
+ "Blocks.Counting": [
+  26892,
+  27280
+ ],
+ "Blocks.Damage": [
+  27306,
+  27693
+ ],
+ "Forests.BlockBridge": [
+  27725,
+  27725
+ ],
+ "Forests.Ears": [
+  27751,
+  27751
+ ],
+ "Forests.Fractional": [
+  27783,
+  27783
+ ],
+ "Forests.Assembly": [
+  27813,
+  27813
+ ],
+ "Common.Small": [
+  27839,
+  27904
+ ],
+ "Common.ReachCheck": [
+  27934,
+  27934
+ ],
+ "Common.SmallWitness": [
+  27967,
+  28266
+ ],
+ "Common.SmallExclusion": [
+  28300,
+  28396
+ ],
+ "Common.Numbering": [
+  28425,
+  28425
+ ],
+ "Common.SmallGraph": [
+  28456,
+  28753
+ ],
+ "Common.Certificate": [
+  28784,
+  29095
+ ],
+ "Common.Main": [
+  29119,
+  30019
+ ],
+ "Common.CutCount": [
+  30047,
+  30047
+ ],
+ "Common.CountRec": [
+  30076,
+  30076
+ ],
+ "Common.PartitionNumbers": [
+  30113,
+  30309
+ ],
+ "Design.Template": [
+  30337,
+  30337
+ ],
+ "Design.Counts": [
+  30364,
+  30364
+ ],
+ "Design.Schedule": [
+  30393,
+  30393
+ ],
+ "Ordinary.Assignment": [
+  30426,
+  30523
+ ],
+ "Tree.SpecialForest": [
+  30554,
+  30646
+ ],
+ "Design.Uniform": [
+  30673,
+  30764
+ ],
+ "Ordinary.Gap": [
+  30789,
+  31276
+ ],
+ "Design.Main": [
+  31300,
+  31767
+ ],
+ "Design.Spanning": [
+  31795,
+  31895
+ ],
+ "Elongation.Block": [
+  31924,
+  32093
+ ],
+ "Elongation.Threshold": [
+  32126,
+  32214
+ ],
+ "Elongation.Integer": [
+  32245,
+  32338
+ ],
+ "Elongation.Stars": [
+  32367,
+  32367
+ ],
+ "Elongation.Extend": [
+  32398,
+  32398
+ ],
+ "Elongation.Balanced": [
+  32431,
+  32518
+ ],
+ "Elongation.Fractional": [
+  32552,
+  32649
+ ],
+ "Elongation.Main": [
+  32677,
+  32772
+ ],
+ "Common.RepresentRow": [
+  32804,
+  33022
+ ],
+ "Common.RepresentCoordinates": [
+  33062,
+  33062
+ ],
+ "Common.Represent": [
+  33092,
+  33434
+ ],
+ "Blocks.Graphs": [
+  33460,
+  33835
+ ],
+ "Blocks.Components": [
+  33865,
+  34072
+ ],
+ "Common.RepresentBlocks": [
+  34107,
+  34332
+ ],
+ "Common.RepresentSum": [
+  34364,
+  34477
+ ],
+ "Common.RepresentElongation": [
+  34516,
+  35343
+ ],
+ "Elongation.Represented": [
+  35378,
+  35465
+ ],
+ "Width.Model": [
+  35489,
+  35489
+ ],
+ "Width.Compression": [
+  35520,
+  35520
+ ],
+ "Width.Guard": [
+  35545,
+  35545
+ ],
+ "Width.BlockCode": [
+  35574,
+  35574
+ ],
+ "Width.Projection": [
+  35604,
+  35604
+ ],
+ "Width.BlockTheta": [
+  35634,
+  35634
+ ],
+ "Width.Weighted": [
+  35662,
+  35662
+ ],
+ "Width.WeightedTheta": [
+  35695,
+  35695
+ ],
+ "Width.Labels": [
+  35721,
+  35721
+ ],
+ "Width.ActiveBlock": [
+  35752,
+  35993
+ ],
+ "ThetaGauge.Gauge": [
+  36022,
+  36368
+ ],
+ "Width.CutCounting": [
+  36398,
+  38421
+ ],
+ "GuardGrowth.Cover": [
+  38451,
+  38451
+ ],
+ "Width.Ratio": [
+  38476,
+  38476
+ ],
+ "Width.Return": [
+  38502,
+  38502
+ ],
+ "Width.WordRatio": [
+  38531,
+  38531
+ ],
+ "Width.Arithmetic": [
+  38561,
+  38561
+ ],
+ "Width.Orbit": [
+  38586,
+  38586
+ ],
+ "Width.LocalReturn": [
+  38617,
+  39003
+ ],
+ "Width.Lift": [
+  39026,
+  39457
+ ],
+ "Width.IntegerWord": [
+  39487,
+  39870
+ ],
+ "Width.SmallGuard": [
+  39899,
+  40265
+ ],
+ "Width.Density": [
+  40291,
+  40291
+ ],
+ "Width.Singleton": [
+  40320,
+  40320
+ ],
+ "Width.Empirical": [
+  40349,
+  40349
+ ],
+ "Width.Tightness": [
+  40378,
+  40378
+ ],
+ "Width.Stationary": [
+  40408,
+  40408
+ ],
+ "Width.CompressedStationary": [
+  40448,
+  40714
+ ],
+ "Width.ShiftLimit": [
+  40743,
+  41094
+ ],
+ "Width.MatrixLimit": [
+  41124,
+  41124
+ ],
+ "Width.Loss": [
+  41148,
+  41148
+ ],
+ "Persistence.Column": [
+  41180,
+  41180
+ ],
+ "Persistence.Normalize": [
+  41215,
+  41215
+ ],
+ "Persistence.Face": [
+  41245,
+  41625
+ ],
+ "Persistence.Word": [
+  41654,
+  42678
+ ],
+ "Persistence.Collapse": [
+  42711,
+  42793
+ ],
+ "Generic.Maximal": [
+  42821,
+  42922
+ ],
+ "Generic.Tight": [
+  42948,
+  43039
+ ],
+ "Generic.Main": [
+  43064,
+  43267
+ ],
+ "Persistence.Selected": [
+  43300,
+  43389
+ ],
+ "Marked.StationaryLimit": [
+  43424,
+  43537
+ ],
+ "Persistence.Main": [
+  43566,
+  44216
+ ],
+ "Width.Algebraic": [
+  44244,
+  44244
+ ],
+ "Width.LocalizationBox": [
+  44279,
+  44508
+ ],
+ "Width.Attainment": [
+  44537,
+  44537
+ ],
+ "Persistence.Attain": [
+  44569,
+  44664
+ ],
+ "Width.NearStationary": [
+  44697,
+  45486
+ ],
+ "Width.GraphRun": [
+  45513,
+  45917
+ ],
+ "GuardGrowth.Bounds": [
+  45948,
+  45948
+ ],
+ "GuardGrowth.Runs": [
+  45978,
+  46067
+ ],
+ "GuardGrowth.Five": [
+  46096,
+  46303
+ ],
+ "GuardGrowth.Perfect": [
+  46335,
+  46531
+ ],
+ "GuardGrowth.PerfectCode": [
+  46567,
+  46856
+ ],
+ "GuardGrowth.Fractional": [
+  46891,
+  47084
+ ],
+ "GuardGrowth.Clones": [
+  47115,
+  47305
+ ],
+ "GuardGrowth.GuardUpdate": [
+  47341,
+  47341
+ ],
+ "GuardGrowth.Run": [
+  47370,
+  47640
+ ],
+ "GuardGrowth.Encoding": [
+  47673,
+  47769
+ ],
+ "GuardGrowth.Matrices": [
+  47802,
+  48091
+ ],
+ "GuardGrowth.Paths": [
+  48121,
+  48323
+ ],
+ "GuardGrowth.Finite": [
+  48354,
+  48562
+ ],
+ "GuardGrowth.GrowthCounts": [
+  48599,
+  48890
+ ],
+ "GuardGrowth.Rates": [
+  48920,
+  49260
+ ],
+ "ThetaGauge.Witness": [
+  49291,
+  49566
+ ],
+ "ThetaGauge.Semialgebraic": [
+  49603,
+  49798
+ ],
+ "Width.LiftSemi": [
+  49825,
+  50282
+ ],
+ "Rate.Gap": [
+  50303,
+  50377
+ ],
+ "Rate.Compressed": [
+  50405,
+  50486
+ ],
+ "Rate.Limit": [
+  50509,
+  50582
+ ],
+ "Width.Result": [
+  50607,
+  50607
+ ],
+ "Width.Residual": [
+  50635,
+  50635
+ ],
+ "Width.Nondeterministic": [
+  50671,
+  51774
+ ],
+ "GuardGrowth.Small": [
+  51804,
+  52187
+ ],
+ "GuardGrowth.Defects": [
+  52219,
+  52412
+ ],
+ "GuardGrowth.Gap": [
+  52440,
+  52634
+ ],
+ "GuardGrowth.DetPath": [
+  52666,
+  52958
+ ],
+ "GuardGrowth.Rename": [
+  52989,
+  53087
+ ],
+ "GuardGrowth.DetCodes": [
+  53120,
+  53509
+ ],
+ "GuardGrowth.DetLift": [
+  53541,
+  54023
+ ],
+ "GuardGrowth.Capacity": [
+  54056,
+  54264
+ ],
+ "GuardGrowth.DetRates": [
+  54297,
+  55068
+ ],
+ "OddCycle.Cyclotomic": [
+  55100,
+  55196
+ ],
+ "OddCycle.Trigonometry": [
+  55230,
+  55421
+ ],
+ "OddCycle.Main": [
+  55447,
+  55633
+ ],
+ "GuardGrowth.Periodic": [
+  55666,
+  55870
+ ],
+ "GuardGrowth.Radius": [
+  55901,
+  56092
+ ],
+ "GuardGrowth.Stationary": [
+  56127,
+  56417
+ ],
+ "GuardGrowth.RegularModel": [
+  56454,
+  56646
+ ],
+ "GuardGrowth.Regular": [
+  56678,
+  56952
+ ],
+ "OddCycle.Equalize": [
+  56982,
+  57081
+ ],
+ "GuardGrowth.Seven": [
+  57111,
+  57493
+ ],
+ "GuardGrowth.Main": [
+  57522,
+  62390
+ ],
+ "Ising.Finite": [
+  62415,
+  62415
+ ],
+ "Ising.Model": [
+  62440,
+  63545
+ ],
+ "Ising.Cube": [
+  63568,
+  63927
+ ],
+ "Ising.Spectral": [
+  63954,
+  65117
+ ],
+ "Ising.Operator": [
+  65144,
+  65493
+ ],
+ "Ising.ZeroField": [
+  65521,
+  65895
+ ],
+ "Ising.Comparison": [
+  65924,
+  66597
+ ],
+ "Ising.Upper": [
+  66621,
+  66621
+ ],
+ "Ising.Radius": [
+  66647,
+  66647
+ ],
+ "Ising.Semantics": [
+  66676,
+  66676
+ ],
+ "Ising.Moments": [
+  66703,
+  67648
+ ],
+ "Ising.Threshold": [
+  67676,
+  68374
+ ],
+ "Ising.Susceptibility": [
+  68407,
+  68407
+ ],
+ "Ising.Doob": [
+  68431,
+  68431
+ ],
+ "Ising.Translation": [
+  68462,
+  69844
+ ],
+ "Ising.IID": [
+  69866,
+  70259
+ ],
+ "Ising.Magnetization": [
+  70291,
+  71462
+ ],
+ "Ising.Dilute": [
+  71487,
+  72239
+ ],
+ "Ising.Planar": [
+  72264,
+  72264
+ ],
+ "Ising.PlanarLower": [
+  72295,
+  72295
+ ],
+ "Ising.ConverseMoments": [
+  72330,
+  72715
+ ],
+ "Ising.Bernoulli": [
+  72743,
+  73325
+ ],
+ "Ising.Converse": [
+  73352,
+  73701
+ ],
+ "Ising.Sequence": [
+  73728,
+  73930
+ ],
+ "Ising.Subsequence": [
+  73960,
+  73960
+ ],
+ "Ising.TreeLeaves": [
+  73990,
+  73990
+ ],
+ "Ising.Schur": [
+  74015,
+  74394
+ ],
+ "Ising.TreeStrict": [
+  74423,
+  74423
+ ],
+ "Ising.TreeModel": [
+  74452,
+  74452
+ ],
+ "Ising.TreeBallStrict": [
+  74486,
+  74486
+ ],
+ "Ising.Population": [
+  74516,
+  74919
+ ],
+ "Ising.PopulationMoment": [
+  74954,
+  74954
+ ],
+ "Ising.TorusSample": [
+  74985,
+  74985
+ ],
+ "Ising.PlanarBox": [
+  75014,
+  75014
+ ],
+ "Ising.PlanarBulk": [
+  75044,
+  75044
+ ],
+ "Ising.PlanarApplications": [
+  75082,
+  75082
+ ],
+ "Ising.PlanarMatching": [
+  75116,
+  75116
+ ],
+ "Ising.TreeGeometry": [
+  75148,
+  75148
+ ],
+ "Ising.Projection": [
+  75178,
+  75569
+ ],
+ "Ising.MeasureLaw": [
+  75598,
+  75979
+ ],
+ "Ising.Broadcast": [
+  76007,
+  76007
+ ],
+ "Ising.InfiniteTree": [
+  76039,
+  76039
+ ],
+ "Ising.TreeRange": [
+  76068,
+  76068
+ ],
+ "Ising.TreeSphere": [
+  76098,
+  76098
+ ],
+ "Ising.MajorityEstimate": [
+  76134,
+  76134
+ ],
+ "Ising.TreeMajority": [
+  76166,
+  76166
+ ],
+ "Ising.TreeExhaustion": [
+  76200,
+  76200
+ ],
+ "Ising.Main": [
+  76224,
+  83473
+ ],
+ "Marked.Main": [
+  83497,
+  85016
+ ],
+ "Network.Model": [
+  85042,
+  85127
+ ],
+ "Network.Linearization": [
+  85161,
+  85414
+ ],
+ "Network.Tangents": [
+  85443,
+  85537
+ ],
+ "Network.Assouad": [
+  85565,
+  85752
+ ],
+ "Network.Regions": [
+  85780,
+  85952
+ ],
+ "Network.Quantization": [
+  85985,
+  86164
+ ],
+ "Network.DiscreteRates": [
+  86198,
+  86478
+ ],
+ "Network.DecoderOnly": [
+  86510,
+  86698
+ ],
+ "Network.FormatCurve": [
+  86730,
+  86916
+ ],
+ "Network.FormatCurvePolynomial": [
+  86958,
+  87057
+ ],
+ "Network.FormatCurveEval": [
+  87093,
+  87488
+ ],
+ "Network.FormatCurveRoots": [
+  87525,
+  87731
+ ],
+ "Network.FormatMeasure": [
+  87765,
+  87959
+ ],
+ "Network.FormatProduct": [
+  87993,
+  88176
+ ],
+ "Network.Robust": [
+  88203,
+  88405
+ ],
+ "Network.AffineTrace": [
+  88437,
+  88731
+ ],
+ "Network.FormatSections": [
+  88766,
+  89039
+ ],
+ "Network.FormatInterior": [
+  89074,
+  89352
+ ],
+ "Network.FormatTame": [
+  89383,
+  89763
+ ],
+ "Network.FormatFull": [
+  89794,
+  90166
+ ],
+ "Network.FormatGrid": [
+  90197,
+  90385
+ ],
+ "Network.FormatTransfer": [
+  90420,
+  90703
+ ],
+ "Network.FormatFiber": [
+  90735,
+  90830
+ ],
+ "Network.FormatRawLaws": [
+  90864,
+  91144
+ ],
+ "Network.FormatCurveGrid": [
+  91180,
+  91471
+ ],
+ "Network.FormatGeometry": [
+  91506,
+  91782
+ ],
+ "Network.FormatGridModel": [
+  91818,
+  92024
+ ],
+ "Network.FormatCurveNetwork": [
+  92063,
+  92356
+ ],
+ "Network.FormatCurveApprox": [
+  92394,
+  92697
+ ],
+ "Network.Entropy": [
+  92725,
+  92907
+ ],
+ "Network.SlidingEntropy": [
+  92942,
+  93419
+ ],
+ "Network.SelfInformation": [
+  93455,
+  93792
+ ],
+ "Network.TypicalWords": [
+  93825,
+  94086
+ ],
+ "Network.OuterPacking": [
+  94119,
+  94202
+ ],
+ "Network.OuterProduct": [
+  94235,
+  94322
+ ],
+ "Network.WindowTables": [
+  94355,
+  94610
+ ],
+ "Network.OuterFiber": [
+  94641,
+  94818
+ ],
+ "Network.WindowQuantization": [
+  94857,
+  95036
+ ],
+ "Network.OuterBooks": [
+  95067,
+  95239
+ ],
+ "Network.FormatOuterPacking": [
+  95278,
+  95457
+ ],
+ "Network.FormatOuterBook": [
+  95493,
+  95587
+ ],
+ "Network.FormatIndex": [
+  95619,
+  95908
+ ],
+ "Network.FormatOuterCode": [
+  95944,
+  96036
+ ],
+ "Network.Digits": [
+  96063,
+  96148
+ ],
+ "Network.IntervalDigits": [
+  96183,
+  96470
+ ],
+ "Network.FormatEntropy": [
+  96504,
+  96693
+ ],
+ "Network.FormatRadix": [
+  96725,
+  96912
+ ],
+ "Network.FormatRMS": [
+  96942,
+  97323
+ ],
+ "Network.FormatGridEntropy": [
+  97361,
+  97661
+ ],
+ "Network.IntervalLimits": [
+  97696,
+  97989
+ ],
+ "Network.FormatDAG": [
+  98019,
+  98633
+ ],
+ "Network.FormatOuterResolution": [
+  98675,
+  98772
+ ],
+ "Network.FormatLower": [
+  98804,
+  98902
+ ],
+ "Network.FormatConverseMesh": [
+  98941,
+  99134
+ ],
+ "Network.DigitLift": [
+  99164,
+  99348
+ ],
+ "Network.ChunkSchedule": [
+  99382,
+  99556
+ ],
+ "Network.BoundedExtension": [
+  99593,
+  99769
+ ],
+ "Network.FormatStream": [
+  99802,
+  100084
+ ],
+ "Network.FormatPackets": [
+  100118,
+  100301
+ ],
+ "Network.FormatTruncation": [
+  100338,
+  100535
+ ],
+ "Network.FormatStreamCode": [
+  100572,
+  101037
+ ],
+ "Network.FormatAchieve": [
+  101071,
+  101263
+ ],
+ "Network.FormatRates": [
+  101295,
+  101389
+ ],
+ "Network.FormatUpper": [
+  101421,
+  101616
+ ],
+ "Network.FormatRMSConverse": [
+  101654,
+  101746
+ ],
+ "Network.FormatRMSRate": [
+  101780,
+  101872
+ ],
+ "Network.FormatScale": [
+  101904,
+  102001
+ ],
+ "Network.FormatDimension": [
+  102037,
+  102233
+ ],
+ "Network.FormatTheoremOne": [
+  102270,
+  102355
+ ],
+ "Network.Fano": [
+  102380,
+  102739
+ ],
+ "Network.FanoPower": [
+  102769,
+  102960
+ ],
+ "Network.FanoProjection": [
+  102995,
+  103089
+ ],
+ "Network.FanoLinear": [
+  103120,
+  103401
+ ],
+ "Network.LexLinear": [
+  103431,
+  103614
+ ],
+ "Network.FanoRates": [
+  103644,
+  104029
+ ],
+ "Network.FormatFanoRMS": [
+  104063,
+  104267
+ ],
+ "Network.CurveLaw": [
+  104296,
+  104472
+ ],
+ "Network.FormatMasks": [
+  104504,
+  104800
+ ],
+ "Network.FormatDefinability": [
+  104839,
+  104934
+ ],
+ "Network.FormatCentral": [
+  104968,
+  105061
+ ],
+ "Network.FormatMetadata": [
+  105096,
+  105285
+ ],
+ "Network.FormatAtlasPacking": [
+  105324,
+  105705
+ ],
+ "Network.FormatMetadataPieces": [
+  105746,
+  105950
+ ],
+ "Network.CurveLanguages": [
+  105985,
+  106186
+ ],
+ "Network.LanguageJoint": [
+  106220,
+  106313
+ ],
+ "Network.FormatRunLimit": [
+  106348,
+  106442
+ ],
+ "Network.FormatWeakLimit": [
+  106478,
+  106574
+ ],
+ "Network.FormatBoxLimit": [
+  106609,
+  106799
+ ],
+ "Network.FormatErrorFloor": [
+  106836,
+  106937
+ ],
+ "Network.LanguageBoxes": [
+  106971,
+  107151
+ ],
+ "Network.LanguageLimits": [
+  107186,
+  107360
+ ],
+ "Network.FormatGridFiber": [
+  107396,
+  107689
+ ],
+ "Network.LanguageFiber": [
+  107723,
+  107823
+ ],
+ "Network.LanguageMass": [
+  107856,
+  108042
+ ],
+ "Network.LanguageDistal": [
+  108077,
+  108255
+ ],
+ "Network.LanguageGates": [
+  108289,
+  108466
+ ],
+ "Network.LanguageLoss": [
+  108499,
+  108681
+ ],
+ "Network.LanguageLaws": [
+  108714,
+  108903
+ ],
+ "Network.LanguageUniform": [
+  108939,
+  109030
+ ],
+ "Network.LanguageFloor": [
+  109064,
+  109154
+ ],
+ "Network.LanguagePartition": [
+  109192,
+  109282
+ ],
+ "Network.LanguagePolynomial": [
+  109321,
+  109415
+ ],
+ "Network.LanguageSyntax": [
+  109450,
+  109622
+ ],
+ "Network.FormatApprox": [
+  109655,
+  109839
+ ],
+ "Network.FormatSaturation": [
+  109876,
+  109977
+ ],
+ "Network.FormatSaturationDAG": [
+  110017,
+  110212
+ ],
+ "Network.FormatFanoTame": [
+  110247,
+  110449
+ ],
+ "Network.ApplicationFanoTame": [
+  110489,
+  110704
+ ],
+ "Network.FormatEncoderCones": [
+  110743,
+  110840
+ ],
+ "Network.FormatReplacement": [
+  110878,
+  110970
+ ],
+ "Network.FormatConeCode": [
+  111005,
+  111288
+ ],
+ "Network.ApplicationFanoAffine": [
+  111330,
+  111535
+ ],
+ "Network.ApplicationFanoRMS": [
+  111574,
+  111769
+ ],
+ "Network.ApplicationFano": [
+  111805,
+  112029
+ ],
+ "Network.CurveCodes": [
+  112060,
+  112344
+ ],
+ "Network.ChunkLift": [
+  112374,
+  112457
+ ],
+ "Network.ChunkError": [
+  112488,
+  112758
+ ],
+ "Network.Packing": [
+  112786,
+  112877
+ ],
+ "Network.SeparatedTree": [
+  112911,
+  113097
+ ],
+ "Network.Subcritical": [
+  113129,
+  113421
+ ],
+ "Network.SlidingRadix": [
+  113454,
+  113537
+ ],
+ "Network.ChunkLimits": [
+  113569,
+  113747
+ ],
+ "Network.SlidingUpper": [
+  113780,
+  114082
+ ],
+ "Network.OuterDiagram": [
+  114115,
+  114294
+ ],
+ "Network.WindowLower": [
+  114326,
+  114419
+ ],
+ "Network.LowerRadix": [
+  114450,
+  114538
+ ],
+ "Network.SlidingLower": [
+  114571,
+  114849
+ ],
+ "Network.SourcePartitions": [
+  114886,
+  114974
+ ],
+ "Network.SourceEntropy": [
+  115008,
+  115100
+ ],
+ "Network.SourceAssouad": [
+  115134,
+  115312
+ ],
+ "Network.SourceGrid": [
+  115343,
+  115517
+ ],
+ "Network.CurveInformation": [
+  115554,
+  115742
+ ],
+ "Network.FormatAtlasRates": [
+  115779,
+  115961
+ ],
+ "Network.CurveRegions": [
+  115994,
+  116192
+ ],
+ "Network.CurveComparison": [
+  116228,
+  116415
+ ],
+ "Network.FormatAtlasSuccess": [
+  116454,
+  116643
+ ],
+ "Network.FormatLayers": [
+  116676,
+  116952
+ ],
+ "Network.FormatTypes": [
+  116984,
+  117269
+ ],
+ "Network.FormatLawAtlas": [
+  117304,
+  117404
+ ],
+ "Network.FormatMaskLower": [
+  117440,
+  117822
+ ],
+ "Network.FormatLawMasks": [
+  117857,
+  117857
+ ],
+ "Network.FormatLawMaskLinear": [
+  117898,
+  117990
+ ],
+ "Network.FormatLawBounds": [
+  118026,
+  118933
+ ],
+ "Network.FormatLawRates": [
+  118968,
+  119168
+ ],
+ "Network.FormatLawClosure": [
+  119205,
+  119301
+ ],
+ "Network.FormatLawStatistics": [
+  119341,
+  119628
+ ],
+ "Network.CurveRankRates": [
+  119663,
+  119753
+ ],
+ "Network.CurveRankStatistics": [
+  119793,
+  120076
+ ],
+ "Network.CurveRankExp": [
+  120109,
+  120385
+ ],
+ "Network.AffineGrid": [
+  120416,
+  120715
+ ],
+ "Network.TraceAtom": [
+  120745,
+  121422
+ ],
+ "Network.FormatPureQuantize": [
+  121461,
+  121653
+ ],
+ "Network.FormatPureDigits": [
+  121690,
+  121879
+ ],
+ "Network.FormatPureRegion": [
+  121916,
+  122112
+ ],
+ "Network.FormatPureRMS": [
+  122146,
+  122332
+ ],
+ "Network.FormatPureRMSSlots": [
+  122371,
+  122465
+ ],
+ "Network.FormatPureRMSTables": [
+  122505,
+  122693
+ ],
+ "Network.FormatPureRMSUpper": [
+  122732,
+  122732
+ ],
+ "Network.FormatPureRMSMesh": [
+  122771,
+  123054
+ ],
+ "Network.FormatPureRMSLower": [
+  123093,
+  123196
+ ],
+ "Network.FormatPureRMSEquality": [
+  123238,
+  123543
+ ],
+ "Network.FormatPureRMSZero": [
+  123581,
+  123681
+ ],
+ "Network.FormatCompactRate": [
+  123719,
+  123902
+ ],
+ "Network.FormatSignedFloor": [
+  123940,
+  124341
+ ],
+ "Network.FormatPureRMSAffine": [
+  124381,
+  124589
+ ],
+ "Network.ZeroInfoInterval": [
+  124626,
+  124735
+ ],
+ "Network.ZeroInfoRoutes": [
+  124770,
+  124950
+ ],
+ "Network.ZeroInfoAchieve": [
+  124986,
+  125187
+ ],
+ "Network.ZeroInfoLoss": [
+  125220,
+  125312
+ ],
+ "Network.ZeroInfoBoundary": [
+  125349,
+  125836
+ ],
+ "Network.ZeroInfoExample": [
+  125872,
+  126086
+ ],
+ "Network.CurveGridLaw": [
+  126119,
+  126308
+ ],
+ "Network.CurveGridCount": [
+  126343,
+  126433
+ ],
+ "Network.LanguageTheorems": [
+  126470,
+  126858
+ ],
+ "Network.CurveGridUniform": [
+  126895,
+  127085
+ ],
+ "Network.FormatTraces": [
+  127118,
+  127214
+ ],
+ "Network.LanguagePieces": [
+  127249,
+  127434
+ ],
+ "Network.LanguageExecution": [
+  127472,
+  127664
+ ],
+ "Network.BernoulliTail": [
+  127698,
+  127698
+ ],
+ "Network.BernoulliMask": [
+  127733,
+  127733
+ ],
+ "Network.Bernoulli": [
+  127764,
+  128064
+ ],
+ "Network.ClippedBoxes": [
+  128097,
+  128190
+ ],
+ "Network.ClippedFloor": [
+  128223,
+  128517
+ ],
+ "Network.SaturationLocal": [
+  128553,
+  128553
+ ],
+ "Network.SaturationImages": [
+  128591,
+  128591
+ ],
+ "Network.SaturationDensity": [
+  128630,
+  128630
+ ],
+ "Network.SaturationLusin": [
+  128667,
+  128667
+ ],
+ "Network.Saturation": [
+  128699,
+  129025
+ ],
+ "Network.AlignBinomial": [
+  129059,
+  129231
+ ],
+ "Network.AlignGaussian": [
+  129265,
+  129444
+ ],
+ "Network.AlignScale": [
+  129475,
+  129561
+ ],
+ "Network.AlignPoint": [
+  129592,
+  129673
+ ],
+ "Network.AlignKraft": [
+  129704,
+  129785
+ ],
+ "Network.AlignPredict": [
+  129818,
+  129901
+ ],
+ "Network.AlignScalar": [
+  129933,
+  130100
+ ],
+ "Network.AlignSpectral": [
+  130134,
+  130213
+ ],
+ "Network.SourceNodeAlignment": [
+  130253,
+  130349
+ ],
+ "Network.SourceNuclearAlignment": [
+  130392,
+  130675
+ ],
+ "Network.SourceCommonScale": [
+  130713,
+  130909
+ ],
+ "Network.SourceAlphabet": [
+  130944,
+  131043
+ ],
+ "Network.SourceAlphabetRates": [
+  131083,
+  131176
+ ],
+ "Network.SourceIndex": [
+  131208,
+  131617
+ ],
+ "Network.SourceCoupling": [
+  131652,
+  131740
+ ],
+ "Network.AlignDecoder": [
+  131773,
+  131860
+ ],
+ "Network.AlignEstimate": [
+  131894,
+  131979
+ ],
+ "Network.AlignLimit": [
+  132010,
+  132095
+ ],
+ "Network.AlignSequence": [
+  132129,
+  132307
+ ],
+ "Network.AlignProjection": [
+  132343,
+  132443
+ ],
+ "Network.AlignFano": [
+  132473,
+  132560
+ ],
+ "Network.AlignLex": [
+  132589,
+  132676
+ ],
+ "Network.AlignRing": [
+  132706,
+  132794
+ ],
+ "Network.AlignPadding": [
+  132827,
+  132992
+ ],
+ "Network.AlignSplit": [
+  133023,
+  133113
+ ],
+ "Network.AlignTrace": [
+  133144,
+  133313
+ ],
+ "Network.AlignTransfer": [
+  133347,
+  133431
+ ],
+ "Network.AlignMoment": [
+  133463,
+  133550
+ ],
+ "Network.AlignRows": [
+  133580,
+  133759
+ ],
+ "Network.AlignAssembly": [
+  133793,
+  133974
+ ],
+ "Network.AlignGraph": [
+  134005,
+  134095
+ ],
+ "Network.AlignMain": [
+  134125,
+  134571
+ ],
+ "Network.SourceAlignPorts": [
+  134608,
+  134794
+ ],
+ "Network.SourceDAGAlignment": [
+  134833,
+  135027
+ ],
+ "Network.SourceVectorModel": [
+  135065,
+  135172
+ ],
+ "Network.SourceVectorQuantization": [
+  135217,
+  135318
+ ],
+ "Network.SourceVectorCover": [
+  135356,
+  135556
+ ],
+ "Network.SourceVectorTree": [
+  135593,
+  135692
+ ],
+ "Network.SourceVectorLift": [
+  135729,
+  135830
+ ],
+ "Network.SourceVectorRates": [
+  135868,
+  136182
+ ],
+ "Network.SourceVectorTangent": [
+  136222,
+  136320
+ ],
+ "Network.SourceVectorHoles": [
+  136358,
+  136459
+ ],
+ "Network.SourceVectorDimension": [
+  136501,
+  136596
+ ],
+ "Network.SourceVectorFull": [
+  136633,
+  136821
+ ],
+ "Network.ZeroDimension": [
+  136855,
+  136956
+ ],
+ "Network.SourceVectorZero": [
+  136993,
+  137198
+ ],
+ "Network.SourceVectorNorm": [
+  137235,
+  137540
+ ],
+ "Network.FormatExactSampling": [
+  137580,
+  137867
+ ],
+ "Network.FormatCentralAE": [
+  137903,
+  138185
+ ],
+ "Network.FormatScalarBernoulli": [
+  138227,
+  138534
+ ],
+ "Network.FormatMain": [
+  138565,
+  143941
+ ],
+ "Network.SourceInformation": [
+  143979,
+  144259
+ ],
+ "Network.SourceResolution": [
+  144296,
+  144387
+ ],
+ "Network.SourceCover": [
+  144419,
+  144514
+ ],
+ "Network.SourceCantor": [
+  144547,
+  144634
+ ],
+ "Network.SourceFair": [
+  144665,
+  144843
+ ],
+ "Network.SourceDyadicCoupling": [
+  144884,
+  144971
+ ],
+ "Network.SourceSubadditive": [
+  145009,
+  145188
+ ],
+ "Network.SourceCorrection": [
+  145225,
+  145320
+ ],
+ "Network.SourceFano": [
+  145351,
+  145437
+ ],
+ "Network.SourceCounts": [
+  145470,
+  145559
+ ],
+ "Network.SourcePacking": [
+  145593,
+  145859
+ ],
+ "Network.SourceIndexBound": [
+  145896,
+  146085
+ ],
+ "Network.SourceSplit": [
+  146117,
+  146209
+ ],
+ "Network.SourceMixture": [
+  146243,
+  146510
+ ],
+ "Network.SourceDyadicLaw": [
+  146546,
+  146641
+ ],
+ "Network.SourceVaryingCantor": [
+  146681,
+  146789
+ ],
+ "Network.SourceFairRegions": [
+  146827,
+  147008
+ ],
+ "Network.SourceLevelEntropy": [
+  147047,
+  147228
+ ],
+ "Network.SourceSparse": [
+  147261,
+  147352
+ ],
+ "Network.SourceVaryingProfile": [
+  147393,
+  147494
+ ],
+ "Network.SourceVaryingZoom": [
+  147532,
+  147633
+ ],
+ "Network.SourceSelection": [
+  147669,
+  147848
+ ],
+ "Network.SourceZoom": [
+  147879,
+  148055
+ ],
+ "Network.SourceCoupledZoom": [
+  148093,
+  148189
+ ],
+ "Network.SourceVaryingTransfer": [
+  148231,
+  148337
+ ],
+ "Network.SourceVaryingScale": [
+  148376,
+  148485
+ ],
+ "Network.SourceVaryingCells": [
+  148524,
+  148734
+ ],
+ "Network.SourceVaryingOverlap": [
+  148775,
+  148877
+ ],
+ "Network.SourceVaryingHausdorff": [
+  148920,
+  148920
+ ],
+ "Network.SourceVaryingInformation": [
+  148966,
+  149182
+ ],
+ "Patches.Cover": [
+  149208,
+  149208
+ ],
+ "Patches.Dimension": [
+  149239,
+  149419
+ ],
+ "Network.SourceLinearCosts": [
+  149457,
+  149646
+ ],
+ "Network.SourceProgressions": [
+  149685,
+  149868
+ ],
+ "Network.SourceNearProgressions": [
+  149911,
+  150010
+ ],
+ "Network.SourceSecondLaw": [
+  150046,
+  150144
+ ],
+ "Network.SourceCloud": [
+  150176,
+  150357
+ ],
+ "Network.SourceAcyclic": [
+  150391,
+  150573
+ ],
+ "Network.SourceHausdorff": [
+  150609,
+  150704
+ ],
+ "Network.SourceCantorCosts": [
+  150742,
+  150834
+ ],
+ "Network.SourceCloudMeasure": [
+  150873,
+  151159
+ ],
+ "Network.SourceCloudCut": [
+  151194,
+  151626
+ ],
+ "Network.SourceGridShift": [
+  151662,
+  152228
+ ],
+ "Network.SourceCloudInformation": [
+  152271,
+  152365
+ ],
+ "Network.SourceSplitFinite": [
+  152403,
+  152492
+ ],
+ "Network.SourceSplitLimits": [
+  152530,
+  152619
+ ],
+ "Network.SourceSplitRegion": [
+  152657,
+  152833
+ ],
+ "Network.SourceCloudCosts": [
+  152870,
+  152968
+ ],
+ "Network.SourceUniformLimit": [
+  153007,
+  153097
+ ],
+ "Network.SourceAlignMSE": [
+  153132,
+  153218
+ ],
+ "Network.SourceAlignRates": [
+  153255,
+  153753
+ ],
+ "Network.SourceBalancedEntropy": [
+  153795,
+  153899
+ ],
+ "Network.SourceSeparation": [
+  153936,
+  154445
+ ],
+ "Network.SourceIndexFamily": [
+  154483,
+  154569
+ ],
+ "Network.SourceVectorOuter": [
+  154607,
+  154707
+ ],
+ "Network.SourceVectorMesh": [
+  154744,
+  154838
+ ],
+ "Network.SourceVectorEntropy": [
+  154878,
+  154975
+ ],
+ "Network.SourceDyadicEntropy": [
+  155015,
+  155114
+ ],
+ "Network.SourceFiniteConditioning": [
+  155159,
+  155258
+ ],
+ "Network.SourceQuantile": [
+  155293,
+  155487
+ ],
+ "Network.SourceDyadicChildren": [
+  155528,
+  155620
+ ],
+ "Network.SourceCrop": [
+  155651,
+  155737
+ ],
+ "Network.SourceContextSelection": [
+  155780,
+  155878
+ ],
+ "Network.SourceContextCrop": [
+  155916,
+  156012
+ ],
+ "Network.SourceContextRegion": [
+  156052,
+  156148
+ ],
+ "Network.SourceContextFreeze": [
+  156188,
+  156382
+ ],
+ "Network.SourceContextQuantile": [
+  156424,
+  156993
+ ],
+ "Network.SourceDyadicContext": [
+  157033,
+  157222
+ ],
+ "Network.SourceMixtureCosts": [
+  157261,
+  157439
+ ],
+ "Network.SourceLinearSupport": [
+  157479,
+  157582
+ ],
+ "Network.SourceDiscussion": [
+  157619,
+  158212
+ ],
+ "Network.SourceLinkQuantizer": [
+  158252,
+  158342
+ ],
+ "Network.SourceLink": [
+  158373,
+  158468
+ ],
+ "Network.SourceGain": [
+  158499,
+  158592
+ ],
+ "Network.SourceIndexClosure": [
+  158631,
+  158829
+ ],
+ "Network.SourceNormFactor": [
+  158866,
+  158965
+ ],
+ "Network.SourceNormDiagram": [
+  159003,
+  159106
+ ],
+ "Network.SourceQuantileZoom": [
+  159145,
+  159245
+ ],
+ "Network.SourceSelfSimilar": [
+  159283,
+  159472
+ ],
+ "Network.SourceSparseExample": [
+  159512,
+  159694
+ ],
+ "Network.Main": [
+  159719,
+  162962
+ ],
+ "Pins.Holley": [
+  162986,
+  163233
+ ],
+ "Pins.Equivalence": [
+  163262,
+  163347
+ ],
+ "Quantum.Tensor": [
+  163374,
+  163716
+ ],
+ "Quantum.Model": [
+  163742,
+  163836
+ ],
+ "Quantum.Perp": [
+  163861,
+  163861
+ ],
+ "Quantum.Codes": [
+  163888,
+  163888
+ ],
+ "Quantum.Congruence": [
+  163920,
+  164008
+ ],
+ "Quantum.Family": [
+  164035,
+  164124
+ ],
+ "Quantum.Fourier": [
+  164152,
+  164245
+ ],
+ "Quantum.Lower": [
+  164271,
+  164453
+ ],
+ "Quantum.RankBound": [
+  164483,
+  164575
+ ],
+ "Quantum.Upper": [
+  164601,
+  164693
+ ],
+ "Quantum.Theta": [
+  164719,
+  164719
+ ],
+ "Quantum.Quadratic": [
+  164750,
+  164750
+ ],
+ "Quantum.NearTheta": [
+  164781,
+  164864
+ ],
+ "Quantum.Unitary": [
+  164892,
+  164979
+ ],
+ "Quantum.Intersection": [
+  165012,
+  165299
+ ],
+ "Quantum.Products": [
+  165328,
+  165328
+ ],
+ "Quantum.DSW": [
+  165353,
+  165353
+ ],
+ "Quantum.Main": [
+  165379,
+  167130
+ ],
+ "Rate.Corollary": [
+  167157,
+  167331
+ ],
+ "ThetaGauge.Main": [
+  167359,
+  168533
+ ],
+ "Characters.Table": [
+  168562,
+  168562
+ ],
+ "Characters.Sums": [
+  168591,
+  168591
+ ],
+ "Tower.Height": [
+  168617,
+  168799
+ ],
+ "Characters.Pairings": [
+  168831,
+  168831
+ ],
+ "Tower.Layer": [
+  168856,
+  169039
+ ],
+ "Characters.HeightBridge": [
+  169075,
+  169075
+ ],
+ "Characters.Main": [
+  169104,
+  171054
+ ],
+ "Mumford.Certificate": [
+  171086,
+  171086
+ ],
+ "Mumford.Bivariate": [
+  171117,
+  171117
+ ],
+ "Mumford.Curve": [
+  171144,
+  171144
+ ],
+ "Mumford.HalfData": [
+  171174,
+  171174
+ ],
+ "Mumford.Half": [
+  171200,
+  171200
+ ],
+ "Mumford.QuadraticNorm": [
+  171235,
+  171235
+ ],
+ "Mumford.Scalars": [
+  171264,
+  171264
+ ],
+ "Tower.Seed": [
+  171288,
+  171662
+ ],
+ "Mumford.SeedBridge": [
+  171693,
+  171693
+ ],
+ "Mumford.Main": [
+  171719,
+  173788
+ ],
+ "Tower.Local": [
+  173812,
+  173997
+ ],
+ "Tower.Eliminate": [
+  174025,
+  174117
+ ],
+ "Tower.Matrices": [
+  174144,
+  175818
+ ],
+ "Tower.Order": [
+  175842,
+  175935
+ ],
+ "Tower.Main": [
+  175958,
+  176053
+ ],
+ "Tower.Quadratic": [
+  176081,
+  176182
+ ],
+ "Tower.Combined": [
+  176209,
+  176304
+ ],
+ "Tower.QuadraticField": [
+  176337,
+  176778
+ ],
+ "Tower.Degree": [
+  176803,
+  176886
+ ],
+ "Tower.Primes": [
+  176911,
+  177007
+ ],
+ "Tower.Fields": [
+  177032,
+  177123
+ ],
+ "Tower.Unramified": [
+  177152,
+  177354
+ ],
+ "Tower.Quartic": [
+  177380,
+  177480
+ ],
+ "Tower.Labels": [
+  177505,
+  177605
+ ],
+ "Tower.Mixed": [
+  177629,
+  177720
+ ],
+ "Tower.Branch": [
+  177745,
+  177840
+ ],
+ "Tower.Galois": [
+  177865,
+  177961
+ ],
+ "Tower.Rank": [
+  177984,
+  178082
+ ],
+ "Tower.Twists": [
+  178107,
+  178302
+ ],
+ "Tower.Kummer": [
+  178327,
+  178416
+ ],
+ "Tower.Packets": [
+  178442,
+  178533
+ ],
+ "Tower.Plane": [
+  178557,
+  178651
+ ],
+ "Tower.TransferSeed": [
+  178682,
+  178778
+ ],
+ "Tower.RationalRank": [
+  178809,
+  179011
+ ],
+ "Tower.Conclusion": [
+  179040,
+  179342
+ ],
+ "Tower.NormPlaces": [
+  179371,
+  179472
+ ],
+ "Tower.NormSplit": [
+  179500,
+  179799
+ ],
+ "Tower.NormBase": [
+  179826,
+  180014
+ ],
+ "Tower.NormRamified": [
+  180045,
+  180239
+ ],
+ "Tower.NormSeed": [
+  180266,
+  180461
+ ],
+ "Tower.NormInitial": [
+  180491,
+  180877
+ ],
+ "Tower.NormExtension": [
+  180909,
+  181305
+ ],
+ "Descent.LocalSquare": [
+  181337,
+  181337
+ ],
+ "Descent.Witness": [
+  181366,
+  181366
+ ],
+ "Descent.Model": [
+  181393,
+  181393
+ ],
+ "Descent.Archive": [
+  181422,
+  181422
+ ],
+ "Descent.Intervals": [
+  181453,
+  181453
+ ],
+ "Descent.Projection": [
+  181485,
+  181485
+ ],
+ "Descent.RealRows": [
+  181515,
+  181515
+ ],
+ "Descent.ResiduePolynomial": [
+  181554,
+  181554
+ ],
+ "Descent.Odd": [
+  181579,
+  181579
+ ],
+ "Descent.OddArchive": [
+  181611,
+  181611
+ ],
+ "Descent.Dyadic": [
+  181639,
+  181639
+ ],
+ "Descent.DyadicArchive": [
+  181674,
+  181674
+ ],
+ "Tower.NormMaps": [
+  181702,
+  181894
+ ],
+ "Tower.NormMasks": [
+  181922,
+  182273
+ ],
+ "Tower.NormKummer": [
+  182302,
+  182708
+ ],
+ "Tower.NormCycle": [
+  182736,
+  183017
+ ],
+ "Tower.NormOrbit": [
+  183045,
+  183234
+ ],
+ "Tower.NormLocal": [
+  183262,
+  183550
+ ],
+ "Tower.NormFuture": [
+  183579,
+  183861
+ ],
+ "Tower.NormRoots": [
+  183889,
+  184092
+ ],
+ "Tower.NormBranch": [
+  184121,
+  184310
+ ],
+ "Tower.NormPair": [
+  184337,
+  184534
+ ],
+ "Tower.NormAdjoint": [
+  184564,
+  184656
+ ],
+ "Tower.NormProduct": [
+  184686,
+  184880
+ ],
+ "Tower.NormTransfer": [
+  184911,
+  185276
+ ],
+ "Tower.NormProfile": [
+  185306,
+  185590
+ ],
+ "Tower.NormRational": [
+  185621,
+  185810
+ ],
+ "Tower.NormSteps": [
+  185838,
+  186219
+ ],
+ "Tower.NormFamily": [
+  186248,
+  186438
+ ],
+ "Tower.NormMain": [
+  186465,
+  187410
+ ],
+ "Tower.TopPair": [
+  187436,
+  187521
+ ],
+ "Tower.PlaneValues": [
+  187551,
+  187734
+ ],
+ "Tower.Effective": [
+  187762,
+  188545
+ ],
+ "Tower.Hensel": [
+  188570,
+  188751
+ ],
+ "Tower.Further": [
+  188777,
+  189072
+ ],
+ "Tower.SeedLifts": [
+  189100,
+  189276
+ ],
+ "Tower.LocalLifts": [
+  189305,
+  189564
+ ],
+ "Tower.OddPlaces": [
+  189592,
+  189848
+ ],
+ "Tower.RealPlace": [
+  189876,
+  189965
+ ],
+ "Tower.PairingLocal": [
+  189996,
+  190943
+ ],
+ "Tower.PairingNorms": [
+  190974,
+  191370
+ ],
+ "Tower.PairingCochains": [
+  191404,
+  191737
+ ],
+ "Tower.PairingDivisors": [
+  191771,
+  192269
+ ],
+ "Tower.PairingEntries": [
+  192302,
+  193216
+ ],
+ "Tower.PairingScalars": [
+  193249,
+  193728
+ ],
+ "Tower.PairingSupport": [
+  193761,
+  194152
+ ],
+ "Tower.PairingIntersection": [
+  194190,
+  194484
+ ],
+ "Tower.PairingEvaluation": [
+  194520,
+  195155
+ ],
+ "Tower.PairingOrders": [
+  195187,
+  195492
+ ],
+ "Tower.AffinePicard": [
+  195523,
+  196237
+ ],
+ "Tower.PairingPicard": [
+  196269,
+  196661
+ ],
+ "Tower.PairingGoodPlaces": [
+  196697,
+  197117
+ ],
+ "Tower.PairingGraphs": [
+  197149,
+  197931
+ ],
+ "Tower.PairingClasses": [
+  197964,
+  198378
+ ],
+ "Tower.PairingNormClass": [
+  198413,
+  198724
+ ],
+ "Tower.PairingVanishing": [
+  198759,
+  198961
+ ],
+ "Tower.PairingTotals": [
+  198993,
+  199379
+ ],
+ "Tower.PairingSeedData": [
+  199413,
+  200829
+ ],
+ "Tower.PairingBrauer": [
+  200861,
+  201318
+ ],
+ "Tower.NormCohomology": [
+  201351,
+  201443
+ ],
+ "Tower.TwistParameters": [
+  201477,
+  201785
+ ],
+ "Tower.CharacterShape": [
+  201818,
+  202106
+ ],
+ "Tower.ThreeChars": [
+  202135,
+  202408
+ ],
+ "Tower.ComponentTrace": [
+  202441,
+  203103
+ ],
+ "Tower.WeilCube": [
+  203130,
+  203324
+ ],
+ "Tower.WeilTrace": [
+  203352,
+  203538
+ ],
+ "Tower.ValueCircle": [
+  203568,
+  203656
+ ],
+ "Tower.ThreeTransfer": [
+  203688,
+  203782
+ ],
+ "Tower.AllProper": [
+  203810,
+  203994
+ ],
+ "Tower.Subfields": [
+  204022,
+  204123
+ ],
+ "Tower.Absolute": [
+  204150,
+  204532
+ ],
+ "Tower.SeedTransport": [
+  204564,
+  204654
+ ],
+ "Tower.PlaneLift": [
+  204682,
+  204771
+ ],
+ "Tower.SixHits": [
+  204797,
+  204883
+ ],
+ "Tower.Cohomological": [
+  204915,
+  205014
+ ],
+ "Tower.RationalSites": [
+  205046,
+  205257
+ ],
+ "Tower.PairingAssembly": [
+  205291,
+  206499
+ ],
+ "Tower.PairingOutside": [
+  206532,
+  206858
+ ],
+ "Tower.NormQuadratic": [
+  206890,
+  207079
+ ],
+ "Tower.NormFixed": [
+  207107,
+  207482
+ ],
+ "Tower.AbsoluteTwist": [
+  207514,
+  207704
+ ],
+ "Tower.GeometricPoints": [
+  207738,
+  207927
+ ],
+ "Tower.PairingSigned": [
+  207959,
+  208403
+ ],
+ "Tower.PairingCharacters": [
+  208439,
+  208968
+ ],
+ "Tower.PairingCups": [
+  208998,
+  209517
+ ],
+ "Tower.PairingLocalComparison": [
+  209558,
+  210200
+ ],
+ "Descent.Coordinates": [
+  210232,
+  210232
+ ],
+ "Descent.FirstPairField": [
+  210268,
+  210268
+ ],
+ "Descent.FirstPairModel": [
+  210304,
+  210304
+ ],
+ "Descent.GlobalFields": [
+  210338,
+  210338
+ ],
+ "Descent.GlobalResidue": [
+  210373,
+  210373
+ ],
+ "Descent.GlobalPrimesJ": [
+  210408,
+  210408
+ ],
+ "Descent.GlobalPrimesB": [
+  210443,
+  210443
+ ],
+ "Descent.GlobalSquares": [
+  210478,
+  210478
+ ],
+ "Descent.GlobalClasses": [
+  210513,
+  210513
+ ],
+ "Descent.GlobalDiscriminant": [
+  210553,
+  210553
+ ],
+ "Descent.GlobalClass": [
+  210586,
+  210770
+ ],
+ "Descent.GlobalUnits": [
+  210802,
+  210802
+ ],
+ "Descent.GlobalSupport": [
+  210837,
+  210837
+ ],
+ "Descent.GlobalInputs": [
+  210871,
+  210871
+ ],
+ "Descent.GlobalBasis": [
+  210904,
+  211282
+ ],
+ "Descent.GlobalCompletion": [
+  211319,
+  211319
+ ],
+ "Descent.Kernel": [
+  211347,
+  211347
+ ],
+ "Descent.KummerBridge": [
+  211381,
+  211381
+ ],
+ "Descent.Selection": [
+  211412,
+  211412
+ ],
+ "Descent.Main": [
+  211438,
+  213167
+ ],
+ "Descent.GlobalLocal": [
+  213199,
+  213199
+ ],
+ "Tower.DualLabels": [
+  213229,
+  213400
+ ],
+ "Descent.GlobalImage": [
+  213432,
+  213432
+ ],
+ "Descent.GlobalOutside": [
+  213467,
+  213650
+ ],
+ "Descent.GlobalOddField": [
+  213685,
+  213685
+ ],
+ "Descent.GlobalOddChecks": [
+  213722,
+  213722
+ ],
+ "Descent.GlobalOddUnits": [
+  213758,
+  213758
+ ],
+ "Descent.GlobalOddDecode": [
+  213795,
+  213795
+ ],
+ "Descent.GlobalOddMasks": [
+  213831,
+  214023
+ ],
+ "Descent.GlobalOddBatch0": [
+  214059,
+  214059
+ ],
+ "Descent.GlobalOddBatch1": [
+  214096,
+  214096
+ ],
+ "Descent.GlobalOddBatch2": [
+  214133,
+  214133
+ ],
+ "Descent.GlobalOddBatch3": [
+  214170,
+  214170
+ ],
+ "Descent.GlobalOddBatch4": [
+  214207,
+  214207
+ ],
+ "Descent.GlobalOddBatch5": [
+  214244,
+  214244
+ ],
+ "Descent.GlobalOddArchive": [
+  214282,
+  214282
+ ],
+ "Descent.GlobalOddRows": [
+  214317,
+  214408
+ ],
+ "Descent.GlobalReal": [
+  214439,
+  214531
+ ],
+ "Descent.GlobalCurve": [
+  214563,
+  214860
+ ],
+ "Descent.GlobalTwo": [
+  214890,
+  214985
+ ],
+ "Descent.GlobalTwoSquare": [
+  215021,
+  215021
+ ],
+ "Descent.GlobalTwoChecks": [
+  215058,
+  215058
+ ],
+ "Descent.GlobalTwoDecode": [
+  215095,
+  215095
+ ],
+ "Descent.GlobalTwoRows": [
+  215130,
+  215228
+ ],
+ "Tower.Selmer": [
+  215253,
+  215344
+ ],
+ "Tower.PointIndex": [
+  215373,
+  215471
+ ],
+ "Descent.GlobalSelmer": [
+  215504,
+  215982
+ ],
+ "Tower.DetectArchive": [
+  216014,
+  216382
+ ],
+ "Tower.DetectColumns": [
+  216414,
+  216509
+ ],
+ "Tower.NeighborColumns": [
+  216543,
+  216879
+ ],
+ "Tower.RationalExact": [
+  216911,
+  217098
+ ],
+ "Tower.DualIndependence": [
+  217133,
+  217218
+ ],
+ "Tower.DualKernel": [
+  217247,
+  217334
+ ],
+ "Tower.DualSigns": [
+  217362,
+  217449
+ ],
+ "Tower.DescentBridge": [
+  217481,
+  217669
+ ],
+ "Tower.DualTransfer": [
+  217700,
+  217786
+ ],
+ "Tower.NeighborLifts": [
+  217818,
+  217989
+ ],
+ "Tower.PairingMarked": [
+  218021,
+  218119
+ ],
+ "Tower.SplittingGroup": [
+  218152,
+  218240
+ ],
+ "Tower.ActualSites": [
+  218270,
+  218270
+ ],
+ "Tower.RestrictCycles": [
+  218304,
+  218407
+ ],
+ "Tower.Coinduction": [
+  218437,
+  218634
+ ],
+ "Tower.EvalKernel": [
+  218663,
+  218760
+ ],
+ "Tower.OrbitGluing": [
+  218790,
+  218880
+ ],
+ "Tower.ActualShapiro": [
+  218912,
+  219007
+ ],
+ "Tower.ActualPoints": [
+  219038,
+  219134
+ ],
+ "Tower.NormResolution": [
+  219167,
+  219376
+ ],
+ "Tower.NormExact": [
+  219404,
+  219684
+ ],
+ "Tower.NormArithmetic": [
+  219717,
+  220027
+ ],
+ "Tower.NormTransport": [
+  220059,
+  220253
+ ],
+ "Tower.SignAction": [
+  220282,
+  220371
+ ],
+ "Tower.NormCharacter": [
+  220403,
+  220692
+ ],
+ "Tower.NormWitness": [
+  220722,
+  220926
+ ],
+ "Tower.PrivateSigns": [
+  220957,
+  221051
+ ],
+ "Tower.Frobenius": [
+  221079,
+  221172
+ ],
+ "Tower.Prescription": [
+  221203,
+  221303
+ ],
+ "Tower.Dihedral": [
+  221330,
+  221428
+ ],
+ "Tower.Conjugate": [
+  221456,
+  221546
+ ],
+ "Tower.UnramifiedSigns": [
+  221580,
+  221680
+ ],
+ "Tower.EulerOrbit": [
+  221709,
+  221804
+ ],
+ "Tower.EulerNorm": [
+  221832,
+  221926
+ ],
+ "Descent.FirstPairIdeals": [
+  221962,
+  221962
+ ],
+ "Descent.FirstPairResidues": [
+  222001,
+  222001
+ ],
+ "Tower.SeedEuler": [
+  222030,
+  222210
+ ],
+ "Tower.SeedClass": [
+  222238,
+  222341
+ ],
+ "Tower.Unlimited": [
+  222369,
+  222470
+ ],
+ "Tower.Reciprocal": [
+  222499,
+  222610
+ ],
+ "Tower.Valued": [
+  222635,
+  222731
+ ],
+ "Tower.PositiveNorm": [
+  222762,
+  222860
+ ],
+ "Tower.Marked": [
+  222885,
+  223522
+ ],
+ "Tower.ResidueDegree": [
+  223554,
+  223651
+ ],
+ "Tower.Chosen": [
+  223676,
+  224236
+ ],
+ "Tower.RaySquares": [
+  224265,
+  224596
+ ],
+ "Tower.SeedAction": [
+  224625,
+  224725
+ ],
+ "Tower.HilbertBit": [
+  224754,
+  224856
+ ],
+ "Tower.RayChoice": [
+  224884,
+  224979
+ ],
+ "Tower.PrimeTheorem": [
+  225010,
+  225108
+ ],
+ "Tower.OldCharacters": [
+  225140,
+  226273
+ ],
+ "Tower.ArithmeticFrob": [
+  226306,
+  226396
+ ],
+ "Tower.RationalSymbols": [
+  226430,
+  226526
+ ],
+ "Tower.ReducedParity": [
+  226558,
+  226648
+ ],
+ "Tower.ReducedOrder": [
+  226679,
+  226773
+ ],
+ "Tower.DiagonalControl": [
+  226807,
+  226893
+ ],
+ "Tower.PrimeSystem": [
+  226923,
+  227014
+ ],
+ "Tower.NormSystem": [
+  227043,
+  227231
+ ],
+ "Tower.NormTower": [
+  227259,
+  228396
+ ],
+ "Tower.NormJacobian": [
+  228427,
+  228923
+ ],
+ "Tower.NormSelectedPlaces": [
+  228960,
+  229259
+ ],
+ "Tower.NormCoordinates": [
+  229293,
+  229399
+ ],
+ "Tower.NormArchive": [
+  229429,
+  229724
+ ],
+ "Tower.NormSeedRows": [
+  229755,
+  230050
+ ],
+ "Tower.NormRowData": [
+  230080,
+  230533
+ ],
+ "Tower.NormLocalProfiles": [
+  230569,
+  230885
+ ],
+ "Tower.NormInertUnit": [
+  230917,
+  231105
+ ],
+ "Tower.NormGoodReduction": [
+  231141,
+  231235
+ ],
+ "Descent.FirstPairLifts": [
+  231270,
+  231270
+ ],
+ "Descent.FirstPairWitness": [
+  231308,
+  231308
+ ],
+ "Descent.FirstPairOrder": [
+  231344,
+  231344
+ ],
+ "Descent.FirstPairRows": [
+  231379,
+  231379
+ ],
+ "Descent.FirstPairArchive": [
+  231417,
+  231417
+ ],
+ "Descent.FirstPairCompletion": [
+  231458,
+  231458
+ ],
+ "Descent.FirstPair": [
+  231489,
+  233746
+ ],
+ "Tower.NormOldTwists": [
+  233778,
+  234330
+ ],
+ "Tower.NormOldTransport": [
+  234365,
+  235763
+ ],
+ "Tower.NormBranchTransport": [
+  235801,
+  236013
+ ],
+ "Tower.NormCurveStep": [
+  236045,
+  236336
+ ],
+ "Tower.CompareShapiro": [
+  236369,
+  237209
+ ],
+ "Tower.CompareTransport": [
+  237244,
+  237244
+ ],
+ "Tower.CompareCompletions": [
+  237282,
+  237282
+ ],
+ "Tower.ComparePic": [
+  237312,
+  237984
+ ],
+ "Tower.CompareLocal": [
+  238015,
+  238015
+ ],
+ "Tower.CompareCoordinates": [
+  238053,
+  238053
+ ],
+ "Tower.AmbientCohomology": [
+  238090,
+  238280
+ ],
+ "Tower.FreeTorsion": [
+  238310,
+  238402
+ ],
+ "Tower.KummerComplex": [
+  238434,
+  239604
+ ],
+ "Descent.GlobalKummer": [
+  239637,
+  239951
+ ],
+ "Tower.RationalTorsion": [
+  239985,
+  240168
+ ],
+ "Tower.NeighborPoints": [
+  240201,
+  240889
+ ],
+ "Tower.DoubleHom": [
+  240917,
+  241104
+ ],
+ "Tower.AffineSmooth": [
+  241135,
+  241621
+ ],
+ "Tower.DetectField": [
+  241651,
+  241849
+ ],
+ "Tower.DetectPoints": [
+  241880,
+  242194
+ ],
+ "Tower.DetectLabels": [
+  242225,
+  242321
+ ],
+ "Tower.DetectTarget": [
+  242352,
+  242552
+ ],
+ "Tower.DetectLeaves": [
+  242583,
+  242766
+ ],
+ "Tower.DetectLocal": [
+  242796,
+  243258
+ ],
+ "Tower.DetectSelmer": [
+  243289,
+  243575
+ ],
+ "Tower.DetectMain": [
+  243604,
+  243697
+ ],
+ "Tower.JacobianTower": [
+  243729,
+  243908
+ ],
+ "Tower.UniformParity": [
+  243940,
+  244035
+ ],
+ "Tower.UniformSupport": [
+  244068,
+  244250
+ ],
+ "Tower.UniformBasis": [
+  244281,
+  244457
+ ],
+ "Tower.UniformProduct": [
+  244490,
+  244670
+ ],
+ "Tower.UniformRows": [
+  244700,
+  244896
+ ],
+ "Tower.UniformGlobal": [
+  244928,
+  245121
+ ],
+ "Tower.UniformPackets": [
+  245154,
+  245328
+ ],
+ "Tower.UniformPrime": [
+  245359,
+  245890
+ ],
+ "Tower.UniformBatch": [
+  245921,
+  246121
+ ],
+ "Tower.UniformPair": [
+  246151,
+  246430
+ ],
+ "Tower.UniformArchive": [
+  246463,
+  246755
+ ],
+ "Tower.UniformWitness": [
+  246788,
+  246989
+ ],
+ "Tower.UniformLocalGeometry": [
+  247028,
+  247239
+ ],
+ "Tower.UniformCounts": [
+  247271,
+  247654
+ ],
+ "Tower.PacketBridge": [
+  247685,
+  248232
+ ],
+ "Tower.SeedCurves": [
+  248261,
+  248353
+ ],
+ "Tower.BranchSeed": [
+  248382,
+  248478
+ ],
+ "Tower.PacketCurves": [
+  248509,
+  248610
+ ],
+ "Tower.ProperRestriction": [
+  248646,
+  248845
+ ],
+ "Tower.Intrinsic": [
+  248873,
+  248965
+ ],
+ "Tower.AllSubfields": [
+  248996,
+  249188
+ ],
+ "Tower.AmbientMaps": [
+  249218,
+  249316
+ ],
+ "Tower.TopComparison": [
+  249348,
+  249543
+ ],
+ "Tower.CurveLevels": [
+  249573,
+  249748
+ ],
+ "Tower.CurveConsequences": [
+  249784,
+  249963
+ ],
+ "Tower.CurveSteps": [
+  249992,
+  250087
+ ],
+ "Tower.CompareCurve": [
+  250118,
+  250699
+ ],
+ "Tower.NormReviewCompletions": [
+  250739,
+  250953
+ ],
+ "Tower.NormReviewSha": [
+  250985,
+  251298
+ ],
+ "Tower.CasselsKernel": [
+  251330,
+  251437
+ ],
+ "Tower.LocalCone": [
+  251465,
+  251653
+ ],
+ "Tower.LocalRestriction": [
+  251688,
+  251782
+ ],
+ "Tower.EtaleSize": [
+  251810,
+  252640
+ ],
+ "Tower.EtaleEvaluation": [
+  252674,
+  252774
+ ],
+ "Tower.EtaleDiagram": [
+  252805,
+  252900
+ ],
+ "Tower.CTCharacters": [
+  252931,
+  253018
+ ],
+ "Tower.KummerMap": [
+  253046,
+  253235
+ ],
+ "Tower.KummerDual": [
+  253264,
+  253366
+ ],
+ "Tower.NeighborCross": [
+  253398,
+  253502
+ ],
+ "Tower.SeedModel": [
+  253530,
+  253634
+ ],
+ "Tower.KummerTop": [
+  253662,
+  253768
+ ],
+ "Tower.CasselsIsogeny": [
+  253801,
+  254013
+ ],
+ "Tower.CasselsSupport": [
+  254046,
+  254140
+ ],
+ "Tower.BranchTower": [
+  254170,
+  254275
+ ],
+ "Tower.CasselsRatio": [
+  254306,
+  254498
+ ],
+ "Tower.CasselsPrincipal": [
+  254533,
+  254625
+ ],
+ "Tower.CTWeil": [
+  254650,
+  254830
+ ],
+ "Tower.CasselsStage": [
+  254861,
+  254957
+ ],
+ "Tower.CurveProfiles": [
+  254989,
+  255086
+ ],
+ "Tower.FixedArithmetic": [
+  255120,
+  255120
+ ],
+ "Tower.FixedExtension": [
+  255154,
+  255154
+ ],
+ "Tower.FixedRay": [
+  255182,
+  255182
+ ],
+ "Tower.FixedHilbert": [
+  255214,
+  255214
+ ],
+ "Tower.UniformCharacters": [
+  255251,
+  255773
+ ],
+ "Tower.FixedField": [
+  255802,
+  256310
+ ],
+ "Tower.CurveTower": [
+  256339,
+  256429
+ ],
+ "Tower.UniformRational": [
+  256463,
+  256563
+ ],
+ "Tower.UniformFrobenius": [
+  256598,
+  256797
+ ],
+ "Tower.UniformFullRay": [
+  256830,
+  257030
+ ],
+ "Tower.CurveModel": [
+  257059,
+  257146
+ ],
+ "Tower.NormPlacesArithmetic": [
+  257185,
+  257564
+ ],
+ "Tower.NormPlacesPackets": [
+  257600,
+  257994
+ ],
+ "Tower.NormPlacesFields": [
+  258029,
+  258429
+ ],
+ "Tower.NormPlacesReduction": [
+  258467,
+  258809
+ ],
+ "Tower.NormPlacesBranches": [
+  258846,
+  259133
+ ],
+ "Tower.NormPlacesOutside": [
+  259169,
+  259566
+ ],
+ "Tower.Dyadic": [
+  259591,
+  260210
+ ],
+ "Tower.Richelot": [
+  260237,
+  260500
+ ],
+ "Tower.Place71": [
+  260526,
+  260526
+ ],
+ "Tower.SplitPlaces": [
+  260557,
+  260823
+ ],
+ "Tower.NormPlacesCharacters": [
+  260862,
+  261242
+ ],
+ "Tower.NormPlacesKummer": [
+  261277,
+  261479
+ ],
+ "Tower.NormPlacesOldRows": [
+  261515,
+  261981
+ ],
+ "Tower.NormPlacesProfiles": [
+  262018,
+  262631
+ ],
+ "Tower.NormReviewAssembly": [
+  262668,
+  263069
+ ],
+ "Tower.NormReviewBound": [
+  263103,
+  263301
+ ],
+ "Tower.HighestFactors": [
+  263334,
+  263434
+ ],
+ "Tower.FieldTheorem": [
+  263465,
+  263998
+ ],
+ "Tower.PairingConjugate": [
+  264033,
+  264242
+ ],
+ "Tower.PairingFactorGraphs": [
+  264280,
+  264498
+ ],
+ "Tower.PairingNeighbor": [
+  264532,
+  264969
+ ],
+ "Tower.PairingSource": [
+  265001,
+  265327
+ ],
+ "Tower.PairingRepresentatives": [
+  265368,
+  265701
+ ],
+ "Tower.PairingTwist": [
+  265732,
+  266135
+ ],
+ "Tower.PairingKummerGuide": [
+  266172,
+  266396
+ ],
+ "Tower.SignedLift": [
+  266425,
+  266702
+ ],
+ "Tower.IsogenyPic": [
+  266731,
+  266731
+ ],
+ "Tower.IsogenyNorm": [
+  266762,
+  266762
+ ],
+ "Tower.IsogenyModels": [
+  266795,
+  266795
+ ],
+ "Tower.IsogenyEmbeddings": [
+  266832,
+  267931
+ ],
+ "Tower.IsogenyGalois": [
+  267963,
+  268240
+ ],
+ "Tower.IsogenyGeometry": [
+  268274,
+  268274
+ ],
+ "Tower.IsogenyKummer": [
+  268307,
+  268307
+ ],
+ "Tower.SignedBoundary": [
+  268341,
+  268531
+ ],
+ "Tower.SignedLabels": [
+  268562,
+  268824
+ ],
+ "Tower.SignedComparison": [
+  268859,
+  269044
+ ],
+ "Tower.UniformDVR": [
+  269073,
+  269269
+ ],
+ "Tower.UniformOldScalar": [
+  269304,
+  269522
+ ],
+ "Tower.UniformTransport": [
+  269557,
+  269776
+ ],
+ "Tower.UniformOldImage": [
+  269810,
+  270132
+ ],
+ "Tower.UniformCompletion": [
+  270168,
+  270457
+ ],
+ "Tower.UniformInertOld": [
+  270491,
+  270594
+ ],
+ "Tower.UniformOldPacket": [
+  270629,
+  270836
+ ],
+ "Tower.UniformScalarCompletion": [
+  270878,
+  270976
+ ],
+ "Tower.UniformSquareChart": [
+  271013,
+  271116
+ ],
+ "Tower.UniformCompletionRows": [
+  271156,
+  271361
+ ],
+ "Tower.UniformTraceTransport": [
+  271401,
+  271845
+ ],
+ "Tower.UniformTraceModel": [
+  271881,
+  273128
+ ],
+ "Tower.PacketBits": [
+  273157,
+  273337
+ ],
+ "Tower.UniformPadicSign": [
+  273372,
+  273465
+ ],
+ "Tower.UniformBranchSigns": [
+  273502,
+  273616
+ ],
+ "Tower.UniformCorrection": [
+  273652,
+  273957
+ ],
+ "Tower.UniformSeedSigns": [
+  273992,
+  274190
+ ],
+ "Tower.PacketMarked": [
+  274221,
+  274311
+ ],
+ "Tower.PacketLocal": [
+  274341,
+  274721
+ ],
+ "Tower.PacketCharts": [
+  274752,
+  274928
+ ],
+ "Tower.PacketProduct": [
+  274960,
+  275054
+ ],
+ "Tower.PacketOld": [
+  275082,
+  275274
+ ],
+ "Tower.UniformDiagonal": [
+  275308,
+  275500
+ ],
+ "Tower.UniformParityInstance": [
+  275540,
+  275636
+ ],
+ "Tower.UniformParityGlue": [
+  275672,
+  275782
+ ],
+ "Tower.UniformRayPlaces": [
+  275817,
+  276018
+ ],
+ "Tower.UniformSameType": [
+  276052,
+  276234
+ ],
+ "Tower.PacketBatch": [
+  276264,
+  276462
+ ],
+ "Tower.PacketFrame": [
+  276492,
+  276680
+ ],
+ "Tower.UniformSeedDiagonal": [
+  276718,
+  277034
+ ],
+ "Tower.UniformDiagonalArithmetic": [
+  277078,
+  277280
+ ],
+ "Tower.UniformPacketArithmetic": [
+  277322,
+  277532
+ ],
+ "Tower.PacketArchive": [
+  277564,
+  277655
+ ],
+ "Tower.PacketSlot": [
+  277684,
+  277873
+ ],
+ "Tower.PacketSelect": [
+  277904,
+  278001
+ ],
+ "Tower.PacketParity": [
+  278032,
+  278123
+ ],
+ "Tower.NormCorank": [
+  278152,
+  278454
+ ],
+ "Tower.NormCorankArithmetic": [
+  278493,
+  278697
+ ],
+ "Tower.PacketFamily": [
+  278728,
+  278918
+ ],
+ "Tower.IsogenyCertificate": [
+  278955,
+  279470
+ ],
+ "Tower.IsogenyPointBits": [
+  279505,
+  279505
+ ],
+ "Tower.IsogenySeed": [
+  279536,
+  280570
+ ],
+ "Tower.CurveChecks": [
+  280600,
+  280693
+ ],
+ "Tower.PairingChartConditions": [
+  280734,
+  281084
+ ],
+ "Tower.PairingExceptional": [
+  281121,
+  284030
+ ],
+ "Tower.PairingLocalEmbedding": [
+  284070,
+  284369
+ ],
+ "Tower.PairingGraphValues": [
+  284406,
+  286421
+ ],
+ "Tower.PairingTraceValues": [
+  286458,
+  286899
+ ],
+ "Tower.PairingTraceCharts": [
+  286936,
+  287430
+ ],
+ "Tower.PairingMoving": [
+  287462,
+  287792
+ ],
+ "Tower.PairingGoodAP": [
+  287824,
+  288422
+ ],
+ "Tower.PairingSignedMatches": [
+  288461,
+  288698
+ ],
+ "Tower.PairingExceptionalValues": [
+  288741,
+  289838
+ ],
+ "Tower.PairingNormTransport": [
+  289877,
+  290454
+ ],
+ "Tower.PairingCommonHalfComparison": [
+  290500,
+  291086
+ ],
+ "Tower.PairingExceptionalEmbedding": [
+  291132,
+  291656
+ ],
+ "Tower.PairingPlace71Comparison": [
+  291699,
+  292848
+ ],
+ "Tower.PairingDyadicSign": [
+  292884,
+  293336
+ ],
+ "Tower.PairingDyadicComparison": [
+  293378,
+  294164
+ ],
+ "Tower.PairingSignedGraphMatches": [
+  294208,
+  294444
+ ],
+ "Tower.PairingBranch": [
+  294476,
+  294672
+ ],
+ "Tower.PairingHalfLocal": [
+  294707,
+  295022
+ ],
+ "Tower.PairingPrincipalFunctions": [
+  295066,
+  295295
+ ],
+ "Tower.SignedHalfCups": [
+  295328,
+  295513
+ ],
+ "Tower.SignedHalfChart": [
+  295547,
+  295646
+ ],
+ "Tower.SignedGlobal": [
+  295677,
+  295778
+ ],
+ "Tower.SignedFour": [
+  295807,
+  295996
+ ],
+ "Tower.SignedAlbanese": [
+  296029,
+  296128
+ ],
+ "Tower.UniformLocalNorm": [
+  296163,
+  296265
+ ],
+ "Tower.UniformFactorSigns": [
+  296302,
+  296505
+ ],
+ "Tower.UniformFreshFactors": [
+  296543,
+  296841
+ ],
+ "Tower.UniformFreshCoordinates": [
+  296883,
+  297192
+ ],
+ "Tower.UniformFrameBridge": [
+  297229,
+  297328
+ ],
+ "Tower.UniformFreshKummer": [
+  297365,
+  297686
+ ],
+ "Tower.UniformSystemCompletion": [
+  297728,
+  297950
+ ],
+ "Tower.UniformMarkedRoots": [
+  297987,
+  298306
+ ],
+ "Tower.UniformStandardCompletions": [
+  298351,
+  298567
+ ],
+ "Tower.UniformEtaleOld": [
+  298601,
+  299016
+ ],
+ "Tower.UniformStandardTwists": [
+  299056,
+  299389
+ ],
+ "Tower.FieldCharts": [
+  299419,
+  299695
+ ],
+ "Tower.FieldFamily": [
+  299725,
+  299901
+ ],
+ "Tower.UniformCoordinateTransport": [
+  299946,
+  300064
+ ],
+ "Tower.UniformFreshIndex": [
+  300100,
+  300292
+ ],
+ "Tower.UniformStandardKummer": [
+  300332,
+  300332
+ ],
+ "Tower.UniformStandardSystem": [
+  300373,
+  300954
+ ],
+ "Tower.OrbitContinuity": [
+  300988,
+  301079
+ ],
+ "Tower.FieldStandard": [
+  301111,
+  301679
+ ],
+ "Tower.ExceptionalAP": [
+  301711,
+  301711
+ ],
+ "Tower.SignedUniversal": [
+  301746,
+  301746
+ ],
+ "Tower.ExceptionalGlobal": [
+  301783,
+  302175
+ ],
+ "Tower.SignedSpecial": [
+  302207,
+  302411
+ ],
+ "Tower.SignedSupport": [
+  302443,
+  302542
+ ],
+ "Tower.SignedHalfAction": [
+  302577,
+  302788
+ ],
+ "Tower.SignedGraph": [
+  302818,
+  302910
+ ],
+ "Tower.ExceptionalGeometry": [
+  302948,
+  303157
+ ],
+ "Tower.ExceptionalLocal": [
+  303192,
+  303523
+ ],
+ "Tower.ExceptionalCochain": [
+  303560,
+  303761
+ ],
+ "Tower.ExceptionalApplication": [
+  303802,
+  304140
+ ],
+ "Tower.SignedApplication": [
+  304176,
+  304480
+ ],
+ "Tower.FieldLaws": [
+  304508,
+  304695
+ ],
+ "Tower.FieldRestriction": [
+  304730,
+  304833
+ ],
+ "Tower.FieldCoordinate": [
+  304867,
+  304965
+ ],
+ "Tower.NormCheckedEvaluation": [
+  305005,
+  305217
+ ],
+ "Tower.NormCheckedKummer": [
+  305253,
+  305481
+ ],
+ "Tower.FieldLocalPoints": [
+  305516,
+  305804
+ ],
+ "Tower.FieldRecorded": [
+  305836,
+  306039
+ ],
+ "Tower.FieldUnit": [
+  306067,
+  306254
+ ],
+ "Tower.QuarticLocalArithmetic": [
+  306295,
+  306712
+ ],
+ "Tower.QuarticLocalFactor": [
+  306749,
+  306965
+ ],
+ "Tower.QuarticLocal": [
+  306996,
+  307202
+ ],
+ "Tower.FieldInputs": [
+  307232,
+  307331
+ ],
+ "Tower.WeilAnchorDivisors": [
+  307368,
+  307368
+ ],
+ "Tower.WeilAnchor": [
+  307398,
+  307911
+ ],
+ "Tower.PairingGoodModel": [
+  307946,
+  309317
+ ],
+ "Tower.PairingGoodMoving": [
+  309353,
+  309934
+ ],
+ "Tower.PairingGoodQuadratic": [
+  309973,
+  310794
+ ],
+ "Tower.PairingOutsideMove": [
+  310831,
+  311842
+ ],
+ "Tower.PairingGoodAPGeometry": [
+  311882,
+  311987
+ ],
+ "Tower.PairingGoodCorrection": [
+  312027,
+  312291
+ ],
+ "Tower.PairingGoodLocalCups": [
+  312330,
+  312457
+ ],
+ "Tower.PairingOutsideApplication": [
+  312501,
+  312935
+ ],
+ "Tower.End": [
+  312957,
+  313347
+ ],
+ "Width.Spectral": [
+  313374,
+  313810
+ ],
+ "Width.JSRNorm": [
+  313836,
+  314236
+ ],
+ "Width.JSR": [
+  314258,
+  314545
+ ],
+ "Width.Mean": [
+  314568,
+  314755
+ ],
+ "Width.MeanGap": [
+  314781,
+  314969
+ ],
+ "Width.RankRows": [
+  314996,
+  316602
+ ],
+ "Width.Rectangles": [
+  316631,
+  317107
+ ],
+ "Width.RankDensity": [
+  317137,
+  317423
+ ],
+ "Width.RankGap": [
+  317449,
+  317637
+ ],
+ "Width.Support": [
+  317663,
+  317958
+ ],
+ "Width.Boundary": [
+  317985,
+  318270
+ ],
+ "Width.Extensions": [
+  318299,
+  320391
+ ],
+ "Width.Main": [
+  320414,
+  321860
+ ]
+}

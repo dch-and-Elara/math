@@ -1,0 +1,754 @@
+{
+  "Affine.FiniteAlphabet.additive_comparison_iff": [
+    "Affine.AdditiveBoundary",
+    "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : Fintype G] [Nontrivial G],\n  Affine.FiniteAlphabet.AdditiveComparison G ↔ Affine.FiniteAlphabet.CyclicPrimePower G"
+  ],
+  "Affine.Band.D98": [
+    "Affine.BandResults",
+    "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {k : ℕ},\n  Affine.Band.large k 1 < Fintype.card ι →\n    IsLeast (Affine.Band.achievable (Affine.Band.ends k)) (2 * k + 1)"
+  ],
+  "Affine.Band.D101": [
+    "Affine.BandResults",
+    "∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype κ]\n  [DecidableEq κ] {k : ℕ} {B : ι → κ},\n  Function.Surjective B →\n    Affine.Band.large k (Fintype.card κ) < Fintype.card ι →\n      IsLeast (Affine.Band.achievable (Affine.Band.InBands (Affine.Band.blocks B) k))\n        (2 * k + Fintype.card κ)"
+  ],
+  "Affine.Band.D99": [
+    "Affine.BandResults",
+    "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {k : ℕ},\n  max (4 * k) (k * 2 ^ k) < Fintype.card ι →\n    IsLeast (Affine.Band.achievable fun f => Affine.Band.Boolean f ∧ Affine.Band.ends k f) (k + 1)"
+  ],
+  "Affine.Band.D100": [
+    "Affine.BandResults",
+    "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {k : ℕ}\n  {P : Submodule Affine.Bit (Affine.Cube ι)},\n  Affine.Band.Distance P (max (4 * k) (Affine.Band.budget (Module.finrank Affine.Bit ↥P) k)) →\n    k ≤ Fintype.card ι →\n      IsLeast (Affine.Band.achievable fun f => Affine.Band.Boolean f ∧ Affine.Band.Near P k f)\n        (k + Module.finrank Affine.Bit ↥P)"
+  ],
+  "Affine.Band.D100_all": [
+    "Affine.BandResults",
+    "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {k : ℕ}\n  {P : Submodule Affine.Bit (Affine.Cube ι)},\n  Affine.Band.Distance P (max (4 * k) (Affine.Band.budget (Module.finrank Affine.Bit ↥P) k)) →\n    IsLeast (Affine.Band.achievable fun f => Affine.Band.Boolean f ∧ Affine.Band.Near P k f)\n      (min k (Fintype.card ι) + Module.finrank Affine.Bit ↥P)"
+  ],
+  "Affine.FiniteAlphabet.High.D97": [
+    "Affine.BandResults",
+    "∀ (K : Type u_2) [inst : Field K] [inst_1 : Fintype K],\n  ∃ O f A,\n    Affine.FiniteAlphabet.BoolValued f ∧\n      Affine.OrderedCoordinates (fun x => O) f ∧\n        IsUnit A.det ∧\n          Affine.FiniteAlphabet.High.fourierMoment 5 (f ∘ Affine.FiniteAlphabet.affineMap A 0) <\n            Affine.FiniteAlphabet.High.fourierMoment 5 f"
+  ],
+  "Affine.FiniteAlphabet.prime_monotone_affine_common_order": [
+    "Affine.FullCanonical",
+    "∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {p : ℕ} [inst_2 : Fact (Nat.Prime p)]\n  (L : Matrix I I (ZMod p)) (b : I → ZMod p),\n  IsUnit L.det →\n    ∀ (O : LinearOrder (ZMod p)) (f : (I → ZMod p) → ℝ),\n      Affine.OrderedCoordinates (fun x => O) f →\n        Affine.OrderedCoordinates (fun x => O) (f ∘ Affine.FiniteAlphabet.affineMap L b) →\n          ∃ e,\n            f ∘ Affine.FiniteAlphabet.affineMap L b = f ∘ ⇑(Affine.FiniteAlphabet.permuteCoordinates e)"
+  ],
+  "Affine.FiniteAlphabet.nonlocal_boolean_nested_lex_counterexample": [
+    "Affine.FullLex",
+    "∀ (R : Type u) [inst : CommRing R] [inst_1 : Fintype R] [Nontrivial R],\n  ¬IsLocalRing R →\n    ∃ T x,\n      ∃ (_ : Nontrivial T),\n        ∃ C x_2 x_3,\n          ∃ (_ : ∀ (t : T), IsLocalRing (C t)),\n            ∃ e,\n              ∀ (x_5 : LinearOrder T) (P : (t : T) → LinearOrder (C t)),\n                have ord := LinearOrder.lift' ⇑e ⋯;\n                ∃ L f,\n                  IsUnit L.det ∧\n                    Affine.FiniteAlphabet.BoolValued f ∧\n                      Affine.OrderedCoordinates (fun x => ord) f ∧\n                        have g := f ∘ Affine.FiniteAlphabet.affineMap L 0;\n                        Affine.FiniteAlphabet.BoolValued g ∧\n                          Affine.OrderedCoordinates (fun x => ord) g ∧\n                            ¬Affine.FiniteAlphabet.CoordinateSymbolEquivalent f g ∧\n                              Affine.FiniteAlphabet.degreeMoment 1 f =\n                                  Affine.FiniteAlphabet.degreeMoment 1 g ∧\n                                (∀ (ρ : ℝ),\n                                    0 < ρ →\n                                      ρ < 1 →\n                                        Affine.FiniteAlphabet.resamplingNoise ρ f <\n                                          Affine.FiniteAlphabet.resamplingNoise ρ g) ∧\n                                  ∀ (α : ℝ),\n                                    0 < α →\n                                      α < 1 →\n                                        Affine.FiniteAlphabet.degreeMoment α g <\n                                          Affine.FiniteAlphabet.degreeMoment α f"
+  ],
+  "Affine.FiniteAlphabet.nonlocal_strict_noise_iff_nontrivial": [
+    "Affine.FullScope",
+    "∀ {R : Type u_1} [inst : CommRing R] [inst_1 : Fintype R],\n  ¬IsLocalRing R →\n    (Nontrivial R ↔\n      ∃ L f,\n        IsUnit L.det ∧\n          Affine.FiniteAlphabet.BoolValued f ∧\n            Affine.FiniteAlphabet.resamplingNoise (1 / 2) f <\n              Affine.FiniteAlphabet.resamplingNoise (1 / 2) (f ∘ Affine.FiniteAlphabet.affineMap L 0))"
+  ],
+  "Affine.FiniteAlphabet.theorem4": [
+    "Affine.FullTheorem",
+    "∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype K]\n  [inst_3 : Field K] (L : Matrix I I K) (b : I → K),\n  IsUnit L.det →\n    ∀ (O : I → LinearOrder K),\n      (Nat.Prime (Fintype.card K) ∨ ∀ (i : I), Affine.FiniteAlphabet.TranslationAperiodic K (O i)) →\n        ∀ (f : (I → K) → ℝ),\n          Affine.OrderedCoordinates O f →\n            have g := f ∘ Affine.FiniteAlphabet.affineMap L b;\n            Affine.FiniteAlphabet.firstLevel g ≤ Affine.FiniteAlphabet.firstLevel f ∧\n              (Affine.FiniteAlphabet.firstLevel g = Affine.FiniteAlphabet.firstLevel f ↔\n                  Affine.FiniteAlphabet.CoordinateSymbolEquivalent f g) ∧\n                ∀ (P : I → LinearOrder K),\n                  Affine.OrderedCoordinates P g →\n                    ∃ e,\n                      g =\n                        f ∘\n                          ⇑(Affine.FiniteAlphabet.symbols fun i =>\n                                Affine.FiniteAlphabet.rankIdentification (O i) (P (e i))) ∘\n                            ⇑(Affine.FiniteAlphabet.permuteCoordinates e)"
+  ],
+  "Affine.FiniteAlphabet.nonlocal_boolean_lex_counterexample": [
+    "Affine.LexBoundary",
+    "∀ {R : Type u_3} [inst : CommRing R] [inst_1 : Fintype R] [Nontrivial R],\n  ¬IsLocalRing R →\n    ∃ ord,\n      ∃ (_ : Affine.FiniteAlphabet.CommonLexProductOrder ord),\n        ∃ L f,\n          IsUnit L.det ∧\n            Affine.FiniteAlphabet.BoolValued f ∧\n              Affine.OrderedCoordinates (fun x => ord) f ∧\n                have g := f ∘ Affine.FiniteAlphabet.affineMap L 0;\n                Affine.FiniteAlphabet.BoolValued g ∧\n                  Affine.OrderedCoordinates (fun x => ord) g ∧\n                    ¬Affine.FiniteAlphabet.CoordinateSymbolEquivalent f g ∧\n                      Affine.FiniteAlphabet.degreeMoment 1 f = Affine.FiniteAlphabet.degreeMoment 1 g ∧\n                        (∀ (ρ : ℝ),\n                            0 < ρ →\n                              ρ < 1 →\n                                Affine.FiniteAlphabet.resamplingNoise ρ f <\n                                  Affine.FiniteAlphabet.resamplingNoise ρ g) ∧\n                          ∀ (α : ℝ),\n                            0 < α →\n                              α < 1 →\n                                Affine.FiniteAlphabet.degreeMoment α g <\n                                  Affine.FiniteAlphabet.degreeMoment α f"
+  ],
+  "Affine.FiniteAlphabet.finite_ring_crt_firstMoment": [
+    "Affine.LexCRT",
+    "∀ (A : Type u) [inst : CommRing A] [inst_1 : Fintype A] (I : Type u_1) [inst_2 : Fintype I]\n  [inst_3 : DecidableEq I],\n  ∃ T x R x_1 x_2,\n    ∃ (_ : ∀ (t : T), IsLocalRing (R t)),\n      ∃ e,\n        ∀ (x_4 : LinearOrder T) (O : I → (t : T) → LinearOrder (R t)),\n          Affine.FiniteAlphabet.BooleanFirstMoment fun i => LinearOrder.lift' ⇑e ⋯"
+  ],
+  "Affine.FiniteAlphabet.boolean_lex_firstMoment": [
+    "Affine.LexTheorem",
+    "∀ {T : Type u} [inst : Fintype T] [inst_1 : LinearOrder T] {R : T → Type v}\n  [inst_2 : (t : T) → CommRing (R t)] {I : Type u_1} [inst_3 : Fintype I] [inst_4 : DecidableEq I]\n  [inst_5 : (t : T) → Fintype (R t)] [∀ (t : T), IsLocalRing (R t)] (O : I → (t : T) → LinearOrder (R t))\n  (L : Matrix I I ((t : T) → R t)) (b : I → (t : T) → R t),\n  IsUnit L.det →\n    ∀ (f : (I → (t : T) → R t) → ℝ),\n      Affine.FiniteAlphabet.BoolValued f →\n        Affine.OrderedCoordinates (fun i => Affine.FiniteAlphabet.factorLex (O i)) f →\n          Affine.FiniteAlphabet.degreeMoment 1 f ≤\n            Affine.FiniteAlphabet.degreeMoment 1 (f ∘ Affine.FiniteAlphabet.affineMap L b)"
+  ],
+  "Affine.binary_moment_threshold": [
+    "Affine.Moments",
+    "∀ {p : ℝ},\n  0 < p →\n    ((∀ (n : ℕ) (L : Matrix (Fin n) (Fin n) Affine.Bit) (b : Affine.Cube (Fin n))\n        (f : Affine.Cube (Fin n) → ℝ),\n        L.det ≠ 0 →\n          Affine.IsIncreasing f → Affine.moment p f ≤ Affine.moment p (f ∘ Affine.affine L b)) ↔\n      p ≤ 1)"
+  ],
+  "Affine.FiniteAlphabet.nonlocal_real_lex_sharp": [
+    "Affine.RealLexBoundary",
+    "∀ {R : Type u_3} [inst : CommRing R] [inst_1 : Fintype R] [Nontrivial R],\n  ¬IsLocalRing R →\n    ∃ ord,\n      ∃ (_ : Affine.FiniteAlphabet.CommonLexProductOrder ord),\n        ∃ L f,\n          (Affine.FiniteAlphabet.BooleanFirstMoment fun x => ord) ∧\n            ¬Affine.FiniteAlphabet.BoolValued f ∧\n              IsUnit L.det ∧\n                (∀ (x : Fin 2 → R), 0 ≤ f x) ∧\n                  Affine.OrderedCoordinates (fun x => ord) f ∧\n                    have g := f ∘ Affine.FiniteAlphabet.affineMap L 0;\n                    ¬Affine.FiniteAlphabet.CoordinateSymbolEquivalent f g ∧\n                      Affine.FiniteAlphabet.degreeMoment 1 g < Affine.FiniteAlphabet.degreeMoment 1 f ∧\n                        (∀ (ρ : ℝ),\n                            0 < ρ →\n                              ρ < 1 →\n                                Affine.FiniteAlphabet.resamplingNoise ρ f <\n                                  Affine.FiniteAlphabet.resamplingNoise ρ g) ∧\n                          ∀ (α : ℝ),\n                            0 < α →\n                              Affine.FiniteAlphabet.degreeMoment α g <\n                                Affine.FiniteAlphabet.degreeMoment α f"
+  ],
+  "Affine.FiniteAlphabet.nonlocal_real_lex_counterexample": [
+    "Affine.RealLexBoundary",
+    "∀ {R : Type u_3} [inst : CommRing R] [inst_1 : Fintype R] [Nontrivial R],\n  ¬IsLocalRing R →\n    ∃ ord,\n      ∃ (_ : Affine.FiniteAlphabet.CommonLexProductOrder ord),\n        ∃ L f,\n          IsUnit L.det ∧\n            (∀ (x : Fin 2 → R), 0 ≤ f x) ∧\n              Affine.OrderedCoordinates (fun x => ord) f ∧\n                have g := f ∘ Affine.FiniteAlphabet.affineMap L 0;\n                ¬Affine.FiniteAlphabet.CoordinateSymbolEquivalent f g ∧\n                  Affine.FiniteAlphabet.degreeMoment 1 g < Affine.FiniteAlphabet.degreeMoment 1 f ∧\n                    (∀ (ρ : ℝ),\n                        0 < ρ →\n                          ρ < 1 →\n                            Affine.FiniteAlphabet.resamplingNoise ρ f <\n                              Affine.FiniteAlphabet.resamplingNoise ρ g) ∧\n                      ∀ (α : ℝ),\n                        0 < α →\n                          Affine.FiniteAlphabet.degreeMoment α g < Affine.FiniteAlphabet.degreeMoment α f"
+  ],
+  "Affine.monotone_affine_rigidity": [
+    "Affine.Rigidity",
+    "∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : Matrix ι ι Affine.Bit)\n  (b : Affine.Cube ι),\n  A.det ≠ 0 →\n    ∀ (f : Affine.Cube ι → ℝ),\n      Affine.IsIncreasing f →\n        Affine.IsIncreasing (f ∘ Affine.affine A b) → ∃ e, f ∘ Affine.affine A b = f ∘ ⇑(Affine.coord e)"
+  ],
+  "Journal.Forests.Small.proposition8": [
+    "Common.Main",
+    "Journal.Forests.Small.Proposition8"
+  ],
+  "Journal.Forests.Small.Count.orderedG": [
+    "Common.PartitionNumbers",
+    "Nat.card (Journal.Forests.Small.Count.partitions Journal.Forests.Small.G) = 720"
+  ],
+  "Journal.Forests.Small.Count.orderedH": [
+    "Common.PartitionNumbers",
+    "Nat.card (Journal.Forests.Small.Count.partitions Journal.Forests.Small.H) = 576"
+  ],
+  "Seven.Descent.FirstPair.first_pair_fields": [
+    "Descent.FirstPair",
+    "∀ (I : Ideal Seven.Descent.FirstPair.O),\n  I.IsPrime →\n    797 ∈ I ∨ 1181 ∈ I →\n      IsDomain (Seven.Descent.FirstPair.completeAt I) ∧\n        ∀ (x : Seven.Descent.FirstPair.O),\n          Seven.Descent.FirstPair.FieldSquare I x ↔ Seven.Descent.FirstPair.LocalSquare I x"
+  ],
+  "Seven.Descent.FirstPair.unique_products": [
+    "Descent.FirstPair",
+    "∀ (i j : Bool),\n  ((∀ (I : Ideal Seven.Descent.FirstPair.O),\n        I.IsPrime →\n          797 ∈ I →\n            Seven.Descent.FirstPair.FieldSquare I\n              (Seven.Descent.FirstPair.gammaP *\n                Seven.Descent.FirstPair.choiceProduct Seven.Descent.FirstPair.traceP i j)) ↔\n      i = false ∧ j = true) ∧\n    ((∀ (I : Ideal Seven.Descent.FirstPair.O),\n        I.IsPrime →\n          1181 ∈ I →\n            Seven.Descent.FirstPair.FieldSquare I\n              (Seven.Descent.FirstPair.gammaQ *\n                Seven.Descent.FirstPair.choiceProduct Seven.Descent.FirstPair.traceQ i j)) ↔\n      i = true ∧ j = true)"
+  ],
+  "Seven.Descent.FirstPair.old_corrections": [
+    "Descent.FirstPairArchive",
+    "∀ row ∈ Seven.Descent.FirstPair.oldRows,\n  ∃ w g l,\n    Seven.Descent.MaskSource Seven.Descent.Archive.B5 row w g l ∧\n      Seven.Descent.Projected row w g l ∧\n        ∀ (q : Bool),\n          List.count (Seven.Descent.evalList g (Seven.Descent.FirstPair.correctionSelection q))\n              (Seven.Descent.spanOf w) =\n            1"
+  ],
+  "Seven.Descent.FirstPair.norm_gammaQ": [
+    "Descent.FirstPairField",
+    "(Algebra.norm ℚ) ↑Seven.Descent.FirstPair.gammaQ = 1181 ^ 2"
+  ],
+  "Seven.Descent.FirstPair.norm_gammaP": [
+    "Descent.FirstPairField",
+    "(Algebra.norm ℚ) ↑Seven.Descent.FirstPair.gammaP = 797 ^ 2"
+  ],
+  "Seven.Descent.FirstPair.seed_rows": [
+    "Descent.FirstPairRows",
+    "∀ (a b c d eP eQ xP xQ : Bool),\n  Seven.Tower.rowTest a b eP xP\n        (Seven.Descent.FirstPair.chi (Seven.Descent.FirstPair.P₀.map Seven.Descent.FirstPair.mateP)⁻¹)\n        (Seven.Descent.FirstPair.chi\n          (Seven.Descent.FirstPair.P₀.map Seven.Descent.FirstPair.unitP /\n            Seven.Descent.FirstPair.P₀.map Seven.Descent.FirstPair.mateP))\n        (xQ &&\n          Seven.Descent.FirstPair.bit (Seven.Descent.FirstPair.principal Seven.Descent.FirstPair.gammaP)\n            Seven.Descent.FirstPair.gammaQ) ∧\n      Seven.Tower.rowTest c d eQ xQ\n        (Seven.Descent.FirstPair.chi (Seven.Descent.FirstPair.Q₀.map Seven.Descent.FirstPair.mateQ)⁻¹)\n        (Seven.Descent.FirstPair.chi\n          (Seven.Descent.FirstPair.Q₀.map Seven.Descent.FirstPair.adjustedQ /\n            Seven.Descent.FirstPair.Q₀.map Seven.Descent.FirstPair.mateQ))\n        (xP &&\n          Seven.Descent.FirstPair.bit (Seven.Descent.FirstPair.principal Seven.Descent.FirstPair.gammaQ)\n            Seven.Descent.FirstPair.gammaP) ↔\n    (eP = (a ^^ b) ∧ xQ = a) ∧ eQ = (c ^^ d) ∧ xP = c"
+  ],
+  "Seven.Descent.FirstPair.lambda_bits": [
+    "Descent.FirstPairRows",
+    "Seven.Descent.FirstPair.chi (Seven.Descent.FirstPair.P₀.map Seven.Descent.FirstPair.ratioP)⁻¹ = false ∧\n  Seven.Descent.FirstPair.chi (Seven.Descent.FirstPair.Q₀.map Seven.Descent.FirstPair.ratioQ)⁻¹ = false"
+  ],
+  "Seven.Descent.Global.class_one": [
+    "Descent.GlobalClass",
+    "∀ (a : Seven.Descent.Side), NumberField.classNumber (Seven.Descent.Global.K a) = 1"
+  ],
+  "Seven.Descent.Global.matrix_test": [
+    "Descent.GlobalSelmer",
+    "∀ {r : Seven.Descent.Run} {H G : Type} [inst : AddCommGroup H] [inst_1 : AddCommGroup G]\n  {L : Seven.Descent.Global.PlaceQ → Type u_1}\n  [inst_2 : (v : Seven.Descent.Global.PlaceQ) → AddCommGroup (L v)]\n  {loc : (v : Seven.Descent.Global.PlaceQ) → G →+ L v} {δ : H →+ G}\n  (hr : r ∈ Seven.Descent.Archive.allRuns) (D : Seven.Descent.Global.DescentMaps loc δ r)\n  (b : Fin r.columns.length → Bool),\n  Seven.Descent.evalColumns r.columns b = 0 ↔\n    ∀ row ∈ r.localRows,\n      (Seven.Descent.Global.localize r.side row.place) ↑((Seven.Descent.Global.globalBasis hr) b) ∈\n        D.kummer row.place"
+  ],
+  "Seven.Descent.Global.actual_count": [
+    "Descent.GlobalSelmer",
+    "∀ {r : Seven.Descent.Run} {H G : Type} [inst : AddCommGroup H] [inst_1 : AddCommGroup G]\n  {L : Seven.Descent.Global.PlaceQ → Type u_1}\n  [inst_2 : (v : Seven.Descent.Global.PlaceQ) → AddCommGroup (L v)]\n  {loc : (v : Seven.Descent.Global.PlaceQ) → G →+ L v} {δ : H →+ G} {T M : Type}\n  [inst_3 : AddCommGroup T] [inst_4 : AddCommGroup M] [Finite T]\n  [inst_6 : Fintype (Seven.Tower.Two ↥(Seven.Tower.LocalGlobal.primary loc))],\n  r ∈ Seven.Descent.Archive.allRuns →\n    ∀ (D : Seven.Descent.Global.DescentMaps loc δ r) (rank : ℕ) (e : M ≃+ (Fin rank → ℤ) × T),\n      Nat.card (Seven.Tower.Two T) = 2 →\n        ∀ (i : M →+ H),\n          i.ker = (nsmulAddMonoidHom 2).range →\n            i.range = δ.ker →\n              (∀ (x : G), x ∈ δ.range ↔ 2 • x = 0) →\n                Seven.Tower.KummerCount (↥(Seven.Tower.LocalGlobal.primary loc)) rank (2 ^ r.nullity)"
+  ],
+  "Seven.Descent.archived_mask_kernel": [
+    "Descent.Main",
+    "∀ {r : Seven.Descent.Run},\n  r ∈ Seven.Descent.Archive.allRuns →\n    ∀ (f : Fin r.columns.length → Bool),\n      Seven.Descent.evalColumns r.columns f = 0 ↔\n        ∀ row ∈ r.localRows,\n          ∃ w g l,\n            Seven.Descent.MaskSource r row w g l ∧\n              Seven.Descent.Projected row w g l ∧\n                Seven.Descent.evalList g (List.ofFn f) ∈ Seven.Descent.spanOf w"
+  ],
+  "Seven.Descent.archived_projections": [
+    "Descent.Main",
+    "∀ {r : Seven.Descent.Run},\n  r ∈ Seven.Descent.Archive.allRuns →\n    ∀ {row : Seven.Descent.LocalRow},\n      row ∈ r.localRows →\n        ∃ w g l, Seven.Descent.MaskSource r row w g l ∧ Seven.Descent.Projected row w g l"
+  ],
+  "Seven.Descent.archived_solution_counts": [
+    "Descent.Selection",
+    "∀ {r : Seven.Descent.Run},\n  r ∈ Seven.Descent.Archive.allRuns → Fintype.card (Seven.Descent.Solutions r.columns 0) = 2 ^ r.nullity"
+  ],
+  "Journal.Forests.commonForestCover": [
+    "Design.Main",
+    "∀ {k t : ℕ} (hk : 2 ≤ k), 3 * k * (k - 1) / 2 < t → Journal.Forests.RelabelResult hk t"
+  ],
+  "Seven.Elongation.theorem7": [
+    "Elongation.Represented",
+    "∀ {k t a b : ℕ},\n  2 ≤ k →\n    0 < t →\n      1 ≤ a →\n        1 ≤ b →\n          ∃ r s,\n            have P :=\n              Seven.Elongation.familyOf fun z => (Journal.Forests.Representation.graphicSum k t z, r z);\n            have Q :=\n              Seven.Elongation.familyOf fun z => (Journal.Forests.Representation.matchingSum k t z, s z);\n            have U := fun u => P u ∧ Q u;\n            have q := ↑(3 * k * t) / ↑(min (3 * k * t) (3 * t + min a b));\n            Seven.Elongation.simple P ∧\n              Seven.Elongation.simple Q ∧\n                Seven.Elongation.cost U q ∧\n                  (∀ (c : ℝ), Seven.Elongation.cost U c → q ≤ c) ∧\n                    (Seven.Elongation.partitioned U k ↔ t ≤ k * a + k * b / 2) ∧\n                      (k * a + k * b / 2 < t →\n                        Seven.Elongation.Opt (Seven.Elongation.partitioned U) (k + 1) ∧\n                          Seven.Elongation.Opt (Seven.Elongation.partitioned P) k ∧\n                            Seven.Elongation.Opt (Seven.Elongation.partitioned Q) k)"
+  ],
+  "Width.GuardGrowth.sup_width_eq_capacity": [
+    "GuardGrowth.Capacity",
+    "∀ {A : Type u_1} [inst : Fintype A] {r : A → A → Prop} (a : A),\n  (∀ (a : A), r a a) →\n    sSup (Set.range (Width.GuardGrowth.widthRate r)) = sSup (Width.GuardGrowth.ordinaryRates r)"
+  ],
+  "Width.GuardGrowth.Det.approximation": [
+    "GuardGrowth.DetRates",
+    "∀ {A : Type u_1} {S : Type u_2} [inst : Fintype A] [inst_1 : Fintype S] {r : A → A → Prop} (s : S)\n  (a : A),\n  (∀ (a : A), r a a) →\n    ∀ {ε : ℝ},\n      0 < ε →\n        ∀ᶠ (n : ℕ) in Filter.atTop,\n          Width.GuardGrowth.Det.lower r s a n ≤\n              Width.GuardGrowth.upperRate (Width.GuardGrowth.Det.maxCode r s) ∧\n            Width.GuardGrowth.upperRate (Width.GuardGrowth.Det.maxCode r s) ≤\n                Width.GuardGrowth.nthRoot (Width.GuardGrowth.Det.maxProduct r s a) n ∧\n              Real.log (Width.GuardGrowth.nthRoot (Width.GuardGrowth.Det.maxProduct r s a) n) -\n                  Real.log (Width.GuardGrowth.Det.lower r s a n) <\n                ε"
+  ],
+  "Width.GuardGrowth.Det.sup_det_eq_capacity": [
+    "GuardGrowth.DetRates",
+    "∀ {A : Type u_1} [inst : Fintype A] {r : A → A → Prop} (a : A),\n  (∀ (a : A), r a a) →\n    sSup (Set.range (Width.GuardGrowth.Det.detRate r)) = sSup (Width.GuardGrowth.ordinaryRates r)"
+  ],
+  "Width.GuardGrowth.bounded_width_jsr": [
+    "GuardGrowth.Main",
+    "∀ {A : Type u_1} {S : Type u_2} [inst : Fintype A] [inst_1 : Fintype S] (r : A → A → Prop) (s : S)\n  (a : A),\n  (∀ (b : A), r b b) →\n    have R := Width.GuardGrowth.upperRate (Width.GuardGrowth.codeMax r s);\n    Filter.Tendsto (Width.GuardGrowth.nthRoot (Width.GuardGrowth.codeMax r s)) Filter.atTop (nhds R) ∧\n      Filter.Tendsto (Width.GuardGrowth.nthRoot (Width.GuardGrowth.productMax r s a)) Filter.atTop\n          (nhds R) ∧\n        IsLUB (Width.GuardGrowth.nthRoot (Width.GuardGrowth.codeMax r s) '' Set.Ici 1) R ∧\n          IsGLB (Width.GuardGrowth.nthRoot (Width.GuardGrowth.productMax r s a) '' Set.Ici 1) R"
+  ],
+  "Width.GuardGrowth.seven_no_finiteness": [
+    "GuardGrowth.Seven",
+    "∀ {S : Type u} [inst : Fintype S] (s : S),\n  Width.GuardGrowth.PerronFrobenius (Width.GuardGrowth.GuardNode Width.GuardGrowth.seven s × S) →\n    Width.GuardGrowth.upperRate (Width.GuardGrowth.codeMax Width.GuardGrowth.seven s) =\n        Width.OddCycle.tau 7 →\n      ∀ (f : ℕ → Width.GuardGrowth.GuardLetter Width.GuardGrowth.seven s) {n : ℕ},\n        0 < n →\n          Width.GuardGrowth.radius (Width.matrixWord (fun i => (f i).lifted) n) ^ (↑n)⁻¹ ≠\n            Width.GuardGrowth.upperRate (Width.GuardGrowth.codeMax Width.GuardGrowth.seven s)"
+  ],
+  "Width.GuardGrowth.seven_width_four": [
+    "GuardGrowth.Seven",
+    "∀ {S : Type u} [inst : Fintype S],\n  Width.GuardGrowth.WeightedPerfectTheorem →\n    Width.GuardGrowth.StrongPerfectTheorem →\n      ∀ (s : S),\n        Fintype.card S ≤ 4 → ∀ (n : ℕ), Width.GuardGrowth.codeMax Width.GuardGrowth.seven s n = 3 ^ n"
+  ],
+  "Ising.freeBroadcast_arbitrary_exhaustion_vanishing": [
+    "Ising.InfiniteTree",
+    "∀ (b : ℕ),\n  1 ≤ b →\n    ∀ (β : ℝ) (hβ : 0 ≤ β),\n      Ising.FiniteBroadcastGibbs b β hβ →\n        Ising.BallTwoPoint b β hβ →\n          Real.tanh β * √↑b < 1 →\n            (∀ (r : ℕ), Ising.DSS (Ising.ballInteraction b r β hβ)) →\n              (∀ (r : ℕ), Ising.MonotoneBoundaryCoupling (Ising.ballInteraction b r β hβ)) →\n                ∀ (S : ℕ → Finset (Ising.TreeVertex b)) (q : (n : ℕ) → Ising.Law (Finset ↥(S n)))\n                  (f : (n : ℕ) → Ising.ZeroState ↥(S n) → ℝ) (δ : ℕ → ℝ),\n                  Filter.Tendsto δ Filter.atTop (nhds 0) →\n                    (∀ (n : ℕ), 0 ≤ δ n) →\n                      (∀ (n : ℕ) (x : ↥(S n)), Ising.reveal (q n) x ≤ δ n) →\n                        Filter.Tendsto\n                          (fun n =>\n                            Ising.jointClue\n                              (Ising.treeCylinder (Ising.freeBroadcastMeasure b β)\n                                (Ising.treeSubsetEmbed (S n)))\n                              (q n) (f n))\n                          Filter.atTop (nhds 0)"
+  ],
+  "Ising.critical_plus_square_clue": [
+    "Ising.PlanarApplications",
+    "∀ {A a C : ℝ},\n  0 ≤ A →\n    0 < a →\n      0 ≤ C →\n        (∀ (n : ℕ), Ising.DSS (Ising.criticalSquare n)) →\n          (∀ (n : ℕ), Ising.MonotoneBoundaryCoupling (Ising.criticalSquare n)) →\n            (∀ (n : ℕ) (x y : Ising.SquareBox n),\n                x ≠ y → Ising.corr (Ising.criticalSquare n) x y ≤ A * ↑(Ising.gridDist x y) ^ (-1 / 4)) →\n              (∀ (n : ℕ),\n                  16 ≤ n →\n                    ∀ (x y : Ising.SquareBox n),\n                      n / 16 ≤ Ising.squareMargin x →\n                        n / 16 ≤ Ising.squareMargin y →\n                          n / 16 ≤ Ising.gridDist x y →\n                            a * ↑n ^ (-1 / 4) ≤ Ising.corr (Ising.criticalSquare n) x y) →\n                (∀ (n : ℕ) (x : Ising.SquareBox n),\n                    8 ≤ n →\n                      n / 8 ≤ Ising.squareMargin x →\n                        |Ising.spinMean (Ising.criticalSquarePlus n) x| ≤ C * ↑n ^ (-1 / 8)) →\n                  (∀ (n m ℓ : ℕ) (h : ℓ + m ≤ n) (x y : Ising.SquareBox m),\n                      Ising.corr (Ising.criticalSquare m) x y ≤\n                        (Ising.criticalSquarePlus n).mean fun s =>\n                          Ising.spin (↑s ((Ising.squareInsert m n ℓ h) x)) *\n                            Ising.spin (↑s ((Ising.squareInsert m n ℓ h) y))) →\n                    (∀ (n : ℕ) (x y : Ising.SquareBox n),\n                        0 ≤ Ising.spinCov (Ising.criticalSquarePlus n) x y) →\n                      ∃ B N,\n                        0 < B ∧\n                          ∀ n ≥ N,\n                            ∀ (U : Finset (Ising.SquareBox n)),\n                              Ising.clue (Ising.criticalSquarePlus n) Ising.totalSpin U ≤\n                                min 1 (B * ↑U.card / ↑n ^ (1 / 4))"
+  ],
+  "Ising.freeBroadcast_endpoint_exhaustion": [
+    "Ising.TreeExhaustion",
+    "∀ (b : ℕ),\n  1 < b →\n    ∀ (β : ℝ) (hβ : 0 ≤ β),\n      ↑b * Real.tanh β ^ 2 = 1 →\n        Ising.FiniteBroadcastGibbs b β hβ →\n          Ising.BallTwoPoint b β hβ →\n            (∀ (r : ℕ), Ising.Lebowitz (Ising.ballInteraction b r β hβ)) →\n              ∀ (S : ℕ → Finset (Ising.TreeVertex b)),\n                (∀ (v : Ising.TreeVertex b), ∀ᶠ (n : ℕ) in Filter.atTop, v ∈ S n) →\n                  ∃ r,\n                    Filter.Tendsto r Filter.atTop Filter.atTop ∧\n                      Filter.Tendsto (Ising.sphereRate b β ∘ r) Filter.atTop (nhds 0) ∧\n                        ∀ᶠ (n : ℕ) in Filter.atTop,\n                          ∃ e,\n                            e.trans (Ising.treeSubsetEmbed (S n)) = Ising.sphereAddress b (r n) ∧\n                              have μ :=\n                                Ising.treeCylinder (Ising.freeBroadcastMeasure b β)\n                                  (Ising.treeSubsetEmbed (S n));\n                              have q := Ising.promoteMask (Ising.sphereSample b β (r n)) e;\n                              have f := Ising.tiePlusMajority ∘ Ising.restrictSpin e;\n                              (∀ (x : ↥(S n)), Ising.reveal q x ≤ Ising.sphereRate b β (r n)) ∧\n                                (∀ (s : Ising.ZeroState ↥(S n)), f s = 1 ∨ f s = -1) ∧\n                                  9 / 2048 ≤ Ising.jointClue μ q f ∧ 87 / 256 ≤ Ising.variance μ f"
+  ],
+  "Ising.freeBroadcast_leaf_majority_reconstruction": [
+    "Ising.TreeMajority",
+    "∀ (b : ℕ),\n  1 < b →\n    ∀ (β : ℝ) (hβ : 0 ≤ β),\n      ↑b * Real.tanh β ^ 2 = 1 →\n        Ising.FiniteBroadcastGibbs b β hβ →\n          Ising.BallTwoPoint b β hβ →\n            (∀ (r : ℕ), Ising.Lebowitz (Ising.ballInteraction b r β hβ)) →\n              ∀ (r : ℕ),\n                have μ :=\n                  Ising.treeCylinder (Ising.freeBroadcastMeasure b β)\n                    ((Ising.sphereEmbedding b r).trans (Ising.treeBallEmbedding b (r + 1)));\n                9 / 2048 ≤ Ising.jointClue μ (Ising.sphereSample b β r) Ising.tiePlusMajority ∧\n                  87 / 256 ≤ Ising.variance μ Ising.tiePlusMajority"
+  ],
+  "Ising.ising_delta_clue": [
+    "Ising.Upper",
+    "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {B : Finset V} {η : Ising.Config V}\n  (J : Ising.Interaction V),\n  Ising.DSS J →\n    Ising.MonotoneBoundaryCoupling J →\n      ∀ (g : V → ℝ) (q : Ising.Law (Finset V)) (f : Ising.State B η → ℝ) {δ : ℝ},\n        0 ≤ δ →\n          (∀ (x : V), Ising.reveal q x ≤ δ) →\n            Ising.jointClue (Ising.gibbs J g B η) q f ≤\n              min 1 (δ * Ising.matrixNorm (Ising.correlationMatrix J))"
+  ],
+  "Network.Align.robust_rows": [
+    "Network.AlignAssembly",
+    "∀ {V : Type} {S : Network.SideGraph V} {α : V → ℝ} {β : ℝ} [inst : Fintype V],\n  Network.Align.Inputs →\n    ∀ (r : Network.Align.Sequence S α β), ∃ r' A, Nonempty (Network.Align.Rows A.dim S α β)"
+  ],
+  "Network.Align.fano_separation": [
+    "Network.AlignMain",
+    "Network.Align.Inputs →\n  ∀ (q : ℕ),\n    Fintype.card (Network.FanoWords q) = 7 ^ q ∧\n      IsLeast (Network.IndexBinaryRegion (Network.fanoIndex q)) (3 ^ q) ∧\n        IsLeast (closure (Network.GraphVanishingLimits (Network.fanoPower q))) (3 ^ q) ∧\n          (∀ {d b : ℕ} (f : Network.GraphLinearIndexCode (Network.fanoPower q) d b),\n              Network.GraphLinearExact f → (58 / 19) ^ q * ↑d ≤ ↑b) ∧\n            (∀ b ∈ closure (Network.Align.UniformLimits (Network.fanoPower q)), (58 / 19) ^ q ≤ b) ∧\n              (0 < q → 3 ^ q < (58 / 19) ^ q)"
+  ],
+  "Network.Align.closed_constraint": [
+    "Network.AlignMain",
+    "∀ {V : Type} [inst : Fintype V],\n  Network.Align.Inputs →\n    ∀ (S : Network.SideGraph V) (C : Set ((V → ℝ) × ℝ)),\n      IsClosed C →\n        (∀ (u : (V → ℝ) × ℝ) (X Y : Network.Align.Widths) (s : ℕ → ℝ)\n            (A : Network.Align.Affiliated X Y s) (a : Network.Align.Rows A.dim S u.1 u.2), u ∈ C) →\n          closure {u | Nonempty (Network.Align.Sequence S u.1 u.2)} ⊆ C"
+  ],
+  "Network.application_fano_same_law_affine_separation": [
+    "Network.ApplicationFano",
+    "∀ (L : Network.CurveOminimal) (T : Network.ApplicationFanoDimensions L)\n  {signature : Network.Language.Signature},\n  Network.Language.Interprets signature L.code →\n    ∀ (q : ℕ),\n      closure (Network.ApplicationFanoAffineRMSLimits (Network.fanoIndex q) Network.formatUnitUniform) =\n          Set.Ici (3 ^ q) ∧\n        ∀ {d b : ℕ} (f : Network.IndexCode (Network.fanoIndex q) d b ℝ ℝ),\n          Network.ApplicationFanoAffineCode f →\n            (Network.iidSource Network.formatUnitUniform fun x => d)\n                  {x | ∀ (i : Fin (7 ^ q)), f.decode i (f.send x, fun j => x ↑j) = x i} ≠\n                0 →\n              (58 / 19) ^ q * ↑d ≤ ↑b"
+  ],
+  "Network.application_fano_affine_separation_factor": [
+    "Network.ApplicationFano",
+    "∀ {q d b : ℕ}, 0 < d → (58 / 19) ^ q * ↑d ≤ ↑b → (1 + 1 / 57) ^ q ≤ ↑b / ↑d / 3 ^ q"
+  ],
+  "Network.application_fano_positive_program_width": [
+    "Network.ApplicationFanoTame",
+    "∀ (L : Network.CurveOminimal) (T : Network.ApplicationFanoDimensions L)\n  {signature : Network.Language.Signature},\n  Network.Language.Interprets signature L.code →\n    ∀ {q d b : ℕ} (f : Network.IndexCode (Network.fanoIndex q) d b ℝ ℝ),\n      (∀ (i : Fin (7 ^ q)), Network.Language.Formula signature {z | f.decode i z.1 = z.2}) →\n        (Network.iidSource Network.formatUnitUniform fun x => d)\n              {x | ∀ (i : Fin (7 ^ q)), f.decode i (f.send x, fun j => x ↑j) = x i} ≠\n            0 →\n          (58 / 19) ^ q * ↑d ≤ ↑b"
+  ],
+  "Network.format_scalar_exact_success_kl": [
+    "Network.Bernoulli",
+    "∀ {u d b : ℕ} {S : Network.SideInfo u} (μ : MeasureTheory.Measure ℝ)\n  [MeasureTheory.IsProbabilityMeasure μ] (f : Network.IndexCode S d b ℝ ℝ),\n  Network.FormatScalarMaskLinear (Network.formatScalarAtlas μ) μ f →\n    ∀ {r rate : ℝ},\n      0 < r →\n        r < μ.real (Network.formatScalarAtoms μ)ᶜ →\n          μ.real (Network.formatScalarAtoms μ)ᶜ < 1 →\n            ↑b < rate * ↑⌊r * ↑d⌋₊ →\n              (∀ (g : Network.GraphLinearIndexCode S ⌊r * ↑d⌋₊ b),\n                  Network.GraphLinearExact g → rate * ↑⌊r * ↑d⌋₊ ≤ ↑b) →\n                (Network.formatScalarIID μ u d).real (Network.formatScalarWin f) ≤\n                  ↑u *\n                    Real.exp (-↑d * Network.formatBernoulliKL r (μ.real (Network.formatScalarAtoms μ)ᶜ))"
+  ],
+  "Network.format_scalar_exact_success_zero": [
+    "Network.Bernoulli",
+    "∀ {u d b : ℕ} {S : Network.SideInfo u} (μ : MeasureTheory.Measure ℝ)\n  [MeasureTheory.IsProbabilityMeasure μ] (f : Network.IndexCode S d b ℝ ℝ),\n  Network.FormatScalarMaskLinear (Network.formatScalarAtlas μ) μ f →\n    ∀ {rate : ℝ},\n      μ.real (Network.formatScalarAtoms μ)ᶜ = 1 →\n        ↑b < rate * ↑d →\n          (∀ (g : Network.GraphLinearIndexCode S d b), Network.GraphLinearExact g → rate * ↑d ≤ ↑b) →\n            (Network.formatScalarIID μ u d) (Network.formatScalarWin f) = 0"
+  ],
+  "Network.Language.program_error_floor_ae": [
+    "Network.ClippedFloor",
+    "∀ {s n m : ℕ} {G : Network.Topology s n} {L : Network.SourceLayout G} {d : Fin s → ℕ} {b : Fin n → ℕ}\n  {D : Network.FormatDefinability} {X : Type} [inst : MetricSpace X] [CompactSpace X]\n  [inst_2 : MeasurableSpace X] [BorelSpace X] {A : Type} {S : Network.Language.Signature},\n  Network.Language.Interprets S D →\n    ∀ (C : Network.Language.Cells D G L d b),\n      Network.Language.Consistent C →\n        ∀ (U : Network.Language.Boxes D G d b),\n          (∀ (v : Fin n), L.origin v = none → ∃ lo hi, U.A v = Set.Icc lo hi) →\n            ∀ (embed : X → Network.Language.Tuples G L d b),\n              Continuous embed →\n                ∀ (ρ : (i : Fin s) → MeasureTheory.ProbabilityMeasure (Network.Block (d i))),\n                  (∀ (i : Fin s) (E : Set (Fin (d i) → ℝ)),\n                      (C.dim i).productDef id E → (C.dim i).productDim id E < ↑(d i) → ↑(ρ i) Eᶜ ≠ 0) →\n                    ∀ (μ : A → MeasureTheory.ProbabilityMeasure X),\n                      (∀ (a : A), Network.Language.Independent embed ρ (μ a)) →\n                        ∀ (f : Network.Block m → Network.Analog G d b),\n                          Network.Language.Program S L f →\n                            ∀ (θ : A → Network.Block m),\n                              (∀ (a : A), Network.Language.Good U L (f (θ a))) →\n                                (∀ (a : A),\n                                    ∀ᵐ (x : X) ∂↑(μ a),\n                                      ∀ (v : Fin n),\n                                        L.origin v = none →\n                                          Network.Language.atPort G L (f (θ a)) (embed x) v ∈ U.A v) →\n                                  Network.Language.Infeasible G d b →\n                                    ∃ ε,\n                                      0 < ε ∧\n                                        ∀ (a : A),\n                                          ε ≤\n                                            ∫ (x : X),\n                                              Network.formatGraphLoss G L (f (θ a)) (embed x) ∂↑(μ a)"
+  ],
+  "Network.curve_arbitrary_gap": [
+    "Network.CurveComparison",
+    "∀ (P : Network.CurveSemialgebraic) (A : Network.CurveRestrictedAnalytic) (mode : Network.CurveCriterion)\n  (m : ℕ),\n  ∃ a,\n    (∀ (i : Fin m), 0 < a i) ∧\n      Network.CurveInformationDimension (Network.curveLaw a) 1 ∧\n        Network.CurveRateRegion (fun x => ∅) mode a P.geom = Set.Ici (↑m + 1) ∧\n          Network.CurveRateRegion (fun x => ∅) mode a A.geom = Set.Ici 1"
+  ],
+  "Network.program_curve_grid_polynomial": [
+    "Network.CurveGridUniform",
+    "∀ {s n m r : ℕ} {G : Network.Topology s n} {L : Network.SourceLayout G} {k : Fin s → ℕ} {b : Fin n → ℕ}\n  {D : Network.FormatDefinability},\n  Network.Language.Interprets Network.Language.orderedField D →\n    ∀ (C : Network.Language.Cells D G L (Network.curveGridWidth k m) b),\n      Network.Language.Regularity D (Network.Language.Space G L (Network.curveGridWidth k m) b) →\n        Network.Language.Elimination D G L (Network.curveGridWidth k m) b →\n          ∀ (f : Network.Block r → Network.Analog G (Network.curveGridWidth k m) b),\n            Network.Language.Program Network.Language.orderedField L f →\n              Network.Language.Infeasible G (Network.curveGridWidth k m) b →\n                ∃ H γ,\n                  0 < H ∧\n                    0 < γ ∧\n                      ∀ (a : Fin m → ℝ),\n                        LinearIndependent ℚ a →\n                          ∀ {N : ℕ},\n                            0 < N →\n                              ∀ (grid : (i : Fin s) → Network.CurveParameterGrid (k i) N)\n                                (hg : ∀ (i : Fin s) (j : Fin (k i)), Function.Injective (grid i j))\n                                (θ : Network.Block r) (enc : Network.CurveGridEncoder G L k m b),\n                                (Network.curveGridLabelLaw k N).real\n                                    {y |\n                                      have x := fun i => (Network.curveGridBlock a (grid i) ⋯) (y i);\n                                      ∀ (v : Fin n) (i : Fin s) (h : G.demand v = some i),\n                                        Network.run G (Network.formatSeparate G L (f θ) enc) x v =\n                                          Network.wanted G h x} ≤\n                                  H * ↑N ^ (-γ)"
+  ],
+  "Network.curve_rank_exp_region": [
+    "Network.CurveRankExp",
+    "∀ {s m : ℕ} (S : Network.SideInfo s) (L : Network.CurveOminimal)\n  {T : Network.FormatLawChartTheory (m + 1) L.code} (H : Network.FormatLawRateGeometry L.code T),\n  Network.Language.Interprets Network.CurveRankExpSymbols L.code →\n    (∀ (E : Set (Network.Block (m + 1))), T.Below 0 E → E.Finite) →\n      (∀ {E : Set ℝ} {g : ℝ → Network.Block (m + 1)}, L.code.Rel E → L.code.Map g → T.Below 1 (g '' E)) →\n        ∀ (a : Fin m → ℝ) (mode : Network.CurveCriterion),\n          Network.CurveRateRegion S mode a L = Set.Ici (Network.curveLinearInf S)"
+  ],
+  "Network.curve_rank_exp_statistics": [
+    "Network.CurveRankExp",
+    "∀ {m : ℕ} {D : Network.FormatDefinability} {T : Network.FormatLawChartTheory (m + 1) D},\n  Network.Language.Interprets Network.CurveRankExpSymbols D →\n    (∀ (E : Set (Network.Block (m + 1))), T.Below 0 E → E.Finite) →\n      (∀ {E : Set ℝ} {g : ℝ → Network.Block (m + 1)}, D.Rel E → D.Map g → T.Below 1 (g '' E)) →\n        ∀ (a : Fin m → ℝ) (A : Network.FormatLayeredAtlas D T (Network.curveLaw a)),\n          Network.CurveRankStatistics A 1"
+  ],
+  "Network.curve_rank_same_law": [
+    "Network.CurveRankStatistics",
+    "∀ {m : ℕ} (a : Fin m → ℝ),\n  LinearIndependent ℚ a →\n    ∀ (P : Network.CurveSemialgebraic) (Q : Network.CurveRestrictedAnalytic)\n      {T : Network.FormatLawChartTheory (m + 1) P.geom.code}\n      {U : Network.FormatLawChartTheory (m + 1) Q.geom.code}\n      (HP : Network.FormatLawRateGeometry P.geom.code T)\n      (HQ : Network.FormatLawRateGeometry Q.geom.code U),\n      ∃ A B, Network.CurveRankStatistics A (m + 1) ∧ Network.CurveRankStatistics B 1"
+  ],
+  "Network.fanoPower_vanishing_least": [
+    "Network.FanoRates",
+    "∀ (q : ℕ), IsLeast (closure (Network.GraphVanishingLimits (Network.fanoPower q))) (3 ^ q)"
+  ],
+  "Network.fanoPower_binary_least": [
+    "Network.FanoRates",
+    "∀ (q : ℕ), IsLeast (Network.IndexBinaryRegion (Network.fanoIndex q)) (3 ^ q)"
+  ],
+  "Network.format_central_index_ae": [
+    "Network.FormatCentralAE",
+    "∀ {s b d : ℕ} {S : Network.SideInfo s} {D : Network.FormatDefinability}\n  {T : Network.FormatFiberTheory fun x => Network.Block d},\n  Network.FormatCentralAEGeometry D (fun x => d) T →\n    ∀ (μ : Fin s → MeasureTheory.Measure (Network.Block d))\n      [∀ (i : Fin s), MeasureTheory.IsProbabilityMeasure (μ i)],\n      (∀ (i : Fin s) (A : Set (Network.Block d)), T.localDef i A → T.localDim i A < ↑d → (μ i) Aᶜ ≠ 0) →\n        ∀ (f : Network.IndexCode S d b ℝ ℝ),\n          (∀ (i : Fin s), D.Map (f.decode i)) →\n            (∀ᵐ (x : Fin s → Fin d → ℝ) ∂MeasureTheory.Measure.pi μ,\n                ∀ (i : Fin s), f.decode i (f.send x, fun j => x ↑j) = x i) →\n              ∃ g, Network.GraphLinearExact g"
+  ],
+  "Network.format_law_strong_converse": [
+    "Network.FormatLawRates",
+    "∀ {s m : ℕ} {S : Network.SideInfo s} {D : Network.FormatDefinability}\n  {T : Network.FormatLawChartTheory m D} {μ : MeasureTheory.Measure (Network.Block m)}\n  [MeasureTheory.IsProbabilityMeasure μ] (H : Network.FormatLawRateGeometry D T)\n  (L : Network.FormatLayeredAtlas D T μ) {n b : ℕ → ℕ}\n  (f : (k : ℕ) → Network.IndexCode S (n k) (b k) (Network.Block m) ℝ),\n  (∀ (k : ℕ), Network.FormatLawCode D (f k)) →\n    Filter.Tendsto n Filter.atTop Filter.atTop →\n      ∀ {ρ : ℝ},\n        0 ≤ ρ →\n          ρ < Network.formatAtlasMean L.atlas μ * Network.formatLinearRate S →\n            (∀ᶠ (k : ℕ) in Filter.atTop, ↑(b k) / ↑(n k) ≤ ρ) →\n              Filter.Tendsto\n                (fun k => (Network.formatLawBlock s (n k) μ).real (Network.formatLawWin (f k)))\n                Filter.atTop (nhds 0)"
+  ],
+  "Network.format_strata_closed_rates": [
+    "Network.FormatLawStatistics",
+    "∀ {m : ℕ} {D : Network.FormatDefinability} {T : Network.FormatLawChartTheory m D} {s : ℕ}\n  (S : Network.SideInfo s) (H : Network.FormatLawRateGeometry D T)\n  (μ : MeasureTheory.Measure (Network.Block m)) [MeasureTheory.IsProbabilityMeasure μ],\n  ∃ L rTop,\n    IsGreatest {r | μ (Network.formatLawStratum L r) ≠ 0} rTop ∧\n      Network.FormatLawClosedRates D S μ false =\n          Set.Ici\n            ((∑ r ∈ Finset.range (m + 1), ↑r * μ.real (Network.formatLawStratum L r)) *\n              Network.formatLinearRate S) ∧\n        Network.FormatLawClosedRates D S μ true = Set.Ici (↑rTop * Network.formatLinearRate S)"
+  ],
+  "Network.format_law_scalar_mean": [
+    "Network.FormatLawStatistics",
+    "∀ {D : Network.FormatDefinability} {T : Network.FormatLawChartTheory 1 D}\n  {μ : MeasureTheory.Measure (Network.Block 1)} [MeasureTheory.IsProbabilityMeasure μ]\n  (L : Network.FormatLayeredAtlas D T μ),\n  (∀ (A : Set (Network.Block 1)), T.Below 0 A → A.Finite) →\n    (∀ (x : Network.Block 1), T.Below 0 {x}) → Network.formatAtlasMean L.atlas μ = μ.real {x | μ {x} = 0}"
+  ],
+  "Network.format_strata_actual_closures": [
+    "Network.FormatLawStatistics",
+    "∀ {m : ℕ} {D : Network.FormatDefinability} {T : Network.FormatLawChartTheory m D} {s : ℕ}\n  (S : Network.SideInfo s) (H : Network.FormatLawRateGeometry D T),\n  (∀ {X Y : Type} {g : X → Y} {U : Set Y}, D.Map g → D.Rel U → D.Rel (g ⁻¹' U)) →\n    ∀ (μ : MeasureTheory.Measure (Network.Block m)) [MeasureTheory.IsProbabilityMeasure μ],\n      ∃ L rTop,\n        IsGreatest {r | μ (Network.formatLawStratum L r) ≠ 0} rTop ∧\n          closure (Network.FormatLawLimits D S μ false) =\n              Set.Ici\n                ((∑ r ∈ Finset.range (m + 1), ↑r * μ.real (Network.formatLawStratum L r)) *\n                  Network.formatLinearRate S) ∧\n            closure (Network.FormatLawLimits D S μ true) = Set.Ici (↑rTop * Network.formatLinearRate S)"
+  ],
+  "Network.format_pure_compact_interval_RMS_region": [
+    "Network.FormatPureRMSAffine",
+    "∀ {s n : ℕ} {G : Network.Topology s n} (P : Network.FormatPureSources G) (ν : MeasureTheory.Measure ℝ)\n  [MeasureTheory.IsProbabilityMeasure ν] (l : ℝ) (w : NNReal),\n  0 < w →\n    ν (Set.Icc l (l + ↑w))ᶜ = 0 →\n      0 < Network.formatIntervalUpperInfoDimension ν l ↑w →\n        Network.FormatPureRMSRegion P ν =\n          Network.scaleSource G (Network.formatIntervalUpperInfoDimension ν l ↑w) ⁻¹'\n            Network.DiscreteVanishingRegion G"
+  ],
+  "Network.format_pure_zero_routed_region": [
+    "Network.FormatPureRMSZero",
+    "∀ {s n : ℕ} {G : Network.Topology s n} {μ : MeasureTheory.Measure ℝ}\n  [MeasureTheory.IsProbabilityMeasure μ],\n  μ (Set.Icc 0 1)ᶜ = 0 →\n    ∀ (P : Network.FormatPureSources G),\n      Network.formatUpperInfoDimension μ = 0 →\n        ∀ {c : Fin n → ℕ} (f : Network.Discrete G (fun x => 1) c 2 2),\n          Network.ZeroError G f →\n            Network.FormatPureRMSRegion P μ =\n              {z | (∀ (i : Fin s), 0 ≤ z.1 i) ∧ ∀ (w : Network.Wire G), 0 ≤ z.2 w}"
+  ],
+  "Network.format_scalar_law_success_kl": [
+    "Network.FormatScalarBernoulli",
+    "∀ {s d b : ℕ} {S : Network.SideInfo s} {D : Network.FormatDefinability}\n  {T : Network.FormatLawChartTheory 1 D} (H : Network.FormatLawRateGeometry D T),\n  (∀ {X Y : Type} {g : X → Y} {U : Set Y}, D.Map g → D.Rel U → D.Rel (g ⁻¹' U)) →\n    (∀ (A : Set (Network.Block 1)), T.Below 0 A → A.Finite) →\n      (∀ (x : Network.Block 1), T.Below 0 {x}) →\n        ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ]\n          (f : Network.IndexCode S d b ℝ ℝ),\n          (∀ (i : Fin s), Network.FormatPiecewise D (f.decode i)) →\n            ∀ {r : ℝ},\n              0 < r →\n                r < μ.real (Network.formatScalarAtoms μ)ᶜ →\n                  μ.real (Network.formatScalarAtoms μ)ᶜ < 1 →\n                    ↑b < Network.formatLinearRate S * ↑⌊r * ↑d⌋₊ →\n                      (Network.formatScalarIID μ s d).real (Network.formatScalarWin f) ≤\n                        ↑s *\n                          Real.exp\n                            (-↑d * Network.formatBernoulliKL r (μ.real (Network.formatScalarAtoms μ)ᶜ))"
+  ],
+  "Network.format_scalar_law_atomless_success_zero": [
+    "Network.FormatScalarBernoulli",
+    "∀ {s d b : ℕ} {S : Network.SideInfo s} {D : Network.FormatDefinability}\n  {T : Network.FormatLawChartTheory 1 D} (H : Network.FormatLawRateGeometry D T),\n  (∀ {X Y : Type} {g : X → Y} {U : Set Y}, D.Map g → D.Rel U → D.Rel (g ⁻¹' U)) →\n    (∀ (A : Set (Network.Block 1)), T.Below 0 A → A.Finite) →\n      (∀ (x : Network.Block 1), T.Below 0 {x}) →\n        ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ]\n          [MeasureTheory.NullSingletonClass μ] (f : Network.IndexCode S d b ℝ ℝ),\n          (∀ (i : Fin s), Network.FormatPiecewise D (f.decode i)) →\n            ↑b < Network.formatLinearRate S * ↑d →\n              (Network.formatScalarIID μ s d) (Network.formatScalarWin f) = 0"
+  ],
+  "Network.format_scalar_law_success_zero": [
+    "Network.FormatScalarBernoulli",
+    "∀ {s d b : ℕ} {S : Network.SideInfo s} {D : Network.FormatDefinability}\n  {T : Network.FormatLawChartTheory 1 D} (H : Network.FormatLawRateGeometry D T),\n  (∀ {X Y : Type} {g : X → Y} {U : Set Y}, D.Map g → D.Rel U → D.Rel (g ⁻¹' U)) →\n    (∀ (A : Set (Network.Block 1)), T.Below 0 A → A.Finite) →\n      (∀ (x : Network.Block 1), T.Below 0 {x}) →\n        ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ]\n          (f : Network.IndexCode S d b ℝ ℝ),\n          (∀ (i : Fin s), Network.FormatPiecewise D (f.decode i)) →\n            μ.real (Network.formatScalarAtoms μ)ᶜ = 1 →\n              ↑b < Network.formatLinearRate S * ↑d →\n                (Network.formatScalarIID μ s d) (Network.formatScalarWin f) = 0"
+  ],
+  "Network.format_RMS_rate": [
+    "Network.FormatTheoremOne",
+    "∀ {s : ℕ} (S : Network.SideInfo s),\n  0 < s →\n    ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ],\n      μ (Set.Icc 0 1)ᶜ = 0 →\n        Network.FormatIndexRMSRegion S μ =\n          Set.Ici (Network.formatUpperInfoDimension μ * Network.formatBinaryInf S)"
+  ],
+  "Network.decoder_only_interval_exact_region": [
+    "Network.IntervalDigits",
+    "∀ {s : ℕ} (S : Network.SideInfo s), Network.IndexDecoderRegion S = Network.IndexBinaryRegion S"
+  ],
+  "Network.Language.budget_impossibility": [
+    "Network.LanguageExecution",
+    "∀ {s : ℕ} {d : Fin s → ℕ} {ι : Type} [Countable ι] (tr : ι → Network.Language.ExecutionTrace d)\n  (μ : (i : Fin s) → MeasureTheory.Measure (Network.Block (d i)))\n  [∀ (i : Fin s), MeasureTheory.IsProbabilityMeasure (μ i)] (exec : Network.Source d → Option ι)\n  (Win : Set (Network.Source d)),\n  (∀ᵐ (x : Network.Source d) ∂MeasureTheory.Measure.pi μ, x ∈ Win → ∃ t, exec x = some t) →\n    (∀ x ∈ Win,\n        ∀ (t : ι), exec x = some t → x ∈ Network.FormatTameTrace.exactSet (tr t).topology (tr t).ports) →\n      (∀ (t : ι) (i : Fin s) (A : Set (Network.Block (d i))),\n          (tr t).ports.projection.rawSmall i A → (μ i) A = 0) →\n        (∀ (t : ι), ¬(tr t).linear) → (MeasureTheory.Measure.pi μ) Win = 0"
+  ],
+  "Network.Language.selected_trace": [
+    "Network.LanguageExecution",
+    "∀ {s : ℕ} {d : Fin s → ℕ} {ι : Type} [Countable ι] (tr : ι → Network.Language.ExecutionTrace d)\n  (μ : (i : Fin s) → MeasureTheory.Measure (Network.Block (d i)))\n  [∀ (i : Fin s), MeasureTheory.IsProbabilityMeasure (μ i)] (exec : Network.Source d → Option ι)\n  (Win : Set (Network.Source d)),\n  (∀ᵐ (x : Network.Source d) ∂MeasureTheory.Measure.pi μ, x ∈ Win → ∃ t, exec x = some t) →\n    (∀ x ∈ Win,\n        ∀ (t : ι), exec x = some t → x ∈ Network.FormatTameTrace.exactSet (tr t).topology (tr t).ports) →\n      (∀ (t : ι) (i : Fin s) (A : Set (Network.Block (d i))),\n          (tr t).ports.projection.rawSmall i A → (μ i) A = 0) →\n        (MeasureTheory.Measure.pi μ) Win ≠ 0 →\n          ∃ t, (MeasureTheory.Measure.pi μ) {x | x ∈ Win ∧ exec x = some t} ≠ 0 ∧ (tr t).linear"
+  ],
+  "Network.Language.countable_linear": [
+    "Network.LanguagePieces",
+    "∀ {s n : ℕ} (G : Network.Topology s n) (L : Network.SourceLayout G) {d : Fin s → ℕ} {b : Fin n → ℕ}\n  (enc : (i : Fin s) → Network.Block (d i) → Network.WireBlock G L d b i)\n  {S : Network.Language.Signature} {D : Network.FormatDefinability}\n  (C : Network.Language.Cells D G L d b) (f : ℕ → Network.Analog G d b) (g : Network.Analog G d b),\n  (∀ (v : Fin n),\n      L.origin v = none →\n        ∀\n          (p :\n            Network.Inputs G (fun i => Network.Block (d i))\n              (fun v => Network.Block (Network.outputDim G d b v)) v),\n          ∃ k, g v p = f k v p) →\n    ∀ (μ : (i : Fin s) → MeasureTheory.Measure (Network.Block (d i)))\n      [∀ (i : Fin s), MeasureTheory.IsProbabilityMeasure (μ i)],\n      (∀ (i : Fin s), Measurable (enc i)) →\n        Network.Language.Interprets S D →\n          (∀ (k : ℕ), Network.Language.Program S L fun x => f k) →\n            Network.Language.Consistent C →\n              (∀ (i : Fin s) (A : Set (Fin (d i) → ℝ)),\n                  (C.dim i).productDef id A → (C.dim i).productDim id A < ↑(d i) → (μ i) A = 0) →\n                (MeasureTheory.Measure.pi μ) (Network.Language.Wins G L enc g) ≠ 0 →\n                  ∃ l, Network.Exact G Set.univ fun v => ⇑(l v)"
+  ],
+  "Network.Language.program_uniform_grid": [
+    "Network.LanguageTheorems",
+    "∀ {s n m : ℕ} {G : Network.Topology s n} {L : Network.SourceLayout G} {d : Fin s → ℕ} {b : Fin n → ℕ}\n  {D : Network.FormatDefinability} {S : Network.Language.Signature},\n  Network.Language.Interprets S D →\n    ∀ (C : Network.Language.Cells D G L d b),\n      Network.Language.Density D (Network.Language.Space G L d b) →\n        ∀ (f : Network.Block m → Network.Analog G d b),\n          Network.Language.Program S L f →\n            Network.Language.Infeasible G d b →\n              ∀ (ε : ℝ),\n                0 < ε →\n                  ∃ B,\n                    ∀ (A : Finset ℝ),\n                      B ≤ A.card →\n                        ∀ (θ : Network.Block m)\n                          (enc : (i : Fin s) → Network.Block (d i) → Network.WireBlock G L d b i),\n                          (MeasureTheory.Measure.pi (Network.formatGridLaw G L A enc)).real\n                              (Network.formatRelation G L (f θ)) <\n                            ε"
+  ],
+  "Network.Language.program_polynomial_grid": [
+    "Network.LanguageTheorems",
+    "∀ {s n m : ℕ} {G : Network.Topology s n} {L : Network.SourceLayout G} {d : Fin s → ℕ} {b : Fin n → ℕ}\n  {D : Network.FormatDefinability},\n  Network.Language.Interprets Network.Language.orderedField D →\n    ∀ (C : Network.Language.Cells D G L d b),\n      Network.Language.Regularity D (Network.Language.Space G L d b) →\n        Network.Language.Elimination D G L d b →\n          ∀ (f : Network.Block m → Network.Analog G d b),\n            Network.Language.Program Network.Language.orderedField L f →\n              Network.Language.Infeasible G d b →\n                ∃ H γ,\n                  0 < H ∧\n                    0 < γ ∧\n                      ∀ (A : Finset ℝ),\n                        A.Nonempty →\n                          ∀ (θ : Network.Block m)\n                            (enc : (i : Fin s) → Network.Block (d i) → Network.WireBlock G L d b i),\n                            (MeasureTheory.Measure.pi (Network.formatGridLaw G L A enc)).real\n                                (Network.formatRelation G L (f θ)) ≤\n                              H * ↑A.card ^ (-γ)"
+  ],
+  "Network.Language.program_ae": [
+    "Network.LanguageTheorems",
+    "∀ {s n : ℕ} {G : Network.Topology s n} {L : Network.SourceLayout G} {d : Fin s → ℕ} {b : Fin n → ℕ}\n  {D : Network.FormatDefinability} {S : Network.Language.Signature},\n  Network.Language.Interprets S D →\n    ∀ (C : Network.Language.Cells D G L d b),\n      Network.Language.Consistent C →\n        ∀ (f : Network.Analog G d b),\n          (Network.Language.Program S L fun x => f) →\n            ∀ (μ : (i : Fin s) → MeasureTheory.Measure (Network.Block (d i)))\n              [∀ (i : Fin s), MeasureTheory.IsProbabilityMeasure (μ i)]\n              (enc : (i : Fin s) → Network.Block (d i) → Network.WireBlock G L d b i),\n              (∀ (i : Fin s), Measurable (enc i)) →\n                (∀ (i : Fin s) (E : Set (Fin (d i) → ℝ)),\n                    (C.dim i).productDef id E → (C.dim i).productDim id E < ↑(d i) → (μ i) Eᶜ ≠ 0) →\n                  (∀ᵐ (x : (i : Fin s) → Network.Block (d i)) ∂MeasureTheory.Measure.pi μ,\n                      ∀ (v : Fin n) (i : Fin s) (h : G.demand v = some i),\n                        Network.run G (Network.formatSeparate G L f enc) x v = Network.wanted G h x) →\n                    ∃ g, Network.Exact G Set.univ fun v => ⇑(g v)"
+  ],
+  "Network.fanoPower_linear_width_lower": [
+    "Network.LexLinear",
+    "∀ (q : ℕ) {d b : ℕ} (f : Network.GraphLinearIndexCode (Network.fanoPower q) d b),\n  Network.GraphLinearExact f → (58 / 19) ^ q * ↑d ≤ ↑b"
+  ],
+  "Network.outer_failure_bound": [
+    "Network.OuterDiagram",
+    "∀ {s n l m Q : ℕ} {K : Set ℝ} (T : Network.SeparatedPartitions K) (G : Network.Topology s n)\n  {D A : Fin s → ℕ} {b c : Fin n → ℕ} [NeZero Q] (F : Network.LabelDiagram G D b (T.size (l + m)) Q)\n  (E : (i : Fin s) → Network.Digits 2 (A i) → Network.Block (D i)),\n  (∀ (i : Fin s), Network.OuterBook T l m (E i)) →\n    (∀ (v : Fin n), G.demand v = none → Q ^ b v ≤ 2 ^ c v) →\n      ∀ {τ : ℝ},\n        0 < τ →\n          (∀ (i : Fin s), A i ≠ 0 → 0 < D i ∧ τ * ↑(∑ j, D j) ≤ ↑(D i)) →\n            ∃ g,\n              ∀ (x : Network.BinarySources A),\n                ¬Network.BinarySuccess G g x →\n                  ENNReal.ofReal τ ≤\n                    ENNReal.ofReal (2 * (↑(T.size (l + m)) + 1)) *\n                      Network.normalizedLabelError T G F fun i => E i (x i)"
+  ],
+  "Network.format_fano_uniform_local_exact_strict": [
+    "Network.Saturation",
+    "∀ (q d b : ℕ),\n  0 < q →\n    0 < d →\n      ∀ (f : Network.IndexCode (Network.fanoIndex q) d b ℝ ℝ),\n        Measurable f.send →\n          (∀ (i : Fin (7 ^ q)), LocallyLipschitz (f.decode i)) →\n            (Network.iidSource Network.formatUnitUniform fun x => d)\n                  {x | ∀ (i : Fin (7 ^ q)), f.decode i (Network.saturationInput f i x) = x i} ≠\n                0 →\n              3 ^ q * d < b"
+  ],
+  "Network.format_acyclic_saturation_locallyLipschitz": [
+    "Network.Saturation",
+    "∀ {s d b : ℕ} {S : Network.SideInfo s} (f : Network.IndexCode S d b ℝ ℝ) (A : Finset (Fin s))\n  (rank : Fin s → ℕ),\n  (∀ i ∈ A, ∀ (j : ↥(S i)), ↑j ∈ A → rank ↑j < rank i) →\n    Measurable f.send →\n      ∀ (E : Set (Network.SaturationRaw s d)),\n        MeasurableSet E →\n          MeasureTheory.volume E ≠ 0 →\n            (∀ x ∈ E, ∀ (i : Fin s), f.decode i (Network.saturationInput f i x) = x i) →\n              (∀ (i : Fin s), LocallyLipschitz (f.decode i)) →\n                A.card * d ≤ b ∧ (b = A.card * d → ∃ g, Network.GraphLinearExact g)"
+  ],
+  "Network.sliding_robust_converse": [
+    "Network.SlidingLower",
+    "∀ {s n : ℕ} (G : Network.Topology s n) {K : Set ℝ} (T : Network.SeparatedPartitions K)\n  {μ : MeasureTheory.Measure ℝ} [inst : MeasureTheory.IsProbabilityMeasure μ],\n  MeasurableSet K →\n    ∀ (hμ : μ Kᶜ = 0),\n      0 < Network.slidingDimension T μ hμ →\n        Network.RobustRegion G μ ⊆\n          Network.scaleSource G (Network.slidingDimension T μ hμ) ⁻¹' Network.DiscreteVanishingRegion G"
+  ],
+  "Network.sliding_robust_region": [
+    "Network.SlidingLower",
+    "∀ {s n : ℕ} (G : Network.Topology s n) {K : Set ℝ} (T : Network.SeparatedPartitions K)\n  {μ : MeasureTheory.Measure ℝ} [inst : MeasureTheory.IsProbabilityMeasure μ],\n  IsCompact K →\n    ∀ (hμ : μ Kᶜ = 0),\n      0 < Network.slidingDimension T μ hμ →\n        Network.RobustRegion G μ =\n          Network.scaleSource G (Network.slidingDimension T μ hμ) ⁻¹' Network.DiscreteVanishingRegion G"
+  ],
+  "Network.sliding_zero_positive_budgets": [
+    "Network.SlidingUpper",
+    "∀ {s n : ℕ} (G : Network.Topology s n) {K : Set ℝ} (T : Network.SeparatedPartitions K)\n  {μ : MeasureTheory.Measure ℝ} [inst : MeasureTheory.IsProbabilityMeasure μ],\n  IsCompact K →\n    ∀ (hμ : μ Kᶜ = 0),\n      Network.slidingDimension T μ hμ = 0 →\n        ∀ {d : Fin s → ℕ} {b : Fin n → ℕ} (f : Network.Discrete G d b 2 2),\n          Network.ZeroError G f →\n            ∀ {N ε : ℝ},\n              0 < N →\n                0 < ε →\n                  ((Network.normalized G d b N).1, fun w => ε * (Network.normalized G d b N).2 w) ∈\n                    Network.RobustRegion G μ"
+  ],
+  "Network.sliding_robust_achievability": [
+    "Network.SlidingUpper",
+    "∀ {s n : ℕ} (G : Network.Topology s n) {K : Set ℝ} (T : Network.SeparatedPartitions K)\n  {μ : MeasureTheory.Measure ℝ} [inst : MeasureTheory.IsProbabilityMeasure μ],\n  IsCompact K →\n    ∀ (hμ : μ Kᶜ = 0),\n      0 < Network.slidingDimension T μ hμ →\n        Network.scaleSource G (Network.slidingDimension T μ hμ) ⁻¹' Network.DiscreteVanishingRegion G ⊆\n          Network.RobustRegion G μ"
+  ],
+  "Network.Source.gaussian_dag_cut": [
+    "Network.SourceDAGAlignment",
+    "∀ {s n : ℕ} (G : Network.Topology s n) {d : Fin s → ℕ} {b : Fin n → ℕ},\n  Network.Align.Chaos →\n    Network.Align.NormalMGF →\n      Network.Align.SVD →\n        ∀ {f : Network.Analog G d b} {L : Fin n → NNReal},\n          Network.Gains G L f →\n            ∀ (v : Fin n) {t τ W N : ℝ},\n              0 < t →\n                t ≤ 1 →\n                  0 < τ →\n                    τ ≤ 1 / 2 →\n                      Network.Align.size (Network.Source.SourceCoord d) ≤ W * N →\n                        Network.Align.size (Network.Source.PortCoord G v) ≤ W * N →\n                          Network.Align.size (Fin (Network.outputDim G d b v)) ≤ W * N →\n                            ∀ (x : Network.Align.Vec (Network.Source.SourceCoord d)),\n                              have a := -Real.log τ;\n                              have lam := √(τ * (1 + a));\n                              have J := Network.Align.first (Network.Source.gaussianPorts G f v) t x;\n                              have A :=\n                                Network.Align.first\n                                  (fun z =>\n                                    Network.run G f (Network.Source.unflatten (Network.Align.φ ∘ z)) v)\n                                  t x;\n                              ∃ T P,\n                                Network.Align.Orth P ∧\n                                  Network.Align.Bound T τ⁻¹ ∧\n                                    Network.Align.Bound (J ∘ₗ P) τ ∧\n                                      T ∘ₗ J = LinearMap.id - P ∧\n                                        Network.Source.nuclearDual (A ∘ₗ P) ≤\n                                          W * N *\n                                              (√τ * ((1 + ↑(L v) ^ 2) / 2) +\n                                                lam *\n                                                  ((↑(L v) * Network.Source.portGain G L v) ^ 2 +\n                                                      ↑(L v) ^ 2 +\n                                                    4)) +\n                                            2 * a / (τ * lam) *\n                                              Network.Align.remAvg (Network.Source.gaussianPorts G f v) t\n                                                x"
+  ],
+  "Network.Source.gaussian_dag_scale_point": [
+    "Network.SourceDAGAlignment",
+    "∀ {s n : ℕ} (G : Network.Topology s n) {d : Fin s → ℕ} {b : Fin n → ℕ},\n  Network.Align.Chaos →\n    ∀ {f : Network.Analog G d b} {L : Fin n → NNReal},\n      Network.Gains G L f →\n        ∀ (start m : ℕ),\n          0 < m →\n            ∀ {loss : Network.Align.Vec (Network.Source.SourceCoord d) → ℝ},\n              MeasureTheory.Integrable loss (Network.Align.γ (Network.Source.SourceCoord d)) →\n                ∃ k ∈ Finset.range m,\n                  ∃ x,\n                    ∑ v,\n                          Network.Align.remAvg (Network.Source.gaussianPorts G f v)\n                            (Network.Align.step (start + k + 1)) x +\n                        loss x ≤\n                      (2 *\n                            ∑ v,\n                              Network.Align.size (Network.Source.PortCoord G v) *\n                                Network.Source.portGain G L v ^ 2) /\n                          ↑m +\n                        Network.Align.avg loss"
+  ],
+  "Network.Source.fano_mixture_gap_users": [
+    "Network.SourceDiscussion",
+    "∀ (q : ℕ) {α : ℝ},\n  0 < α →\n    α < 1 →\n      have S := Network.fanoIndex q;\n      let G := Network.Source.indexDAG S;\n      ∃ p c,\n        0 < p ∧\n          p < 1 ∧\n            0 < c ∧\n              c ∈\n                  Network.Source.symmetricCosts S\n                    (Network.RobustRegion G (Network.Source.mixedLaw α p 2 3)) ∧\n                ∀\n                  b ∈\n                    Network.Source.symmetricCosts S\n                      (Network.ExactRegion G (Network.Source.mixedLaw α p 2 3).support),\n                  ↑(7 ^ q) ^ Real.logb 7 (58 / 57) / 2 ≤ b / c"
+  ],
+  "Network.Source.equal_dimension_separation": [
+    "Network.SourceSeparation",
+    "Network.Align.Inputs →\n  ∀ (q : ℕ) {a : ℝ},\n    0 < a →\n      a < 1 →\n        have S := Network.fanoIndex q;\n        let G := Network.Source.indexDAG S;\n        have dimensions := fun μ =>\n          MeasureTheory.IsProbabilityMeasure μ ∧\n            MeasureTheory.NullSingletonClass μ ∧\n              μ.MutuallySingular MeasureTheory.volume ∧\n                IsCompact μ.support ∧\n                  dimH μ.support = ENNReal.ofReal a ∧\n                    Network.assouadDim μ.support = 1 ∧ Network.HasInformationDimension μ a;\n        ∃ μ₁ μ₂,\n          dimensions μ₁ ∧\n            dimensions μ₂ ∧\n              IsLeast (Network.Source.symmetricCosts S (Network.RobustRegion G μ₁)) (a * 3 ^ q) ∧\n                (∀ c ∈ Network.Source.symmetricCosts S (Network.RobustRegion G μ₂), a * 3 ^ q < c) ∧\n                  7 ^ q ∈ Network.Source.symmetricCosts S (Network.RobustRegion G μ₂) ∧\n                    ∀ μ ∈ {μ₁, μ₂},\n                      ∀ c ∈ Network.Source.symmetricCosts S (Network.ExactRegion G μ.support),\n                        (58 / 19) ^ q ≤ c"
+  ],
+  "Network.VectorSource.euclidean_ud_region": [
+    "Network.SourceVectorNorm",
+    "∀ {m s n : ℕ} (G : Network.Topology s n) {K : Set (Network.Block m)},\n  IsCompact K →\n    0 < Network.VectorSource.euclideanAssouadDim K →\n      Network.VectorSource.EuclideanUniformlyDisconnected K →\n        closure (Network.VectorSource.EuclideanExactLimits G K) =\n          Network.scaleSource G (Network.VectorSource.euclideanAssouadDim K) ⁻¹' Network.DiscreteRegion G"
+  ],
+  "Network.VectorSource.euclidean_region": [
+    "Network.SourceVectorNorm",
+    "∀ {m s n : ℕ} (G : Network.Topology s n) (K : Set (Network.Block m)),\n  closure (Network.VectorSource.EuclideanExactLimits G K) = Network.VectorSource.ExactRegion G K"
+  ],
+  "Network.VectorSource.euclidean_full_region": [
+    "Network.SourceVectorNorm",
+    "∀ {m s n : ℕ} (G : Network.Topology s n) {K : Set (Network.Block m)},\n  0 < m →\n    Network.VectorSource.euclideanAssouadDim K = ↑m →\n      closure (Network.VectorSource.EuclideanExactLimits G K) =\n        Network.scaleSource G ↑m ⁻¹' Network.LinearRegion G"
+  ],
+  "Network.assouad_subcritical_region": [
+    "Network.Subcritical",
+    "∀ {s n : ℕ} (G : Network.Topology s n) {K : Set ℝ},\n  IsCompact K →\n    0 < Network.assouadDim K →\n      Network.assouadDim K < 1 →\n        Network.ExactRegion G K =\n          Network.scaleSource G (Network.assouadDim K) ⁻¹' Network.DiscreteRegion G"
+  ],
+  "Network.affine_traces_atomless": [
+    "Network.TraceAtom",
+    "∀ {s n : ℕ} (G : Network.Topology s n) {d : Fin s → ℕ} {b : Fin n → ℕ} {T : ℕ}\n  (R : Fin T → Network.SourceLayout G) (f : Fin T → Network.Linear G d b)\n  (bias : Fin T → Network.Values d b G)\n  (enc : (t : Fin T) → (i : Fin s) → Network.Block (d i) → Network.WireBlock G (R t) d b i),\n  (¬∃ g, Network.Exact G Set.univ fun v => ⇑(g v)) →\n    ∀ (μ : Network.RawCoord d → MeasureTheory.Measure ℝ)\n      [∀ (p : Network.RawCoord d), MeasureTheory.IsProbabilityMeasure (μ p)]\n      [∀ (p : Network.RawCoord d), MeasureTheory.NullSingletonClass (μ p)]\n      (E : Fin T → Set (Network.Source d)),\n      (∀ (t : Fin T), MeasureTheory.NullMeasurableSet (E t) (Network.traceProductLaw μ)) →\n        (∀ (t : Fin T), E t ⊆ {x | Network.TraceExactAt G (R t) (f t) (bias t) (enc t) x}) →\n          (Network.traceProductLaw μ) (⋃ t, E t) = 0"
+  ],
+  "Network.affine_traces_atom_bound": [
+    "Network.TraceAtom",
+    "∀ {s n : ℕ} (G : Network.Topology s n) {d : Fin s → ℕ} {b : Fin n → ℕ} {T : ℕ}\n  (R : Fin T → Network.SourceLayout G) (f : Fin T → Network.Linear G d b)\n  (bias : Fin T → Network.Values d b G)\n  (enc : (t : Fin T) → (i : Fin s) → Network.Block (d i) → Network.WireBlock G (R t) d b i),\n  (¬∃ g, Network.Exact G Set.univ fun v => ⇑(g v)) →\n    ∀ (μ : Network.RawCoord d → MeasureTheory.Measure ℝ)\n      [∀ (p : Network.RawCoord d), MeasureTheory.IsProbabilityMeasure (μ p)]\n      (E : Fin T → Set (Network.Source d)),\n      (∀ (t : Fin T), MeasureTheory.NullMeasurableSet (E t) (Network.traceProductLaw μ)) →\n        (∀ (t : Fin T), E t ⊆ {x | Network.TraceExactAt G (R t) (f t) (bias t) (enc t) x}) →\n          ∀ {η : ENNReal},\n            (∀ (p : Network.RawCoord d) (x : ℝ), (μ p) {x} ≤ η) →\n              (Network.traceProductLaw μ) (⋃ t, E t) ≤ ↑T * η"
+  ],
+  "Network.affine_traces_discrete_atom_bound": [
+    "Network.TraceAtom",
+    "∀ {s n : ℕ} (G : Network.Topology s n) {d : Fin s → ℕ} {b : Fin n → ℕ} {T : ℕ}\n  (R : Fin T → Network.SourceLayout G) (f : Fin T → Network.Linear G d b)\n  (bias : Fin T → Network.Values d b G)\n  (enc : (t : Fin T) → (i : Fin s) → Network.Block (d i) → Network.WireBlock G (R t) d b i),\n  (¬∃ g, Network.Exact G Set.univ fun v => ⇑(g v)) →\n    ∀ (μ : Network.RawCoord d → MeasureTheory.Measure ℝ)\n      [∀ (p : Network.RawCoord d), MeasureTheory.IsProbabilityMeasure (μ p)]\n      (K : Network.RawCoord d → Set ℝ),\n      (∀ (p : Network.RawCoord d), (K p).Countable) →\n        (∀ (p : Network.RawCoord d), (μ p) (K p)ᶜ = 0) →\n          ∀ {η : ENNReal},\n            (∀ (p : Network.RawCoord d) (x : ℝ), (μ p) {x} ≤ η) →\n              (Network.traceProductLaw μ)\n                  (⋃ t, {x | Network.TraceExactAt G (R t) (f t) (bias t) (enc t) x}) ≤\n                ↑T * η"
+  ],
+  "Network.affine_traces_borel_atomless": [
+    "Network.TraceAtom",
+    "∀ {s n : ℕ} (G : Network.Topology s n) {d : Fin s → ℕ} {b : Fin n → ℕ} {T : ℕ}\n  (R : Fin T → Network.SourceLayout G) (f : Fin T → Network.Linear G d b)\n  (bias : Fin T → Network.Values d b G)\n  (enc : (t : Fin T) → (i : Fin s) → Network.Block (d i) → Network.WireBlock G (R t) d b i),\n  (∀ (t : Fin T) (i : Fin s), Measurable (enc t i)) →\n    (¬∃ g, Network.Exact G Set.univ fun v => ⇑(g v)) →\n      ∀ (μ : Network.RawCoord d → MeasureTheory.Measure ℝ)\n        [∀ (p : Network.RawCoord d), MeasureTheory.IsProbabilityMeasure (μ p)]\n        [∀ (p : Network.RawCoord d), MeasureTheory.NullSingletonClass (μ p)],\n        (Network.traceProductLaw μ) (⋃ t, {x | Network.TraceExactAt G (R t) (f t) (bias t) (enc t) x}) =\n          0"
+  ],
+  "Network.finite_window_to_binary": [
+    "Network.WindowLower",
+    "∀ {s n l m : ℕ} {K : Set ℝ} (T : Network.SeparatedPartitions K) (G : Network.Topology s n)\n  {D A : Fin s → ℕ} {b c : Fin n → ℕ} {μ : MeasureTheory.Measure ℝ}\n  [MeasureTheory.IsProbabilityMeasure μ],\n  MeasurableSet K →\n    μ Kᶜ = 0 →\n      ∀ (F : Network.Analog G D b) {L : Fin n → NNReal},\n        Network.Gains G L F →\n          ∀ {M : ℝ},\n            1 ≤ M →\n              (∀ (v : Fin n), 2 * ↑(L v) ≤ M) →\n                (∀ (i : Fin s), Network.bookFits T μ l m (D i) (A i)) →\n                  (∀ (v : Fin n),\n                      G.demand v = none → (2 * Network.windowBudget T (M ^ n) m + 1) ^ b v ≤ 2 ^ c v) →\n                    ∀ {τ : ℝ},\n                      0 < τ →\n                        (∀ (i : Fin s), A i ≠ 0 → 0 < D i ∧ τ * ↑(∑ j, D j) ≤ ↑(D i)) →\n                          ∃ g,\n                            ENNReal.ofReal (Network.binaryBlockError G g) ≤\n                              Network.windowErrorConstant T s l m τ * Network.normalizedMSE G μ F"
+  ],
+  "Network.window_quantize_integral": [
+    "Network.WindowQuantization",
+    "∀ {K : Set ℝ} (T : Network.SeparatedPartitions K) {s n : ℕ} (G : Network.Topology s n) {d : Fin s → ℕ}\n  {b : Fin n → ℕ} (f : Network.Analog G d b) {L : Fin n → NNReal},\n  Network.Gains G L f →\n    ∀ {M : ℝ},\n      1 ≤ M →\n        (∀ (v : Fin n), 2 * ↑(L v) ≤ M) →\n          ∀ (a m : ℕ) (base : Network.Source d),\n            Network.Supported K base →\n              ∃ F,\n                ∀ (ν : MeasureTheory.Measure (Network.Source d)),\n                  (∀ᵐ (x : Network.Source d) ∂ν, Network.SameContext T a base x) →\n                    ∫⁻ (x : Network.Source d), Network.normalizedLabelError T G F x ∂ν ≤\n                      ENNReal.ofReal ((4 / Network.atomGap T (a + m)) ^ 2) *\n                        ∫⁻ (x : Network.Source d), Network.normalizedSquareError G f x ∂ν"
+  ],
+  "Network.format_pure_zero_corrected_scaling": [
+    "Network.ZeroInfoBoundary",
+    "∀ {s n : ℕ} {G : Network.Topology s n} {μ : MeasureTheory.Measure ℝ}\n  [MeasureTheory.IsProbabilityMeasure μ] (P : Network.FormatPureSources G) (l : ℝ) (w : NNReal),\n  μ (Set.Icc l (l + ↑w))ᶜ = 0 →\n    Network.formatIntervalUpperInfoDimension μ l ↑w = 0 →\n      Network.FormatPureRMSRegion P μ =\n        Network.scaleSource G 0 ⁻¹' Network.DiscreteVanishingRegion G ∩\n          {z |\n            z ∈ Network.nonnegativeRates G ∧\n              ∀ (i : Fin s), 0 < z.1 i → Network.Routable G i ∨ ∃ a, μ = MeasureTheory.Measure.dirac a}"
+  ],
+  "Network.format_pure_zero_interval_region": [
+    "Network.ZeroInfoBoundary",
+    "∀ {s n : ℕ} {G : Network.Topology s n} {μ : MeasureTheory.Measure ℝ}\n  [MeasureTheory.IsProbabilityMeasure μ] (P : Network.FormatPureSources G) (l : ℝ) (w : NNReal),\n  μ (Set.Icc l (l + ↑w))ᶜ = 0 →\n    Network.formatIntervalUpperInfoDimension μ l ↑w = 0 →\n      Network.FormatPureRMSRegion P μ =\n        {z |\n          z ∈ Network.nonnegativeRates G ∧\n            ∀ (i : Fin s), 0 < z.1 i → Network.Routable G i ∨ ∃ a, μ = MeasureTheory.Measure.dirac a}"
+  ],
+  "Network.ZeroInfoExample.block_error_floor": [
+    "Network.ZeroInfoExample",
+    "∀ {d : Fin 1 → ℕ} {b : Fin 2 → ℕ},\n  0 < d 0 →\n    ∀ (f : Network.Analog Network.ZeroInfoExample.disconnected d b),\n      (∀ (v : Fin 2), Measurable (f v)) →\n        1 / 4 ≤ Network.normalizedMSE Network.ZeroInfoExample.disconnected Network.ZeroInfoExample.fair f"
+  ],
+  "Network.ZeroInfoExample.uncorrected_formula_fails": [
+    "Network.ZeroInfoExample",
+    "Network.ZeroInfoExample.testRate ∈\n    Network.scaleSource Network.ZeroInfoExample.disconnected\n        (Network.formatUpperInfoDimension Network.ZeroInfoExample.fair) ⁻¹'\n      Network.DiscreteVanishingRegion Network.ZeroInfoExample.disconnected ∧\n  Network.ZeroInfoExample.testRate ∉\n      Network.FormatPureRMSRegion Network.ZeroInfoExample.pure Network.ZeroInfoExample.fair ∧\n    Network.ZeroInfoExample.testRate ∈\n      Network.FormatPureRMSRegion Network.ZeroInfoExample.pure (MeasureTheory.Measure.dirac 0)"
+  ],
+  "Network.dimension_one_region": [
+    "Patches.Dimension",
+    "∀ {s n : ℕ} (G : Network.Topology s n) {K : Set ℝ},\n  K.Nonempty → IsCompact K → Network.assouadDim K = 1 → Network.ExactRegion G K = Network.LinearRegion G"
+  ],
+  "Persistence.stationary_attainment": [
+    "Persistence.Attain",
+    "∀ {L I : Type} [inst : Fintype I] [inst_1 : DecidableEq I] [Countable L] [inst_3 : TopologicalSpace L]\n  [DiscreteTopology L] [inst_5 : MeasurableSpace L] [BorelSpace L] (G : Width.ConeGauge I)\n  (B : L → Matrix I I ℝ),\n  (∀ (l : L) (i j : I), 0 ≤ B l i j) →\n    (∀ (l : L) (u : I → ℝ), (∀ (i : I), 0 ≤ u i) → G.V ((B l).mulVec u) ≤ G.V u) →\n      ∀ (tests : Finset (MvPolynomial I ℝ)),\n        (∀ u ∈ G.unit,\n            ∀ (y : I → ℝ),\n              (∀ p ∈ tests,\n                  ((MvPolynomial.eval y) p = 0 ↔ (MvPolynomial.eval u) p = 0) ∧\n                    (0 < (MvPolynomial.eval y) p ↔ 0 < (MvPolynomial.eval u) p)) →\n                y ∈ G.unit) →\n          ∀ (μ : MeasureTheory.ProbabilityMeasure (Persistence.Path L ↑G.unit)),\n            (∀ (t : ℤ), MeasureTheory.MeasurePreserving (Width.shiftPath t) ↑μ ↑μ) →\n              (∀ᵐ (p : Persistence.Path L ↑G.unit) ∂↑μ,\n                  ∀ (t : ℤ), (B (p t).1).mulVec ↑(p t).2 = ↑(p (t + 1)).2) →\n                ∃ n word u, 0 < n ∧ u ≠ 0 ∧ (Width.matrixWord (B ∘ word) n).mulVec u = u"
+  ],
+  "Ising.full_sequence_iff": [
+    "Pins.Equivalence",
+    "∀ {V : ℕ → Type u_1} [inst : (n : ℕ) → Fintype (V n)] [inst_1 : (n : ℕ) → DecidableEq (V n)]\n  (J : (n : ℕ) → Ising.Interaction (V n)),\n  (∀ (n : ℕ), Ising.FiniteHolley (V n)) →\n    (∀ (n : ℕ), Ising.DSS (J n)) →\n      (∀ (n : ℕ), Ising.Lebowitz (J n)) →\n        (Filter.Tendsto (fun n => Ising.matrixNorm (Ising.correlationMatrix (J n))) Filter.atTop\n            Filter.atTop ↔\n          ∃ p,\n            ∃ (hp : ∀ (n : ℕ), 0 ≤ p n) (h1 : ∀ (n : ℕ), p n ≤ 1),\n              ∃ f,\n                Filter.Tendsto p Filter.atTop (nhds 0) ∧\n                  (∀ (n : ℕ) (s : Ising.ZeroState (V n)), f n s = 1 ∨ f n s = -1) ∧\n                    (∀ᶠ (n : ℕ) in Filter.atTop, 87 / 256 ≤ Ising.variance (Ising.zeroLaw (J n)) (f n)) ∧\n                      Filter.Tendsto\n                        (fun n =>\n                          Ising.jointClue (Ising.zeroLaw (J n)) (Ising.bernoulliMask (p n) ⋯ ⋯) (f n))\n                        Filter.atTop (nhds 1))"
+  ],
+  "Quantum.intersection_exact": [
+    "Quantum.Intersection",
+    "∀ (k : ℕ),\n  Quantum.OperatorSystem (Quantum.firstHyperplane k) ∧\n    Quantum.OperatorSystem (Quantum.secondHyperplane k) ∧\n      Quantum.theta (Quantum.firstHyperplane k) = 2 ∧\n        Quantum.theta (Quantum.secondHyperplane k) = 2 ∧\n          Quantum.theta (Quantum.firstHyperplane k ⊓ Quantum.secondHyperplane k) = ↑k + 3"
+  ],
+  "Quantum.near_rates_of_DSW": [
+    "Quantum.Main",
+    "∀ {d : ℕ} [inst : NeZero d] {ε : ℝ},\n  Quantum.DSWLemma7 →\n    Quantum.DSWCorollary10 →\n      3 ≤ d →\n        0 < ε →\n          ε ≤ 1 / (4 * ↑d * (↑d - 1)) →\n            ∀ (n : ℕ),\n              0 < n →\n                ∀ {M R K : Type} [inst_1 : Fintype M] [Nonempty M] [inst_3 : Fintype R]\n                  [inst_4 : DecidableEq R] [inst_5 : Fintype K]\n                  (C : Quantum.OrdinaryCode (Quantum.NearPower d ε n) M R K),\n                  Quantum.normalizedBits (Fintype.card M) n ≤ Real.logb 2 (5 / 2) ∧\n                    Quantum.normalizedBits (d ^ n) n = Real.logb 2 ↑d"
+  ],
+  "Width.graph_conclusions": [
+    "Rate.Corollary",
+    "∀ {A : Type} [inst : Fintype A] [Nonempty A],\n  ThetaGauge.TarskiSeidenberg →\n    ∀ (G : SimpleGraph A),\n      Width.LovaszDuality G → Width.ConjugateAbove (Width.graphTheta G) → Width.WidthConclusion G"
+  ],
+  "Width.odd_cycle_conclusions": [
+    "Rate.Corollary",
+    "ThetaGauge.TarskiSeidenberg →\n  ∀ (m : ℕ),\n    7 ≤ m →\n      Odd m →\n        Width.LovaszDuality (SimpleGraph.cycleGraph m) →\n          Width.graphTheta (SimpleGraph.cycleGraph m) =\n              ↑m * Real.cos (Real.pi / ↑m) / (1 + Real.cos (Real.pi / ↑m)) →\n            Width.WidthConclusion (SimpleGraph.cycleGraph m)"
+  ],
+  "Seven.Tower.SignAction.start": [
+    "Tower.ArithmeticFrob",
+    "∀ (N : IntermediateField ℚ Seven.Tower.Primes.Data.L) [FiniteDimensional ℚ ↥N] [IsGalois ℚ ↥N]\n  (ι : Seven.Descent.FirstPair.K →ₐ[ℚ] Seven.Tower.Primes.Data.L),\n  (∀ (x : Seven.Descent.FirstPair.K), ι x ∈ N) → (∃ z, IsPrimitiveRoot z 19 ∧ ↑z ∈ N) → ∃ D, D.incl = ι"
+  ],
+  "Seven.Tower.Primes.Data.no_branch": [
+    "Tower.Branch",
+    "∀ (D : Seven.Tower.Primes.Data),\n  ¬D.good 85121 →\n    ∀ (n : ℕ) (z : Seven.Tower.Primes.Data.L),\n      Seven.Tower.Primes.Data.originalModel z = 0 →\n        ∀ (a b c : Bool),\n          ∀ y ∈ Seven.Radicals.ext (D.K n) z,\n            y ^ 2 ≠\n              ((algebraMap ℚ Seven.Tower.Primes.Data.L) (Seven.Tower.Primes.Data.label a b false false) *\n                  if c = true then 2 - z ^ 2 else 1) *\n                -Seven.Tower.Primes.Data.theta z"
+  ],
+  "Seven.Tower.layer_from_norm_steps": [
+    "Tower.Combined",
+    "∀ {m : ℕ} {T C P : Type} [inst : AddCommGroup T] [inst_1 : AddCommGroup C] [inst_2 : AddCommGroup P]\n  [inst_3 : Fintype T] (D : Seven.Tower.Order.NormSteps m),\n  Fintype.card T = D.layer m ∅ →\n    ∀ (norms : T →+ Seven.Tower.Height.High × C) (res : Seven.Tower.Height.High × C →+ T)\n      (W : Seven.Characters.TraceWitness (m + 2) norms res) (labels : Seven.Tower.Height.V →+ T)\n      (ev : T →+ Seven.Tower.Height.V),\n      (∀ (c : C), c + c = 0) →\n        (∀\n            (w :\n              (Seven.Tower.Height.Bit × Seven.Tower.Height.Bit) ×\n                (Seven.Tower.Height.Bit × Seven.Tower.Height.Bit) ×\n                  Seven.Tower.Height.Bit × Seven.Tower.Height.Bit),\n            res (Seven.Tower.Height.encode w, 0) = labels (Seven.Tower.Height.merge w)) →\n          Function.Injective ⇑labels →\n            ∀ (source : Seven.Tower.Height.High × C →+ Seven.Tower.Height.High × C →+ P)\n              (target : T →+ T →+ P) (inc : Seven.Tower.Height.Bit →+ P),\n              Function.Injective ⇑inc →\n                (∀\n                    (w :\n                      (Seven.Tower.Height.Bit × Seven.Tower.Height.Bit) ×\n                        (Seven.Tower.Height.Bit × Seven.Tower.Height.Bit) ×\n                          Seven.Tower.Height.Bit × Seven.Tower.Height.Bit)\n                    (s : Seven.Tower.Height.High × C),\n                    (source (Seven.Tower.Height.encode w, 0)) s =\n                      inc (Seven.Characters.doubledPair w (Seven.Tower.Height.halfBits s.1))) →\n                  (∀ (s : Seven.Tower.Height.High × C) (t : T),\n                      (source s) (norms t) = (target (res s)) t) →\n                    (∀ (t₀ : T), (∀ (t : T), (target t₀) t = 0) → t₀ = 0) →\n                      (∀ (t : T), (target (labels (1, 0, 0))) t = inc (ev t).1) →\n                        (∀ (t : T), (target (labels (0, 1, 0))) t = inc (ev t).2.1) →\n                          (∀ (t : T), (target (labels (0, 0, 1))) t = inc (ev t).2.2) →\n                            ∀ {ι : Type} {U : ι → Type} [inst_4 : (i : ι) → AddCommGroup (U i)]\n                              (f : (i : ι) → U i →+ T) (e : ι → ℕ),\n                              (∀ (i : ι), e i < m + 2) →\n                                (∀ (i : ι), Seven.Tower.LowTrace (e i)) →\n                                  Fintype.card T = 2 ^ ((8 * (m + 2) - 6) * 2 ^ m + 8) ∧\n                                    (∀ (t : T), 2 ^ (m + 4) • t = 0) ∧\n                                      Nonempty\n                                          (↥(nsmulAddMonoidHom (2 ^ (m + 3))).range ≃+\n                                            Seven.Tower.Height.Bit × Seven.Tower.Height.Bit) ∧\n                                        ∃ t, addOrderOf t = 2 ^ (m + 4) ∧ t ∉ ⨆ i, (f i).range"
+  ],
+  "Seven.Tower.Primes.Data.detect_injective": [
+    "Tower.Conclusion",
+    "∀ (F : Seven.Tower.Primes.Data),\n  ¬F.good 85121 →\n    ∀ (n : ℕ) (z : Seven.Tower.Primes.Data.L),\n      Seven.Tower.Primes.Data.originalModel z = 0 →\n        ∀ {T : Type} [inst : AddCommGroup T] (labels : Seven.Tower.Height.V →+ T),\n          F.Detect n z labels → Function.Injective ⇑labels"
+  ],
+  "Seven.Tower.Primes.Data.tower_conclusion": [
+    "Tower.Conclusion",
+    "∀ (F : Seven.Tower.Primes.Data),\n  ¬F.good 85121 →\n    ∀ (m : ℕ) (z : Seven.Tower.Primes.Data.L),\n      Seven.Tower.Primes.Data.originalModel z = 0 →\n        ∀ {A : Type} [inst : AddCommGroup A] (act : Gal(↥(F.K (m + 2))/ℚ) → A →+ A),\n          act 1 = AddMonoidHom.id A →\n            (∀ (σ τ : Gal(↥(F.K (m + 2))/ℚ)) (t : A), (act σ) ((act τ) t) = (act (σ * τ)) t) →\n              ∀ {X : ℚ → Type} [inst_1 : (d : ℚ) → AddCommGroup (X d)]\n                (emb : (a : Seven.Characters.Cube (m + 2)) → X (F.twist a) →+ A),\n                (∀ (a : Seven.Characters.Cube (m + 2)) (t : A),\n                    (∀ (σ : Gal(↥(F.K (m + 2))/ℚ)) (e : ℤ),\n                        σ (F.generator a) = ↑e * F.generator a → (act σ) t = e • t) →\n                      t ∈ (emb a).range) →\n                  ∀ [∀ (d : ℚ), Module.Finite ℤ (X d)],\n                    (∀ (a : Seven.Characters.Cube (m + 2)),\n                        Seven.Tower.Primes.Data.DescentAt (Seven.Tower.Primes.Data.firstBit a)\n                          (Seven.Tower.Primes.Data.secondBit a) (Seven.Tower.Primes.Data.pairCount a)\n                          (Module.finrank ℤ (X (F.twist a)))) →\n                      ∀ {T C P : Type} [inst_3 : AddCommGroup T] [inst_4 : AddCommGroup C]\n                        [inst_5 : AddCommGroup P] [inst_6 : Fintype T]\n                        (D : Seven.Tower.Order.NormSteps m),\n                        Fintype.card T = D.layer m ∅ →\n                          ∀ (norms : T →+ Seven.Tower.Height.High × C)\n                            (res : Seven.Tower.Height.High × C →+ T)\n                            (W : Seven.Characters.TraceWitness (m + 2) norms res)\n                            (labels : Seven.Tower.Height.V →+ T) (ev : T →+ Seven.Tower.Height.V),\n                            (∀ (c : C), c + c = 0) →\n                              (∀\n                                  (w :\n                                    (Seven.Tower.Height.Bit × Seven.Tower.Height.Bit) ×\n                                      (Seven.Tower.Height.Bit × Seven.Tower.Height.Bit) ×\n                                        Seven.Tower.Height.Bit × Seven.Tower.Height.Bit),\n                                  res (Seven.Tower.Height.encode w, 0) =\n                                    labels (Seven.Tower.Height.merge w)) →\n                                F.Detect (m + 2) z labels →\n                                  ∀\n                                    (source :\n                                      Seven.Tower.Height.High × C →+ Seven.Tower.Height.High × C →+ P)\n                                    (target : T →+ T →+ P) (inc : Seven.Tower.Height.Bit →+ P),\n                                    Function.Injective ⇑inc →\n                                      (∀\n                                          (w :\n                                            (Seven.Tower.Height.Bit × Seven.Tower.Height.Bit) ×\n                                              (Seven.Tower.Height.Bit × Seven.Tower.Height.Bit) ×\n                                                Seven.Tower.Height.Bit × Seven.Tower.Height.Bit)\n                                          (s : Seven.Tower.Height.High × C),\n                                          (source (Seven.Tower.Height.encode w, 0)) s =\n                                            inc\n                                              (Seven.Characters.doubledPair w\n                                                (Seven.Tower.Height.halfBits s.1))) →\n                                        (∀ (s : Seven.Tower.Height.High × C) (t : T),\n                                            (source s) (norms t) = (target (res s)) t) →\n                                          (∀ (t₀ : T), (∀ (t : T), (target t₀) t = 0) → t₀ = 0) →\n                                            (∀ (t : T), (target (labels (1, 0, 0))) t = inc (ev t).1) →\n                                              (∀ (t : T),\n                                                  (target (labels (0, 1, 0))) t = inc (ev t).2.1) →\n                                                (∀ (t : T),\n                                                    (target (labels (0, 0, 1))) t = inc (ev t).2.2) →\n                                                  ∀ {ι : Type} {U : ι → Type}\n                                                    [inst_7 : (i : ι) → AddCommGroup (U i)]\n                                                    (f : (i : ι) → U i →+ T) (e : ι → ℕ),\n                                                    (∀ (i : ι), e i < m + 2) →\n                                                      (∀ (i : ι), Seven.Tower.LowTrace (e i)) →\n                                                        Module.finrank ℚ ⋯ = 2 ^ (m + 2) ∧\n                                                          Module.rank ℤ A = 0 ∧ ⋯ ∧ ⋯"
+  ],
+  "Seven.Tower.Curves.atAllHeights": [
+    "Tower.CurveChecks",
+    "∀ {V : Seven.Tower.Isogeny.Concrete} {Kum : Seven.Tower.Isogeny.KummerTheorem}\n  {C : Seven.Tower.Curves.Charts V Kum} {B : Seven.Tower.FixedField.Built}\n  {F : Seven.Tower.Uniform.FullPrimeFamily B},\n  Seven.Tower.Compare.RationalCompletions →\n    Seven.Tower.Compare.RelativeCompletions →\n      ∀ (G : Seven.Tower.Curves.Geometry F.family.D) (L : Seven.Tower.Curves.LocalRules F.family.D)\n        (R : Seven.Tower.Curves.GroundRules C F) (H : Seven.Tower.Curves.Heights R.ground),\n        Seven.Tower.Curves.Statement"
+  ],
+  "Seven.Tower.Diagonal.all": [
+    "Tower.DiagonalControl",
+    "∀ (D : Seven.Tower.Primes.Data) (diag : ℕ → Bool),\n  diag 797 = false →\n    diag 1181 = false →\n      (∀ (i j : ℕ),\n          D.good i →\n            D.good j →\n              D.side i = D.side j →\n                i ≠ j → D.edge i j = false → Nonempty (Seven.Tower.Diagonal.Pair (diag i) (diag j))) →\n        ∀ (i : ℕ), D.good i → diag i = false"
+  ],
+  "Seven.Tower.Seed.dyadic_cubic": [
+    "Tower.Dyadic",
+    "∃ t, Seven.Tower.Seed.cub t = 0 ∧ (PadicInt.toZModPow 7) t = -3 ∧ ∃ s, t = 13 * s ^ 2 ∧ IsUnit s"
+  ],
+  "Seven.Tower.Seed.dyadic_ratio": [
+    "Tower.Dyadic",
+    "∃ r,\n  19 * r ^ 2 = 1027 ∧\n    (PadicInt.toZModPow 3) r = 1 ∧ (PadicInt.toZModPow 11) (-262656 * r - 10621440) = 1024"
+  ],
+  "Seven.Tower.Curves.rankZeroTower_explicit": [
+    "Tower.End",
+    "Seven.Tower.FixedField.RamificationRules →\n  Seven.Tower.FixedField.NarrowRayExistence →\n    ∀ (hilbert : Seven.Tower.FixedField.HilbertSymbols),\n      Seven.Tower.SignAction.Chebotarev →\n        ∀ (Kum : Seven.Tower.Isogeny.KummerTheorem),\n          Seven.Tower.Isogeny.BranchWeilTheorem →\n            Seven.Tower.Curves.PolarizedModels Kum →\n              ∀ (A : Seven.Tower.Uniform.CompletionArithmetic)\n                (abs : Seven.Tower.Compare.RationalCompletions),\n                Seven.Tower.Compare.RelativeCompletions →\n                  ∀ (Q : Seven.Tower.Norm.QuarticLocal.KummerTheory),\n                    Seven.Tower.Curves.FieldLaws A Q →\n                      ∃ D,\n                        StrictMono D.seq ∧\n                          (∀ (i : ℕ), Nat.Prime (D.seq i)) ∧\n                            D.P 0 = 797 ∧\n                              D.Q 0 = 1181 ∧\n                                ∃ (avoid : ¬D.good 85121),\n                                  ∀ (n : ℕ),\n                                    2 ≤ n →\n                                      let T := Seven.Tower.NormReview.FieldSha (D.K n);\n                                      Module.finrank ℚ ↥(D.K n) = 2 ^ n ∧\n                                        Module.rank ℤ ↥(Seven.Tower.Jacobian.rationalOver (D.K n)) = 0 ∧\n                                          Nat.card T = 2 ^ ((8 * n - 6) * 2 ^ (n - 2) + 8) ∧\n                                            (∀ (t : T), 2 ^ (n + 2) • t = 0) ∧\n                                              Nonempty\n                                                  (↥(nsmulAddMonoidHom (2 ^ (n + 1))).range ≃+\n                                                    Seven.Tower.Height.Bit × Seven.Tower.Height.Bit) ∧\n                                                (∃ H,\n                                                    (∀ (h : ↥H), 2 ^ (n + 1) • h = 0) ∧\n                                                      Nonempty\n                                                        (T ≃+\n                                                          (ZMod (2 ^ (n + 2)) × ZMod (2 ^ (n + 2))) ×\n                                                            ↥H)) ∧\n                                                  (∀ x ∈ Seven.Tower.NormReview.fieldOld D n avoid abs,\n                                                      2 ^ (n + 1) • x = 0) ∧\n                                                    ∃ t,\n                                                      addOrderOf t = 2 ^ (n + 2) ∧\n                                                        t ∉ Seven.Tower.NormReview.fieldOld D n avoid abs"
+  ],
+  "Seven.Tower.Curves.marked_and_tower": [
+    "Tower.End",
+    "∀ {Kum : Seven.Tower.Isogeny.KummerTheorem} (Z : Seven.Tower.Curves.RationalModels Kum)\n  {B : Seven.Tower.FixedField.Built} (F : Seven.Tower.Uniform.FullPrimeFamily B)\n  (A : Seven.Tower.Uniform.CompletionArithmetic) (abs : Seven.Tower.Compare.RationalCompletions),\n  Seven.Tower.Compare.RelativeCompletions →\n    ∀ (Q : Seven.Tower.Norm.QuarticLocal.KummerTheory),\n      Seven.Tower.Curves.FieldLaws A Q →\n        (∀ (s : Seven.Tower.Pairing.PairSeed), Z.charts.MarkedPair s) ∧\n          Seven.Tower.Curves.FieldStatement abs"
+  ],
+  "Seven.Tower.Curves.rational_models": [
+    "Tower.End",
+    "∀ {Kum : Seven.Tower.Isogeny.KummerTheorem},\n  Seven.Tower.Isogeny.BranchWeilTheorem →\n    Seven.Tower.Curves.PolarizedModels Kum → Nonempty (Seven.Tower.Curves.RationalModels Kum)"
+  ],
+  "Seven.Tower.Curves.rankZeroTower": [
+    "Tower.End",
+    "Seven.Tower.FixedField.RamificationRules →\n  Seven.Tower.FixedField.NarrowRayExistence →\n    ∀ (hilbert : Seven.Tower.FixedField.HilbertSymbols),\n      Seven.Tower.SignAction.Chebotarev →\n        ∀ (Kum : Seven.Tower.Isogeny.KummerTheorem),\n          Seven.Tower.Isogeny.BranchWeilTheorem →\n            Seven.Tower.Curves.PolarizedModels Kum →\n              ∀ (A : Seven.Tower.Uniform.CompletionArithmetic)\n                (abs : Seven.Tower.Compare.RationalCompletions),\n                Seven.Tower.Compare.RelativeCompletions →\n                  ∀ (Q : Seven.Tower.Norm.QuarticLocal.KummerTheory),\n                    Seven.Tower.Curves.FieldLaws A Q → Seven.Tower.Curves.FieldStatement abs"
+  ],
+  "Seven.Tower.Curves.four": [
+    "Tower.FieldCharts",
+    "∀ {V : Seven.Tower.Isogeny.Concrete} {Kum : Seven.Tower.Isogeny.KummerTheorem}\n  (C : Seven.Tower.Curves.Charts V Kum) (I : Seven.Tower.Signed.Involutions),\n  Seven.Tower.Curves.AuxEvaluation I →\n    Seven.Tower.Curves.AP C I → ∀ (s : Seven.Tower.Pairing.PairSeed), C.MarkedPair s"
+  ],
+  "Seven.Tower.Curves.fromLaws": [
+    "Tower.FieldLaws",
+    "∀ {Kum : Seven.Tower.Isogeny.KummerTheorem} {B : Seven.Tower.FixedField.Built}\n  (F : Seven.Tower.Uniform.FullPrimeFamily B)\n  (S : Seven.Tower.Curves.StepLaws (Seven.Tower.Curves.data F))\n  (Z : Seven.Tower.Curves.RealizationData Kum),\n  Seven.Tower.Uniform.CompletionArithmetic →\n    ∀ (abs : Seven.Tower.Compare.RationalCompletions),\n      Seven.Tower.Compare.RelativeCompletions →\n        ∀ (e : Seven.Tower.Curves.Extension Z.V Kum (Seven.Tower.Curves.data F) ⋯ S),\n          (∀ (s : Seven.Tower.Pairing.PairSeed) (hx : (Seven.Tower.Signed.eigen s false).Soluble)\n              (hy : (Seven.Tower.Signed.eigen s true).Soluble),\n              Seven.Tower.Pairing.GoodRows (Z.ct.application s hx hy)) →\n            (∀ (s : Seven.Tower.Pairing.PairSeed), Z.charts.MarkedPair s) ∧\n              Seven.Tower.Curves.FieldStatement abs"
+  ],
+  "Seven.Tower.Curves.MatchAt.index": [
+    "Tower.FieldLocalPoints",
+    "∀ {V : Seven.Tower.Isogeny.Concrete} {Kum : Seven.Tower.Isogeny.KummerTheorem}\n  {C : Seven.Tower.Curves.Charts V Kum} {v : Seven.Descent.Global.RecordedPlace} {t : ℤ} {nt : t ≠ 0}\n  {A : Type} [inst : AddCommGroup A] {k : A →+ Seven.Tower.Norm.Squareclasses Seven.Descent.Side.J ↑↑v}\n  (h : Seven.Tower.Curves.MatchAt C v t nt k),\n  (Seven.Tower.Norm.twice A).range.index = 2 ^ Seven.Descent.Global.dimension Seven.Descent.Side.J ↑↑v"
+  ],
+  "Seven.Tower.Curves.MatchAt.kernel": [
+    "Tower.FieldLocalPoints",
+    "∀ {V : Seven.Tower.Isogeny.Concrete} {Kum : Seven.Tower.Isogeny.KummerTheorem}\n  {C : Seven.Tower.Curves.Charts V Kum} {v : Seven.Descent.Global.RecordedPlace} {t : ℤ} {nt : t ≠ 0}\n  {A : Type} [inst : AddCommGroup A] {k : A →+ Seven.Tower.Norm.Squareclasses Seven.Descent.Side.J ↑↑v}\n  (h : Seven.Tower.Curves.MatchAt C v t nt k), k.ker = (Seven.Tower.Norm.twice A).range"
+  ],
+  "Seven.Tower.Curves.natural_from_component": [
+    "Tower.FieldRestriction",
+    "∀ (V : Seven.Tower.Isogeny.Concrete) (D : Seven.Tower.Primes.Data) (m : ℕ)\n  (Kum : Seven.Tower.Isogeny.KummerTheorem) (avoid : ¬D.good 85121)\n  (q : Seven.Tower.NormReview.TopCoordinate D m),\n  Seven.Tower.Curves.ReadAtZero V D m q →\n    ∀ (a : Seven.Characters.Cube (m + 2)) (d : ℚ) (hd : d ≠ 0) (eq : d = D.twist a)\n      (x : Seven.Tower.Ambient.H (Seven.Tower.Ambient.left d)),\n      q ((Seven.Tower.Ambient.raiseH avoid eq) x) =\n        Additive.ofMul\n          ((Seven.Descent.Global.sqMap (D.embed (m + 2) Seven.Tower.Primes.Data.originalEmbedding))\n            (Additive.toMul ((Seven.Tower.Isogeny.Realization.leftChart V Kum d hd).squareclasses x)))"
+  ],
+  "Seven.Tower.Curves.allFields": [
+    "Tower.FieldTheorem",
+    "∀ {B : Seven.Tower.FixedField.Built} {F : Seven.Tower.Uniform.FullPrimeFamily B}\n  (abs : Seven.Tower.Compare.RationalCompletions) (A : Seven.Tower.Curves.Ground F),\n  (∀ (m : ℕ), Seven.Tower.Curves.Quadratic (Seven.Tower.Curves.data F) m) →\n    ∀ (H : Seven.Tower.Curves.Heights A), Seven.Tower.Curves.FieldStatement abs"
+  ],
+  "Seven.Tower.Curves.GoodUnits.toInert": [
+    "Tower.FieldUnit",
+    "∀ {V : Seven.Tower.Isogeny.Concrete} {Kum : Seven.Tower.Isogeny.KummerTheorem}\n  {C : Seven.Tower.Curves.Charts V Kum},\n  Seven.Tower.Curves.GoodUnits C → Seven.Tower.Curves.UnitAtInert C"
+  ],
+  "Seven.Tower.Primes.Data.tower": [
+    "Tower.Fields",
+    "∀ (D : Seven.Tower.Primes.Data),\n  ¬D.good 85121 →\n    Monotone D.K ∧\n      (∀ (n : ℕ), Module.finrank ℚ ↥(D.K n) = 2 ^ n) ∧\n        (∀ (n : ℕ), D.radical n ∉ D.K n ∧ D.radical n ∈ D.K (n + 1)) ∧\n          D.radicand 0 = -79 ∧ D.radicand 1 = -1617299 ∧ D.radicand 2 = 941257"
+  ],
+  "Seven.Tower.highest_two_cyclic_factors": [
+    "Tower.HighestFactors",
+    "∀ {A : Type u_1} [inst : AddCommGroup A] [Finite A] (m : ℕ),\n  (∀ (a : A), 2 ^ (m + 4) • a = 0) →\n    ∀ (hR : ↥(nsmulAddMonoidHom (2 ^ (m + 3))).range ≃+ ZMod 2 × ZMod 2),\n      ∃ H,\n        (∀ (h : ↥H), 2 ^ (m + 3) • h = 0) ∧\n          Nonempty (A ≃+ (ZMod (2 ^ (m + 4)) × ZMod (2 ^ (m + 4))) × ↥H)"
+  ],
+  "Seven.Tower.first_pair_step": [
+    "Tower.Kummer",
+    "∀ {A B : Type} [inst : AddCommGroup A] [inst_1 : AddCommGroup B] [inst_2 : Fintype (Seven.Tower.Two A)]\n  [inst_3 : Fintype (Seven.Tower.Two B)] [inst_4 : Fintype A] (r : ℕ) (u v : Bool),\n  Seven.Tower.KummerCount A r (Seven.Tower.Matrix.ways (Seven.Tower.packetColumns u v).1 0) →\n    Seven.Tower.KummerCount B r (Seven.Tower.Matrix.ways (Seven.Tower.packetColumns u v).2.1 0) →\n      (∀ (x : B), ∃ n, 2 ^ n • x = 0) →\n        ∀ (f : A →+ B) (g : B →+ A),\n          (∀ (x : A), g (f x) = 2 • x) →\n            r = 0 ∧\n              (∀ (x : B), x = 0) ∧\n                (∀ (x : A), x + x = 0) ∧ Fintype.card A = 2 ^ (Seven.Tower.packetColumns u v).2.2"
+  ],
+  "Seven.Tower.Primes.Data.quartic_labels": [
+    "Tower.Labels",
+    "∀ (D : Seven.Tower.Primes.Data),\n  ¬D.good 85121 →\n    ∀ (n : ℕ) (x : Seven.Tower.Primes.Data.L),\n      Seven.Tower.Primes.Data.quartic x = 0 →\n        ∀ (a b d : Bool),\n          ∀ z ∈ Seven.Radicals.ext (D.K n) x,\n            z ^ 2 =\n                (algebraMap ℚ Seven.Tower.Primes.Data.L) (Seven.Tower.Primes.Data.label a b false d) →\n              a = false ∧ b = false ∧ d = false"
+  ],
+  "Seven.Tower.Primes.Data.mixed": [
+    "Tower.Mixed",
+    "∀ (D : Seven.Tower.Primes.Data),\n  ¬D.good 85121 →\n    ∀ (n : ℕ) (z : Seven.Tower.Primes.Data.L),\n      Seven.Tower.Primes.Data.originalModel z = 0 →\n        ∀ (a b c : Bool),\n          ∀ y ∈ Seven.Radicals.ext (D.K n) z,\n            (y ^ 2 =\n                (algebraMap ℚ Seven.Tower.Primes.Data.L)\n                    (Seven.Tower.Primes.Data.label a b false false) *\n                  if c = true then 2 - z ^ 2 else 1) →\n              a = false ∧ b = false ∧ c = false"
+  ],
+  "Seven.Tower.Norm.LocalPointFormulas.witness": [
+    "Tower.NormCheckedEvaluation",
+    "∀ {A : Type} [inst : AddCommGroup A] {a : Seven.Descent.Side} {p : ℕ}\n  {k : A →+ Seven.Tower.Norm.Squareclasses a p} {d : ℤ},\n  Seven.Tower.Norm.LocalPointFormulas k d →\n    d ≠ 0 →\n      ∀ (w : Seven.Descent.Witness) (hp : p = 0 ∨ Nat.Prime p),\n        Seven.Descent.Witness.Point a d p hp w →\n          Seven.Descent.Global.Witness.avoidsZero w →\n            Seven.Descent.Witness.squareclassRepresentative d (Seven.Descent.Global.theta a) w ≠ 0 →\n              Seven.Descent.Witness.check a d p w = true →\n                Seven.Tower.Norm.QuarticImage k\n                  (Seven.Descent.Witness.squareclassRepresentative d (Seven.Descent.Global.theta a) w)"
+  ],
+  "Seven.Tower.NormReview.subfield_bound": [
+    "Tower.NormReviewBound",
+    "∀ {N : IntermediateField ℚ Seven.Tower.Primes.Data.L} [inst : FiniteDimensional ℚ ↥N]\n  [inst_1 : IsGalois ℚ ↥N] {B : Seven.Tower.SignAction.FieldInputs N}\n  {F : Seven.Tower.Uniform.PrimeFamily B} {m : ℕ},\n  Seven.Tower.Compare.RationalCompletions →\n    ∀ (A : Seven.Tower.Curves.Rational F m),\n      Seven.Tower.Curves.Quadratic F.D m →\n        ∀ (E : Seven.Tower.Jacobian.Proper F.D (m + 2))\n          (x : Seven.Tower.NormReview.FieldSha (Seven.Tower.NormReview.subfield E)), 2 ^ (m + 3) • x = 0"
+  ],
+  "Seven.Tower.NormReview.fieldOld_bound": [
+    "Tower.NormReviewBound",
+    "∀ {N : IntermediateField ℚ Seven.Tower.Primes.Data.L} [inst : FiniteDimensional ℚ ↥N]\n  [inst_1 : IsGalois ℚ ↥N] {B : Seven.Tower.SignAction.FieldInputs N}\n  {F : Seven.Tower.Uniform.PrimeFamily B} {m : ℕ} (abs : Seven.Tower.Compare.RationalCompletions)\n  (A : Seven.Tower.Curves.Rational F m),\n  Seven.Tower.Curves.Quadratic F.D m →\n    ∀ x ∈ Seven.Tower.NormReview.fieldOld F.D (m + 2) ⋯ abs, 2 ^ (m + 3) • x = 0"
+  ],
+  "Seven.Tower.NormReview.fieldRestrict_representative": [
+    "Tower.NormReviewSha",
+    "∀ (D : Seven.Tower.Primes.Data) (n : ℕ) (avoid : ¬D.good 85121)\n  (abs : Seven.Tower.Compare.RationalCompletions) (E : Seven.Tower.Jacobian.Proper D n)\n  (z : ↥((Seven.Tower.NormReview.fieldPresentation (Seven.Tower.NormReview.subfield E)).coeff 1).cycles),\n  ∃ w,\n    (∀ (g : ↥(D.K n).fixingSubgroup) (t : ↥(Seven.Tower.NormReview.subfield E).fixingSubgroup),\n        ↑g = ↑t → ↑w g = ↑z t) ∧\n      (Seven.Tower.NormReview.fieldRestrict D n avoid abs E)\n          (((Seven.Tower.NormReview.fieldPresentation (Seven.Tower.NormReview.subfield E)).coeff 1).cls\n            z) =\n        ((Seven.Tower.NormReview.fieldPresentation (D.K n)).coeff 1).cls w"
+  ],
+  "Seven.Tower.Norm.Inputs.top_bridge": [
+    "Tower.NormSteps",
+    "∀ {D : Seven.Tower.Primes.Data} {X : ℕ → ℚ → Type} [inst : (n : ℕ) → (d : ℚ) → AddCommGroup (X n d)]\n  {m : ℕ} (H : Seven.Tower.Norm.Inputs D X m) (avoid : ¬D.good 85121) [inst_1 : Fintype (X (m + 2) 1)],\n  Fintype.card (X (m + 2) 1) = (H.steps avoid).layer m ∅"
+  ],
+  "Seven.Tower.Norm.Inputs.final_card": [
+    "Tower.NormSteps",
+    "∀ {D : Seven.Tower.Primes.Data} {X : ℕ → ℚ → Type} [inst : (n : ℕ) → (d : ℚ) → AddCommGroup (X n d)]\n  {m : ℕ},\n  Seven.Tower.Norm.Inputs D X m →\n    ¬D.good 85121 → Nat.card (X (m + 2) 1) = 2 ^ ((8 * (m + 2) - 6) * 2 ^ m + 8)"
+  ],
+  "Seven.Tower.SignAction.Fixed.old_symbol": [
+    "Tower.OldCharacters",
+    "∀ {N : IntermediateField ℚ Seven.Tower.Primes.Data.L} [FiniteDimensional ℚ ↥N] [IsGalois ℚ ↥N]\n  (T : Seven.Tower.SignAction.Fixed N),\n  T.Anchored →\n    ∀ {x : NumberField.RingOfIntegers Seven.Descent.FirstPair.K} {p : ℕ}\n      {P : Ideal ↥Seven.Tower.SignAction.O} {c : Bool},\n      T.good p →\n        Seven.Tower.SignAction.AtPrime N p P (T.frob c) →\n          T.HasRoot x →\n            ¬↑p ∣ (Algebra.norm ℤ) x →\n              ¬↑(Seven.Tower.SignAction.seed c) ∣ (Algebra.norm ℤ) x →\n                Seven.Tower.SignAction.nonsquare (T.contracted P) x =\n                  Seven.Tower.SignAction.nonsquare\n                    (Seven.Descent.FirstPair.principal (Seven.Tower.SignAction.initial c)) x"
+  ],
+  "Seven.Tower.SignAction.Fixed.marked": [
+    "Tower.OldCharacters",
+    "∀ {N : IntermediateField ℚ Seven.Tower.Primes.Data.L} [FiniteDimensional ℚ ↥N] [IsGalois ℚ ↥N]\n  (T : Seven.Tower.SignAction.Fixed N),\n  T.Anchored →\n    T.HasRoot Seven.Descent.FirstPair.theta →\n      ∀ {p : ℕ} {P : Ideal ↥Seven.Tower.SignAction.O} {c : Bool},\n        T.good p →\n          Seven.Tower.SignAction.AtPrime N p P (T.frob c) →\n            Seven.Descent.FirstPair.SquareAt (T.contracted P) Seven.Descent.FirstPair.theta"
+  ],
+  "Seven.Tower.Jacobian.orbit_lc": [
+    "Tower.OrbitContinuity",
+    "∀ (x : Seven.Tower.Jacobian.Pic Seven.Tower.Primes.Data.L),\n  IsLocallyConstant fun g => (Seven.Tower.Jacobian.geometric.act g) x"
+  ],
+  "Seven.Tower.Curves.System.diagonal": [
+    "Tower.PacketFamily",
+    "∀ {B : Seven.Tower.FixedField.Built} {F : Seven.Tower.Uniform.FullPrimeFamily B}\n  {T : Seven.Tower.Curves.SeedModel F.family.D false false} (R : Seven.Tower.Curves.System F T) (p : ℕ)\n  (hp : F.family.D.good p) (x : Bool), Seven.Tower.Curves.Located R.frames p hp x → x = false"
+  ],
+  "Seven.Tower.Packets.all_pairs": [
+    "Tower.Packets",
+    "∀ {X Y : Type} (old : Y → Bool → Bool → Prop) (p q : Y → Bool) {A B : Type} [inst : AddCommGroup A]\n  [inst_1 : AddCommGroup B] [inst_2 : Fintype A] [inst_3 : Fintype (Seven.Tower.Two A)]\n  [inst_4 : Fintype (Seven.Tower.Two B)] (u v : Bool) (m r : ℕ) (good : X → Bool → Prop),\n  Nat.card (Seven.Tower.Packets.JBase good) =\n      Seven.Tower.Matrix.ways (Seven.Tower.packetColumns u v).1 0 →\n    Nat.card (Seven.Tower.Packets.BBase old p q) =\n        Seven.Tower.Matrix.ways (Seven.Tower.packetColumns u v).2.1 0 →\n      ∀ (w : Bool → Y),\n        Function.Injective w →\n          (∀ (i : Bool), old (w i) false false ∧ p (w i) = false ∧ q (w i) = false) →\n            Seven.Tower.KummerCount A r (Nat.card (Seven.Tower.Packets.JRows good m)) →\n              Seven.Tower.KummerCount B r (Nat.card (Seven.Tower.Packets.BRows old p q m)) →\n                (∀ (x : B), ∃ n, 2 ^ n • x = 0) →\n                  ∀ (f : A →+ B) (g : B →+ A),\n                    (∀ (x : A), g (f x) = 2 • x) →\n                      r = 0 ∧\n                        (∀ (x : B), x = 0) ∧\n                          (∀ (x : A), x + x = 0) ∧\n                            Fintype.card A = 2 ^ ((Seven.Tower.packetColumns u v).2.2 + 2 * m)"
+  ],
+  "Seven.Tower.Pairing.Comparison.outside": [
+    "Tower.PairingOutsideApplication",
+    "∀ {V : Seven.Tower.Isogeny.Concrete} {Kum : Seven.Tower.Isogeny.KummerTheorem}\n  {C : Seven.Tower.Curves.Charts V Kum} {I : Seven.Tower.Signed.Involutions}\n  (T : Seven.Tower.Pairing.Comparison C I) (AP : Seven.Tower.Pairing.CanonicalGoodAP T.P)\n  (s : Seven.Tower.Pairing.PairSeed) (hx : (Seven.Tower.Signed.eigen s false).Soluble)\n  (hy : (Seven.Tower.Signed.eigen s true).Soluble), Seven.Tower.Pairing.GoodRows (T.application s hx hy)"
+  ],
+  "Seven.Tower.Pairing.Comparison.outside_localClass_zero": [
+    "Tower.PairingOutsideApplication",
+    "∀ {V : Seven.Tower.Isogeny.Concrete} {Kum : Seven.Tower.Isogeny.KummerTheorem}\n  {C : Seven.Tower.Curves.Charts V Kum} {I : Seven.Tower.Signed.Involutions}\n  (T : Seven.Tower.Pairing.Comparison C I) (AP : Seven.Tower.Pairing.CanonicalGoodAP T.P)\n  (s : Seven.Tower.Pairing.PairSeed) (hx : (Seven.Tower.Signed.eigen s false).Soluble)\n  (hy : (Seven.Tower.Signed.eigen s true).Soluble) {p : ℕ} [inst : Fact (Nat.Prime p)],\n  ¬p ∣ s.supportProduct → (T.application s hx hy).localClass (Seven.Tower.Pairing.GoodPlace p) = 0"
+  ],
+  "Seven.Tower.Seed.P71.no_roots": [
+    "Tower.Place71",
+    "∀ (x : ZMod 71), Seven.Tower.Seed.P71.left x ≠ 0 ∧ Seven.Tower.Seed.P71.right x ≠ 0"
+  ],
+  "Seven.Tower.LocalGlobal.selmer_count": [
+    "Tower.PointIndex",
+    "∀ {V : Type u_1} {G H T M : Type} [inst : AddCommGroup G] [inst_1 : AddCommGroup H]\n  [inst_2 : AddCommGroup T] [inst_3 : AddCommGroup M] [Finite T] {L : V → Type u_2}\n  [inst_5 : (v : V) → AddCommGroup (L v)] (loc : (v : V) → G →+ L v)\n  [inst_6 : Fintype (Seven.Tower.Two ↥(Seven.Tower.LocalGlobal.primary loc))] (r : ℕ)\n  (e : M ≃+ (Fin r → ℤ) × T),\n  Nat.card (Seven.Tower.Two T) = 2 →\n    ∀ (i : M →+ H) (δ : H →+ G),\n      i.ker = (nsmulAddMonoidHom 2).range →\n        i.range = δ.ker →\n          (∀ (x : G), x ∈ δ.range ↔ 2 • x = 0) →\n            ∀ (columns : List ℕ)\n              (mat : ↥(Seven.Tower.LocalGlobal.selmer loc δ) ≃ Seven.Descent.Solutions columns 0),\n              Seven.Tower.KummerCount (↥(Seven.Tower.LocalGlobal.primary loc)) r\n                (Seven.Tower.Matrix.ways columns 0)"
+  ],
+  "Seven.Tower.SignAction.prime_theorem": [
+    "Tower.PrimeTheorem",
+    "∀ {N : IntermediateField ℚ Seven.Tower.Primes.Data.L} [FiniteDimensional ℚ ↥N] [inst : IsGalois ℚ ↥N]\n  (D : Seven.Tower.SignAction.SeedInput N),\n  D.fixed.Unramified →\n    ∀ {S : Finset Seven.Tower.SignAction.LocalSymbol},\n      D.fixed.RayLaw S →\n        Seven.Tower.SignAction.ProductLaw S →\n          Seven.Tower.SignAction.Chebotarev →\n            ∃ A F,\n              (∀ (p : ℕ), F.good p ↔ D.fixed.good p) ∧\n                (∀ (i j : ℕ), F.edge i j = Seven.Tower.SignAction.cross (A.a i) j) ∧\n                  (∀ (p : ℕ), F.good p → D.fixed.Presents p (A.a p)) ∧\n                    ¬F.good 85121 ∧\n                      (∀ (i : ℕ), F.P i < F.Q i ∧ F.Q i < F.P (i + 1)) ∧\n                        ∀ (i j : ℕ), Seven.Tower.SignAction.cross (A.a (F.P i)) (F.Q j) = decide (i ≤ j)"
+  ],
+  "Seven.Tower.Primes.Data.quartic_degree": [
+    "Tower.Quartic",
+    "∀ (D : Seven.Tower.Primes.Data),\n  ¬D.good 85121 →\n    ∀ (n : ℕ) (x : Seven.Tower.Primes.Data.L),\n      Seven.Tower.Primes.Data.quartic x = 0 →\n        Module.finrank ℚ ↥(Seven.Radicals.ext (D.K n) x) = 4 * 2 ^ n"
+  ],
+  "Seven.Tower.Norm.QuarticLocal.valuation_root": [
+    "Tower.QuarticLocalArithmetic",
+    "∀ {p : ℕ} (h : Prime ↑p),\n  ¬p ∣ 2 * 3 * 11 * 71 →\n    Seven.Tower.Norm.QuarticLocal.valuation h (Seven.Tower.Norm.QuarticLocal.root h) = 0"
+  ],
+  "Seven.Tower.Norm.QuarticLocal.unitSquare": [
+    "Tower.QuarticLocalArithmetic",
+    "∀ {p : ℕ} (h : Prime ↑p) [Fact (Nat.Prime p)], p ≠ 2 → ∀ (u : ℤ), ¬↑p ∣ u → IsSquare ↑u"
+  ],
+  "Seven.Tower.Norm.QuarticLocal.scaled_irreducible": [
+    "Tower.QuarticLocalFactor",
+    "∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (h : Prime ↑p)\n  (T : Seven.Tower.Uniform.CompletionTensor p ⇑(Seven.Tower.Norm.QuarticLocal.factor h).place.embed)\n  (d : ℤ),\n  d ≠ 0 →\n    Irreducible (Seven.Descent.Global.monicQuartic Seven.Descent.Side.J (Polynomial.C ↑d) Polynomial.X)"
+  ],
+  "Seven.Characters.rank_zero_of_twists": [
+    "Tower.Rank",
+    "∀ {n : ℕ} {A : Type} [inst : AddCommGroup A] (act : Seven.Characters.Cube n → A →+ A),\n  act 0 = AddMonoidHom.id A →\n    (∀ (g h : Seven.Characters.Cube n) (t : A), (act g) ((act h) t) = (act (g + h)) t) →\n      ∀ {X : Seven.Characters.Cube n → Type}\n        [inst_1 : (a : Seven.Characters.Cube n) → AddCommGroup (X a)]\n        (inc : (a : Seven.Characters.Cube n) → X a →+ A),\n        (∀ (a : Seven.Characters.Cube n) (t : A),\n            (∀ (g : Seven.Characters.Cube n), (act g) t = Seven.Characters.entry a g • t) →\n              t ∈ (inc a).range) →\n          (∀ (a : Seven.Characters.Cube n), Module.rank ℤ (X a) = 0) → Module.rank ℤ A = 0"
+  ],
+  "Seven.Tower.Primes.Data.rank_from_descent": [
+    "Tower.RationalRank",
+    "∀ {u v : Bool} {j r : ℕ}, Seven.Tower.Primes.Data.DescentAt u v j r → r = 0"
+  ],
+  "Seven.Tower.Diagonal.obstruction": [
+    "Tower.ReducedOrder",
+    "∀ {A B : Type} [inst : AddCommGroup A] [inst_1 : AddCommGroup B] (D : Seven.Tower.Diagonal.Reduced A)\n  (E : Seven.Tower.Diagonal.Reduced B) (r : ℕ),\n  Nat.card D.kerTwo = Nat.card E.kerTwo →\n    8 = 2 ^ (r + 1) * Nat.card (Seven.Tower.Two A) →\n      4 = 2 ^ (r + 1) * Nat.card (Seven.Tower.Two B) → False"
+  ],
+  "Seven.Tower.Diagonal.not_two": [
+    "Tower.ReducedParity",
+    "∀ {A P : Type} [inst : AddCommGroup A] [inst_1 : AddCommGroup P] [Fintype A],\n  (∀ (x : A), ∃ k, 2 ^ k • x = 0) →\n    ∀ (pair : A →+ A →+ P),\n      (∀ (x : A), (pair x) x = 0) →\n        (∀ (x : A), x ≠ 0 → ∃ y, (pair x) y ≠ 0) → Nat.card (Seven.Tower.Two A) ≠ 2"
+  ],
+  "Seven.Richelot.dual_change": [
+    "Tower.Richelot",
+    "∀ {K : Type} [inst : Field K] [CharZero K] (d s u y : K),\n  s ^ 2 = 3 →\n    d ≠ 0 →\n      (3 * y ^ 2 = Seven.Richelot.product d s u / Seven.Richelot.determinant d s ^ 3 ↔\n        (36 * (12 * d) * y) ^ 2 = d * Seven.Richelot.neighbor (-3 * (2 * u + 1)))"
+  ],
+  "Seven.Tower.Seed.two_lifts": [
+    "Tower.SeedLifts",
+    "∃ z w,\n  z ≠ w ∧\n    (Polynomial.aeval z) Seven.Tower.Seed.octicPoly = 0 ∧\n      (Polynomial.aeval w) Seven.Tower.Seed.octicPoly = 0 ∧\n        Seven.Tower.Seed.ResidueNonSquare ((Polynomial.aeval z) Seven.Tower.Seed.numCPoly)\n            Seven.Tower.Seed.denC ∧\n          Seven.Tower.Seed.ResidueNonSquare ((Polynomial.aeval w) Seven.Tower.Seed.numCPoly)\n            Seven.Tower.Seed.denC"
+  ],
+  "Seven.Tower.Seed.same_lift": [
+    "Tower.SeedLifts",
+    "∃ z,\n  (Polynomial.aeval z) Seven.Tower.Seed.octicPoly = 0 ∧\n    PadicInt.toZMod z = 48048 ∧\n      Seven.Tower.Seed.ResidueNonSquare ((Polynomial.aeval z) Seven.Tower.Seed.numCPoly)\n          Seven.Tower.Seed.denC ∧\n        Seven.Tower.Seed.ResidueNonSquare ((Polynomial.aeval z) Seven.Tower.Seed.numLPoly)\n          Seven.Tower.Seed.denL"
+  ],
+  "Seven.Tower.LocalGlobal.onto": [
+    "Tower.Selmer",
+    "∀ {V : Type u_1} {G H : Type} [inst : AddCommGroup G] [inst_1 : AddCommGroup H] {L : V → Type u_2}\n  [inst_2 : (v : V) → AddCommGroup (L v)] (loc : (v : V) → G →+ L v) (δ : H →+ G)\n  (range2 : ∀ (x : G), x ∈ δ.range ↔ 2 • x = 0),\n  Function.Surjective ⇑(Seven.Tower.LocalGlobal.restrict loc δ range2)"
+  ],
+  "Seven.Tower.LocalGlobal.exact_kernel": [
+    "Tower.Selmer",
+    "∀ {V : Type u_1} {G H : Type} [inst : AddCommGroup G] [inst_1 : AddCommGroup H] {L : V → Type u_2}\n  [inst_2 : (v : V) → AddCommGroup (L v)] (loc : (v : V) → G →+ L v) (δ : H →+ G)\n  (range2 : ∀ (x : G), x ∈ δ.range ↔ 2 • x = 0),\n  (Seven.Tower.LocalGlobal.includeKernel loc δ).range =\n    (Seven.Tower.LocalGlobal.restrict loc δ range2).ker"
+  ],
+  "Seven.Tower.Pairing.Comparison.exceptional": [
+    "Tower.SignedApplication",
+    "∀ {V : Seven.Tower.Isogeny.Concrete} {Kum : Seven.Tower.Isogeny.KummerTheorem}\n  {C : Seven.Tower.Curves.Charts V Kum} {I : Seven.Tower.Signed.Involutions}\n  (T : Seven.Tower.Pairing.Comparison C I) (s : Seven.Tower.Pairing.PairSeed)\n  (hx : (Seven.Tower.Signed.eigen s false).Soluble) (hy : (Seven.Tower.Signed.eigen s true).Soluble),\n  Seven.Tower.Pairing.ExceptionalRows (T.application s hx hy)"
+  ],
+  "Seven.Tower.Pairing.Comparison.regular": [
+    "Tower.SignedApplication",
+    "∀ {V : Seven.Tower.Isogeny.Concrete} {Kum : Seven.Tower.Isogeny.KummerTheorem}\n  {C : Seven.Tower.Curves.Charts V Kum} {I : Seven.Tower.Signed.Involutions}\n  (T : Seven.Tower.Pairing.Comparison C I) (s : Seven.Tower.Pairing.PairSeed)\n  (hx : (Seven.Tower.Signed.eigen s false).Soluble) (hy : (Seven.Tower.Signed.eigen s true).Soluble),\n  Seven.Tower.Pairing.DivisorRule (T.application s hx hy)"
+  ],
+  "Seven.Tower.Pairing.PairSeed.global_use": [
+    "Tower.SignedGlobal",
+    "∀ (s : Seven.Tower.Pairing.PairSeed), s.GlobalUse"
+  ],
+  "Seven.Tower.Pairing.apHalf_raw": [
+    "Tower.SignedGraph",
+    "∀ (s : Seven.Tower.Pairing.PairSeed) (v : Seven.Tower.RationalSites.Place)\n  (m : Seven.Tower.RationalSites.completion v) (hm : Seven.Mumford.QPoly.eval m s.halfInput.D = 0),\n  (Seven.Tower.Pairing.apHalf s v m hm).raw = Seven.Tower.Pairing.halfRepresentative s v m"
+  ],
+  "Seven.Tower.Pairing.Comparison.atSplit": [
+    "Tower.SignedSpecial",
+    "∀ {V : Seven.Tower.Isogeny.Concrete} {Kum : Seven.Tower.Isogeny.KummerTheorem}\n  {C : Seven.Tower.Curves.Charts V Kum} {I : Seven.Tower.Signed.Involutions}\n  (T : Seven.Tower.Pairing.Comparison C I) (s : Seven.Tower.Pairing.PairSeed)\n  (hx : (Seven.Tower.Signed.eigen s false).Soluble) (hy : (Seven.Tower.Signed.eigen s true).Soluble)\n  (v : Seven.Tower.RationalSites.Place),\n  s.SplitAt v →\n    Nonempty\n      (Seven.Tower.Pairing.SplitCups (T.application s hx hy).brauer s v\n        ((T.application s hx hy).localClass v))"
+  ],
+  "Seven.Tower.Seed.inert85121": [
+    "Tower.SplitPlaces",
+    "∀ {p : ℕ} [inst : Fact (Nat.Prime p)], p = 3 ∨ p = 71 → ¬IsSquare 85121"
+  ],
+  "Seven.Tower.Seed.splitPair": [
+    "Tower.SplitPlaces",
+    "∀ {p : ℕ} [inst : Fact (Nat.Prime p)], p ∈ [2, 3, 11, 71] → IsSquare 941257"
+  ],
+  "Seven.Tower.Seed.split85121": [
+    "Tower.SplitPlaces",
+    "∀ {p : ℕ} [inst : Fact (Nat.Prime p)], p ∈ [2, 5, 11, 13, 17, 19, 41, 79] → IsSquare 85121"
+  ],
+  "Seven.Tower.Plane.Cross.group_four": [
+    "Tower.TransferSeed",
+    "∀ {A B P : Type} [inst : AddCommGroup A] [inst_1 : AddCommGroup B] [inst_2 : AddCommGroup P]\n  (C : Seven.Tower.Plane.Cross B P) [inst_3 : Fintype (Seven.Tower.Two B)]\n  [inst_4 : Fintype (Seven.Tower.Two A)] {r : ℕ},\n  Seven.Tower.KummerCount A r 8 →\n    Seven.Tower.KummerCount B r 8 →\n      (∀ (b : B), ∃ n, 2 ^ n • b = 0) →\n        ∀ (f : A →+ B) (g : B →+ A),\n          Function.Injective ⇑g →\n            (∀ (a : A), g (f a) = 2 • a) →\n              ∀ (pairA : A →+ A →+ P),\n                (∀ (a : A), (∀ (t : A), (pairA a) t = 0) → a = 0) →\n                  (∀ (b : B) (t : A), (C.pair b) (f t) = (pairA (g b)) t) →\n                    r = 0 ∧ Nat.card A = 16 ∧ Nonempty (ZMod 4 × ZMod 4 ≃+ A)"
+  ],
+  "Seven.Tower.Primes.Data.twist_first_pair": [
+    "Tower.TwistParameters",
+    "∀ (F : Seven.Tower.Primes.Data) (a : Seven.Characters.Cube 3),\n  Seven.Tower.Primes.Data.pairCount a = 1 →\n    F.twist a =\n      ↑(Seven.Tower.Primes.Data.pairRun (Seven.Tower.Primes.Data.firstBit a)\n            (Seven.Tower.Primes.Data.secondBit a)).twist"
+  ],
+  "Seven.Tower.Primes.Data.twist_decomposition": [
+    "Tower.TwistParameters",
+    "∀ (F : Seven.Tower.Primes.Data) {m : ℕ} (a : Seven.Characters.Cube (m + 2)),\n  F.twist a =\n      ↑(Seven.Tower.Primes.Data.baseRun (Seven.Tower.Primes.Data.firstBit a)\n              (Seven.Tower.Primes.Data.secondBit a)).twist *\n        ∏ i ∈ Seven.Tower.Primes.Data.pairs a, ↑(F.P ↑i) * ↑(F.Q ↑i) ∧\n    Seven.Tower.Primes.Data.pairCount a = (Seven.Tower.Primes.Data.pairs a).card"
+  ],
+  "Seven.Tower.Primes.Data.rank_at_level": [
+    "Tower.Twists",
+    "∀ (D : Seven.Tower.Primes.Data) {A : Type} [inst : AddCommGroup A],\n  ¬D.good 85121 →\n    ∀ (n : ℕ) (act : Gal(↥(D.K n)/ℚ) → A →+ A),\n      act 1 = AddMonoidHom.id A →\n        (∀ (σ τ : Gal(↥(D.K n)/ℚ)) (t : A), (act σ) ((act τ) t) = (act (σ * τ)) t) →\n          ∀ {X : ℚ → Type} [inst_1 : (d : ℚ) → AddCommGroup (X d)]\n            (inc : (a : Seven.Characters.Cube n) → X (D.twist a) →+ A),\n            (∀ (a : Seven.Characters.Cube n) (t : A),\n                (∀ (σ : Gal(↥(D.K n)/ℚ)) (e : ℤ),\n                    σ (D.generator a) = ↑e * D.generator a → (act σ) t = e • t) →\n                  t ∈ (inc a).range) →\n              (∀ (a : Seven.Characters.Cube n), Module.rank ℤ (X (D.twist a)) = 0) → Module.rank ℤ A = 0"
+  ],
+  "Seven.Tower.Isogeny.anchoredConcrete": [
+    "Tower.WeilAnchor",
+    "Seven.Tower.Isogeny.BranchRichelotTheorem →\n  Seven.Tower.Isogeny.BranchWeilTheorem → Nonempty { V // Seven.Tower.Isogeny.Anchored V }"
+  ],
+  "Seven.Tower.Isogeny.Anchored.unique": [
+    "Tower.WeilAnchor",
+    "∀ {V W : Seven.Tower.Isogeny.Concrete},\n  Seven.Tower.Isogeny.Anchored V → Seven.Tower.Isogeny.Anchored W → V.left = W.left ∧ V.right = W.right"
+  ],
+  "Width.semialgebraic_finite_attainment_jsr": [
+    "Width.JSR",
+    "∀ {L I : Type} [inst : Fintype L] [inst_1 : Nonempty L] [inst_2 : Fintype I] [inst_3 : DecidableEq I]\n  [Nonempty I] (A : L → Matrix I I ℝ),\n  (∀ (l : L) (i j : I), 0 ≤ A l i j) →\n    ∀ (G : Width.ConeGauge I),\n      0 < Width.jointSpectralRadius A →\n        (∀ (l : L) (x : I → ℝ),\n            (∀ (i : I), 0 ≤ x i) → G.V ((A l).mulVec x) ≤ Width.jointSpectralRadius A * G.V x) →\n          ThetaGauge.IsSemialgebraic G.unit →\n            ∃ n a,\n              0 < n ∧\n                Width.realSpectralRadius (Width.matrixWord (A ∘ a) n) = Width.jointSpectralRadius A ^ n"
+  ],
+  "Width.mean_log_width_diverges": [
+    "Width.Mean",
+    "∀ {A : Type u_1} {H : Type u_2} [inst : Fintype A] [inst_1 : Fintype H],\n  ThetaGauge.TarskiSeidenberg →\n    ∀ {r : A → A → Prop} {τ : ℝ} (Rep : Width.AlphabetRepresentation r τ),\n      (∀ (a : A), r a a) →\n        0 < τ →\n          Width.ConjugateAbove τ →\n            ∀ (S : ℕ → Type u_3) [inst_2 : (j : ℕ) → Fintype (S j)] (E : (j : ℕ) → Width.Edges A (S j))\n              (n : ℕ → ℕ) (s t : (j : ℕ) → S j),\n              (∀ (j : ℕ), Width.Code r (E j) (n j) (s j) (t j)) →\n                Filter.Tendsto n Filter.atTop Filter.atTop →\n                  Filter.Tendsto\n                      (fun j =>\n                        ↑(Fintype.card (Width.AcceptedWord (E j) (n j) (s j) (t j))) ^ (↑(n j))⁻¹)\n                      Filter.atTop (nhds τ) →\n                    Filter.Tendsto\n                      (fun j =>\n                        Width.meanLogWidth (n j) fun i =>\n                          Fintype.card (Width.CutState (E j) (n j) (s j) (t j) i))\n                      Filter.atTop Filter.atTop"
+  ],
+  "Width.nondet_width_density_gap": [
+    "Width.Nondeterministic",
+    "∀ {A : Type u_3} {H : Type u_4} [inst : Fintype A] [inst_1 : Fintype H],\n  ThetaGauge.TarskiSeidenberg →\n    ∀ {r : A → A → Prop} {τ δ : ℝ} (Rep : Width.AlphabetRepresentation r τ),\n      (∀ (a : A), r a a) →\n        0 < τ →\n          Width.ConjugateAbove τ →\n            0 < δ →\n              ∀ (W : ℕ),\n                ∃ C R,\n                  0 < C ∧\n                    0 < R ∧\n                      R < τ ∧\n                        ∀ (S : Type u_5) [inst_2 : Fintype S] (E : Width.Edges A S) (n : ℕ) (s t : S),\n                          Width.IndependentLanguage r (Width.acceptedLanguage E n s t) →\n                            δ * (↑n + 1) ≤ ↑(Width.narrowCuts E n s t W).card →\n                              ↑(Fintype.card (Width.AcceptedWord E n s t)) ≤ C * R ^ n"
+  ],
+  "Width.rectangle_rank_cut_density_zero": [
+    "Width.RankDensity",
+    "∀ {A : Type u_1} [inst : Fintype A] {H : Type u_2} [inst_1 : Fintype H],\n  ThetaGauge.TarskiSeidenberg →\n    ∀ {r : A → A → Prop} {τ : ℝ} (Rep : Width.AlphabetRepresentation r τ),\n      (∀ (a : A), r a a) →\n        0 < τ →\n          Width.ConjugateAbove τ →\n            ∀ (n : ℕ → ℕ) (L : ℕ → Set (List A)),\n              (∀ (j : ℕ), Width.IndependentLanguage r (L j)) →\n                ∀ (π : (j : ℕ) → Equiv.Perm (Fin (n j))) (R : ℕ),\n                  Filter.Tendsto n Filter.atTop Filter.atTop →\n                    Filter.Tendsto\n                        (fun j => ↑(Fintype.card (Width.LanguageWord (n j) (L j))) ^ (↑(n j))⁻¹)\n                        Filter.atTop (nhds τ) →\n                      Filter.Tendsto\n                        (fun j =>\n                          ↑{i ∈ Finset.range (n j + 1) |\n                                  Width.HasRectangleCover (Width.orderedLanguage (n j) (L j) (π j)) (n j)\n                                    i R}.card /\n                            (↑(n j) + 1))\n                        Filter.atTop (nhds 0)"
+  ],
+  "Width.unfolding_rank_density_gap": [
+    "Width.RankGap",
+    "∀ {A : Type u_1} {H : Type u_2} [inst : Fintype A] [inst_1 : Fintype H],\n  ThetaGauge.TarskiSeidenberg →\n    ∀ {r : A → A → Prop} {τ δ : ℝ} (Rep : Width.AlphabetRepresentation r τ),\n      (∀ (a : A), r a a) →\n        0 < τ →\n          Width.ConjugateAbove τ →\n            0 < δ →\n              ∀ (R₀ : ℕ),\n                ∃ C R,\n                  0 < C ∧\n                    0 < R ∧\n                      R < τ ∧\n                        ∀ (K : Type u_3) [inst_2 : Field K] (n : ℕ) (L : Set (List A))\n                          (π : Equiv.Perm (Fin n)),\n                          Width.IndependentLanguage r L →\n                            δ * (↑n + 1) ≤\n                                ↑{i ∈ Finset.range (n + 1) |\n                                      (Width.indicatorUnfolding K (Width.orderedLanguage n L π) n\n                                            i).rank ≤\n                                        R₀}.card →\n                              ↑(Fintype.card (Width.LanguageWord n L)) ≤ C * R ^ n"
+  ],
+  "Width.narrow_cut_density_zero": [
+    "Width.Result",
+    "∀ {A : Type u_1} {H : Type u_2} [inst : Fintype A] [inst_1 : Fintype H],\n  ThetaGauge.TarskiSeidenberg →\n    ∀ {r : A → A → Prop} {τ : ℝ} (Rep : Width.AlphabetRepresentation r τ),\n      (∀ (a : A), r a a) →\n        0 < τ →\n          Width.ConjugateAbove τ →\n            ∀ (W : ℕ),\n              1 ≤ W →\n                ∀ (S : ℕ → Type uS) [inst_2 : (j : ℕ) → Fintype (S j)]\n                  (E : (j : ℕ) → Width.Edges A (S j)) (n : ℕ → ℕ) (s t : (j : ℕ) → S j),\n                  (∀ (j : ℕ), Width.Code r (E j) (n j) (s j) (t j)) →\n                    Filter.Tendsto n Filter.atTop Filter.atTop →\n                      Filter.Tendsto\n                          (fun j =>\n                            ↑(Fintype.card (Width.AcceptedWord (E j) (n j) (s j) (t j))) ^ (↑(n j))⁻¹)\n                          Filter.atTop (nhds τ) →\n                        Filter.Tendsto\n                          (fun j => ↑(Width.narrowCuts (E j) (n j) (s j) (t j) W).card / (↑(n j) + 1))\n                          Filter.atTop (nhds 0)"
+  ]
+}
