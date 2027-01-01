@@ -1,3 +1,5 @@
+import Wild.AllRanks
+import Wild.Prescribed
 import Example
 import Extension
 import Lean.Util.CollectAxioms
@@ -124,3 +126,19 @@ run_cmd do
 #print axioms DeterminantExample.visible
 #print axioms DeterminantExample.independent_coordinates
 #print axioms DeterminantExample.exact_scalar_field
+
+#print axioms Wild.Prescribed.maximum_dimension
+#print axioms Wild.Prescribed.maximizer_span
+
+#print axioms Wild.Inseparable.degree
+#print axioms Wild.Inseparable.purely
+#print axioms Wild.Inseparable.dt_X
+#print axioms Wild.Inseparable.constant_iff
+#print axioms Wild.Inseparable.line_bound
+#print axioms Wild.Inseparable.projection_bound
+#print axioms Wild.Inseparable.graph_values
+#print axioms Wild.Inseparable.tower_data
+#print axioms Wild.Inseparable.det_space_change
+#print axioms Wild.Inseparable.two_large
+#print axioms Wild.Inseparable.every_basis
+#print axioms Wild.Inseparable.all_ranks
