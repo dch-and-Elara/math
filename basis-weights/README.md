@@ -37,7 +37,7 @@ The Zenodo DOI above identifies version 4. The additions are in this repository 
 
 [Statements.lean](formal/Extension/Statements.lean) states the two bounds in the signed form of equations (2) and (3), and the strict inclusion after every change of basis in §1.3. [Boundary.lean](formal/Wild/Boundary.lean) checks what happens to the graph in characteristics two and three. For the four-element field, [detSpace](formal/Example.lean#L70) gives the space and [exact_scalar_field](formal/Example.lean#L127) its stabilizer.
 
-[All 111 selected declarations with source lines](THEOREMS.md) · [Hypotheses used from the literature](REFERENCES.md)
+[All 113 selected declarations with source lines](THEOREMS.md) · [Hypotheses used from the literature](REFERENCES.md)
 
 | Paper | Lean entry points |
 | --- | --- |
@@ -54,7 +54,7 @@ The Zenodo DOI above identifies version 4. The additions are in this repository 
 
 For the revised manuscript run `tectonic Manuscript.tex` in [paper/revision](paper/revision/). To rebuild the archived v4 PDF instead, run `typst compile paper/paper.typ` in this directory.
 
-To check the proofs, start here with elan, Git and Lake installed.
+With Python 3.9 or newer, use `python3 verify.py --hash-only` here to check the hashes and recorded module coverage offline. Run `python3 verify.py` for the full build, audit and replay with elan, Git and Lake. To run the Lean steps directly, use the commands below.
 
 ~~~text
 cd formal
