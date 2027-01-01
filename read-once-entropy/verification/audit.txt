@@ -1,0 +1,20 @@
+lean -j2  -o <output>/Audit.olean Audit.lean
+SHA256 18298bbe1d9d67b107ca0879bb8b2a22081bfd9132a62a52fb7a54e70ec37f43
+'ReadOnce.local_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.sharp_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.exact_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.integral_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.Cut.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.global_fei' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.printed_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.printed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.original_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.loss_as_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.Axis.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.Piecewise.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.partial_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.partial_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadOnce.diagonal_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 elapsed=3.46

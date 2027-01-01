@@ -1,0 +1,28 @@
+EXTERNAL 5571 modules
+REPLAYED Article.Cube 52
+REPLAYED Article.Walk 22
+REPLAYED Article.Flip 9
+REPLAYED Article.Walsh 21
+REPLAYED Article.Spectrum 12
+REPLAYED Article.Energy 19
+REPLAYED Article.Trace 8
+REPLAYED Article.Equality 9
+REPLAYED Article.Fold 31
+REPLAYED Article.Edges 33
+REPLAYED Article.Rectangle 11
+REPLAYED Article.Decompose 18
+REPLAYED Article.Products 14
+REPLAYED Article.Sum 12
+REPLAYED Article.Blocks 23
+REPLAYED Article.Divides 8
+REPLAYED Article.Fourier 24
+REPLAYED Article.Amplify 13
+REPLAYED Article.Main 19
+REPLAYED Article.Levels 17
+REPLAYED Article.Extension 5
+REPLAYED Article.Unscaled 7
+REPLAYED Article 0
+DISTINCT 387 REPEATED 0
+GENERATED 0 executable companions
+KERNEL REPLAY FINISHED 23 modules 387 declarations
+exit=0 elapsed=5.09

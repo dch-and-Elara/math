@@ -1,0 +1,150 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm,top=25mm,bottom=27mm,footskip=13mm]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{HTML}{18495C}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Chuhang Ding},pdftitle={Dimension divisibility for optimal quantum colorings of orthogonality graphs}}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\newcommand{\major}[1]{\section*{\color{ink}#1}}
+\newcommand{\minor}[1]{\subsection*{#1}}
+\begin{document}
+\begin{center}
+{\small\sffamily\color{ink} PREPRINT\quad$\cdot$\quad 1 JANUARY 2027}\par\vspace{8pt}
+{\LARGE\bfseries Dimension divisibility for optimal quantum colorings of orthogonality graphs\par}
+\vspace{6pt}
+{\large Chuhang Ding}\par
+{\small Peking University}
+\end{center}
+\begin{abstract}
+Let \(4\mid n\) and \(n\ge12\). We determine every dimension \(D\) in which the orthogonality graph \(\Omega(n)\) admits a projective quantum coloring with \(n\) colors. They are exactly the positive multiples of \(n\). Equality in the spectral bound forces a quadratic projection-valued polynomial on one parity class. Its edge identities split the ambient space into \(n\) summands of equal dimension. In particular the dimension \(n+1\) asked about by Wocjan, Elphick and Darbari cannot support an optimal coloring in this range.
+\end{abstract}
+\major{1. The model and the dimension question}
+
+The vertices of \(\Omega(n)\) are the sign vectors in \(\{-1,1\}^n\), and adjacency means orthogonality in \(\mathbb R^n\). In a projective quantum \(c\)-coloring in dimension \(D\ge1\), every vertex \(x\) is assigned Hermitian projections \(P_a(x)\) on \(\mathbb C^D\), indexed by \(1\le a\le c\), such that
+
+\[
+\sum_a P_a(x)=I_D,\qquad P_a(x)P_a(y)=0\quad(x\sim y).
+\]
+
+Zero projections are permitted. Denote the least \(c\) in a prescribed dimension by \(\chi_D\). The existence of an \(n\)-coloring in dimension \(n\) is known. Its direct sums give many dimensions, but do not answer whether one extra dimension can be accommodated [1, §4].
+
+\textbf{Theorem 1.} If \(n\ge12\) is divisible by four, then \(\chi_D(\Omega(n))\ge n\), with equality if and only if \(n\mid D\).
+
+We first determine the Fourier support of each optimal color, and then use the edge equations to recover the summands. No uniform-rank hypothesis on the projections is needed.
+
+\major{2. Equality in the spectral bound}
+
+Write \(n=2m\), so \(m\) is even. Let \(H=\{x:\prod_i x_i=1\}\) with coordinatewise multiplication. Every sign vector \(z\) with exactly \(m\) negative entries belongs to \(H\). Thus averaging \(f(xz)\) over these balanced \(z\) defines the normalized adjacency operator \(T\) on \(H\). Restrict the coloring to \(H\).
+
+The characters \(\chi_U(x)=\prod_{i\in U}x_i\) on \(H\) are indexed by subsets modulo complementation. By permutation symmetry the eigenvalue on a set of size \(k\) is the coefficient of \(u^k\) in \((1+u)^m(1-u)^m\), divided by \(\binom nk\). Indeed, summing \(\chi_U(z)\) over all \(k\)-sets gives that coefficient for each balanced \(z\). Odd levels have eigenvalue zero and
+
+\[
+ \lambda_{2j}=(-1)^j\binom mj\big/\binom n{2j},\qquad
+ \left|\frac{\lambda_{2j+2}}{\lambda_{2j}}\right|
+ =\frac{2j+1}{n-2j-1}.
+\]
+
+Up to the middle level the absolute values decrease, and complementation accounts for the remaining levels. The minimum is \(-1/(n-1)\), attained precisely by the pair characters and their complements.
+
+For one color write \(P=P_a\) and \(M=M_a=\mathbb E_H P\). Use the Hilbert--Schmidt inner product averaged over \(H\), with the unnormalized matrix trace. Since \(P^2=P\), the squared norm of the nonconstant part is \(\operatorname{tr}M-\operatorname{tr}M^2\). The edge equations imply
+
+\[
+ 0=\langle P,TP\rangle\ge
+ \operatorname{tr}M^2-\frac{\operatorname{tr}M-\operatorname{tr}M^2}{n-1}.
+\]
+
+Summing over colors and using \(\sum_a M_a=I_D\) gives \(D\ge n\sum_a\operatorname{tr}M_a^2\ge nD/c\). The last inequality follows by expanding \(\sum_a\|M_a-I_D/c\|^2\). Hence \(c\ge n\). If \(c=n\), equality holds for every color, the mean is \(I_D/n\), and the nonconstant part lies in the minimum eigenspace. Fix any color. For Hermitian matrices \(A_{ij}=A_{ji}\) we have
+
+\[
+ P(x)=I_D/n+\sum_{i<j}x_ix_j A_{ij}. \tag{1}
+\]
+
+Regard the right side as a polynomial on the whole sign cube. For each balanced \(z\), both \(P(x)^2-P(x)\) and \(P(x)P(xz)\) vanish on \(H\). Their reduced monomials have degree at most four. Since \(n>8\), no two distinct subsets of size at most four are complements. Restriction to \(H\) is therefore injective on their span. Both identities hold coefficientwise on the full cube.
+
+\major{3. The squares of the coefficients}
+
+For a four-set \(U\), the coefficient of \(\chi_U(x)\) in the edge identity is
+
+\[
+ \sum_{T\subset U,\ |T|=2}\chi_T(z) A_{U\setminus T} A_T=0,
+\]
+
+where a pair is used as a subscript. Every choice of signs on \(U\) extends to a balanced vector, since \(m\ge 4\). Orthogonality on the four-dimensional sign cube gives
+
+\[
+ A_{ij}A_{k\ell}=0\qquad\text{for pairwise distinct } i,j,k,\ell. \tag{2}
+\]
+
+Put \(C_{ij}=A_{ij}^2\). The constant term in the same identity is
+
+\[
+ \sum_{i<j} z_i z_j C_{ij}=-I_D/n^2. \tag{3}
+\]
+
+\textbf{Lemma 2.} There are Hermitian \(B_i\) with \(C_{ij}=B_i+B_j\).
+
+\textbf{Proof.} Choose \(z_a=1,z_b=-1\) and interchange these signs in (3). Subtraction gives \(\sum_{h\ne a,b}z_h(C_{ah}-C_{bh})=0\) for every balanced choice on the remaining positions. Interchanging any two opposite signs there shows that \(C_{ah}-C_{bh}\) is independent of \(h\notin\{a,b\}\). Fix an index \(o\), and for \(a\ne o\) denote \(C_{ah}-C_{oh}\) by \(\delta_a\). Symmetry gives \(\delta_a-C_{oa}=\delta_b-C_{ob}\) for distinct \(a,b\ne o\). Call the common matrix \(K\). Taking \(B_o=-K/2\) and \(B_a=C_{oa}+K/2\) proves the claim. \(\square\)
+
+By (2), \((B_i+B_j)(B_h+B_k)=0\) for four distinct indices. For fixed \(i,j\) the matrices \((B_i+B_j)B_h\) therefore have all pairwise sums zero as \(h\) varies outside that pair. There are at least three choices, so all these matrices vanish. Fixing \(h\) and repeating the argument on the other indices gives \(B_iB_h=0\) for \(i\ne h\). The constant coefficient in \(P^2=P\) now yields
+
+\[
+ (n-1)\sum_i B_i=\sum_{i<j} C_{ij}
+ =\left(\frac1n-\frac1{n^2}\right)I_D.
+\]
+
+Thus \(Q_i=n^2B_i\) are Hermitian, sum to the identity and have zero pairwise products. Multiplication by their sum proves idempotence. With \(X_{ij}=n A_{ij}\) we obtain
+
+\[
+ X_{ij}^2=Q_i+Q_j,\qquad X_{ij}=(Q_i+Q_j)X_{ij}(Q_i+Q_j). \tag{4}
+\]
+
+The support assertion follows since a Hermitian matrix and its square have the same kernel.
+
+\major{4. Equal dimensions and the converse}
+
+For \(z_i=z_j=1\) the coefficient of \(x_ix_j\) in the edge equation is
+
+\[
+ 0=\frac{2}{n}A_{ij}+
+ \sum_{\ell\ne i,j}z_\ell(A_{i\ell}A_{j\ell}+A_{j\ell}A_{i\ell}).
+\]
+
+The remaining signs have sum \(-2\), and any two of those positions may be assigned opposite signs. Swapping them shows that all parenthesized matrices coincide. Substituting the sum of the signs gives
+
+\[
+ X_{i\ell}X_{j\ell}+X_{j\ell}X_{i\ell}=X_{ij}
+ \qquad(i,j,\ell\ \text{distinct}). \tag{5}
+\]
+
+Compress (5) on both sides by \(Q_i\). The result is zero by (4), since \(X_{j\ell}\) annihilates \(Q_i\) on either side. Compression by \(Q_j\) works identically. Thus \(X_{ij}\) is off diagonal on \(\operatorname{ran}Q_i\oplus\operatorname{ran}Q_j\), where its square is the identity. Its two off-diagonal blocks are mutually inverse adjoints. Every \(Q_i\) consequently has the same rank, and \(D=n\operatorname{rank}Q_1\).
+
+Conversely let \(\omega=\exp(2\pi\mathrm i/n)\) and use the vectors
+
+\[
+ v_a(x)=n^{-1/2}\big(x_j\omega^{a(j-1)}\big)_{j=1}^n,\qquad 0\le a<n.
+\]
+
+For fixed \(x\) these form an orthonormal basis by Fourier orthogonality. For each color the inner product at \(x,y\) equals \(x\cdot y/n\). Their line projections therefore give the required coloring in dimension \(n\). Taking the same direct sum at every vertex proves sufficiency for each positive multiple of \(n\), completing Theorem 1. \(\square\)
+
+\textbf{Corollary 3.} In the stated range, \(\chi_{n+1}(\Omega(n))>n\). More generally, no dimension strictly between consecutive positive multiples of \(n\) supports an optimal coloring.
+
+\major{Reference}
+
+[1] P. Wocjan, C. Elphick and P. Darbari. \emph{Spectral Lower Bounds for the Quantum Chromatic Number of a Graph --- Part II}. \href{https://arxiv.org/abs/1910.07336v2}{arXiv:1910.07336v2}, Definition 1 and §4.
+
+\minor{Formal verification}
+The accompanying Lean 4.37.1 project includes a statement index, an audit file
+and instructions for kernel replay. The index identifies the precise
+formal statements. Some proofs follow a different route from the exposition.
+\par\noindent\href{https://github.com/dch-and-Elara/math/tree/main/orthogonality-colorings}{\textsf{Proofs and verification records}}\quad
+\href{https://github.com/dch-and-Elara/math/blob/main/orthogonality-colorings/THEOREMS.md}{\textsf{Theorem index}}
+\par\smallskip
+{\footnotesize\noindent\textit{Disclosure.} AI assistants contributed to mathematical development, writing, editing and Lean formalization. This preprint has not undergone peer review.\par}
+\end{document}

@@ -1,0 +1,192 @@
+MatchingEntropy.Net.Map.W_le {E V K : Type} [Fintype E] [Fintype K] {x : E → ℝ} {π : E → K} {U : Type}
+  {G : MatchingEntropy.Net V E} {C : MatchingEntropy.Net U K} {f : V → U} (b : G.Map C π f)
+  (h : x ∈ MatchingEntropy.hull G.states) {v : V} (g : v ∈ G.verts) : C.W (f v) (MatchingEntropy.push x π) ≤ G.W v x
+'MatchingEntropy.Net.Map.W_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.Map.exact_loss {E V K : Type} [Fintype E] [Fintype K] {x : E → ℝ} {π : E → K} {U : Type}
+  {G : MatchingEntropy.Net V E} {C : MatchingEntropy.Net U K} {f : V → U} (b : G.Map C π f)
+  (h : x ∈ MatchingEntropy.hull G.states) : G.D x = C.D (MatchingEntropy.push x π)
+'MatchingEntropy.Net.Map.exact_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.Split.W_add {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ}
+  {A R : MatchingEntropy.Net V E} {I : Finset E} (s : G.Split A R I) (h : G.Poly x) {v w : V} (hv : v ∈ A.verts)
+  (a : G.star v = A.star v) (hw : w ∈ R.verts) (b : R.star w = I) :
+  A.W v (MatchingEntropy.Net.mask A.live x) + R.W w (MatchingEntropy.Net.mask R.live x) = G.W v x
+'MatchingEntropy.Net.Split.W_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.Split.exact_D {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {S : Finset V}
+  {A R : MatchingEntropy.Net V E} (s : G.Split A R (G.cut S)) (h : S ⊆ G.verts) (o : Odd S.card)
+  (a : x ∈ MatchingEntropy.hull G.states) (t : ∑ e ∈ G.cut S, x e = 1) :
+  G.D x = A.D (MatchingEntropy.Net.mask A.live x) + R.D (MatchingEntropy.Net.mask R.live x)
+'MatchingEntropy.Net.Split.exact_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.W_max {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {v : V} (h : G.Poly x)
+  (k : v ∈ G.verts) : G.W v x ≤ ↑G.verts.card / 2 - 1
+'MatchingEntropy.Net.W_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.absolute {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {v : V} (s : G.Simple)
+  (k : v ∈ G.verts) (h : x ∈ MatchingEntropy.hull G.states) (n : G.verts.card = 6) (b : 1 / 128 ≤ G.W v x) :
+  G.D x - 3 / 2 * G.W v x ≤ -(1 / 1536)
+'MatchingEntropy.Net.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.barrier {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {v : V} {c : ℝ}
+  (h : x ∈ MatchingEntropy.hull G.states) (k : G.Slack x) (n : 6 ≤ G.verts.card)
+  (q : ∀ᶠ (y : E → ℝ) in nhds x, y ∈ MatchingEntropy.hull G.states → G.gap v c y ≤ G.gap v c x) :
+  ∑ e ∈ MatchingEntropy.Net.supp x, (x e - 1) - -↑(Module.finrank ℝ (G.Dir x)) -
+      c * ∑ e ∈ MatchingEntropy.Net.supp x \ G.star v, -x e ≤
+    0
+'MatchingEntropy.Net.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.big_gap {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {v : V} (s : G.Simple)
+  (k : v ∈ G.verts) (h : x ∈ MatchingEntropy.hull G.states) (n : G.verts.card = 6) (b : 1 / 128 ≤ G.W v x) {c : ℝ}
+  (d : 3 / 2 < c) : G.gap v c x ≤ -(1 / 1536)
+'MatchingEntropy.Net.big_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.cannot_max {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {v : V} {c : ℝ}
+  (h : x ∈ MatchingEntropy.hull G.states) (n : 6 ≤ G.verts.card) (hv : v ∈ G.verts)
+  (p : ↑G.verts.card / 2 < c * (↑G.verts.card / 2 - 1))
+  (q : ∀ᶠ (y : E → ℝ) in nhds x, y ∈ MatchingEntropy.hull G.states → G.gap v c y ≤ G.gap v c x) : ¬G.Slack x
+'MatchingEntropy.Net.cannot_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.cap_limit {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {v : V} (s : G.Simple)
+  (k : v ∈ G.verts) (A : ↥G.states) {ε : ℝ} (u : 0 < ε) :
+  ∃ t, 0 < t ∧ ∀ x ∈ MatchingEntropy.hull G.states, MatchingEntropy.Net.dist A x ≤ t → G.D x ≤ (1 + ε) * G.W v x
+'MatchingEntropy.Net.cap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.cap_six {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {v : V} {p : ↥G.states → ℝ}
+  (s : G.Simple) (k : v ∈ G.verts) (a : MatchingEntropy.Prob p) (A : ↥G.states) (n : G.verts.card = 6) :
+  have d := MatchingEntropy.Net.deficit p A;
+  have y := (MatchingEntropy.mean G.states) p;
+  have u := MatchingEntropy.Net.dist A y;
+  have L := -Real.log d + 1 - d;
+  u / 2 * L ≤ G.W v y ∧ G.D y ≤ G.W v y + u * (6 / 5 + d)
+'MatchingEntropy.Net.cap_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.caps {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {v : V} (s : G.Simple)
+  (k : v ∈ G.verts) (h : x ∈ MatchingEntropy.hull G.states) (n : G.verts.card = 6) (A : ↥G.states) :
+  (MatchingEntropy.Net.dist A x ≤ 1 / 64 → G.D x ≤ 17 / 12 * G.W v x) ∧
+    (MatchingEntropy.Net.dist A x ≤ 1 / 1024 → G.D x ≤ 4 / 3 * G.W v x)
+'MatchingEntropy.Net.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.children {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} (h : G.Poly x)
+  {S : Finset V} (a : G.Proper S) (t : ∑ e ∈ G.cut S, x e = 1) {v : V} (hv : v ∈ S) :
+  ∃ A B w,
+    G.Split A B (G.cut S) ∧
+      A.verts.card < G.verts.card ∧
+        B.verts.card < G.verts.card ∧
+          A.Poly (MatchingEntropy.Net.mask A.live x) ∧
+            B.Poly (MatchingEntropy.Net.mask B.live x) ∧
+              v ∈ A.verts ∧ G.star v = A.star v ∧ w ∈ B.verts ∧ B.star w = G.cut S
+'MatchingEntropy.Net.children' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.compact_truncated : IsCompact MatchingEntropy.Net.truncated
+'MatchingEntropy.Net.compact_truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.denominator {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} (s : G.Simple)
+  {v : V} (k : v ∈ G.verts) (h : x ∈ MatchingEntropy.hull G.states) :
+  G.W v x = 0 ↔ ∃ M, G.Perfect M ∧ x = MatchingEntropy.coord M
+'MatchingEntropy.Net.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.edmonds {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} (h : G.Poly x) :
+  x ∈ MatchingEntropy.hull G.states
+'MatchingEntropy.Net.edmonds' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.explicit_average {V E : Type} [Fintype E] {G : MatchingEntropy.Net V E} {x : E → ℝ} {m : ℕ}
+  (n : G.verts.card = 2 * m) (p : 0 < m) (h : x ∈ MatchingEntropy.hull G.states) :
+  MatchingEntropy.Net.Fsum x - (3 / 2 - 1 / 3072) * (1 - 1 / ↑m) * MatchingEntropy.Net.Bsum x ≤
+    MatchingEntropy.H G.states x
+'MatchingEntropy.Net.explicit_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.explicit_bound {E V : Type} [Fintype E] (G : MatchingEntropy.Net V E) (v : V) (h : v ∈ G.verts) :
+  G.Bound v (4607 / 3072)
+'MatchingEntropy.Net.explicit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.extension {E V : Type} [Fintype E] {c : ℝ} (l : MatchingEntropy.κ₀ ≤ c)
+  (u : (MatchingEntropy.Net.full 6).Bound 0 c) (G : MatchingEntropy.Net V E) (v : V) (b : v ∈ G.verts) : G.Bound v c
+'MatchingEntropy.Net.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.fixed_order {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {m : ℕ}
+  (b : G.verts.card = 2 * m) (p : 0 < m) (h : x ∈ MatchingEntropy.hull G.states) :
+  MatchingEntropy.Net.Fsum x - MatchingEntropy.Net.C₆ * (1 - 1 / ↑m) * MatchingEntropy.Net.Bsum x ≤
+    MatchingEntropy.H G.states x
+'MatchingEntropy.Net.fixed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.forced {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} (a : G.Poly x)
+  (k : G.Slack x) (b : 6 ≤ G.verts.card) (e : E) : x e < 1
+'MatchingEntropy.Net.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.near_one {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {v : V} (s : G.Simple)
+  (h : x ∈ MatchingEntropy.hull G.states) (k : v ∈ G.verts) : ∃ A, MatchingEntropy.Net.dist A x ≤ 2 * G.W v x
+'MatchingEntropy.Net.near_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.near_vertex {V E : Type} [Fintype E] {G : MatchingEntropy.Net V E} (s : G.Simple) {v : V}
+  (hv : v ∈ G.verts) (A : ↥G.states) {ε : ℝ} (e : 0 < ε) :
+  ∀ᶠ (y : E → ℝ) in nhdsWithin (MatchingEntropy.coord ↑A) (MatchingEntropy.hull G.states \ {MatchingEntropy.coord ↑A}),
+    G.D y / G.W v y ≤ 1 + ε
+'MatchingEntropy.Net.near_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.poly_iff {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} :
+  x ∈ MatchingEntropy.hull G.states ↔ G.Poly x
+'MatchingEntropy.Net.poly_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.ratio_limsup {V E : Type} [Fintype E] {G : MatchingEntropy.Net V E} (s : G.Simple) {v : V}
+  (hv : v ∈ G.verts) (A : ↥G.states) :
+  Filter.limsup (fun y => G.D y / G.W v y)
+      (nhdsWithin (MatchingEntropy.coord ↑A) (MatchingEntropy.hull G.states \ {MatchingEntropy.coord ↑A})) ≤
+    1
+'MatchingEntropy.Net.ratio_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.reduce {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {n : ℕ}
+  (ncard : G.verts.card = n) {v : V} (hv : v ∈ G.verts) (w : Fin n) {c : ℝ} (p : 0 ≤ c)
+  (b :
+    ∀ y ∈ MatchingEntropy.hull (MatchingEntropy.Net.full n).states,
+      (MatchingEntropy.Net.full n).D y ≤ c * (MatchingEntropy.Net.full n).W w y)
+  (h : x ∈ MatchingEntropy.hull G.states) : G.D x ≤ c * G.W v x
+'MatchingEntropy.Net.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.sample_ratio :
+  0 < MatchingEntropy.Net.Six.W 0 MatchingEntropy.Net.examplePoint ∧
+    MatchingEntropy.Net.Six.D MatchingEntropy.Net.examplePoint /
+        MatchingEntropy.Net.Six.W 0 MatchingEntropy.Net.examplePoint =
+      MatchingEntropy.κ₀
+'MatchingEntropy.Net.sample_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.six_bound {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {v : V} (s : G.Simple)
+  (k : v ∈ G.verts) (n : G.verts.card = 6) : G.Bound v (4607 / 3072)
+'MatchingEntropy.Net.six_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.six_vertex :
+  (∃ x ∈ MatchingEntropy.hull MatchingEntropy.Net.Six.states,
+      0 < MatchingEntropy.Net.Six.W 0 x ∧
+        MatchingEntropy.Net.Six.D x / MatchingEntropy.Net.Six.W 0 x = MatchingEntropy.Net.C₆) ∧
+    (4 / 3 < MatchingEntropy.κ₀ ∧ MatchingEntropy.κ₀ ≤ MatchingEntropy.Net.C₆ ∧ MatchingEntropy.Net.C₆ ≤ 4607 / 3072) ∧
+      IsLeast {c | MatchingEntropy.Net.Universal c} MatchingEntropy.Net.C₆
+'MatchingEntropy.Net.six_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.small {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {v : V}
+  (a : G.verts.card ≤ 4) (b : v ∈ G.verts) (h : x ∈ MatchingEntropy.hull G.states) :
+  G.D x ≤ MatchingEntropy.κ₀ * G.W v x
+'MatchingEntropy.Net.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.strict_at_nonvertex {V E : Type} [Fintype E] {G : MatchingEntropy.Net V E} {x : E → ℝ}
+  (s : G.Simple) {v : V} (hv : v ∈ G.verts) (h : x ∈ MatchingEntropy.hull G.states)
+  (a : ¬∃ M, G.Perfect M ∧ x = MatchingEntropy.coord M) : G.D x < 3 / 2 * G.W v x
+'MatchingEntropy.Net.strict_at_nonvertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.three_read {E V : Type} {G : MatchingEntropy.Net V E} {p : ↥G.states → ℝ} (u : G.verts.card = 6)
+  (a : MatchingEntropy.Prob p) (A : ↥G.states) :
+  ∑ e ∈ MatchingEntropy.Net.outside A,
+      MatchingEntropy.excess (MatchingEntropy.Net.deficit p A) ((MatchingEntropy.mean G.states) p e) ≤
+    3 * MatchingEntropy.Net.tailInfo p A
+'MatchingEntropy.Net.three_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.tip {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {v : V} (s : G.Simple)
+  (k : v ∈ G.verts) (h : x ∈ MatchingEntropy.hull G.states) (n : G.verts.card = 6) :
+  (G.W v x ≤ 1 / 128 → G.D x ≤ 17 / 12 * G.W v x) ∧ (G.W v x ≤ 1 / 2048 → G.D x ≤ 4 / 3 * G.W v x)
+'MatchingEntropy.Net.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.truncated : Set (MatchingEntropy.Net.Edge 6 → ℝ)
+'MatchingEntropy.Net.truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.truncated_bounds {y : MatchingEntropy.Net.Edge 6 → ℝ} (h : y ∈ MatchingEntropy.Net.truncated)
+  (v : Fin 6) :
+  1 / 128 ≤ MatchingEntropy.Net.Six.W v y ∧
+    MatchingEntropy.Net.Six.W v y ≤ 2 ∧
+      1 / 1536 ≤ 3 / 2 * MatchingEntropy.Net.Six.W v y - MatchingEntropy.Net.Six.D y ∧
+        1 / 3072 ≤ (3 / 2 * MatchingEntropy.Net.Six.W v y - MatchingEntropy.Net.Six.D y) / MatchingEntropy.Net.Six.W v y
+'MatchingEntropy.Net.truncated_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.uniform_truncated :
+  ((MatchingEntropy.mean MatchingEntropy.Net.Six.states) fun x => 1 / ↑(Fintype.card ↥MatchingEntropy.Net.Six.states)) ∈
+    MatchingEntropy.Net.truncated
+'MatchingEntropy.Net.uniform_truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.unrooted {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {x : E → ℝ} {m : ℕ}
+  (b : G.verts.card = 2 * m) (p : 0 < m) (h : x ∈ MatchingEntropy.hull G.states) {c : ℝ}
+  (a : MatchingEntropy.Net.Universal c) :
+  MatchingEntropy.Net.Fsum x - c * (1 - 1 / ↑m) * MatchingEntropy.Net.Bsum x ≤ MatchingEntropy.H G.states x
+'MatchingEntropy.Net.unrooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.Net.zero_D {E V : Type} {G : MatchingEntropy.Net V E} [Fintype E] {M : Finset E} (a : G.Perfect M) :
+  G.D (MatchingEntropy.coord M) = 0
+'MatchingEntropy.Net.zero_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.attains {E : Type} (S : MatchingEntropy.Family E) {x : E → ℝ} (hx : x ∈ MatchingEntropy.hull S) :
+  ∃ p, MatchingEntropy.Prob p ∧ (MatchingEntropy.mean S) p = x ∧ MatchingEntropy.entropy p = MatchingEntropy.H S x
+'MatchingEntropy.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.continuous {E : Type} (S : MatchingEntropy.Family E) :
+  ContinuousOn (MatchingEntropy.H S) (MatchingEntropy.hull S)
+'MatchingEntropy.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.interval : 4 / 3 < MatchingEntropy.κ₀ ∧ MatchingEntropy.κ₀ < 7 / 5
+'MatchingEntropy.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.potts {p : Fin 3 → ℝ} (h : MatchingEntropy.Prob p) :
+  MatchingEntropy.entropy p ≤ MatchingEntropy.κ₀ * ∑ i, MatchingEntropy.B (p i)
+'MatchingEntropy.potts' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatchingEntropy.restricted {E : Type} {S : MatchingEntropy.Family E} {x : E → ℝ} {s : Finset E}
+  (m : x ∈ MatchingEntropy.hull S) (r : ∀ (e : E), 0 < x e → e ∈ s) :
+  x ∈ MatchingEntropy.hull (MatchingEntropy.restrict S s) ∧
+    MatchingEntropy.H (MatchingEntropy.restrict S s) x = MatchingEntropy.H S x
+'MatchingEntropy.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 elapsed=7.44

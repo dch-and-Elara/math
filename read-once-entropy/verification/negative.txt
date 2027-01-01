@@ -1,0 +1,7 @@
+Negative.lean:3:35: error: Type mismatch
+  local_sharp.left
+has type
+  IsLUB literal (π ^ 2 / 2)
+but is expected to have type
+  IsLUB literal (π ^ 2 / 3)
+exit=1 elapsed=4.86

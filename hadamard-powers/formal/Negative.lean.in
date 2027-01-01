@@ -1,0 +1,3 @@
+import Article
+open PhasePowers.Four
+example : (pieces nonreal).ncard = 17 := all_arcs

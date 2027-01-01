@@ -2,6 +2,10 @@
 
 Research papers and Lean proofs by Chuhang Ding (Peking University). The collection covers combinatorics, probability, stochastic control, coding theory, quantum information, arithmetic geometry and computational complexity. [AI contribution disclosure](AI_DISCLOSURE.md)
 
+**1 January 2027** · [Hadamard powers](hadamard-powers/paper/paper.pdf) · [Multislice codes](multislice-words/paper/paper.pdf) · [Matching entropy](matching-entropy/paper/paper.pdf) · [Orthogonality graphs](orthogonality-colorings/paper/paper.pdf) · [Read-once formulas](read-once-entropy/paper/paper.pdf)
+
+[Five preprints and Lean verification](shared/five-papers/README.md) · [BibTeX](papers-21-25.bib). Papers 21–25 include 306 proof modules and 277 named checks.
+
 **27 December 2026** · [Common forests v2](common-forests/v2/paper/paper.pdf) · [Ising reconstruction](ising-reconstruction/paper/paper.pdf) · [Zero-error coding](zero-error-width/paper/paper.pdf) · [Affine rigidity](affine-rigidity/paper/paper.pdf) · [Analog network coding](analog-index-coding/paper/paper.pdf) · [Noncommutative graphs](noncommutative-graphs/paper/paper.pdf) · [Rank-zero tower](rank-zero-tower/paper/paper.pdf)
 
 [Seven manuscripts and Lean verification](shared/seven-papers/README.md) · [BibTeX](papers-13v2-15-20.bib). Paper 13 v2 extends the first edition with two new sections. Papers 15–20 are new preprints.
@@ -18,7 +22,7 @@ Several counting papers study ideas from OpenAI’s [ETH preprint](https://githu
 
 After changing a PDF, paper source or README that a hash record covers, run `python check_release_hashes.py` to check `EDITORIAL_BUILDS.json` and the `SHA256SUMS.txt` manifests.
 
-**Lean source inventory** · [21,085 tracked files and 1,905,759 physical lines](#lean-source-inventory), counted by repository path. See [declaration counts and audit scope](#lean-declaration-counts-and-audit-scope) for proof-environment statistics.
+**Lean source inventory** · [21,398 tracked files and 1,934,445 physical lines](#lean-source-inventory), counted by repository path. See [declaration counts and audit scope](#lean-declaration-counts-and-audit-scope) for proof-environment statistics.
 
 | Paper (PDF) | Directory | Lean verification |
 | --- | --- | --- |
@@ -42,6 +46,11 @@ After changing a PDF, paper source or README that a hash record covers, run `pyt
 | [Source regularity and decoder constraints in analog network coding](analog-index-coding/paper/paper.pdf) | [Paper 18](analog-index-coding/README.md) | [Theorem index](analog-index-coding/README.md#theorem-index) · [Lean statements](shared/seven-papers/verification/Statements.md#paper-18-05) |
 | [Entanglement Assistance and Intersection Bounds for Noncommutative Graphs](noncommutative-graphs/paper/paper.pdf) | [Paper 19](noncommutative-graphs/README.md) | [Theorem index](noncommutative-graphs/README.md#theorem-index) · [Lean statements](shared/seven-papers/verification/Statements.md#paper-19-06) |
 | [Unbounded two-primary Tate–Shafarevich exponent in a rank-zero tower](rank-zero-tower/paper/paper.pdf) | [Paper 20](rank-zero-tower/README.md) | [Theorem index](rank-zero-tower/README.md#theorem-index) · [Lean statements](shared/seven-papers/verification/Statements.md#paper-20-r01) |
+| [Classification and stability for consecutive Hadamard powers](hadamard-powers/paper/paper.pdf) | [Paper 21](hadamard-powers/README.md) | [Theorem index](hadamard-powers/THEOREMS.md) · [Kernel replay](hadamard-powers/verification/kernel.txt) |
+| [Minimum words on multislices over arbitrary abelian groups](multislice-words/paper/paper.pdf) | [Paper 22](multislice-words/README.md) | [Theorem index](multislice-words/THEOREMS.md) · [Kernel replay](multislice-words/verification/kernel.txt) |
+| [A six-vertex extremal principle for perfect-matching entropy](matching-entropy/paper/paper.pdf) | [Paper 23](matching-entropy/README.md) | [Theorem index](matching-entropy/THEOREMS.md) · [Kernel replay](matching-entropy/verification/kernel.txt) |
+| [Dimension divisibility for optimal quantum colorings of orthogonality graphs](orthogonality-colorings/paper/paper.pdf) | [Paper 24](orthogonality-colorings/README.md) | [Theorem index](orthogonality-colorings/THEOREMS.md) · [Kernel replay](orthogonality-colorings/verification/kernel.txt) |
+| [Sharp local Fourier entropy loss in read-once Boolean formulas](read-once-entropy/paper/paper.pdf) | [Paper 25](read-once-entropy/README.md) | [Theorem index](read-once-entropy/THEOREMS.md) · [Kernel replay](read-once-entropy/verification/kernel.txt) |
 
 ## Optimal Degrees for Local Polynomial Reconstruction on the Boolean Cube
 
@@ -193,6 +202,36 @@ A fixed genus-two Jacobian has a nested multiquadratic tower with Mordell–Weil
 
 [Paper (PDF)](rank-zero-tower/paper/paper.pdf) · [LaTeX source](rank-zero-tower/paper/paper.tex) · [Theorem index](rank-zero-tower/README.md#theorem-index)
 
+## Classification and stability for consecutive Hadamard powers
+
+For a dephased matrix of order $2q$, simultaneous Hadamard conditions on the first $q-1$ entrywise powers force a cyclic seed of multiplicity two or a twist on one admissible rectangle. Such twists require even $q$. The paper gives quantitative recovery estimates and a finite criterion for the optimal stability exponent.
+
+[Read the paper (PDF)](hadamard-powers/paper/paper.pdf) · [LaTeX source](hadamard-powers/paper/paper.tex) · [Theorem index](hadamard-powers/THEOREMS.md)
+
+## Minimum words on multislices over arbitrary abelian groups
+
+Three nested codes on a fixed multislice have the same minimum nonzero support size, the product of the factorials of the block sizes. We classify equality over arbitrary abelian groups, including the extra cases arising from elements of order two.
+
+[Read the paper (PDF)](multislice-words/paper/paper.pdf) · [LaTeX source](multislice-words/paper/paper.tex) · [Theorem index](multislice-words/THEOREMS.md)
+
+## A six-vertex extremal principle for perfect-matching entropy
+
+The best universal rooted entropy coefficient for perfect matchings on loopless labelled multigraphs is attained on the simple graph $K_6$. We prove the upper bound $4607/3072$. The exact coefficient remains open.
+
+[Read the paper (PDF)](matching-entropy/paper/paper.pdf) · [LaTeX source](matching-entropy/paper/paper.tex) · [Theorem index](matching-entropy/THEOREMS.md)
+
+## Dimension divisibility for optimal quantum colorings of orthogonality graphs
+
+For $n$ divisible by four and at least 12, a projective quantum coloring of the orthogonality graph with $n$ colors exists in positive dimension $D$ exactly when $n$ divides $D$. Equality in the spectral bound forces a decomposition into equal-dimensional blocks.
+
+[Read the paper (PDF)](orthogonality-colorings/paper/paper.pdf) · [LaTeX source](orthogonality-colorings/paper/paper.tex) · [Theorem index](orthogonality-colorings/THEOREMS.md)
+
+## Sharp local Fourier entropy loss in read-once Boolean formulas
+
+On independent fair bits, the sharp local Fourier entropy loss per unit of influence is $\pi^2/2$ in natural units. Finite read-once formulas approach this supremum without attaining it. The argument also bounds the global entropy-to-influence ratio. Its optimal global value is a separate question.
+
+[Read the paper (PDF)](read-once-entropy/paper/paper.pdf) · [LaTeX source](read-once-entropy/paper/paper.tex) · [Theorem index](read-once-entropy/THEOREMS.md)
+
 ## Lean declaration counts and audit scope
 
 These figures are taken from the audit record linked in each row. Some records cover frozen or historical builds; they are not a fresh audit of every tracked file in the current source inventory. A declaration count is a count of Lean declaration records in the indicated audit, generally keyed by module and declaration name. It can include private helpers and compiler-generated declarations. The theorem column counts Lean theorem declarations, not independent mathematical results or the number of prose claims covered. A named axiom check is a different metric.
@@ -215,6 +254,11 @@ These figures are taken from the audit record linked in each row. Some records c
 | 12 v4 · Determinants and basis sums, 204 proof modules | 2,244 | 1,890 | Standard only | [Audit and kernel replay](basis-weights/README.md#recorded-results) · [Counts](basis-weights/verification/verified.json) |
 | 14 · Rank three and arbitrary rank, 128 modules including 18 reused support modules | 1,114 | 945 | Standard only | [Audit and kernel replay](rank-three-matroids/README.md#recorded-results) · [Counts](rank-three-matroids/verification/Counts.txt) |
 | 13 v2 and 15–20 · 1,128 modules including 22 from Paper 13 v1 | 27,589 | 18,316 | Standard only | [Audit and kernel replay](shared/seven-papers/README.md#recorded-results) · [Counts](shared/seven-papers/verification/Counts.txt) |
+| 21 · Classification and stability for consecutive Hadamard powers, 62 modules | 764 | 606 | Standard only | [Audit](hadamard-powers/verification/all.txt) · [Kernel replay](hadamard-powers/verification/kernel.txt) |
+| 22 · Minimum words on multislices over arbitrary abelian groups, 93 modules | 1,317 | 932 | Standard only | [Audit](multislice-words/verification/all.txt) · [Kernel replay](multislice-words/verification/kernel.txt) |
+| 23 · A six-vertex extremal principle for perfect-matching entropy, 100 modules | 2,002 | 1,504 | Standard only | [Audit](matching-entropy/verification/all.txt) · [Kernel replay](matching-entropy/verification/kernel.txt) |
+| 24 · Dimension divisibility for optimal quantum colorings of orthogonality graphs, 23 modules | 387 | 309 | Standard only | [Audit](orthogonality-colorings/verification/all.txt) · [Kernel replay](orthogonality-colorings/verification/kernel.txt) |
+| 25 · Sharp local Fourier entropy loss in read-once Boolean formulas, 28 modules | 538 | 364 | Standard only | [Audit](read-once-entropy/verification/all.txt) · [Kernel replay](read-once-entropy/verification/kernel.txt) |
 
 - **Separate replay scopes.** Paper 1's 165 named checks and earlier inventory of 216 public theorem declarations use different inclusion criteria from its full audit. Paper 6's current C1 and J8 replays separately report 461 / 232 and 135 / 28 declaration / theorem rows. Paper 7's integrated claim modules have their own receipts; the frozen row does not count the entire current source tree. Paper 8's paper-only audit accounts for 837 declaration rows and 719 theorem rows; the one-module editorial check adds two theorem rows. Paper 9's later [official-interface crosswalk](eth-sharp-upper-bounds/THEOREM_CROSSWALK.md#checked-transport) is separate from the standalone inventory.
 - **Paper 5’s historical count.** The [earlier 643-module audit](rank-budget-barriers/verification/joint-kernel.txt) counted 12,664 declarations and 8,370 theorem declarations with the merged-environment owner filter. The current row also counts the stored variants whose names resolve to a different owner; the two counting scopes are not interchangeable.
@@ -230,7 +274,7 @@ The table counts every tracked regular file whose path ends in `.lean` in this r
 | [Boolean cube](boolean-cube/) | 39 | 6,107 |
 | [Node-dependent reconstruction](node-dependent-reconstruction/) | 11 | 1,439 |
 | [Ternary local recovery](ternary-local-recovery/) | 7 | 1,247 |
-| [Shared proof sources](shared/) | 1,719 | 214,149 |
+| [Shared proof sources](shared/) | 1,721 | 214,289 |
 | [Root separation](root-separation/) | 190 | 26,633 |
 | [Rank-budget barriers](rank-budget-barriers/) | 676 | 78,056 |
 | [Retained execution](checked-retained-execution/) | 3,208 | 345,397 |
@@ -240,11 +284,18 @@ The table counts every tracked regular file whose path ends in `.lean` in this r
 | [2CNF parity projections](2cnf-constant-derivatives/) | 960 | 114,345 |
 | [Determinants and basis sums v4](basis-weights/) | 206 | 19,059 |
 | [Rank three and arbitrary rank](rank-three-matroids/) | 130 | 10,956 |
-| **Repository total** | **21,085** | **1,905,759** |
+| [Hadamard powers](hadamard-powers/) | 63 | 5,123 |
+| [Multislice codes](multislice-words/) | 94 | 8,248 |
+| [Matching entropy](matching-entropy/) | 101 | 11,032 |
+| [Orthogonality graphs](orthogonality-colorings/) | 24 | 1,725 |
+| [Read-once formulas](read-once-entropy/) | 29 | 2,418 |
+| **Repository total** | **21,398** | **1,934,445** |
 
 These are source-tree metrics, not counts of independent proofs or recompiled modules. In particular, Papers 2 and 3 share a proof project, and the upper-bound directory, Paper 12 v4, Paper 13 v2 and Paper 14 include reused source files. The audit table above gives a separate measure.
 
 ## Lean source layout
+
+Papers 21–25 each have a standalone `formal/` directory. The [shared verifier](shared/five-papers/README.md) runs them in separate environments.
 
 Each paper has its own Lean entry point or existing shared core. The current proof modules are registered in the papers’ normal builds; section-specific logs and historical reproductions are retained as verification evidence.
 

@@ -1,0 +1,4 @@
+import Article
+open OrthoColor
+example {n d : ℕ} (h : 12 ≤ n) (a : 4 ∣ n) (b : 1 ≤ d) :
+    Projective n d n ↔ n ∣ (d+1) := optimal h a b

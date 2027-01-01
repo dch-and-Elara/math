@@ -1,0 +1,7 @@
+Negative.lean:6:2: error: Type mismatch
+  conjugate_price μ
+has type
+  price μ = ∏ j ∈ range (size μ), (j + 1) ^ #{a | j < μ a}
+but is expected to have type
+  ∏ i, (μ i).factorial = ∏ j ∈ range (∑ i, μ i), (j + 1) ^ #{i | j < μ i} + 1
+exit=1 elapsed=7.16

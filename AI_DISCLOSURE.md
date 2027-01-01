@@ -23,3 +23,7 @@ AI assistants contributed to the proof for arbitrary fields, developing the coro
 ## Common forests, version 2, and Papers 15–20
 
 AI assistants contributed to developing and revising the mathematical arguments, preparing English manuscripts, implementing Lean proofs, assembling finite certificates and running the checks. The [verification guide](shared/seven-papers/README.md) distinguishes formal declarations, compiler output and external mathematical inputs. The individual paper indexes identify hypotheses retained at each interface.
+
+## Papers 21–25
+
+AI assistants contributed to mathematical arguments, drafting, editing, typesetting, Lean formalization and verification. The [verification guide](shared/five-papers/README.md) describes the original builds and the checks repeated for the public release. The individual theorem indexes link the mathematical claims to declarations and their assumptions.

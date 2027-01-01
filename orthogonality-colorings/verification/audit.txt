@@ -1,0 +1,13 @@
+lean -j2  -o <output>/Audit.olean Audit.lean
+SHA256 77d42a51b5ef629348ffef466fcdb5a994b7e093088ed7ac64b0b3ada9179977
+'OrthoColor.dimension_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthoColor.Coloring.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthoColor.Coloring.full_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthoColor.Blocks.partial_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthoColor.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthoColor.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthoColor.one_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthoColor.Solution.lemma_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrthoColor.Coloring.original_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 elapsed=3.63

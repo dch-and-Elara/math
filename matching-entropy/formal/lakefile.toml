@@ -1,0 +1,14 @@
+name = "matchingentropy"
+version = "1.0.0"
+allowNonModules = true
+leanOptions = { backward.isDefEq.respectTransparency = false }
+defaultTargets = ["Article"]
+
+[[lean_lib]]
+name = "Article"
+roots = ["Article", "OddWheelActualAffineChart", "OddWheelActualBoundaryCut", "OddWheelActualCutSupport", "OddWheelActualInterior", "OddWheelActualK4", "OddWheelActualLabelLift", "OddWheelActualLabelMax", "OddWheelActualLabelledLaw", "OddWheelActualPerfectSets", "OddWheelActualSimpleAllRoots", "OddWheelActualSimpleInduction", "OddWheelContractedChildTyped", "OddWheelCutComplementDoubleLabels", "OddWheelCutContractionGeometry", "OddWheelCutCoordinatesOriginal", "OddWheelCutLabelEntropy", "OddWheelExactChildEndpointModels", "OddWheelFiniteProductLift", "OddWheelNormalizedContraction", "OddWheelOriginalCoordinates", "OddWheelOriginalCurvature", "OddWheelOriginalCutDeficit", "OddWheelOriginalTypedTightCutInduction", "OddWheelPhysicalCutCharges", "OddWheelPhysicalCutEquiv", "OddWheelPhysicalCutLaws", "OddWheelPhysicalEdgeFibreMax", "OddWheelPhysicalLabelAdapter", "OddWheelPhysicalLabelInverse", "OddWheelPhysicalZeroSpokeBridge", "OddWheelThreeChoiceAnalytic", "OddWheelTypedChildLabelReadout", "OddWheelTypedChildLawInverse", "OddWheelTypedChildLawTransport", "OddWheelTypedChildMatchings", "OddWheelTypedChildRootCharge", "OddWheelWorstRoot"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"

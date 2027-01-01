@@ -1,0 +1,67 @@
+[
+  {
+    "paper": 21,
+    "directory": "hadamard-powers",
+    "title": "Classification and stability for consecutive Hadamard powers",
+    "pages": 13,
+    "modules": 62,
+    "files": 63,
+    "lines": 5123,
+    "groups": 23,
+    "named": 77,
+    "declarations": 764,
+    "theorems": 606
+  },
+  {
+    "paper": 22,
+    "directory": "multislice-words",
+    "title": "Minimum words on multislices over arbitrary abelian groups",
+    "pages": 9,
+    "modules": 93,
+    "files": 94,
+    "lines": 8248,
+    "groups": 16,
+    "named": 59,
+    "declarations": 1317,
+    "theorems": 932
+  },
+  {
+    "paper": 23,
+    "directory": "matching-entropy",
+    "title": "A six-vertex extremal principle for perfect-matching entropy",
+    "pages": 6,
+    "modules": 100,
+    "files": 101,
+    "lines": 11032,
+    "groups": 17,
+    "named": 43,
+    "declarations": 2002,
+    "theorems": 1504
+  },
+  {
+    "paper": 24,
+    "directory": "orthogonality-colorings",
+    "title": "Dimension divisibility for optimal quantum colorings of orthogonality graphs",
+    "pages": 3,
+    "modules": 23,
+    "files": 24,
+    "lines": 1725,
+    "groups": 13,
+    "named": 38,
+    "declarations": 387,
+    "theorems": 309
+  },
+  {
+    "paper": 25,
+    "directory": "read-once-entropy",
+    "title": "Sharp local Fourier entropy loss in read-once Boolean formulas",
+    "pages": 4,
+    "modules": 28,
+    "files": 29,
+    "lines": 2418,
+    "groups": 15,
+    "named": 60,
+    "declarations": 538,
+    "theorems": 364
+  }
+]

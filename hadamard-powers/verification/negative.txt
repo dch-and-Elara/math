@@ -1,0 +1,7 @@
+Negative.lean:3:41: error: Type mismatch
+  all_arcs
+has type
+  (pieces nonreal).ncard = 18
+but is expected to have type
+  (pieces nonreal).ncard = 17
+exit=1 elapsed=7.11

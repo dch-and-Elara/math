@@ -1,0 +1,33 @@
+EXTERNAL 5570 modules
+REPLAYED Article.Cube 74
+REPLAYED Article.Walsh 38
+REPLAYED Article.Influence 22
+REPLAYED Article.Split 38
+REPLAYED Article.Correction 19
+REPLAYED Article.Pairs 12
+REPLAYED Article.Scalar 31
+REPLAYED Article.Concavity 8
+REPLAYED Article.Series 28
+REPLAYED Article.Growth 7
+REPLAYED Article.Diagonal 16
+REPLAYED Article.Barrier 27
+REPLAYED Article.State 26
+REPLAYED Article.Upper 14
+REPLAYED Article.Realize 26
+REPLAYED Article.Move 12
+REPLAYED Article.Steps 5
+REPLAYED Article.Sharp 3
+REPLAYED Article.Surface 22
+REPLAYED Article.Escape 2
+REPLAYED Article.Restriction 6
+REPLAYED Article.Global 2
+REPLAYED Article.Main 9
+REPLAYED Article.Original 10
+REPLAYED Article.Path 30
+REPLAYED Article.Potential 20
+REPLAYED Article.Curves 31
+REPLAYED Article 0
+DISTINCT 538 REPEATED 0
+GENERATED 0 executable companions
+KERNEL REPLAY FINISHED 28 modules 538 declarations
+exit=0 elapsed=5.08

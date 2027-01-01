@@ -1,0 +1,115 @@
+OrthoColor.Blocks.dimension {n d : ℕ} {S : OrthoColor.Solution n d} {Q : Fin n → OrthoColor.Op d}
+  (H : OrthoColor.Blocks S Q) (hn : 8 ≤ n) (i : Fin n) : d = n * Module.finrank ℂ ↥(Matrix.mulVecLin (Q i)).range
+'OrthoColor.Blocks.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Blocks.idem {n d : ℕ} {S : OrthoColor.Solution n d} {Q : Fin n → OrthoColor.Op d} (H : OrthoColor.Blocks S Q)
+  (i : Fin n) : Q i * Q i = Q i
+'OrthoColor.Blocks.idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Blocks.left_support {n d : ℕ} {i j : Fin n} {S : OrthoColor.Solution n d} {Q : Fin n → OrthoColor.Op d}
+  (H : OrthoColor.Blocks S Q) (ij : i ≠ j) : (Q i + Q j) * S.X i j = S.X i j
+'OrthoColor.Blocks.left_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Blocks.partial_unitary {n d : ℕ} {i j : Fin n} {S : OrthoColor.Solution n d} {Q : Fin n → OrthoColor.Op d}
+  (H : OrthoColor.Blocks S Q) (hn : 8 ≤ n) (ij : i ≠ j) :
+  have U := S.X i j * Q i;
+  U.conjTranspose * U = Q i ∧ U * U.conjTranspose = Q j
+'OrthoColor.Blocks.partial_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Blocks.support {n d : ℕ} {i j : Fin n} {S : OrthoColor.Solution n d} {Q : Fin n → OrthoColor.Op d}
+  (H : OrthoColor.Blocks S Q) (ij : i ≠ j) : S.X i j * (Q i + Q j) = S.X i j
+'OrthoColor.Blocks.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Blocks.trace_rank {n d : ℕ} {S : OrthoColor.Solution n d} {Q : Fin n → OrthoColor.Op d}
+  (H : OrthoColor.Blocks S Q) (i : Fin n) : Matrix.trace (Q i) = ↑(Module.finrank ℂ ↥(Matrix.mulVecLin (Q i)).range)
+'OrthoColor.Blocks.trace_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Coloring.amplify {n d c : ℕ} (Q : OrthoColor.Coloring n d c) (m : ℕ) : OrthoColor.Coloring n (d * m) c
+'OrthoColor.Coloring.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Coloring.bound {n d c : ℕ} (C : OrthoColor.Coloring n d c) (dn : 4 ∣ n) (hn : 0 < n) (hd : 0 < d) : n ≤ c
+'OrthoColor.Coloring.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Coloring.equality {n d : ℕ} (Q : OrthoColor.Coloring n d n) (dn : 4 ∣ n) (hn : 0 < n) (a : Fin n) :
+  ↑n • OrthoColor.mean (Q.P a) = 1 ∧
+    ∀ (s : OrthoColor.Vertex n), s ≠ ∅ → Finset.card s ≠ 2 → Finset.card sᶜ ≠ 2 → OrthoColor.cf (Q.P a) s = 0
+'OrthoColor.Coloring.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Coloring.formula {n d : ℕ} (C : OrthoColor.Coloring n d n) (a : Fin n) (dn : 4 ∣ n) (hn : 12 ≤ n)
+  (x : OrthoColor.Vertex n) (hx : OrthoColor.χ Finset.univ x = 1) :
+  ↑n • C.P a x = 1 + ∑ s ∈ Finset.powersetCard 2 Finset.univ, OrthoColor.χ s x • (C.solution dn hn a).A s
+'OrthoColor.Coloring.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Coloring.full_projection {n d : ℕ} (C : OrthoColor.Coloring n d n) (a : Fin n) (dn : 4 ∣ n) (hn : 12 ≤ n)
+  (x : OrthoColor.Vertex n) :
+  have A := (C.solution dn hn a).A;
+  OrthoColor.series A x * OrthoColor.series A x = ↑n • OrthoColor.series A x
+'OrthoColor.Coloring.full_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Coloring.original_coefficients {n D : ℕ} (C : OrthoColor.Coloring n D n) (a : Fin n) (dn : 4 ∣ n)
+  (hn : 12 ≤ n) (x : OrthoColor.Vertex n) (hx : OrthoColor.χ Finset.univ x = 1) :
+  C.P a x = (↑n)⁻¹ • 1 + ∑ s ∈ Finset.powersetCard 2 Finset.univ, OrthoColor.χ s x • (↑n)⁻¹ • (C.solution dn hn a).A s
+'OrthoColor.Coloring.original_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Coloring.total_loss {n d c : ℕ} (C : OrthoColor.Coloring n d c) (dn : 2 ∣ n) :
+  ∑ a, OrthoColor.loss (C.P a) = (↑(OrthoColor.bal n).card * (↑c - ↑n)) • 1
+'OrthoColor.Coloring.total_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Fourier.coloring (n : ℕ) [NeZero n] : OrthoColor.Coloring n n n
+'OrthoColor.Fourier.coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Solution.blocks {n d : ℕ} (S : OrthoColor.Solution n d) (dn : 2 ∣ n) (hn : 8 ≤ n) :
+  ∃ Q, OrthoColor.Blocks S Q
+'OrthoColor.Solution.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Solution.disjoint {n d : ℕ} {i j k l : Fin n} (S : OrthoColor.Solution n d) (hn : 8 ≤ n) (ij : i ≠ j)
+  (ik : i ≠ k) (il : i ≠ l) (jk : j ≠ k) (jl : j ≠ l) (kl : k ≠ l) : S.X i j * S.X k l = 0
+'OrthoColor.Solution.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Solution.eqn {n d : ℕ} (self : OrthoColor.Solution n d) (s : OrthoColor.Vertex n) (z : Finset (Fin n)) :
+  z ∈ OrthoColor.bal n → ∑ t, OrthoColor.χ t z • OrthoColor.coeff self.A s t = 0
+'OrthoColor.Solution.eqn' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Solution.full_edge {n d : ℕ} (S : OrthoColor.Solution n d) {z : OrthoColor.Vertex n}
+  (hz : z ∈ OrthoColor.bal n) (x : OrthoColor.Vertex n) :
+  OrthoColor.series S.A x * OrthoColor.series S.A (symmDiff x z) = 0
+'OrthoColor.Solution.full_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Solution.lemma_two {n D : ℕ} (S : OrthoColor.Solution n D) (dn : 2 ∣ n) (hn : 8 ≤ n) :
+  ∃ B,
+    (∀ (i : Fin n), Matrix.conjTranspose (B i) = B i) ∧
+      (∀ (i j : Fin n), i ≠ j → S.unscaled i j * S.unscaled i j = B i + B j) ∧
+        ∑ i, B i = (↑n ^ 2)⁻¹ • 1 ∧ OrthoColor.Blocks S fun i => ↑n ^ 2 • B i
+'OrthoColor.Solution.lemma_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Solution.squares {n d : ℕ} (S : OrthoColor.Solution n d) (hn : 8 ≤ n) :
+  ∃ B, ∀ (i j : Fin n), i ≠ j → S.X i j * S.X i j = B i + B j
+'OrthoColor.Solution.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Solution.total {n d : ℕ} {S : OrthoColor.Solution n d} {B : Fin n → OrthoColor.Op d}
+  (hs : ∀ (i j : Fin n), i ≠ j → S.X i j * S.X i j = B i + B j) (dn : 2 ∣ n) : ∑ i, B i = 1
+'OrthoColor.Solution.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Solution.triple {n d : ℕ} {i j k : Fin n} (S : OrthoColor.Solution n d) (hn : 8 ≤ n) (ij : i ≠ j)
+  (ik : i ≠ k) (jk : j ≠ k) : S.X i k * S.X j k + S.X j k * S.X i k = S.X i j
+'OrthoColor.Solution.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.Solution.unscaled {n D : ℕ} (S : OrthoColor.Solution n D) (i j : Fin n) : OrthoColor.Op D
+'OrthoColor.Solution.unscaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.dimension_theorem {n d : ℕ} (hn : 12 ≤ n) (dn : 4 ∣ n) (hd : 1 ≤ d) :
+  n ≤ OrthoColor.chromatic n d ∧ (OrthoColor.chromatic n d = n ↔ n ∣ d)
+'OrthoColor.dimension_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.eig_compl {n : ℕ} (dn : 4 ∣ n) (s : OrthoColor.Vertex n) : OrthoColor.eig sᶜ = OrthoColor.eig s
+'OrthoColor.eig_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.eigenvector {n : ℕ} (s x : OrthoColor.Vertex n) :
+  (∑ z ∈ OrthoColor.bal n, OrthoColor.χ s (symmDiff x z)) / ↑(OrthoColor.bal n).card =
+    OrthoColor.normalized s * OrthoColor.χ s x
+'OrthoColor.eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.gap {n d : ℕ} (hn : 12 ≤ n) (dn : 4 ∣ n) (k : ℕ) (h : n * k < d) (g : d < n * (k + 1)) :
+  n < OrthoColor.chromatic n d
+'OrthoColor.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.least {n : ℕ} (hn : 0 < n) (d : ℕ) : IsLeast {c | OrthoColor.Projective n d c} (OrthoColor.chromatic n d)
+'OrthoColor.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.min_level {n : ℕ} (dn : 4 ∣ n) (n0 : n ≠ 0) (s : OrthoColor.Vertex n) :
+  0 ≤ OrthoColor.shift s ∧ (OrthoColor.shift s = 0 → Finset.card s = 2 ∨ Finset.card sᶜ = 2)
+'OrthoColor.min_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.necessary {n d : ℕ} (dn : 4 ∣ n) (hn : 12 ≤ n) (h : OrthoColor.Admits n d n) : n ∣ d
+'OrthoColor.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.normalized_even {n : ℕ} (dn : 2 ∣ n) (s : OrthoColor.Vertex n) {j : ℕ} (h : Finset.card s = 2 * j) :
+  OrthoColor.normalized s = (-1) ^ j * ↑((n / 2).choose j) / ↑(n.choose (2 * j))
+'OrthoColor.normalized_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.odd_eig {n : ℕ} (dn : 2 ∣ n) (s : OrthoColor.Vertex n) {j : ℕ} (h : Finset.card s = 2 * j + 1) :
+  OrthoColor.eig s = 0
+'OrthoColor.odd_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.one_extra {n : ℕ} (hn : 12 ≤ n) (dn : 4 ∣ n) : n < OrthoColor.chromatic n (n + 1)
+'OrthoColor.one_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.optimal {n d : ℕ} (hn : 12 ≤ n) (dn : 4 ∣ n) (_hd : 1 ≤ d) : OrthoColor.Projective n d n ↔ n ∣ d
+'OrthoColor.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.pair_eig {n : ℕ} (dn : 2 ∣ n) {s : OrthoColor.Vertex n} (h : Finset.card s = 2) :
+  (↑n - 1) * OrthoColor.eig s = -↑(OrthoColor.bal n).card
+'OrthoColor.pair_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.projective_iff {n d c : ℕ} : OrthoColor.Projective n d c ↔ OrthoColor.Admits n d c
+'OrthoColor.projective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.sign_bijective (n : ℕ) : Function.Bijective OrthoColor.encode
+'OrthoColor.sign_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrthoColor.sufficient {n d : ℕ} (hn : 0 < n) (h : n ∣ d) : OrthoColor.Admits n d n
+'OrthoColor.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 elapsed=3.37

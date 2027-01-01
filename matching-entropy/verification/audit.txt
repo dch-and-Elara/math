@@ -1,0 +1,23 @@
+lean -j2 -Dbackward.isDefEq.respectTransparency=false -o <output>/Audit.olean Audit.lean
+SHA256 5c1ceacf3a8e34163ecc5389f168cbe2da8b45411a06bf124bd5a4de0c29c226
+'MFS.OddWheelLabelled.original_L34_all_parallel_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFS.OddWheelWorstRoot.Coordinates.true_fibre_maximum_entropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MFS.OddWheelIndexedLaw.hub_root_is_worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MFS.OddWheelRooted.three_uniform_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.edmonds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.Split.exact_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.Map.exact_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.explicit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.six_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.fixed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.cap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.strict_at_nonvertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.explicit_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.ratio_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.uniform_truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingEntropy.Net.truncated_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0 elapsed=7.45

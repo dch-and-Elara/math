@@ -1,0 +1,25 @@
+CHECKED Article.Cube 52 30
+CHECKED Article.Walk 22 20
+CHECKED Article.Flip 9 8
+CHECKED Article.Walsh 21 18
+CHECKED Article.Spectrum 12 12
+CHECKED Article.Energy 19 16
+CHECKED Article.Trace 8 7
+CHECKED Article.Equality 9 9
+CHECKED Article.Fold 31 23
+CHECKED Article.Edges 33 17
+CHECKED Article.Rectangle 11 9
+CHECKED Article.Decompose 18 17
+CHECKED Article.Products 14 13
+CHECKED Article.Sum 12 11
+CHECKED Article.Blocks 23 17
+CHECKED Article.Divides 8 8
+CHECKED Article.Fourier 24 21
+CHECKED Article.Amplify 13 10
+CHECKED Article.Main 19 16
+CHECKED Article.Levels 17 16
+CHECKED Article.Extension 5 5
+CHECKED Article.Unscaled 7 6
+CHECKED Article 0 0
+AXIOM AUDIT FINISHED 23 modules 387 declarations 309 theorems
+exit=0 elapsed=4.15

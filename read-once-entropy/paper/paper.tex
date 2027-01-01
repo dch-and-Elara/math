@@ -1,0 +1,267 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm,top=24mm,bottom=24mm,footskip=13mm]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{HTML}{18495C}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Chuhang Ding},pdftitle={Sharp local Fourier entropy loss in read-once Boolean formulas}}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\newcommand{\major}[1]{\section*{\color{ink}#1}}
+\newcommand{\minor}[1]{\subsection*{#1}}
+\begin{document}
+\begin{center}
+{\small\sffamily\color{ink} PREPRINT\quad$\cdot$\quad 1 JANUARY 2027}\par\vspace{8pt}
+{\LARGE\bfseries Sharp local Fourier entropy loss in read-once Boolean formulas\par}
+\vspace{6pt}
+{\large Chuhang Ding}\par
+{\small Peking University}
+\end{center}
+\begin{abstract}
+For a read-once AND/OR/NOT formula on independent fair bits, restrict one active coordinate and average the two resulting spectral entropies. The supremum of the entropy loss divided by that coordinate's influence is \(\pi^2/2\) in natural units. We derive the bound from an exact recursion and exhibit a sequence of finite formulas approaching it. A two-parameter envelope records the effects of output bias and influence.
+\end{abstract}
+\major{1. Restriction and the sharp constant}
+Let \(h\) be a Boolean formula on independent uniform bits in which no
+variable occurs twice. We allow AND, OR and NOT, and write \(f=1-2h\).
+For \(S\subseteq[n]\) let \(\widehat f(S)\) be the coefficient of
+\((-1)^{\sum_{i\in S}x_i}\) in the orthonormal Walsh expansion.
+Put \(\eta(a)=-a\log a\) for \(a>0\), with \(\eta(0)=0\). Define
+\[
+ H(f)=\sum_S\eta(\widehat f(S)^2),\qquad
+ I_k(f)=\Pr[f(x)\ne f(x\oplus e_k)],\qquad I(f)=\sum_k I_k(f).
+\]
+For the two restrictions \(f_{k=b}\) obtained by fixing bit \(k\), let
+\[
+ D_k(f)=H(f)-\tfrac12\bigl(H(f_{k=0})+H(f_{k=1})\bigr).
+\]
+In \href{https://doi.org/10.5281/zenodo.24064349}{\emph{Read-once formulas and a question of Han on the Fourier entropy-influence conjecture}},
+Yitzchak Shmalo obtains the local bound with constant \(5+\log 4\)
+(Theorem 5.1) and asks about the value suggested by a limiting chain
+(Remark 5.6). We resolve that local question.
+
+\noindent\textbf{Theorem 1.}
+Over finite read-once formulas and coordinates with \(I_k(f)>0\),
+\[
+ \sup_{f,k}\frac{D_k(f)}{I_k(f)}=\frac{\pi^2}{2}.
+\]
+Every finite instance satisfies strict inequality. Binary AND and OR
+alone suffice to approach the supremum. In particular,
+\(H(f)\le(\pi^2/2) I(f)\) for this class.
+
+We first describe a two-dimensional state for the recursion in
+Shmalo's Proposition 5.3. A potential on this state space will give both
+the universal constant and a sharp conditional bound.
+
+\minor{The contribution of a Walsh pair}
+For nonnegative \(l,m\) define the symmetric function
+\[
+ \Phi(l,m)=\eta(l)+\eta(m)-\tfrac12\left[
+ \eta\bigl((\sqrt l+\sqrt m)^2\bigr)+\eta\bigl((\sqrt l-\sqrt m)^2\bigr)\right].
+\]
+It is homogeneous of degree one because the terms containing the logarithm
+of the scaling factor cancel. A Walsh pair \(a=\widehat f(A)\),
+\(b=\widehat f(A\cup\{k\})\), where \(k\notin A\), gives coefficients
+\(a+b,a-b\) upon restriction. Consequently
+\(D_k(f)=\sum_{A\not\ni k}\Phi(a^2,b^2)\).
+Input flips and output negation preserve both the loss and influence.
+
+Push negations to leaves and simplify constants. Along the path from
+the distinguished leaf \(k\), denote the current Boolean subformula
+by \(h\) and write
+\[
+ \mu=\mathbb E h,\quad c=1-2\mu,\quad t=I_k(1-2h),\quad D=D_k(1-2h).
+\]
+The two conditional means of \(h\) differ in absolute value by \(t\):
+the change in \(h\) has a fixed sign by unateness. Thus
+\(\lvert\widehat f(\{k\})\rvert=t\) for the current sign function,
+and \(\min(\mu,1-\mu)\ge t/2\). At the leaf \((\mu,t,D)=(1/2,1,0)\).
+
+\minor{An exact gate recursion}
+At an AND gate let \(u=h\), and let \(Y\) be the product of all sibling
+outputs. At an OR gate let \(u=1-h\) and take the product of their
+complements instead. Then \(u,Y\) use disjoint variables. Write
+\(\nu=\mathbb E u\) and \(\beta=\mathbb E Y\). Along an active path
+\(0<\beta\le1\). We have \(t'=\beta t\), with
+\(\mu'=\beta\mu\) for AND and \(\mu'=1-\beta(1-\mu)\) for OR.
+
+Up to a global sign the new function is \(1-2uY\).
+The product alone has coefficients
+\(-2\widehat u(A)\widehat Y(B)\) on the two variable sets.
+For the inner factor, the pair indexed by the empty set changes its
+first square from \(c^2\) to \(4\nu^2\) upon dropping the constant 1.
+Hence
+\[
+ 4\sum_{A\not\ni k}\Phi\bigl(\widehat u(A)^2,\widehat u(A\cup\{k\})^2\bigr)
+ =D-\Phi(c^2,t^2)+\Phi(4\nu^2,t^2).
+\]
+Parseval gives \(\sum_B\widehat Y(B)^2=\beta\), and
+\(\widehat Y(\varnothing)=\beta\). Multiplying by \(\beta\) and
+restoring the new empty-set pair therefore gives
+\[
+ D'=\beta\bigl[D-\Phi(c^2,t^2)+\Phi(4\nu^2,t^2)\bigr]
+ -\beta^2\Phi(4\nu^2,t^2)+\Phi((c')^2,(t')^2).
+\]
+Divide by \(t'\) and telescope the corrected loss
+\((D-\Phi(c^2,t^2))/t\) through the \(L\) gates. Its initial value is zero, so
+\begin{equation}
+ \frac{D_k(f)}{I_k(f)}=\sum_{\ell=1}^L
+ (t_{\ell-1}-t_\ell)\frac{\Phi(4\nu_\ell^2,t_{\ell-1}^2)}{t_{\ell-1}^2}
+ +\frac{\Phi(c_L^2,t_L^2)}{t_L}.
+\end{equation}
+
+\major{2. The path integral and its potential}
+Put \(r=\mu/t\), \(s=(1-\mu)/t\), so \(r,s\ge1/2\),
+\(r+s=1/t\) and \(c=t(s-r)\). An AND step fixes \(r\) and
+increases \(s\) weakly. An OR step fixes \(s\) and increases \(r\)
+weakly. Set \(G(z)=\Phi(z^2,1)\) for \(z\ge0\) and \(F(x)=G(2x)\) for
+\(x\ge1/2\). The AND coefficient of \(t_{\ell-1}-t_\ell\) in (1) is
+\(F(r)\), and the OR coefficient is \(F(s)\). Since
+\(\int_{s_0}^{s_1}(r+s)^{-2}\,ds=t_0-t_1\) at fixed \(r\),
+the sum is exactly the integral along the resulting axis path \(\gamma\):
+\begin{equation}
+ \int_\gamma A\,dr+B\,ds,\qquad A=\frac{F(s)}{(r+s)^2},\qquad
+ B=\frac{F(r)}{(r+s)^2}.
+\end{equation}
+By homogeneity the final contribution is
+\begin{equation}
+ T(r,s)=\frac{G(|r-s|)}{r+s}.
+\end{equation}
+
+\minor{Scalar estimates}
+With continuous values at zero factors, direct expansion gives
+\begin{align*}
+ G(z)&=(z+1)^2\log(z+1)+(z-1)^2\log|z-1|-2z^2\log z,\\
+ G'(z)&=2\bigl[(z+1)\log(z+1)+(z-1)\log|z-1|-2z\log z\bigr].
+\end{align*}
+For \(0<z<1\) all three terms in brackets are positive. For \(z>1\)
+strict convexity of \(x\log x\) gives the same sign. At \(1\) the
+derivative is continuous. In particular \(G\) increases strictly from
+\(G(0)=0\), with \(G(1)=4\log2\). For \(z>1\),
+\(G''(z)=2\log(1-z^{-2})<0\). Thus \(F\) is increasing,
+concave and continuously differentiable on its closed half-line.
+Expanding \(\log(1\pm1/z)\) at infinity gives
+\(G(z)=2\log z+O(1)\).
+
+\minor{Comparison for all monotone paths}
+For \(r\ge s\) define
+\begin{equation}
+ V(r,s)=\int_{1/2}^s\frac{F(x)}{2x^2}\,dx+
+ F(s)\left(\frac1{2s}-\frac1{r+s}\right),
+\end{equation}
+and extend by symmetry. This is the cost of following the diagonal
+to \((s,s)\), then increasing \(r\) alone. Direct differentiation yields
+\begin{equation}
+ V_r=A,\qquad V_s=\frac{F(s)}{(r+s)^2}
+ +F'(s)\left(\frac1{2s}-\frac1{r+s}\right)\ge B.
+\end{equation}
+Indeed \(F(r)-F(s)\le F'(s)(r-s)\), whereas
+\((r+s)^2(1/(2s)-1/(r+s))=(r-s)(r+s)/(2s)\ge r-s\).
+On the diagonal both partial derivatives equal \(F(s)/(4s^2)\), so
+the two formulas glue continuously with matching derivatives.
+As \(V(1/2,1/2)=0\), integration along any coordinatewise nondecreasing,
+piecewise smooth path from the initial point bounds (2) by \(V(r,s)\).
+This comparison allows arbitrary crossings of the diagonal.
+
+\major{3. The terminal term and the exact integral}
+Suppose \(r\ge s\). Continue the path analytically by increasing \(s\)
+to \(r\) and then following the diagonal to infinity. Its added cost is
+\[
+ F(r)\left(\frac1{r+s}-\frac1{2r}\right)
+ +\int_r^\infty\frac{F(x)}{2x^2}\,dx
+ \ \ge\ \frac{F(r)}{r+s}\ >\ T(r,s),
+\]
+since \(2r>r-s\). Truncating this path at a finite diagonal point,
+applying (5) and taking a limit gives, also by symmetry,
+\begin{equation}
+ \frac{D_k(f)}{I_k(f)}<J=\int_{1/2}^\infty\frac{F(x)}{2x^2}\,dx
+ =\int_1^\infty\frac{G(z)}{z^2}\,dz.
+\end{equation}
+To evaluate \(J\), integrate by parts using \(G(z)/z\to0\). Put
+\(L(u)=(1+u)\log(1+u)+(1-u)\log(1-u)\). Substitution gives
+\(G'(1/u)=2L(u)/u\). As \(L(u)=O(u^2)\) at zero and
+\(L(1)=2\log2\), a second integration by parts yields
+\begin{align*}
+ J&=4\log2+\int_1^\infty\frac{G'(z)}z\,dz
+   =4\log2+2\int_0^1\frac{L(u)}{u^2}\,du\\
+  &=2\int_0^1\frac{\log(1+u)-\log(1-u)}u\,du
+   =4\sum_{j\ge0}\frac1{(2j+1)^2}=\frac{\pi^2}2 .
+\end{align*}
+Here the logarithmic singularity at 1 is integrable. The positive odd
+power series for the logarithmic difference permits termwise integration
+by monotone convergence, and the final equality uses the Basel sum.
+
+\major{4. Sharpness at every endpoint}
+\noindent\textbf{Theorem 2.}
+For \(r,s\ge1/2\) put \(P(r,s)=V(r,s)+T(r,s)\). The upper boundary
+of the closure of attainable triples \((r,s,D_k/I_k)\) at every finite
+endpoint \((r,s)\) is exactly \(P(r,s)\). Binary read-once AND/OR
+formulas suffice for the approximating triples.
+
+\noindent\textit{Proof.}
+The upper bound follows from (1)--(5) and the continuity of \(P\).
+Suppose \(r\ge s\). Approximate the diagonal up to \((s,s)\) by a
+staircase of equal increments, first horizontal and then vertical.
+Complete it by a horizontal segment to \((r,s)\). For mesh \(\delta\)
+the cost on the staircase differs from the diagonal cost by at most
+\(2(s-1/2)\omega(\delta)\), where \(\omega\) is a common modulus of
+continuity of \(A,B\) on the compact square \([1/2,s]^2\) in the maximum
+norm. The final segment has the exact remaining cost in (4).
+
+For every nonzero move choose the desired gate parameter
+\(\beta=t_{\rm new}/t_{\rm old}\in(0,1)\). A vertical move calls for
+an AND sibling of mean \(\beta\), a horizontal one for an OR sibling
+of mean \(1-\beta\). Every dyadic probability strictly between zero
+and one is realized by a finite read-once formula: from a fair bit,
+adjoining a fresh fair bit by AND sends \(p\) to \(p/2\), and by OR
+to \((1+p)/2\). Induction on the reduced denominator gives all such
+probabilities.
+
+Choose dyadic approximations independently on fresh disjoint sets of
+bits, retaining the initial distinguished leaf. For any fixed finite
+staircase the states and the terms of (1) vary continuously in these
+parameters, since all the influences remain positive near the prescribed
+values. Choose the approximation errors at each refinement so that the
+endpoint and cost errors tend to zero. This gives the required sequence,
+including the terminal term by continuity. When \(s=1/2\) the diagonal
+part is empty. The initial endpoint itself is a leaf. Interchanging
+the gate roles treats \(s\ge r\). \(\square\)
+
+On the diagonal \(T(R,R)=0\). Letting \(R\) tend to infinity and choosing
+successively accurate finite approximations proves the lower bound in
+Theorem 1. The sharpness for prescribed endpoints is a statement about
+closure, since irrational endpoint data need not be attained exactly.
+
+\minor{A quantitative deficit and the global consequence}
+The continuation estimate of Section 3 gives
+\[
+ \frac{\pi^2}2-\frac{D_k(f)}{I_k(f)}
+ \ \ge\ \frac{F(\max(r,s))-G(|r-s|)}{r+s}>0.
+\]
+The right side is bounded away from zero on every compact set of
+endpoints. Thus approaching the supremum forces \(t=1/(r+s)\to0\).
+This is a necessary condition.
+
+Finally, for each \(j\ne k\), conditioning on bit \(k\) expresses \(I_j(f)\)
+as the average of \(I_j\) for the two restrictions. Their average total
+influence is therefore \(I(f)-I_k(f)\). These restrictions simplify
+to constants or read-once formulas. Induction from constant functions
+using the definition of \(D_k\) and (6) proves the global assertion in
+Theorem 1. The optimum of the global ratio \(H/I\) is a separate
+question. The path argument uses disjoint unate gates throughout and
+makes no assertion for arbitrary Boolean functions.
+
+
+\minor{Formal verification}
+The accompanying Lean 4.37.1 project includes a statement index, an audit file
+and instructions for kernel replay. The index identifies the precise
+formal statements. Some proofs follow a different route from the exposition.
+\par\noindent\href{https://github.com/dch-and-Elara/math/tree/main/read-once-entropy}{\textsf{Proofs and verification records}}\quad
+\href{https://github.com/dch-and-Elara/math/blob/main/read-once-entropy/THEOREMS.md}{\textsf{Theorem index}}
+\par\smallskip
+{\footnotesize\noindent\textit{Disclosure.} AI assistants contributed to mathematical development, writing, editing and Lean formalization. This preprint has not undergone peer review.\par}
+\end{document}

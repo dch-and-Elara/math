@@ -1,0 +1,243 @@
+Multislice.ACode (I : Type) {B P : Type} (G : Type) [Fintype I] [AddCommGroup G] (μ : P → ℕ) (ν : B → ℕ) :
+  AddSubgroup (Multislice.Word I B → G)
+'Multislice.ACode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.BCode (I : Type) {B P : Type} (G : Type) [Fintype I] [AddCommGroup G] (μ : P → ℕ) (ν : B → ℕ) :
+  AddSubgroup (Multislice.Word I B → G)
+'Multislice.BCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Binary.flag_onto {I : Type} {K : Finset I} (y : ↥K → Multislice.Binary.F) :
+  ∃ z ⊆ K, Multislice.Binary.flag K z = y
+'Multislice.Binary.flag_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Binary.mask_roundtrip {I : Type} {K L : Finset I} (h : L ⊆ K) :
+  Multislice.Binary.maskOf (Multislice.Binary.readMask K L) = L
+'Multislice.Binary.mask_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Binary.mask_value {I : Type} {K : Finset I} (L : Module.Dual Multislice.Binary.F (↥K → Multislice.Binary.F))
+  {z : Finset I} (hz : z ⊆ K) :
+  ZMod.val (L (Multislice.Binary.flag K z)) = Multislice.bit (Multislice.Binary.maskOf L) z
+'Multislice.Binary.mask_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Binary.pattern_dual {I B G : Type} [AddCommGroup G] {R : Finset I} {S : Finset (Multislice.Word I B)}
+  {f : Multislice.Word I B → G} {d : ℕ} (p : Multislice.Pattern R S f d) :
+  Submodule.span Multislice.Binary.F ((fun i => Multislice.Binary.readMask p.K (p.L i)) '' ↑R) = ⊤ ∧
+    ∀ (i : I),
+      ∀ z ⊆ p.K,
+        ZMod.val ((Multislice.Binary.readMask p.K (p.L i)) (Multislice.Binary.flag p.K z)) = Multislice.bit (p.L i) z
+'Multislice.Binary.pattern_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Binary.pattern_of_spanning {I B G V : Type} [AddCommGroup G] [AddCommGroup V] [Module Multislice.Binary.F V]
+  [FiniteDimensional Multislice.Binary.F V] {R : Finset I} {f : Multislice.Word I B → G}
+  (L : I → Module.Dual Multislice.Binary.F V) (w : V → Multislice.Word I B) {S : Finset (Multislice.Word I B)}
+  (hs : ∀ (y : Multislice.Word I B), y ∈ S ↔ ∃ u, w u = y) (span : Submodule.span Multislice.Binary.F (L '' ↑R) = ⊤)
+  (out : ∀ i ∉ R, L i = 0) (reads : ∀ (i : I) (z u : V), w z i = w u i ↔ (L i) z = (L i) u)
+  (fixed : ∀ (z : V), Multislice.content R (w z) = Multislice.content R (w 0)) (nz : f (w 0) ≠ 0)
+  (torsion : f (w 0) + f (w 0) = 0) (constant : ∀ (z : V), f (w z) = f (w 0)) :
+  Nonempty (Multislice.Pattern R S f (Module.finrank Multislice.Binary.F V))
+'Multislice.Binary.pattern_of_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Binary.spanning_coordinates {I V : Type} [AddCommGroup V] [Module Multislice.Binary.F V]
+  [FiniteDimensional Multislice.Binary.F V] {R : Finset I} (L : I → Module.Dual Multislice.Binary.F V)
+  (span : Submodule.span Multislice.Binary.F (L '' ↑R) = ⊤) :
+  ∃ K ⊆ R, K.card = Module.finrank Multislice.Binary.F V ∧ ∃ e, ∀ (v : V) (i : ↥K), e v i = (L ↑i) v
+'Multislice.Binary.spanning_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.CCode (I : Type) {B P : Type} (G : Type) [Fintype I] [Fintype B] [Fintype P] [AddCommGroup G] (μ : P → ℕ)
+  (ν : B → ℕ) : AddSubgroup (Multislice.Word I B → G)
+'Multislice.CCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Change.exchange {I B P G : Type} [Fintype P] [Fintype B] [AddCommGroup G] {R : Finset I}
+  {S : Finset (Multislice.Word I B)} {f : Multislice.Word I B → G} {μ : P → ℕ} {a : P} {i k : I} {b c : B}
+  {x : Multislice.Word I B} (D : Multislice.Change R μ S f a i b c) (h : D.Maximal x) (mk : k ∈ D.marks x) (t : B)
+  (u : t ∈ Multislice.row S i b k) (ne : t ≠ D.left k) :
+  ∃ l ∈ Multislice.Other R S (μ a) i,
+    l ≠ k ∧ x l = t ∧ D.left l = D.left k ∧ D.right l = D.right k ∧ Multislice.sw x k l ∈ Multislice.slice S i b
+'Multislice.Change.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Change.single_block {I B P G : Type} [Fintype P] [Fintype B] [AddCommGroup G] {R : Finset I}
+  {S : Finset (Multislice.Word I B)} {f : Multislice.Word I B → G} {μ : P → ℕ} {a : P} {i : I} {b c : B}
+  (D : Multislice.Change R μ S f a i b c) :
+  Multislice.Block (R.erase i) (Multislice.slice S i b) f (Multislice.Other R S (μ a) i)
+'Multislice.Change.single_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Cube.linear {I B G : Type} [AddCommGroup G] {S : Finset (Multislice.Word I B)} {R : Finset I}
+  {f : Multislice.Word I B → G} {d : ℕ} (C : Multislice.Cube R S f d) (i : I) {z : Finset I} (hz : z ⊆ C.K) :
+  C.w z i = C.w ∅ i ↔ Multislice.bit (C.form i) z = 0
+'Multislice.Cube.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Cube.one_form {I B G : Type} [AddCommGroup G] {R : Finset I} {S : Finset (Multislice.Word I B)}
+  {f : Multislice.Word I B → G} {d : ℕ} (C : Multislice.Cube R S f d) (i : I) (h : f (C.w ∅) + f (C.w ∅) ≠ 0) :
+  (C.form i).card ≤ 1
+'Multislice.Cube.one_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.H10 {I B P G : Type} [Fintype I] [Fintype P] [AddCommGroup G] {f : Multislice.Word I B → G} {μ : P → ℕ}
+  {ν : B → ℕ} [Fintype B] (len : Fintype.card I = Multislice.size μ) (D : AddSubgroup (Multislice.Word I B → G))
+  (a : Multislice.ACode I G μ ν ≤ D) (b : D ≤ Multislice.CCode I G μ ν) :
+  f ∈ D ∧ (Multislice.supp f).card = Multislice.price μ ↔ Multislice.ProductForm μ ν f
+'Multislice.H10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.H10_backward {I B P G : Type} [Fintype I] [Fintype P] [AddCommGroup G] {f : Multislice.Word I B → G}
+  {μ : P → ℕ} {ν : B → ℕ} [Fintype B] (len : Fintype.card I = Multislice.size μ) (h : Multislice.ProductForm μ ν f) :
+  f ∈ Multislice.ACode I G μ ν ∧ (Multislice.supp f).card = Multislice.price μ
+'Multislice.H10_backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.H10_forward {I B P G : Type} [Fintype I] [Fintype P] [Fintype B] [AddCommGroup G]
+  {f : Multislice.Word I B → G} {μ : P → ℕ} {ν : B → ℕ} (len : Fintype.card I = Multislice.size μ)
+  (h : f ∈ Multislice.CCode I G μ ν) (e : (Multislice.supp f).card = Multislice.price μ) :
+  Multislice.Classified f Finset.univ μ (Multislice.supp f) ∧ Multislice.Strong Finset.univ μ (Multislice.supp f) f
+'Multislice.H10_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.H11 {I B P G : Type} [Fintype I] [Fintype B] [Fintype P] [AddCommGroup G] {μ : P → ℕ} {ν : B → ℕ}
+  [Nontrivial G] (len : Fintype.card I = Multislice.size μ) (hn : Fintype.card I = ∑ b, ν b)
+  (D : AddSubgroup (Multislice.Word I B → G)) (lo : Multislice.ACode I G μ ν ≤ D) (hi : D ≤ Multislice.CCode I G μ ν) :
+  (∃ f ∈ D, (Multislice.supp f).card = Multislice.price μ ∧ ¬Multislice.Elementary Finset.univ μ (Multislice.supp f)) ↔
+    Multislice.fits μ ν 2 ∨ Multislice.fits μ ν 1
+'Multislice.H11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.H11a {I B P G : Type} [Fintype I] [Fintype B] [Fintype P] [AddCommGroup G] {μ : P → ℕ} {ν : B → ℕ}
+  (len : Fintype.card I = Multislice.size μ) (hn : Fintype.card I = ∑ b, ν b)
+  (D : AddSubgroup (Multislice.Word I B → G)) (lo : Multislice.ACode I G μ ν ≤ D) (hi : D ≤ Multislice.CCode I G μ ν)
+  (c : G) (n : c ≠ 0) (t : c + c = 0) :
+  (∃ f ∈ D,
+      (∃ x, f x = c) ∧
+        (Multislice.supp f).card = Multislice.price μ ∧
+          ¬∃ g ∈ Multislice.CCode I ℤ μ ν, Multislice.supp g = Multislice.supp f) ↔
+    2 ≤ Multislice.twos μ ∧ Multislice.fits μ ν 1
+'Multislice.H11a' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.H11b {I B P G : Type} [Fintype I] [Fintype B] [Fintype P] [AddCommGroup G] {μ : P → ℕ}
+  {x : Multislice.Word I B} {A : Multislice.Lists I B} {c : G} (len : Fintype.card I = Multislice.size μ)
+  (D : AddSubgroup (Multislice.Word I B → G)) (lo : Multislice.ACode I G μ (Multislice.content Finset.univ x) ≤ D)
+  (hi : D ≤ Multislice.CCode I G μ (Multislice.content Finset.univ x)) (ax : ∀ (i : I), A i (x i)) (n : c ≠ 0) :
+  (∃ f ∈ D, f x = c ∧ (Multislice.supp f).card = Multislice.price μ ∧ Multislice.Allowed A (Multislice.supp f)) ↔
+    Multislice.Packing A x Finset.univ μ
+'Multislice.H11b' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.H9 {I B P G : Type} [Fintype P] [AddCommGroup G] {R : Finset I} {μ : P → ℕ}
+  {S : Finset (Multislice.Word I B)} {f : Multislice.Word I B → G} {a : P} [Fintype B] (w : Multislice.Valid R μ S f)
+  (ma : Multislice.Tall μ a) (p : 0 < μ a) :
+  (∃ i ∈ R, μ a ≤ (Multislice.letters S i).card) ∧ Multislice.price μ ≤ S.card
+'Multislice.H9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Hook.H12 {n d : ℕ} (R : Type) [CommRing R] : Multislice.Hook.polynomials R n d = Multislice.Hook.checks R n d
+'Multislice.Hook.H12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Hook.H12_ordered {n d : ℕ} (R : Type) [Ring R] : Multislice.Hook.ordered R n d = Multislice.Hook.checks R n d
+'Multislice.Hook.H12_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Hook.equality {n d : ℕ} (R : Type) [Ring R] : Multislice.Hook.rows R n d = Multislice.Hook.checks R n d
+'Multislice.Hook.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Hook.field_dimension {n d : ℕ} (K : Type) [Field K] :
+  Module.finrank K ↥(Multislice.Hook.polynomials K n d) = Fintype.card (Multislice.Hook.Pivots n d)
+'Multislice.Hook.field_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Hook.ordered (R : Type) [Ring R] (n d : ℕ) : Submodule R (Multislice.Hook.Sn n → R)
+'Multislice.Hook.ordered' depends on axioms: [propext, Quot.sound]
+Multislice.Hook.split (R : Type) [Ring R] (n d : ℕ) :
+  ↥(Multislice.Hook.checks R n d) ≃ₗ[R] Multislice.Hook.Pivots n d → R
+'Multislice.Hook.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Hook.wordValue {n : ℕ} (R : Type) [Ring R] (w : List (Multislice.Hook.Var n)) (x : Multislice.Hook.Sn n) : R
+'Multislice.Hook.wordValue' depends on axioms: [Quot.sound]
+Multislice.Hook.word_eval {n : ℕ} (R : Type) [Ring R] (w : List (Multislice.Hook.Var n)) (x : Multislice.Hook.Sn n) :
+  Multislice.Hook.wordValue R w x = if ∀ a ∈ w, x a.1 = a.2 then 1 else 0
+'Multislice.Hook.word_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Packing {I B P : Type} [Fintype I] [Fintype P] (A : Multislice.Lists I B) (x : Multislice.Word I B) :
+  Finset I → (P → ℕ) → Prop
+'Multislice.Packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Stage.repeated {I B P G : Type} [Fintype I] [Fintype P] [Fintype B] [AddCommGroup G] {R : Finset I}
+  {S : Finset (Multislice.Word I B)} {f : Multislice.Word I B → G} {μ : P → ℕ} {a : P} (H : Multislice.Stage R μ S f a)
+  (n : 0 < Multislice.number (Multislice.shorten μ a) (μ a)) : ∃ K, Multislice.Block R S f K ∧ K.card = μ a
+'Multislice.Stage.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Tail.cube {I B G : Type} [AddCommGroup G] {R : Finset I} {S : Finset (Multislice.Word I B)}
+  {f : Multislice.Word I B → G} {d : ℕ} (t : Multislice.Tail R S f d) : Nonempty (Multislice.Cube R S f d)
+'Multislice.Tail.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Tail.pair {I B G : Type} [AddCommGroup G] {R : Finset I} {S : Finset (Multislice.Word I B)}
+  {f : Multislice.Word I B → G} {d : ℕ} (h : Multislice.Tail R S f d) {i j : I} (hi : i ∈ R) (hj : j ∈ R)
+  (w : Multislice.Witness S i j) : Multislice.Exchange S f i j
+'Multislice.Tail.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Top.hole {I B P G : Type} [Fintype P] [Fintype B] [AddCommGroup G] {R : Finset I}
+  {S : Finset (Multislice.Word I B)} {f : Multislice.Word I B → G} {μ : P → ℕ} {a : P} {i j : I} {b : B}
+  (H : Multislice.Top R μ S f a) (hi : Multislice.Full R S (μ a) i) (hb : b ∈ Multislice.letters S i)
+  (hj : Multislice.Full R S (μ a) j) (ne : j ≠ i) :
+  ∃ t ∈ Multislice.letters S j, Multislice.row S i b j = (Multislice.letters S j).erase t
+'Multislice.Top.hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Top.reassemble {I B P G : Type} [Fintype P] [Fintype B] [AddCommGroup G] {R : Finset I}
+  {S : Finset (Multislice.Word I B)} {f : Multislice.Word I B → G} {μ : P → ℕ} {a : P} (H : Multislice.Top R μ S f a) :
+  Multislice.Block R S f (Multislice.tops R S (μ a))
+'Multislice.Top.reassemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.Valid.peel {I B P G : Type} [AddCommGroup G] [Fintype B] [Fintype P] {R K : Finset I}
+  {S : Finset (Multislice.Word I B)} {f : Multislice.Word I B → G} {x : Multislice.Word I B} {μ : P → ℕ} {a : P}
+  (w : Multislice.Valid R μ S f) (A : Multislice.Block R S f K) (hx : x ∈ S) (len : K.card = μ a) :
+  Multislice.Valid (R \ K) (Multislice.remove μ a) (Multislice.pin S K x) f
+'Multislice.Valid.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.a_to_b {I B P G : Type} [Fintype I] [AddCommGroup G] {μ : P → ℕ} {ν : B → ℕ} :
+  Multislice.ACode I G μ ν ≤ Multislice.BCode I G μ ν
+'Multislice.a_to_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.all_codes {I B P G : Type} [Fintype I] [Fintype B] [Fintype P] [AddCommGroup G] {μ : P → ℕ} {ν : B → ℕ}
+  (hm : Fintype.card I = Multislice.size μ) (hn : Fintype.card I = ∑ b, ν b) (D : AddSubgroup (Multislice.Word I B → G))
+  (le : Multislice.ACode I G μ ν ≤ D) (ge : D ≤ Multislice.CCode I G μ ν) :
+  (D ≠ ⊥ ↔ Nontrivial G ∧ Multislice.FitsContent ν μ) ∧
+    (D ≠ ⊥ → IsLeast {n | ∃ f ∈ D, f ≠ 0 ∧ (Multislice.supp f).card = n} (Multislice.price μ))
+'Multislice.all_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.b_to_c {I B P G : Type} [Fintype I] [Fintype B] [Fintype P] [AddCommGroup G] {μ : P → ℕ} {ν : B → ℕ} :
+  Multislice.BCode I G μ ν ≤ Multislice.CCode I G μ ν
+'Multislice.b_to_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.componentMap {B : Type} [Fintype B] (I : Type) [Fintype I] (ν : B → ℕ) (G : Type) [AddCommGroup G] :
+  (Multislice.Word I B → G) →+ Multislice.Word I B → G
+'Multislice.componentMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.compression {I B P G : Type} [Fintype P] [AddCommGroup G] {R K : Finset I} {μ : P → ℕ}
+  {S : Finset (Multislice.Word I B)} {f : Multislice.Word I B → G} [Fintype I] (w : Multislice.Valid R μ S f) {a : ℕ}
+  (k : Multislice.budget μ a + K.card < R.card) (x : Multislice.Word I B) :
+  Multislice.Narrow (R \ K) a (Multislice.pin S K x) f
+'Multislice.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.conjugate_price {P : Type} (μ : P → ℕ) [Fintype P] :
+  Multislice.price μ = ∏ j ∈ Finset.range (Multislice.size μ), (j + 1) ^ {a | j < μ a}.card
+'Multislice.conjugate_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.content_saturation {I B P : Type} [Fintype I] [Fintype B] (μ : P → ℕ) (ν : B → ℕ) :
+  AddSubgroup.map (Multislice.componentMap I ν ℤ) (Multislice.saturatedSpan (Multislice.whole I B μ ℤ)).toAddSubgroup =
+    (Multislice.saturatedSpan (Multislice.ACode I ℤ μ ν)).toAddSubgroup
+'Multislice.content_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.criterion {I B P G : Type} [Fintype I] [Fintype B] [Fintype P] [AddCommGroup G] {μ : P → ℕ} {ν : B → ℕ}
+  (len : Fintype.card I = Multislice.size μ) (D : AddSubgroup (Multislice.Word I B → G))
+  (le : Multislice.ACode I G μ ν ≤ D) (ge : D ≤ Multislice.CCode I G μ ν) :
+  D ≠ ⊥ ↔ Nontrivial G ∧ Multislice.Realizable I ν μ
+'Multislice.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.extension_eq {I B P G : Type} [Fintype I] [AddCommGroup G] (μ : P → ℕ) (ν : B → ℕ) :
+  Multislice.BCode I G μ ν =
+    AddSubgroup.closure {f | ∃ z g, z ∈ Multislice.saturatedSpan (Multislice.ACode I ℤ μ ν) ∧ f = fun x => z x • g}
+'Multislice.extension_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.integer_iff {I B P G : Type} [Fintype I] [Fintype B] [Fintype P] [AddCommGroup G]
+  {f : Multislice.Word I B → G} {μ : P → ℕ} {ν : B → ℕ} (len : Fintype.card I = Multislice.size μ)
+  (h : f ∈ Multislice.CCode I G μ ν) (e : (Multislice.supp f).card = Multislice.price μ) :
+  (∃ g ∈ Multislice.CCode I ℤ μ ν, Multislice.supp g = Multislice.supp f) ↔
+    ¬Multislice.Rich Finset.univ (Multislice.supp f) (Multislice.twos μ)
+'Multislice.integer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.minimum {I B P G : Type} [Fintype I] [Fintype B] [Fintype P] [AddCommGroup G] {μ : P → ℕ} {ν : B → ℕ}
+  (len : Fintype.card I = Multislice.size μ) (D : AddSubgroup (Multislice.Word I B → G))
+  (le : Multislice.ACode I G μ ν ≤ D) (ge : D ≤ Multislice.CCode I G μ ν) (r : Multislice.Realizable I ν μ)
+  [Nontrivial G] : IsLeast {n | ∃ f ∈ D, f ≠ 0 ∧ (Multislice.supp f).card = n} (Multislice.price μ)
+'Multislice.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.movable {I B P G : Type} [Fintype P] [AddCommGroup G] {R : Finset I} {μ : P → ℕ}
+  {S : Finset (Multislice.Word I B)} {f : Multislice.Word I B → G} {a : P} [Fintype B] (w : Multislice.Valid R μ S f)
+  (ma : Multislice.Tall μ a) (p : 0 < μ a) : ∃ i ∈ R, μ a ≤ (Multislice.letters S i).card
+'Multislice.movable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.not_last :
+  ∃ g ∈ Multislice.ACode (Fin 3) ℤ ![2, 1] fun x => 1,
+    (Multislice.supp g).card = 2 ∧ (Multislice.letters (Multislice.supp g) 2).card = 1
+'Multislice.not_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.piece_le {I B P G : Type} [Fintype I] [AddCommGroup G] (μ : P → ℕ) (ν : B → ℕ) :
+  Multislice.ACode I G μ ν ≤ Multislice.whole I B μ G
+'Multislice.piece_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.project_whole {I B P G : Type} [Fintype I] [Fintype B] [AddCommGroup G] (μ : P → ℕ) (ν : B → ℕ) :
+  Multislice.whole I B μ G ≤ AddSubgroup.comap (Multislice.componentMap I ν G) (Multislice.ACode I G μ ν)
+'Multislice.project_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.pure_direct_summand {I B P : Type} [Fintype I] [Fintype B] (μ : P → ℕ) (ν : B → ℕ) :
+  ∃ Q, IsCompl (Multislice.saturatedSpan (Multislice.ACode I ℤ μ ν)) Q
+'Multislice.pure_direct_summand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.regular_exception {B P : Type} [Fintype B] [Fintype P] {μ : P → ℕ}
+  (len : Fintype.card B = Multislice.size μ) :
+  Multislice.fits μ (fun x => 1) 2 ∨ Multislice.fits μ (fun x => 1) 1 ↔ 1 ≤ Multislice.twos μ ∧ 1 ≤ Multislice.ones μ
+'Multislice.regular_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.saturatedSpan {E : Type} [AddCommGroup E] (L : AddSubgroup E) : Submodule ℤ E
+'Multislice.saturatedSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.saturated_free {E : Type} [AddCommGroup E] (L : AddSubgroup E) :
+  Module.IsTorsionFree ℤ (E ⧸ Multislice.saturatedSpan L)
+'Multislice.saturated_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.saturated_shape {B P : Type} [Fintype P] {μ : P → ℕ} {ν : B → ℕ} (b : B) (h : ν b = {p | 1 ≤ μ p}.card) :
+  ¬Multislice.fits μ ν 2 ∧ ¬Multislice.fits μ ν 1
+'Multislice.saturated_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.saturated_summand {E : Type} [AddCommGroup E] [Module.Finite ℤ E] (L : AddSubgroup E) :
+  ∃ Q, IsCompl (Multislice.saturatedSpan L) Q
+'Multislice.saturated_summand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.unique_anchor {I B P G : Type} [Fintype I] [Fintype B] [Fintype P] [AddCommGroup G] {μ : P → ℕ} {ν : B → ℕ}
+  {f : Multislice.Word I B → G} (len : Fintype.card I = Multislice.size μ) {g : Multislice.Word I B → G}
+  (a : f ∈ Multislice.CCode I G μ ν) (b : g ∈ Multislice.CCode I G μ ν)
+  (opt : (Multislice.supp f).card = Multislice.price μ) (s : Multislice.supp g ⊆ Multislice.supp f)
+  (x : Multislice.Word I B) (hx : f x ≠ 0) (e : f x = g x) : f = g
+'Multislice.unique_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.weight {I B P G : Type} [Fintype P] [AddCommGroup G] {R : Finset I} {μ : P → ℕ}
+  {S : Finset (Multislice.Word I B)} {f : Multislice.Word I B → G} [Fintype B] (w : Multislice.Valid R μ S f) :
+  Multislice.price μ ≤ S.card
+'Multislice.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multislice.whole {P : Type} (I B : Type) [Fintype I] (μ : P → ℕ) (G : Type) [AddCommGroup G] :
+  AddSubgroup (Multislice.Word I B → G)
+'Multislice.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 elapsed=7.23

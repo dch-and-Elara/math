@@ -1,0 +1,318 @@
+PhasePowers.Classification_gram {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) :
+  PhasePowers.Torus o H ∧ PhasePowers.Grammian q H ↔
+    PhasePowers.Seed q 2 o H ∨
+      ∃ K R S, PhasePowers.Seed q 2 o K ∧ PhasePowers.Admissible q o K R S ∧ H ∈ PhasePowers.Orbit K R S
+'PhasePowers.Classification_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.all_arcs : (PhasePowers.Four.pieces PhasePowers.Four.nonreal).ncard = 18
+'PhasePowers.Four.all_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.arc_count {C : Set PhasePowers.Four.M} (h : C ∈ PhasePowers.circles 2 PhasePowers.Four.base) :
+  (PhasePowers.Four.pieces (C \ PhasePowers.Four.realLocus)).ncard = 2
+'PhasePowers.Four.arc_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.branch_embedding {a : PhasePowers.Mark PhasePowers.Four.Ix}
+  (ha : a ∈ PhasePowers.marks 2 PhasePowers.Four.base) (b : Bool) : Topology.IsEmbedding (PhasePowers.Four.branch a b)
+'PhasePowers.Four.branch_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.comps (p : PhasePowers.Four.Perm) : PhasePowers.count (PhasePowers.Four.signMatrix p) = 4
+'PhasePowers.Four.comps' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.ends {a : PhasePowers.Mark PhasePowers.Four.Ix} (ha : a ∈ PhasePowers.marks 2 PhasePowers.Four.base) :
+  PhasePowers.family a ∩ PhasePowers.Four.realLocus = {a.1, PhasePowers.twist a.1 a.2.1 a.2.2 (-1)} ∧
+    a.1 ≠ PhasePowers.twist a.1 a.2.1 a.2.2 (-1) ∧
+      ∀ (b : Bool),
+        PhasePowers.Four.branch a b (-1) = PhasePowers.twist a.1 a.2.1 a.2.2 (-1) ∧ PhasePowers.Four.branch a b 1 = a.1
+'PhasePowers.Four.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.k33 (p r : PhasePowers.Four.Perm) : PhasePowers.Four.Join p r ↔ Equiv.Perm.sign r ≠ Equiv.Perm.sign p
+'PhasePowers.Four.k33' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.kernel_three (p : PhasePowers.Four.Perm) :
+  Module.finrank ℝ ↥(PhasePowers.directions 2 none (PhasePowers.Four.signMatrix p)) = 3
+'PhasePowers.Four.kernel_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.local_piece {C : Set PhasePowers.Four.M} (hc : C ∈ PhasePowers.circles 2 PhasePowers.Four.base)
+  {H : PhasePowers.Four.M} (h : H ∈ C \ PhasePowers.Four.realLocus) :
+  connectedComponentIn PhasePowers.Four.nonreal H = connectedComponentIn (C \ PhasePowers.Four.realLocus) H
+'PhasePowers.Four.local_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.nine : (PhasePowers.circles 2 none).ncard = 9
+'PhasePowers.Four.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.real_eq : PhasePowers.Four.realLocus = PhasePowers.seeds 2 PhasePowers.Four.base
+'PhasePowers.Four.real_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.records : PhasePowers.marks 2 none = Set.range PhasePowers.Four.mark
+'PhasePowers.Four.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.sharp_four : IsGreatest (PhasePowers.rates 2 none) (1 / 2)
+'PhasePowers.Four.sharp_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.six : (PhasePowers.seeds 2 none).ncard = 6
+'PhasePowers.Four.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.two_arcs {a : PhasePowers.Mark PhasePowers.Four.Ix}
+  (ha : a ∈ PhasePowers.marks 2 PhasePowers.Four.base) :
+  PhasePowers.Four.pieces (PhasePowers.family a \ PhasePowers.Four.realLocus) =
+      {PhasePowers.Four.halfArc a true, PhasePowers.Four.halfArc a false} ∧
+    PhasePowers.Four.halfArc a true ≠ PhasePowers.Four.halfArc a false
+'PhasePowers.Four.two_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Four.unique_circle {C D : Set PhasePowers.Four.M} (hc : C ∈ PhasePowers.circles 2 PhasePowers.Four.base)
+  (hd : D ∈ PhasePowers.circles 2 PhasePowers.Four.base) {H : PhasePowers.Four.M} (m : H ∈ C) (n : H ∈ D)
+  (nr : H ∉ PhasePowers.Four.realLocus) : C = D
+'PhasePowers.Four.unique_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Moment.cumulative {I : Type} {q : ℕ} {ε : ℝ} [Fintype I] {v : I → ℂ} (m : PhasePowers.Moment q ε v) {n : ℕ}
+  (a : n < q) : PhasePowers.cost v n + 1 ≤ Real.exp (PhasePowers.harmonic n * ε)
+'PhasePowers.Moment.cumulative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Moment.flat {I : Type} {q : ℕ} {ε : ℝ} [Fintype I] {v : I → ℂ} (m : PhasePowers.Moment q ε v) (b : 0 ≤ ε)
+  (u : ε ≤ 1) : PhasePowers.cost v (q - 1) ≤ ↑(q - 1) * ε
+'PhasePowers.Moment.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Orbit.same {I : Type} {H K : PhasePowers.Mat I} {R S : Finset I} (a : H ∈ PhasePowers.Orbit K R S) :
+  PhasePowers.Orbit H R S = PhasePowers.Orbit K R S
+'PhasePowers.Orbit.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Pair.allocate {I : Type} {q : ℕ} {δ : ℝ} [Fintype I] {v : I → ℂ} (d : PhasePowers.Pair q δ v) {s : Finset I}
+  {t r : ℂ} (e : t + r = 1 + PhasePowers.product v) (ut : PhasePowers.On t) (ur : PhasePowers.On r)
+  (a : 16 * δ < ‖t - r‖) (k : ∀ i ∈ s, ‖v i ^ q - t‖ ≤ δ) (m : s.card = q) :
+  ∃ x f, PhasePowers.On x ∧ x ^ q = t ∧ PhasePowers.Uniform q 1 s f ∧ ∀ i ∈ s, ↑q * ‖v i - x * f i‖ ≤ 2 * δ
+'PhasePowers.Pair.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Pair.restricted {I : Type} {q : ℕ} {δ : ℝ} [Fintype I] {v : I → ℂ} (d : PhasePowers.Pair q δ v)
+  {s : Finset I} {t r : ℂ} (e : t + r = 1 + PhasePowers.product v) (ut : PhasePowers.On t) (ur : PhasePowers.On r)
+  (a : 16 * δ < ‖t - r‖) (k : ∀ i ∈ s, ‖v i ^ q - t‖ ≤ δ) (m : s.card = q) {j : ℕ} (p : 0 < j) (b : j < q) :
+  ‖∑ i ∈ s, v i ^ j‖ ≤ 2 * ↑j * δ
+'PhasePowers.Pair.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Ready.cross_raw {I : Type} {q : ℕ} {ε δ : ℝ} [Fintype I] {o : I} {H : PhasePowers.Mat I} {i h : I}
+  (d : PhasePowers.Ready q ε δ o H) {a : I} (l : 64 * δ < ‖PhasePowers.product (H a) - 1‖)
+  (u : i ∈ PhasePowers.active δ H) (w : h ∉ PhasePowers.active δ H) {k : ℕ} (b : 0 < k) (r : k < q) :
+  ‖∑ j ∈ PhasePowers.dark q δ (H a), PhasePowers.quot (H i) (H h) j ^ k‖ ≤ 2 * ↑k * δ
+'PhasePowers.Ready.cross_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Ready.odd_small {I : Type} {q : ℕ} {ε δ : ℝ} [Fintype I] {o : I} {H : PhasePowers.Mat I}
+  (d : PhasePowers.Ready q ε δ o H) (f : Odd q) (i : I) : ‖PhasePowers.product (H i) - 1‖ ≤ 64 * δ
+'PhasePowers.Ready.odd_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Ready.recover {I : Type} {q : ℕ} {ε δ : ℝ} [Fintype I] {o : I} {H : PhasePowers.Mat I}
+  (d : PhasePowers.Ready q ε δ o H) : ∃ B, PhasePowers.Solution q o B ∧ ‖H - B‖ ≤ 130 * δ / ↑q
+'PhasePowers.Ready.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Ready.rectangle {I : Type} {q : ℕ} {ε δ : ℝ} [Fintype I] {o : I} {H : PhasePowers.Mat I}
+  (d : PhasePowers.Ready q ε δ o H) {a : I} (l : 64 * δ < ‖PhasePowers.product (H a) - 1‖) :
+  PhasePowers.Shape q o (PhasePowers.active δ H) (PhasePowers.dark q δ (H a))
+'PhasePowers.Ready.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Ready.same_support {I : Type} {q : ℕ} {ε δ : ℝ} [Fintype I] {o : I} {H : PhasePowers.Mat I} {i h : I}
+  (d : PhasePowers.Ready q ε δ o H) (a : i ∈ PhasePowers.active δ H) (b : h ∈ PhasePowers.active δ H) :
+  PhasePowers.dark q δ (H i) = PhasePowers.dark q δ (H h)
+'PhasePowers.Ready.same_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Ready.simple_nearest {I : Type} [Fintype I] {q : ℕ} {o : I} {H : PhasePowers.Mat I} {ε δ : ℝ}
+  (d : PhasePowers.Ready q ε δ o H) (s : ∀ (i : I), ‖PhasePowers.product (H i) - 1‖ ≤ 64 * δ) :
+  ∃ K,
+    PhasePowers.Seed q 2 o K ∧
+      ‖H - K‖ ≤ 130 * δ / ↑q ∧ ∀ (i j : I) (z : ℂ), z ^ q = 1 → z ≠ K i j → ‖H i j - K i j‖ < ‖H i j - z‖
+'PhasePowers.Ready.simple_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Seed.degree {I : Type} {q : ℕ} [Fintype I] {o : I} {K : PhasePowers.Mat I} (u : PhasePowers.Seed q 2 o K)
+  (i j : I) : (PhasePowers.graph K).degree (i, j) = Fintype.card I - 1
+'PhasePowers.Seed.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.Seed.partners {I : Type} {q : ℕ} [Fintype I] {o : I} {K : PhasePowers.Mat I} {i h : I}
+  (u : PhasePowers.Seed q 2 o K) (d : i ≠ h) : ∃ f, ∀ (j : I), (PhasePowers.graph K).Adj (i, j) (h, f j)
+'PhasePowers.Seed.partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.accurate {I : Type} {q : ℕ} {ε δ : ℝ} [Fintype I] {o : I} {H : PhasePowers.Mat I}
+  (d : PhasePowers.Ready q ε δ o H) {a : I} (l : 64 * δ < ‖PhasePowers.product (H a) - 1‖) :
+  ∃ K z,
+    PhasePowers.On z ∧
+      PhasePowers.Seed q 2 o K ∧
+        PhasePowers.Admissible q o K (PhasePowers.active δ H) (PhasePowers.dark q δ (H a)) ∧
+          PhasePowers.Solution q o (PhasePowers.twist K (PhasePowers.active δ H) (PhasePowers.dark q δ (H a)) z) ∧
+            ‖H - PhasePowers.twist K (PhasePowers.active δ H) (PhasePowers.dark q δ (H a)) z‖ ≤ 34 * δ / ↑q
+'PhasePowers.accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.algorithm {I : Type} {q : ℕ} [Fintype I] {o : I} [NeZero q] [DecidableEq I] (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) (e : PhasePowers.existsZ q o = true) :
+  IsGreatest (PhasePowers.rates q o) (if PhasePowers.allZ q o = true then 1 else 1 / 2)
+'PhasePowers.algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.automorphism {I : Type} {q : ℕ} [NeZero q] (A : PhasePowers.ArrayZ q I) (f : ZMod q ≃+ ZMod q) :
+  PhasePowers.count (PhasePowers.chars fun i j => f (A i j)) = PhasePowers.count (PhasePowers.chars A)
+'PhasePowers.automorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.circle_count {I : Type} {q : ℕ} [Fintype I] (p : 0 < q) (n : Fintype.card I = 2 * q) (o : I) :
+  (PhasePowers.marks q o).ncard = (PhasePowers.circles q o).ncard * q
+'PhasePowers.circle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.classification {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) :
+  PhasePowers.Solution q o H ↔
+    PhasePowers.Seed q 2 o H ∨
+      ∃ K R S, PhasePowers.Seed q 2 o K ∧ PhasePowers.Admissible q o K R S ∧ H ∈ PhasePowers.Orbit K R S
+'PhasePowers.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.count_iso {I J : Type} {K : PhasePowers.Mat I} {L : PhasePowers.Mat J} (e : I × I ≃ J × J)
+  (h : ∀ (x y : I × I), (PhasePowers.graph L).Adj (e x) (e y) ↔ (PhasePowers.graph K).Adj x y) :
+  PhasePowers.count K = PhasePowers.count L
+'PhasePowers.count_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.derivative {I : Type} [Fintype I] (q : ℕ) (H : PhasePowers.Mat I) (X : PhasePowers.Vel I) :
+  (PhasePowers.linear q H) X = (PhasePowers.jac q H X, PhasePowers.jac q (PhasePowers.tr H) (PhasePowers.rev X))
+'PhasePowers.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.detect {I : Type} {q : ℕ} [Fintype I] {o : I} [NeZero q] [DecidableEq I] (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) : PhasePowers.existsZ q o = true ↔ (PhasePowers.locus q o).Nonempty
+'PhasePowers.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.dimension {I : Type} {q : ℕ} [Fintype I] (a : 2 ≤ q) (n : Fintype.card I = 2 * q) (o : I) :
+  dimH (PhasePowers.locus q o) ≤ 1 ∧ (dimH (PhasePowers.locus q o) = 1 ↔ (PhasePowers.marks q o).Nonempty)
+'PhasePowers.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.double_disk {I : Type} {q : ℕ} {ε : ℝ} [Fintype I] {v : I → ℂ} (u : PhasePowers.UnitVec v)
+  (m : PhasePowers.Moment q ε v) (a : 0 < q) (p : 0 ≤ ε) (e : ε ≤ 1 / 100) (n : Fintype.card I = 2 * q)
+  (t : ∀ (i : I), ‖v i ^ q - 1‖ ≤ 1 / 10) {b : ℂ} (h : b ^ q = 1) : {i | ↑q * ‖v i - b‖ < 1 / 4}.card = 2
+'PhasePowers.double_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.each_circle {I : Type} {q : ℕ} [Fintype I] {o : I} (p : 0 < q) (n : Fintype.card I = 2 * q)
+  {c : PhasePowers.Mark I} (a : c ∈ PhasePowers.marks q o) :
+  {d ∈ ⋯.toFinset | PhasePowers.family d = PhasePowers.family c}.card = q
+'PhasePowers.each_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.embedded {I : Type} {q : ℕ} {o : I} {K : PhasePowers.Mat I} {R S : Finset I} (h : PhasePowers.Cells K)
+  (s : PhasePowers.Shape q o R S) (p : 0 < q) : Topology.IsClosedEmbedding fun z => PhasePowers.twist K R S ↑z
+'PhasePowers.embedded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.empty_harmonic {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) (t : PhasePowers.Torus o H) (h : PhasePowers.locus q o = ∅) :
+  1 / 1000000000 / PhasePowers.hq q ≤ PhasePowers.residual q H
+'PhasePowers.empty_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.empty_original {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) (t : PhasePowers.Torus o H) (h : PhasePowers.locus q o = ∅) :
+  PhasePowers.eta q ≤ PhasePowers.residual q H
+'PhasePowers.empty_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.even_rectangle {I : Type} {q : ℕ} [Fintype I] {o : I} {K : PhasePowers.Mat I} {R S : Finset I}
+  (a : PhasePowers.Seed q 2 o K) (b : 2 ≤ q) (n : Fintype.card I = 2 * q) (d : PhasePowers.Admissible q o K R S) :
+  Even q
+'PhasePowers.even_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.finite_union {I : Type} {q : ℕ} [Fintype I] (a : 2 ≤ q) (n : Fintype.card I = 2 * q) (o : I) :
+  PhasePowers.locus q o = PhasePowers.seeds q o ∪ ⋃ b ∈ PhasePowers.marks q o, PhasePowers.family b
+'PhasePowers.finite_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.formula {I : Type} {q : ℕ} [Fintype I] {o : I} {K : PhasePowers.Mat I} (a : PhasePowers.Seed q 2 o K)
+  (p : 0 < q) (n : Fintype.card I = 2 * q) : Module.finrank ℝ ↥(PhasePowers.directions q o K) + 1 = PhasePowers.count K
+'PhasePowers.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.gauge_count {I : Type} (K : PhasePowers.Mat I) {r c : I → ℂ} (u : PhasePowers.UnitVec r)
+  (v : PhasePowers.UnitVec c) : PhasePowers.count K = PhasePowers.count (PhasePowers.rephase K r c)
+'PhasePowers.gauge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.global_linear {I : Type} {q : ℕ} [Fintype I] {o : I} (a : 2 ≤ q) (n : Fintype.card I = 2 * q)
+  (u : PhasePowers.AllPass q o) (k : (PhasePowers.locus q o).Nonempty) :
+  ∃ C,
+    0 < C ∧ ∀ (H : PhasePowers.Mat I), PhasePowers.Torus o H → PhasePowers.distance q o H ≤ C * PhasePowers.residual q H
+'PhasePowers.global_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.gram_residual {I : Type} [Fintype I] {q : ℕ} {o : I} {H : PhasePowers.Mat I} {ε : ℝ}
+  (t : PhasePowers.Torus o H) (e : 0 ≤ ε) :
+  PhasePowers.residual q H ≤ ε ↔
+    ∀ (k : ℕ),
+      0 < k →
+        k < q →
+          ∀ (i j : I),
+            i ≠ j →
+              ‖(PhasePowers.powers H k * (PhasePowers.powers H k).conjTranspose) i j‖ ≤ ε ∧
+                ‖((PhasePowers.powers H k).conjTranspose * PhasePowers.powers H k) i j‖ ≤ ε
+'PhasePowers.gram_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.harmonic_estimate {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) (t : PhasePowers.Torus o H)
+  (b : PhasePowers.hq q * PhasePowers.residual q H < 1 / 1000000000) :
+  ∃ B,
+    PhasePowers.Solution q o B ∧
+      ‖H - B‖ ≤ 130 * PhasePowers.radius q (PhasePowers.residual q H) / ↑q ∧
+        130 * PhasePowers.radius q (PhasePowers.residual q H) / ↑q ≤
+          260 * √(2 * PhasePowers.hq q * PhasePowers.residual q H) / ↑q
+'PhasePowers.harmonic_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.harmonic_global {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) (t : PhasePowers.Torus o H) (h : (PhasePowers.locus q o).Nonempty) :
+  PhasePowers.distance q o H ^ 2 ≤ 4000000000 * PhasePowers.hq q * PhasePowers.residual q H
+'PhasePowers.harmonic_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.index_one {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = q) (t : PhasePowers.Torus o H) (b : PhasePowers.singleError q H < 1 / 100) :
+  ∃ K,
+    PhasePowers.Seed q 1 o K ∧
+      PhasePowers.Snap q (8 * PhasePowers.singleError q H) o H K ∧ ‖H - K‖ ≤ 8 * PhasePowers.singleError q H / ↑q
+'PhasePowers.index_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.integer_round {I : Type} {q : ℕ} {s : Finset I} {v : I → ℂ} {m : ℕ} (p : 0 < q) (n : s.card = m * q)
+  (r : ∀ j ∈ s, v j ^ q = 1) (u : ∀ (k : ℕ), 0 < k → k < q → ‖∑ i ∈ s, v i ^ k‖ < 1) : PhasePowers.Uniform q m s v
+'PhasePowers.integer_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.intersect_seed {I : Type} {q : ℕ} [Fintype I] {o : I} {H K : PhasePowers.Mat I} {R S T U : Finset I}
+  {L : PhasePowers.Mat I} (a : 0 < q) (n : Fintype.card I = 2 * q) (p : PhasePowers.Seed q 2 o K)
+  (r : PhasePowers.Admissible q o K R S) (u : PhasePowers.Seed q 2 o L) (t : PhasePowers.Admissible q o L T U)
+  (m : H ∈ PhasePowers.Orbit K R S) (l : H ∈ PhasePowers.Orbit L T U) (k : ¬PhasePowers.Seed q 2 o H) : R = T ∧ S = U
+'PhasePowers.intersect_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.lower {I : Type} {q : ℕ} [Fintype I] {o : I} {K : PhasePowers.Mat I} {X : PhasePowers.Vel I} (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) (s : PhasePowers.Seed q 2 o K) (b : X ∉ PhasePowers.cone q o K) :
+  ∃ c, 0 < c ∧ ∀ᶠ (t : ℝ) in nhdsWithin 0 (Set.Ioi 0), c * t ≤ PhasePowers.distance q o (PhasePowers.curve K X t)
+'PhasePowers.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.no_faster {I : Type} {q : ℕ} [Fintype I] {o : I} {K : PhasePowers.Mat I} {X : PhasePowers.Vel I} (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) (s : PhasePowers.Seed q 2 o K) (b : X ∉ PhasePowers.cone q o K)
+  (u : PhasePowers.Flat o X) (j : ℕ) (p : j ≤ 1) (k : j = 1 → (PhasePowers.linear q K) X = 0) {γ : ℝ}
+  (r : γ ∈ PhasePowers.rates q o) : (↑j + 1) * γ ≤ 1
+'PhasePowers.no_faster' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.odd_classification {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) (b : Odd q) : PhasePowers.Solution q o H ↔ PhasePowers.Seed q 2 o H
+'PhasePowers.odd_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.odd_recovery {I : Type} {q : ℕ} {ε δ : ℝ} [Fintype I] {o : I} {H : PhasePowers.Mat I}
+  (d : PhasePowers.Ready q ε δ o H) (l : Odd q) :
+  ∃ K,
+    PhasePowers.Seed q 2 o K ∧
+      ‖H - K‖ ≤ 130 * δ / ↑q ∧ ∀ (i j : I) (z : ℂ), z ^ q = 1 → z ≠ K i j → ‖H i j - K i j‖ < ‖H i j - z‖
+'PhasePowers.odd_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.odd_seed_bounds {I : Type} [Fintype I] {q : ℕ} {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) (p : Odd q) (t : PhasePowers.Torus o H) :
+  ((PhasePowers.seeds q o).Nonempty →
+      Metric.infDist H (PhasePowers.seeds q o) ^ 2 ≤ 64000000 * ↑q ^ 2 * (↑q - 1) * PhasePowers.residual q H) ∧
+    (PhasePowers.seeds q o = ∅ → 1 / (16000000 * ↑q ^ 2 * (↑q - 1)) ≤ PhasePowers.residual q H)
+'PhasePowers.odd_seed_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.off_seed {I : Type} {q : ℕ} {z : ℂ} [Fintype I] {o : I} {K : PhasePowers.Mat I} {R S : Finset I} (p : 0 < q)
+  (n : Fintype.card I = 2 * q) (a : PhasePowers.Seed q 2 o K) (b : PhasePowers.Admissible q o K R S)
+  (u : PhasePowers.On z) (r : z ^ q ≠ 1) :
+  PhasePowers.directions q o (PhasePowers.twist K R S z) = ℝ ∙ PhasePowers.mask R S
+'PhasePowers.off_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.one_common {I : Type} {q : ℕ} {o : I} {H K : PhasePowers.Mat I} {R S T U : Finset I}
+  {A B : PhasePowers.Mat I} (g : PhasePowers.Cells H) (s : PhasePowers.Shape q o R S) (a : 0 < q)
+  (t : PhasePowers.Shape q o T U) (d : (R, S) ≠ (T, U)) (h : H ∈ PhasePowers.Orbit A R S)
+  (k : H ∈ PhasePowers.Orbit B T U) (m : K ∈ PhasePowers.Orbit A R S) (n : K ∈ PhasePowers.Orbit B T U) : K = H
+'PhasePowers.one_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.original_global {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) (t : PhasePowers.Torus o H) (h : (PhasePowers.locus q o).Nonempty) :
+  PhasePowers.distance q o H ^ 2 ≤ 64000000 * ↑q ^ 2 * (↑q - 1) * PhasePowers.residual q H
+'PhasePowers.original_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.polygon {I : Type} {q : ℕ} [Fintype I] {v : I → ℂ} (h : 0 < q) (n : Fintype.card I = 2 * q)
+  (u : PhasePowers.UnitVec v) (one : ∃ i, v i = 1) (i : I) :
+  ‖v i ^ q - 1‖ * ‖v i ^ q - PhasePowers.product v‖ ≤ 4 * PhasePowers.cost v (q - 1)
+'PhasePowers.polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.rectangle_limit {I : Type} [Fintype I] (q : ℕ) (o : I) (K : PhasePowers.Mat I) :
+  {m | PhasePowers.Admissible q o K m.1 m.2}.ncard ≤ (Fintype.card I - 1).choose q ^ 2
+'PhasePowers.rectangle_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.regular_ready {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = 2 * q) (t : PhasePowers.Torus o H) (b : PhasePowers.residual q H < PhasePowers.eta q) :
+  PhasePowers.Ready q (PhasePowers.residual q H) (PhasePowers.delta q (PhasePowers.residual q H)) o H
+'PhasePowers.regular_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.row_bound {I : Type} [Fintype I] {H : PhasePowers.Mat I} (a : PhasePowers.Cells H) (n : 2 ≤ Fintype.card I)
+  (q : ℕ) : PhasePowers.residual q H ≤ (↑(Fintype.card I) - 1) * ‖PhasePowers.errors q H‖
+'PhasePowers.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.row_kernel {I : Type} {q : ℕ} [Fintype I] {o : I} {K : PhasePowers.Mat I} {X : PhasePowers.Vel I}
+  (a : PhasePowers.Solution q o K) (n : 2 ≤ Fintype.card I) :
+  X ∈ PhasePowers.directions q o K ↔ PhasePowers.Flat o X ∧ PhasePowers.jac q K X = 0
+'PhasePowers.row_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.seed_limit {I : Type} {q : ℕ} [Fintype I] (p : 0 < q) (o : I) :
+  (PhasePowers.seeds q o).ncard ≤ q ^ (Fintype.card I - 1) ^ 2
+'PhasePowers.seed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.sharp {I : Type} {q : ℕ} [Fintype I] {o : I} (a : 2 ≤ q) (n : Fintype.card I = 2 * q)
+  (t : (PhasePowers.locus q o).Nonempty) :
+  (PhasePowers.AllPass q o → IsGreatest (PhasePowers.rates q o) 1) ∧
+    (¬PhasePowers.AllPass q o → IsGreatest (PhasePowers.rates q o) (1 / 2))
+'PhasePowers.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.single_disk {I : Type} [Fintype I] {q : ℕ} {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = q) (t : PhasePowers.Torus o H) (b : PhasePowers.hq q * ‖PhasePowers.errors q H‖ < 1 / 100)
+  (i j : I) (ne : i ≠ j) (z : ℂ) (h : z ^ q = 1) : {l | ↑q * ‖PhasePowers.quot (H i) (H j) l - z‖ < 1 / 4}.card = 1
+'PhasePowers.single_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.single_empty {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = q) (t : PhasePowers.Torus o H) (h : PhasePowers.locus q o = ∅) :
+  1 / (100 * PhasePowers.hq q) ≤ ‖PhasePowers.errors q H‖
+'PhasePowers.single_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.single_exact {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = q) : PhasePowers.Solution q o H ↔ PhasePowers.Seed q 1 o H
+'PhasePowers.single_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.single_global {I : Type} {q : ℕ} [Fintype I] {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = q) (t : PhasePowers.Torus o H) (h : (PhasePowers.locus q o).Nonempty) :
+  PhasePowers.distance q o H ≤ 200 * PhasePowers.hq q * ‖PhasePowers.errors q H‖
+'PhasePowers.single_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.single_nearest {I : Type} [Fintype I] {q : ℕ} {o : I} {H : PhasePowers.Mat I} (a : 2 ≤ q)
+  (n : Fintype.card I = q) (t : PhasePowers.Torus o H) (b : PhasePowers.hq q * ‖PhasePowers.errors q H‖ < 1 / 100) :
+  ∃ K,
+    PhasePowers.Seed q 1 o K ∧
+      ‖H - K‖ ≤ 8 * PhasePowers.hq q * ‖PhasePowers.errors q H‖ / ↑q ∧
+        ∀ (i j : I) (z : ℂ), z ^ q = 1 → z ≠ K i j → ‖H i j - K i j‖ < ‖H i j - z‖
+'PhasePowers.single_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.two_polygon {I : Type} {q : ℕ} [Fintype I] {v : I → ℂ} (a : 0 < q) (n : Fintype.card I = 2 * q)
+  (u : PhasePowers.UnitVec v) (e : ∃ i, v i = 1) (m : PhasePowers.Moment q 0 v) :
+  (∀ (i : I), v i ^ q = 1 ∨ v i ^ q = PhasePowers.product v) ∧
+    (PhasePowers.product v = 1 → PhasePowers.Uniform q 2 Finset.univ v) ∧
+      (PhasePowers.product v ≠ 1 →
+        (PhasePowers.dark q 0 v).card = q ∧
+          (∀ i ∈ PhasePowers.dark q 0 v, v i ^ q = PhasePowers.product v) ∧
+            ∀ (k : ℕ), 0 < k → k < q → ∑ i ∈ PhasePowers.dark q 0 v, v i ^ k = 0)
+'PhasePowers.two_polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.ungauged {I : Type} {q : ℕ} [Fintype I] {H : PhasePowers.Mat I} (o : I) :
+  PhasePowers.Cells H ∧ PhasePowers.Rows q H ↔
+    ∃ K r c, PhasePowers.Solution q o K ∧ PhasePowers.UnitVec r ∧ PhasePowers.UnitVec c ∧ H = PhasePowers.rephase K r c
+'PhasePowers.ungauged' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhasePowers.widths {I : Type} {q : ℕ} [Fintype I] {o : I} {K : PhasePowers.Mat I} (a : PhasePowers.Seed q 2 o K)
+  (p : 0 < q) (n : Fintype.card I = 2 * q) (D : PhasePowers.Component K) :
+  ∃ w, 0 < w ∧ (∀ (i : I), PhasePowers.width K D i = w) ∧ ∀ (j : I), PhasePowers.height K D j = w
+'PhasePowers.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 elapsed=7.14

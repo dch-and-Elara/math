@@ -1,0 +1,194 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm,top=25mm,bottom=27mm,footskip=13mm]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{HTML}{18495C}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Chuhang Ding},pdftitle={A six-vertex extremal principle for perfect-matching entropy}}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\newcommand{\major}[1]{\section*{\color{ink}#1}}
+\newcommand{\minor}[1]{\subsection*{#1}}
+\begin{document}
+\begin{center}
+{\small\sffamily\color{ink} PREPRINT\quad$\cdot$\quad 1 JANUARY 2027}\par\vspace{8pt}
+{\LARGE\bfseries A six-vertex extremal principle for perfect-matching entropy\par}
+\vspace{6pt}
+{\large Chuhang Ding}\par
+{\small Peking University}
+\end{center}
+\begin{abstract}
+For prescribed feasible perfect-matching marginals, consider the entropy deficit divided by the complementary entropy away from one vertex. The optimal universal coefficient is attained on the simple complete graph with six vertices. We prove \(\log(3)/(2\log(3/2))\le C_6\le4607/3072\) by combining the reduction with an explicit estimate away from and near the vertices of the matching polytope. The exact value remains open.
+\end{abstract}
+\noindent\emph{Section and equation numbers are local to each part.}
+
+\major{Part I\quad Reduction to a compact extremal problem}
+
+For a finite loopless labelled multigraph with a perfect matching and prescribed feasible edge marginals \(x\), write \(H(x)\) for the largest Shannon entropy of a matching law with that mean. With natural logarithms, let \(f(t)=-t\log t\), \(b(t)=f(1-t)\), \(D(x)=\sum_e f(x_e)-H(x)\), and \(W_v(x)=\sum_{e\not\ni v} b(x_e)\) for a specified root \(v\). Use continuous endpoint values. We also set \(F(x)=\sum_e f(x_e)\) and \(B(x)=\sum_e b(x_e)\). Equivalently, writing \(\delta(v)\) for the star at \(v\),
+\[
+ W_v(x)=\sum_{e\notin\delta(v)}-(1-x_e)\log(1-x_e).
+\]
+Kang's \href{https://doi.org/10.5281/zenodo.23274113}{rooted matching-entropy bound} (2026, Theorem 1.1) gives \(D(x)\le(3/2)W_v(x)\). Lemmas 2.2 and 3.1 of the same paper give the covariance trace and exact tight-cut decomposition.
+
+Fix a vertex \(o\) of the simple complete graph \(K_6\), with perfect-matching polytope \(P_6\). Define
+\[
+ C_6=\sup_{\substack{x\in P_6\\ W_o(x)>0}}\frac{D(x)}{W_o(x)},\qquad
+ K_0=\frac{\log3}{2\log(3/2)} .
+\]
+
+\textbf{Theorem.} The supremum defining \(C_6\) is attained. The least real \(C\) such that \(D(x)\le C W_v(x)\) for every finite loopless labelled multigraph, every feasible marginal \(x\), and every vertex \(v\), equals \(C_6\). Moreover
+\[
+                  \frac43<K_0\le C_6<\frac32 .                                      \tag{1}
+\]
+Consequently the fixed-order unrooted inequality
+\[
+          H(x)\ge F(x)-C_6(1-1/m)B(x)
+\]
+holds on every graph on \(2m\) vertices. Formula (1) gives a strict absolute improvement over \(3/2\). It leaves the numerical distance to \(3/2\) and the exact value of \(C_6\) undetermined. The assertion of optimality concerns the rooted estimate.
+
+\minor{The ratio near a simple matching vertex}
+
+Consider a finite simple graph on \(2m\) vertices, a root \(v\), and a matching \(A\). For a nonvertex mean \(x\) tending to \(\mathbf1_A\), put \(u=\sum_{e\notin A}x_e\), let \(e_v\in A\) be the edge at \(v\), and put \(a=1-x_{e_v}\). Choose an entropy-maximizing matching \(X\) at mean \(x\), and put \(\delta=\Pr[X\ne A]\). Any distinct simple perfect matching has at least two edges outside \(A\), since the symmetric difference is a union of even cycles of length at least four. Thus
+\[
+       2\delta\le u\le m\delta,\qquad a\le\delta,\qquad u-a\ge u/2 .
+\]
+For \(0<u<1\), let \(\ell=\log(1/u)\) and let \(N\) be the number of edges outside \(A\). Under the nonvertex hypothesis \(N\ge1\). The coordinates outside \(A\) contribute at most \(u\ell+u\log N\) to \(F\) by the entropy bound for a probability vector of size \(N\). Inside \(A\), \(-t\log t\le1-t\) gives at most \(u\) more. The indicator of \(X\ne A\) is a function of \(X\), hence \(H\ge\delta\log(1/\delta)\ge\delta\ell\). Finally, for the matched edges \(e\in A\setminus\{e_v\}\) the deficits \(1-x_e\le u\) sum to \(u-a\). They alone contribute at least \((u-a)\ell\) to \(W_v\). It follows that
+\[
+       D\le(u-\delta)\ell+u(1+\log N)
+          \le W_v+u(1+\log N),\qquad
+       \limsup_{x\to\mathbf1_A,\ x\ne\mathbf1_A}\frac D{W_v}\le1.                   \tag{2}
+\]
+On a simple graph every nonvertex mean has \(W_v>0\): its face contains two different perfect matchings. At least two edges of either matching vary between this pair, and at most one of those is incident with \(v\). A varied edge has marginal strictly between zero and one at a relative interior point of that face. At matching vertices \(W_v=D=0\).
+
+\minor{Strictness in order six}
+
+We show \(D<(3/2)W_v\) at each nonvertex mean on a simple graph on six vertices. Delete edges of zero marginal, which preserves the matching-law fiber. If an edge is forced, the residual four-vertex (or smaller) graph satisfies \(D\le K_0 W_v\) when the root survives. If the root is deleted, its star contribution was zero, so any residual root gives \(D\le K_0 B=K_0 W_v\) as well. Here the inequality on the four-vertex graph, including arbitrary parallel bundles, follows from Gu--Polyanskiy's three-outcome coloring-channel constant and the exact merging of parallel labels. In detail, for a simple four-vertex graph the three pairing probabilities \(p\) give \(D=h(p)\), \(W_v=\sum_i-(1-p_i)\log(1-p_i)\) and \(h(p)\le K_0 W_v\). For a multigraph merging parallel edges preserves \(D\) and decreases \(W_v\). Two-vertex graphs have \(D=W_v=0\). \href{https://people.lids.mit.edu/yp/homepage/data/nlsi_potts.pdf}{Gu and Polyanskiy, published §5.2, Proposition 33} \href{https://mathdb.com/pdf/2611.00117v1}{Kang, Lemma 4.2}
+
+If a nontrivial odd cut is tight at the mean, its shores each have three vertices, and both contractions have four vertices. Take the original root in its surviving child and the contracted vertex as root of the opposite child. The exact rooted gluing identities give \(D\le K_0 W_v\). As \(W_v>0\) we have strictness in both cases just treated, since \(K_0<3/2\).
+
+In the remaining case every coordinate of the positive support is strictly fractional, and the nontrivial odd cuts are slack. Let \(T\) be the direction space of the minimal face \(Q\), \(d=\dim T\), \(s\) the size of the positive support. The degree equations are its only independent sources of active constraints, hence \(s-d\le6\). Every point in \(\operatorname{relint}Q\) has the same active rows and the same positive fractional support. Write \(w=D-(3/2)W_v\). By Kang's theorem \(w\le0\) throughout \(Q\). At every point of its relative interior, let \(\Sigma_T\) be the covariance on \(T\) of the maximizing matching law. It is positive definite and continuous there, and the restricted entropy Hessian is \(-\Sigma_T^{-1}\) by finite exponential-family duality. Using the diagonal variances \(x_e(1-x_e)\), one obtains throughout the relative interior
+\[
+         Lw:=\operatorname{tr}(\Sigma_T\nabla_T^2w)
+             =d-s+3+\tfrac32(3-1)=d-s+6\ge0 .                                    \tag{3}
+\]
+If \(w=0\) at the given nonvertex point in \(\operatorname{relint}Q\), the interior second derivative test forces equality in (3). Its right side is constant on this face, so \(Lw=0\) on its relative interior. The strong maximum principle in the connected open set \(\operatorname{relint}Q\subseteq\operatorname{aff}Q\) implies \(w=0\) throughout it. Only local ellipticity is needed: on each compact interior ball \(\Sigma_T\) has a positive minimum eigenvalue; an interior ball in the negative set tangent to a zero point contradicts the vanishing gradient there by the usual exponential annulus barrier. A direct barrier proof appears in the preceding argument note on common-base entropy equality. Since \(x\) is a nonvertex, \(Q\) has positive dimension. Approach any vertex of \(Q\) along the segment from \(x\); its open portion stays in the relative interior and has \(W_v>0\). The constant ratio \(3/2\) there contradicts (2). This proves strictness.
+
+On \(P_6\) choose the face consisting of a simple \(K_4\), containing the fixed root, and one forced edge on the two remaining vertices. Give the three \(K_4\) pairings equal probability. It gives \(C_6\ge K_0\), with \(K_0>4/3\) equivalent to \(3^3>(3/2)^8\). Also \(K_0<3/2\) as \(3<(3/2)^3\). Take a sequence of ratios approaching \(C_6\), which is finite by Kang's bound. Compactness of \(P_6\) gives a convergent subsequence. Its limit cannot be a vertex by (2) and \(C_6>1\), and at every other point \(D/W_o\) is continuous. Thus the supremum is attained at a nonvertex, where strictness gives \(C_6<3/2\).
+
+\minor{Extension to every graph order}
+
+Every simple graph on six vertices embeds in \(K_6\) by assigning zero marginals to its absent edges. Root symmetry and the definition of \(C_6\) yield the required six-vertex inequality. Merging parallel classes extends it to labelled multigraphs. Orders two and four have already been handled, using \(K_0\le C_6\).
+
+Fix \(C>C_6\). Apply the tight-cut induction to \(F-CW_v-H\), first on \(m\), then on the number of edges at a fixed order. The maximum exists by continuity. A zero edge is deleted, a forced edge and its endpoints are removed, and a tight nontrivial odd cut gives a sum of two smaller rooted deficits. When a removed forced edge deletes the designated root, the previous bound for any residual root is at most \(CB\) in the surviving graph, equal to the parent right side. These steps work for every \(C\) greater than zero. If \(m\ge4\) and none of them applies, \(s-d\le2m\) on the active face. At a putative maximum the covariance second-derivative test gives
+\[
+           0\ge d-s+m+C(m-1)\ \ge\ C(m-1)-m>0 ,
+\]
+since \(m/(m-1)\le4/3<C_6<C\). Thus \(D\le CW_v\) everywhere. Let \(C\downarrow C_6\); its defining \(K_6\) maximizer excludes all smaller universal constants. Finally \(\max_v\sum_{e\in\delta(v)}b(x_e)\ge B/m\) gives the unrooted bound. This proof does not identify which six-vertex marginals maximize the ratio.
+
+\major{Part II\quad An explicit gap below three halves}
+
+For a finite loopless labelled multigraph with a perfect matching and prescribed feasible edge marginals \(x\), write \(H(x)\) for the largest Shannon entropy of a matching law with that mean. With natural logarithms, let \(f(t)=-t\log t\), \(b(t)=f(1-t)\), \(D(x)=\sum_e f(x_e)-H(x)\), and \(W_v(x)=\sum_{e\not\ni v} b(x_e)\) for a specified root \(v\). Use continuous endpoint values.
+
+\textbf{Theorem.} At every vertex \(v\) of every such graph,
+\[
+                 D(x)\ \le\ \left(\frac32-\frac1{3072}\right) W_v(x).
+                 \tag{1}
+\]
+In particular the optimal rooted coefficient on \(K_6\), and hence on all orders, is at most \(4607/3072\). The lower bound \(\log3/(2\log(3/2))\) is attained by the uniform three-pairing face. This proof supplies an explicit gap in the six-vertex reduction. It uses elementary second variation on a truncated polytope. See Part I for the reduction and the estimate near a vertex.
+
+\minor{1. A quantitative bound near every matching vertex}
+
+Fix a perfect matching \(A\) of simple \(K_6\). Choose an entropy maximizing law \(X\) of mean \(x\), and put
+\[
+ u=\sum_{e\notin A}x_e,\quad \delta=\Pr[X\ne A],\quad
+ a=1-x_{e_v},\quad L=\log(1/\delta),\quad R=u/\delta,
+\]
+where \(e_v\) is the edge of \(A\) at \(v\). We take \(0<u\le1/64\); at \(u=0\), \(D=W_v=0\). A different simple perfect matching uses either two or three edges outside \(A\). Consequently \(2\le R\le3\), \(a\le\delta\le u/2\), and \(\delta\le1/128\).
+
+Let \(q\) be the law conditional on \(X\ne A\), and \(z_e=\Pr_q[e\in X]\) for the twelve edges outside \(A\). Then \(x_e=\delta z_e\) there and \(\sum z_e=R\). Two entropy estimates will be used:
+\[
+  \sum_{e\notin A} f(z_e)\ \le\ 3H(q),\qquad
+  \sum_{e\notin A} f(z_e)\ \le\ R\log(12/R).
+  \tag{2}
+\]
+For the first, for each \(M\) of positive \(q\)-mass and \(e\in M\setminus A\), the event \(e\in X\) has probability \(z_e\ge q_M\). Sum the inequalities \(-\log z_e\le-\log q_M\) over these edges with weights \(q_M\). There are at most three such edges per \(M\). The second inequality is the entropy upper bound for the twelve masses normalized by \(R\).
+
+Write \(d_e=1-x_e\) on \(A\); these deficits sum to \(u\) and each satisfies \(d_e\le\delta\). Since \(b(t)\le t\), the old edges contribute at most \(u\) to \(\sum f(x_e)\); the new ones contribute \(uL+\delta\sum f(z_e)\). The precise matching entropy is \(\delta L+f(1-\delta)+\delta H(q)\). Thus (2) implies
+\[
+  D\le (u-\delta)L+\tfrac23 u\log(12/R)+u-\delta(1-\delta).
+  \tag{3}
+\]
+Here \(f(1-\delta)\ge\delta(1-\delta)\) follows from \(-\log(1-\delta)\ge\delta\).
+
+The old nonroot edges contribute at least \((u-a)L\) to \(W_v\), using \(f(d_e)\ge d_e L\). The new nonroot edges have total mass \(u-a\): exactly mass \(a\) of the new edges is at the root. Each of them satisfies \(x_e\le\delta\) and \(b(x_e)\ge x_e(1-x_e)\). Hence
+\[
+  W_v\ge (u-a)(L+1-\delta).
+  \tag{4}
+\]
+Subtracting (4) from (3) gives
+\[
+  D-W_v\le (a-\delta)(L+1-\delta)
+              +u\bigl(\tfrac23\log(12/R)+\delta\bigr).
+\]
+The first term is nonpositive, and \(u-a\ge u/2\). It follows uniformly at all fifteen vertices and for every root that
+\[
+ \frac{D}{W_v}
+ \le 1+\frac{2((2/3)\log6+1/128)}{7\log2+127/128}
+ < \frac{17}{12}.
+ \tag{5}
+\]
+For the strict numerical comparison, \(\log6<9/5\) follows by retaining terms through degree six in the exponential series for \(e^{9/5}\). Also \(\log2>56/81\) from the first two terms of \(2\operatorname{arctanh}(1/3)\). Substitution reduces the fraction above one in (5) to less than \((773/320)/(392/81+127/128)<5/12\). Thus (5) uses rationally verifiable constants.
+
+\minor{2. A denominator bound off the matching vertices}
+
+For each of the fifteen matchings write \(u_A(x)=\sum_{e\notin A}x_e\), and put \(t=1/64\). Consider the compact polytope
+\[
+       P_t=\{x\in P(K_6):u_A(x)\ge t\ \text{for every matching }A\}.
+\]
+The uniform matching law supplies a point of \(P_t\). Throughout \(P_t\),
+\[
+                    1/128=t/2\ \le W_v(x)\le 2 .                  \tag{6}
+\]
+For the lower bound draw \(M,M'\) independently from any matching law of mean \(x\). If \(M\ne M'\), the set \(M\setminus M'\) has at least two edges; at most one is incident with the root. Thus the expected number of its nonroot edges is at least half the expected total. By independence, the two expectations are \(\sum_{e\not\ni v}x_e(1-x_e)\) and \(\sum_e x_e(1-x_e)=\mathbb E_M u_M(x)\), respectively. The first is at most \(W_v\) and the second is at least \(t\). The upper bound in (6) follows from \(b(x_e)\le x_e\) and \(\sum_{e\not\ni v}x_e=2\).
+
+\minor{3. Propagation of an absolute deficit}
+
+Let \(g=\tfrac32 W_v-D\). We prove \(g\ge1/1536\) on \(P_t\).
+
+Three kinds of points already satisfy this lower bound. At an artificial boundary \(u_A=t\), (5) gives \(g\ge W_v/12\). If an edge is forced, deleting its endpoints leaves at most four vertices. On four vertices, merging parallel labels preserves \(D\) and decreases \(W\), and the sharp three-pairing bound is \(D\le K_0 W\) with \(K_0=\log3/(2\log(3/2))\). If the root was deleted, its original star contribution was zero and the residual bound for any surviving root is at most \(K_0 B=K_0 W_v\). Finally, a tight nontrivial odd cut has two three-vertex shores. Contracting each shore in turn makes two four-vertex graphs, with \(D\) and the appropriately rooted \(W\) both additive. Hence \(D\le K_0 W_v\) on that cut face as well. Since \(K_0<7/5<17/12\) (the first inequality is \(3^9>2^{14}\)), all three cases give \(g\ge W_v/12\ge1/1536\) by (6). Kang, Lemmas 3.1 and 4.2 · \href{https://people.lids.mit.edu/yp/homepage/data/nlsi_potts.pdf}{Gu--Polyanskiy, published Proposition 33}
+
+For \(\epsilon>0\), minimize \(g_\epsilon(x)=g(x)-\epsilon\sum_e x_e^2\) on \(P_t\); the objective is continuous. Suppose a minimizer lies in none of the three cases. Delete zero edges at this point. The remaining \(s\) edge coordinates are strictly fractional, all artificial inequalities are slack, and the only active-type constraints on the current minimal face \(Q\) are degree equations. Indeed the perfect-matching polytope is described by nonnegativity, degrees and odd cuts; singleton and cosingleton odd cuts repeat degree equations. Thus in its \(d\)-dimensional tangent space \(T\) we have \(s-d\le6\), and the point is a local minimum on \(\operatorname{relint}Q\). Since \(P_t\) contains no matching vertex, \(d>0\).
+
+The entropy-maximizing law is positive at all face vertices, its covariance \(\Sigma_T\) on \(T\) is positive definite, and \(\nabla^2_T H=-\Sigma_T^{-1}\) by finite exponential-family duality. Its ambient edge variances are \(x_e(1-x_e)\). Thus, for \(w_c=D-cW_v\),
+\[
+   \operatorname{tr}(\Sigma_T\nabla_T^2 w_c)
+       =d+\sum_e[-(1-x_e)+c\,\mathbf1_{\{e\not\ni v\}}x_e]
+       =d-s+3+2c.
+\]
+At the point under consideration,
+\[
+    \operatorname{tr}(\Sigma_T\nabla_T^2 g_\epsilon)
+          =s-d-6-2\epsilon\,\operatorname{tr}\Sigma_T<0,
+\]
+in contradiction to the second-derivative necessary condition for a local minimum. This strictly concave quadratic perturbation uses only a pointwise second-derivative test. All minimizers of \(g_\epsilon\) are therefore in the three boundary cases above. Since \(\sum_e x_e^2\le\sum_e x_e=3\), for every \(x\in P_t\) we have \(g(x)\ge1/1536-3\epsilon\). Send \(\epsilon\downarrow0\). Kang, §2 for the face and covariance facts
+
+Using (6) now gives \(g/W_v\ge1/3072\) on \(P_t\). Its complement is covered by the caps (5), including the matching vertices by continuity of the original inequality. This proves (1) on \(K_6\).
+
+\minor{4. All graph orders}
+
+The six-vertex reduction immediately transfers (1) to all finite loopless labelled multigraphs. Alternatively, put \(c=3/2-1/3072>4/3\) and use induction on the matching size \(m\), then the number of edges. Two and four vertices have coefficient at most \(K_0<c\); six-vertex simple graphs are zero-edge faces of \(K_6\), and merging parallel labels gives the multigraph case. At a positive maximum of \(D-cW_v\) in an order \(2m\ge8\), zero coordinates, forced edges and tight odd cuts are treated by the same reductions. On a remaining face the covariance trace is \(d-s+m+c(m-1)\ge c(m-1)-m>0\), since \(s-d\le2m\) and \(m/(m-1)\le4/3\). This contradicts the local maximum condition. The average-over-roots argument yields the unrooted consequence \(H(x)\ge \sum_e f(x_e)-c(1-1/m)\sum_e b(x_e)\).
+
+\minor{Formal verification}
+The accompanying Lean 4.37.1 project includes a statement index, an audit file
+and instructions for kernel replay. The index identifies the precise
+formal statements. Some proofs follow a different route from the exposition.
+\par\noindent\href{https://github.com/dch-and-Elara/math/tree/main/matching-entropy}{\textsf{Proofs and verification records}}\quad
+\href{https://github.com/dch-and-Elara/math/blob/main/matching-entropy/THEOREMS.md}{\textsf{Theorem index}}
+\par\smallskip
+{\footnotesize\noindent\textit{Disclosure.} AI assistants contributed to mathematical development, writing, editing and Lean formalization. This preprint has not undergone peer review.\par}
+\end{document}

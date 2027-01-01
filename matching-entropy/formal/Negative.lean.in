@@ -1,0 +1,6 @@
+import Article
+namespace MatchingEntropy.Net
+example {V E : Type} [Fintype E] (G : Net V E) (v : V) (hv : v∈G.verts)
+    (x : E → ℝ) (h : x ∈ hull G.states) : G.D x ≤ (4606/3072)*G.W v x :=
+  explicit_bound G v hv x h
+end MatchingEntropy.Net

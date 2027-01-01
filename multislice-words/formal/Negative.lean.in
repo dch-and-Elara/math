@@ -1,0 +1,6 @@
+import Article
+open Multislice Finset
+open scoped Classical
+example {P : Type} [Fintype P] (μ : P → ℕ) :
+    (∏ i, (μ i).factorial) = (∏ j ∈ range (∑ i, μ i), (j+1) ^ (univ.filter (fun i => j < μ i)).card) + 1 :=
+  conjugate_price μ

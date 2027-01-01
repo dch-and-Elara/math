@@ -1,0 +1,355 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm,top=25mm,bottom=27mm,footskip=13mm]{geometry}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{HTML}{18495C}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Chuhang Ding},pdftitle={Classification and stability for consecutive Hadamard powers}}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=9000
+\widowpenalty=9000
+\raggedbottom
+\newcommand{\major}[1]{\section*{\color{ink}#1}}
+\newcommand{\minor}[1]{\subsection*{#1}}
+\begin{document}
+\begin{center}
+{\small\sffamily\color{ink} PREPRINT\quad$\cdot$\quad 1 JANUARY 2027}\par\vspace{8pt}
+{\LARGE\bfseries Classification and stability for consecutive Hadamard powers\par}
+\vspace{6pt}
+{\large Chuhang Ding}\par
+{\small Peking University}
+\end{center}
+\begin{abstract}
+Consider dephased unimodular matrices of order \(2q\) whose first \(q-1\) entrywise powers are Hadamard. We describe the entire locus by cyclic generalized Hadamard seeds of multiplicity two and twists on a single admissible rectangle. The rectangular families require even \(q\). For approximate solutions we prove a residual estimate for distance to the full locus, analyze the tangent equations at its seeds and give a finite criterion for the optimal exponent.
+\end{abstract}
+\noindent\emph{Section and equation numbers are local to each part.}
+
+\major{Part I\quad The exact locus and its intersections}
+
+Fix an integer \(q\ge2\). Write \(\mu_q\) for the complex \(q\)th roots of unity. Consider labeled \(2q\)-square matrices \(H\) with unit entries, first row and first column equal to one, and \(H^{\circ k}(H^{\circ k})^*=2qI\) for every \(1\le k<q\). Their complete solution set has a finite combinatorial description. It consists of the dephased cyclic generalized Hadamard matrices of multiplicity two, together with circles obtained by twisting a single admissible \(q\times q\) rectangle in one such matrix. A rectangle is admissible exactly when each cross-class row difference restricted to its selected columns contains each member of \(C_q\) once. No rectangle is admissible when \(q\) is odd.
+
+This is a full structural equivalence before quotienting by row and column permutations. The enumeration of the finite generalized Hadamard inputs may itself be large. The theorem does not assert that any such inputs exist for a particular composite \(q\). Ungauged solutions are obtained by arbitrary row and column phase multiplication. Such operations preserve all the power conditions and can always dephase the first row and column.
+
+\minor{The product of a row ratio determines its second polygon}
+
+Let \(v\) be any ratio of two distinct rows or any ratio of two distinct columns. It contains the element one, since the matrix is dephased. Its first \(q-1\) power sums are zero. Newton's identities and the complementary-index identity \(e_{2q-j}=e_{2q}\overline{e_j}\) for elementary symmetric coefficients give the monic root polynomial \(Z^{2q}+bZ^q+c\). Thus \(v\) consists of two full cosets of \(\mu_q\), counted with multiplicities. Since it contains one, these cosets can be written \(\mu_q\) and \(t\mu_q\). The product of the first coset is \((-1)^{q-1}\); the product of the second is \(t^q(-1)^{q-1}\). Consequently
+\[
+                 v_j^q\in\{1,\rho(v)\},\qquad
+                 \rho(v)=\prod_{j=1}^{2q}v_j=t^q.                 \tag{1}
+\]
+If \(\rho(v)\ne1\), the two values each have multiplicity \(q\); if \(\rho(v)=1\), every \(v_j^q=1\). Products of entries are multiplicative under componentwise ratios. This additional information rules out intersecting nonidentical supports for both parities of \(q\).
+
+Put \(P_i=\prod_jH_{ij}\) and \(L=H^{\circ q}\). A nonconstant row of \(L\) equals \(P_i\ne1\) on a set \(S_i\) of \(q\) columns, and one elsewhere. Take any two nonconstant rows \(i,h\). If some \(j\in S_i\setminus S_h\) existed, the \(q\)th power of their ratio in position \(j\) would equal \(P_i\ne1\). Applying (1) to that ratio forces \(P_i=P_i/P_h\), hence \(P_h=1\), a contradiction. Thus \(S_i\subseteq S_h\), and equal sizes imply equality.
+
+If there is a nonconstant row, denote this common support by \(S\), and the set of nonconstant rows by \(R\). Any column in \(S\) has its non-one entries at precisely \(R\). Applying (1) to this column versus the initial column shows \(|R|=q\) and all those entries have the same value \(x\ne1\). The common support and row constancy assure that value is shared by the whole rectangle. Thus
+\[
+ L_{ij}=\begin{cases}x&(i,j)\in R\times S,\\1&(i,j)\notin R\times S.\end{cases}       \tag{2}
+\]
+Both \(R\) and \(S\) omit the initial label. Formula (2) applies also to \(x=-1\). In particular a potential sign matrix \(L\) with more than one nonconstant support is excluded by (1).
+
+\minor{Removing, and then restoring, a rectangular phase}
+
+If \(L\) is all ones, \(H\) has entries in \(\mu_q\). Each row ratio contains every \(q\)th root twice by the two-coset proof, or by inversion of the cyclic discrete Fourier transform. In exponents this is a cyclic generalized Hadamard matrix of multiplicity two. Conversely every such matrix satisfies the stated power conditions.
+
+Now suppose (2) holds. For rows on opposite sides of \(R\), their ratios have constant \(q\)th power \(1\) on \(S^c\) and constant \(q\)th power \(x\) or \(x^{-1}\) on \(S\). Since \(x\ne1\), each of the two polygon cosets occupies exactly one of those sets. The sums of the \(k\)th powers within each half vanish for every \(1\le k<q\). Multiplying the entire rectangle by any unit scalar preserves all these sums for such a pair. For rows both in \(R\) the factors cancel from their ratios, and for rows both outside \(R\) the ratio does not change. Hence every such twist preserves all power conditions. Choose a scalar \(u\) with \(u^q=x^{-1}\) to obtain a dephased cyclic generalized Hadamard matrix \(K\). Each restricted cross-class ratio of \(K\) contains each \(q\)th root exactly once on \(S\).
+
+Conversely take any dephased cyclic generalized Hadamard matrix \(K\) with multiplicity two. Choose subsets \(R,S\) of \(q\) noninitial row and column labels, respectively. Call the pair admissible if for every \(i\in R\), \(h\notin R\), the \(q\) ratios \(K_{ij}/K_{hj}\) with \(j\in S\) list \(\mu_q\) exactly once. Their complement then also lists \(\mu_q\) once since the full ratio does so twice. By the preceding orthogonality calculation, every
+\[
+                  K(z)_{ij}=K_{ij}z^{\mathbf 1_{i\in R,\ j\in S}},
+                  \qquad |z|=1,                                  \tag{3}
+\]
+is a dephased solution. This proves the advertised necessary and sufficient finite test for generating the whole set. There is no additional family with finite nontrivial \(q\)th powers requiring a different construction.
+
+\minor{Parity, intersections and dimension}
+
+For an admissible rectangle take the \(q\) columns in \(S\), and let \(A\) and \(C\) be their square blocks on the two row classes. They satisfy \(AC^*=0\) by the restricted orthogonality and \(A^*A+C^*C=2qI\) by full-column orthogonality of \(K\). Consequently \(A^*A/(2q)\) is an orthogonal projection of trace \(q/2\). It follows that \(q\) must be even. For odd \(q\) all the dephased solutions are discrete generalized Hadamard matrices, as also follows from Part II.
+
+The finite group \(\mu_q\) gives at most \(q^{(2q-1)^2}\) possible dephased seed arrays, and each has at most \(\binom{2q-1}{q}^2\) candidate rectangles. Every admissible rectangle gives an embedded circle, since any one of its entries recovers the parameter \(z\). The points on that circle whose \(q\)th powers are all one correspond exactly to \(z\in\mu_q\). Thus each circle contains exactly \(q\) distinct generalized Hadamard matrices. For every other point the nontrivial support of its \(q\)th powers determines its rectangle uniquely, including the sign case \(z^q=-1\). Two circles with the same rectangle that intersect must agree, by taking their shared matrix as initial point of the phase orbit. Two distinct rectangle orbits can meet only at seed matrices, and meet in at most one such matrix: after rebasing at a common point, a position belonging only to the first rectangle forces its parameter to equal 1, and a position belonging only to the second does the same. Distinct rectangles of the indicated size each have such a position. It follows that the number of distinct *labeled, dephased* circles equals
+\[
+                \frac{\#\{(K,R,S): K\text{ a seed, }(R,S)\text{ admissible}\}}{q}.
+\]
+The dephased solution set is a finite union of these circles and the seed points. Its real dimension is at most one whenever it is nonempty. A seed lies on a circle exactly when it has an admissible rectangle. This dimension assertion concerns this variety of simultaneous power constraints; an individual ordinary Hadamard variety can have additional tangent directions.
+
+\minor{The labeled order-four case}
+
+For \(q=2\) the sole condition is ordinary Hadamard orthogonality. There are six dephased real matrices. Indeed each of their three noninitial rows has precisely two minus signs in the last three positions, and these rows must use the three distinct possibilities in an arbitrary order. For example their common character-table representative is \(K_{uv}=(-1)^{u\cdot v}\) for \(u,v\in\mathbb F_2^2\), with initial labels \(0,0\). Choose any two noninitial rows \(R\), and let \(w\) be the remaining noninitial row label. The complement of \(R\) is \(\{0,w\}\); the cross-class row differences are the two elements outside this subgroup. Each candidate set of two noninitial columns is the complement of \(\{0,b\}\) for a unique \(b\ne0\). The cross differences give both signs on \(\{0,b\}\) precisely when \(a\cdot b=1\) for every \(a\notin\{0,w\}\). There is a unique nonzero \(b\) with kernel \(\{0,w\}\) for the functional \(a\mapsto a\cdot b\). Hence each of the three row choices has exactly one admissible column choice.
+
+There are consequently \(6\cdot3/2=9\) labeled, dephased circles. The switch at \(z=-1\) swaps the two selected rows: their difference label is \(w\), and their sign values differ on exactly \(S=\{v:w\cdot v=1\}\). More explicitly, the two-element kernel of \(v\mapsto w\cdot v\) is \(\{0,b\}\). Thus the six real endpoints can be indexed by the permutations of the three noninitial rows, with one circle joining two permutations when they differ by a transposition. The incidence is \(K_{3,3}\), and each circle splits at its two real endpoints into two arcs. This count keeps the row and column labels. The classical classification up to Hadamard equivalence has one one-parameter family; a representative is
+\[
+       \begin{pmatrix}1&1&1&1\\1&-1&z&-z\\1&1&-1&-1\\1&-1&-z&z\end{pmatrix}.
+\]
+This shows the dimension bound can be attained. The proof of the general theorem uses no local smoothness assumption or classification of order four. For the latter see \href{https://arxiv.org/abs/quant-ph/0512154}{Tadej and \.Zyczkowski, \emph{A concise guide to complex Hadamard matrices}, order-four classification}.
+
+\minor{Sources and scope}
+
+The order-six classification in \href{https://github.com/openai/math/tree/main/preprints/Exact-Fourier-certificates-for-complex-Hadamard-matrices-of-order-six-September-24-2026}{OpenAI, \emph{Exact Fourier certificates for complex Hadamard matrices of order six}} (2026, §4, Proposition 4.1) includes uniqueness up to equivalence. The argument above generalizes its use of two polygons and the coefficient identities on the unit circle. Applying (1) to multiplicative ratios of whole rows gives the single-rectangle conclusion also for even \(q\).
+
+\major{Part II\quad Polygon estimates and rounding at odd index two}
+
+\minor{Statement}
+
+Let \(q\ge3\) be odd, \(N=2q\), and let \(H\) be a square \(N\)-row matrix with unit complex entries and first row and column all ones. For \(1\le k<q\) form the entrywise power \(H^{\circ k}\). Let \(\epsilon=E(H)\) be the largest modulus of any *unnormalized* off-diagonal row or column inner product of any of these powers. Let \(\mathcal G_q\) consist of the dephased \(\mu_q\)-valued matrices in which the pointwise ratio of any two distinct rows contains every \(q\)th root of unity twice. These are the character matrices of the labeled cyclic generalized Hadamard matrices of index two. Distances below use the largest entrywise chord distance.
+
+Set
+\[
+ \delta=2\sqrt{(q-1)\epsilon},\qquad
+ \eta_q=\frac1{16\,000\,000\,q^2(q-1)},\qquad
+ M_q=64\,000\,000\,q^2(q-1).
+\]
+If \(\epsilon<\eta_q\), rounding each entry of \(H\) to its nearest \(q\)th root produces a uniquely specified \(K\in\mathcal G_q\) satisfying
+\[
+                       \|H-K\|_{\max}\le130\delta/q .                  \tag{1}
+\]
+Consequently, if \(\mathcal G_q\) is nonempty, then for all \(H\)
+\[
+                      d(H,\mathcal G_q)^2\le M_q E(H).                  \tag{2}
+\]
+If \(\mathcal G_q\) is empty, then every \(H\) has \(E(H)\ge\eta_q\). Given the recovered exponent array its row-difference multiplicities verify the answer with integers. The constants here are uniform numerical bounds. Their optimal values and the bit cost of rounding an arbitrary input representation are separate questions.
+
+\minor{1. Quantitative two-polygon lemma}
+
+Let \(v_1,\ldots,v_{2q}\) lie on the unit circle, with one entry equal to 1, and \(|\sum_jv_j^k|\le\epsilon\le1\) for \(1\le k<q\). Write \(P=\prod_jv_j\), \(a=|P-1|\). The following conclusions hold.
+
+\begin{enumerate}
+\item Each \(v_j^q\) is within \(\delta\) of at least one of \(1,P\).
+\item If \(a>16\delta\), there is a bijection from the entries, counted with multiplicity, to all \(2q\) centers \(\{z:z^q=1\}\cup\{z:z^q=P\}\), taking each entry to a center within \(2\delta/q\). In the resulting two sets of \(q\) entries the \(q\)th powers are within \(\delta\) of the respective common target. In particular, for \(1\le k<q\) the sum of the \(k\)th powers on either of these two sets has modulus at most \(2k\delta\).
+\end{enumerate}
+
+To see this, let \(e_j\) denote the elementary symmetric polynomials in the entries. For \(1\le j<q\), Newton's identities give \(j|e_j|\le\epsilon\sum_{l=0}^{j-1}|e_l|\); by induction \(|e_j|\le\epsilon\), since \(e_0=1\) and \(\epsilon\le1\). The unit-circle identity \(e_{2q-j}=P\overline{e_j}\) gives the same estimates in the complementary degrees. Write the monic root polynomial as \(Z^{2q}+bZ^q+P+F(Z)\), where \(\|F\|_1\le2(q-1)\epsilon=\delta^2/2\) in coefficient norm. Substitution at 1 gives
+\[
+ \prod_j(Z-v_j)=g(Z)+F(Z)-F(1)Z^q,\qquad
+             g(Z)=(Z^q-1)(Z^q-P).                                     \tag{3}
+\]
+At an input root the two factors have product of modulus at most \(\delta^2\). This proves the first claim.
+
+Assume \(a>16\delta\), and consider the circles of radius \(\rho=a/(8q)\) about the centers of \(g\). Distinct centers within the same polygon have distance at least \(2\sin(\pi/q)\ge4/q\). Centers in different polygons have distance at least \(a/q\), by \(|z^q-w^q|\le q|z-w|\) for unit \(z,w\). The disks are pairwise disjoint. For \(|Z-\xi|=\rho\) at any center \(\xi\), write \(s=q\rho=a/8\le1/4\). The first binomial term in \(Z^q-\xi^q\) has modulus \(s\), and the remaining terms have total modulus at most \(e^s-1-s\le e^s s^2/2\le s/2\). Also \(|Z^q-\xi^q|\le e^s-1\le2s\). It follows that
+\[
+ |g(Z)|\ge(s/2)(a-2s)=3a^2/64 .
+\]
+As \(|Z|\le1+1/q\), the error in (3) has modulus at most \((e^2+e)\delta^2/2<6\delta^2\). Thus Rouché's theorem gives exactly one input root, with multiplicity, in each disk.
+
+For this unit input root \(v\), one has \(|v^q-\xi^q|\le q\rho=a/8\). It cannot be within \(\delta\) of the other target, so it is within \(\delta\) of \(\xi^q\). For a general unit \(v\) and target \(b\), the principal argument of \(v^q\overline b\) has magnitude at most \((\pi/2)|v^q-b|\). Hence the distance from \(v\) to its nearest \(q\)th root of \(b\) is at most \(2|v^q-b|/q\). In this disk its nearest same-polygon center is \(\xi\), because \(\rho\le1/(4q)\). This proves the bijection with the asserted error. The sum of the \(k\)th powers of each exact polygon is zero; the power map on the unit circle is \(k\)-Lipschitz, proving the final estimate.
+
+We shall use one integer consequence of Fourier inversion. A list in \(\mu_q\) of length \(\lambda q\), with \(\lambda\) an integer, contains each root exactly \(\lambda\) times if all its nontrivial power sums have modulus strictly less than one. Indeed its multiplicities satisfy \(|m_b-\lambda|\le q^{-1}\sum_{k=1}^{q-1}|s_k|<1\) and are integers.
+
+\minor{2. Recovering the exceptional rectangle}
+
+Assume \(\delta<1/(2000q)\), equivalently \(\epsilon<\eta_q\). In particular \(\epsilon<1/2\); the estimates also hold when \(\epsilon=0\). Put \(L_{ij}=H_{ij}^{q}\), write \(P_i=\prod_j H_{ij}\) for row products and \(Q_j=\prod_i H_{ij}\) for column products. Any row ratio includes a 1 in the first column; every column ratio includes a 1 in the first row. Thus §1 applies to every pair with respective product \(P_i/P_h\) or \(Q_j/Q_l\). Comparing a row or column with the first uses the same estimates, with the constant first row and column satisfying them directly where needed.
+
+Call row \(i\) active when \(|P_i-1|>16\delta\). By §1 an active row has a set \(S_i\) of exactly \(q\) columns with \(|L_{ij}-P_i|\le\delta\); its complementary entries satisfy \(|L_{ij}-1|\le\delta\). The first column is outside \(S_i\). All active rows have the same support. Indeed, if two supports differ, their equal sizes give a \(j\in S_i\setminus S_h\). Then \(|L_{ij}/L_{hj}-P_i|\le2\delta\). The row ratio lemma places this quotient within \(\delta\) of either 1 or \(P_i/P_h\), forcing \(|P_i-1|\le3\delta\) or \(|P_h-1|\le3\delta\). Both possibilities contradict activity. Write \(S\) for the common support when active rows exist. In any inactive row every \(L_{ij}\) is within \(17\delta\) of 1, whether the first alternative or the second alternative in §1 holds.
+
+Suppose some row \(i_0\) satisfies \(|P_{i_0}-1|>64\delta\), and put \(x=P_{i_0}\). For every \(j\in S\) the entry \(L_{i_0j}\) is within \(\delta\) of \(x\), and lies more than \(63\delta\) from 1. The column lemma forces \(|Q_j-x|\le2\delta\), so \(|Q_j-1|>62\delta\). In this column exactly \(q\) exceptional entries are within \(\delta\) of \(Q_j\), and the rest are within \(\delta\) of 1. Inactive rows cannot be exceptional since their entries lie within \(17\delta\) of 1. Every active row is exceptional because on \(S\) its entries lie more than \(15\delta\) from 1. Therefore the set \(R\) of active rows has size \(q\) and is exactly the column exception set for every \(j\in S\). Both \(R,S\) omit the first index of their coordinate. We have proved
+\[
+\begin{array}{ll}
+ |L_{ij}-x|\le3\delta & (i\in R,\ j\in S),\\
+ |L_{ij}-1|\le\delta & (i\notin R,\ j\in S),\\
+ |L_{ij}-1|\le17\delta & ((i,j)\notin R\times S),\\
+ |P_i-x|\le4\delta & (i\in R).
+\end{array}                                                             \tag{4}
+\]
+
+For \(i\in R,\ h\notin R\), the ratio's product satisfies \(|P_i/P_h-1|>44\delta\), by \(|P_i-x|\le4\delta\) and \(|P_h-1|\le16\delta\). On \(S\) its entrywise \(q\)th powers are within \(4\delta\) of \(x\), hence farther than \(\delta\) from 1. By the separated lemma these \(q\) positions comprise exactly the second polygon. In particular
+\[
+ \left|\sum_{j\in S}(H_{ij}\overline{H_{hj}})^k\right|\le2k\delta
+                 \qquad (1\le k<q).                                    \tag{5}
+\]
+
+\minor{3. Rounding would produce an impossible projection}
+
+Choose any unit \(u\) with \(u^q=x^{-1}\). Multiply \(H\) by \(u\) on \(R\times S\), obtaining a dephased unit matrix \(J\). Equation (4) gives \(|J_{ij}^q-1|\le17\delta\) everywhere. Rounding to nearest \(q\)th roots gives a dephased \(\mu_q\)-valued \(K\) with \(\|J-K\|_{\max}\le34\delta/q\) by §1's elementary angle estimate. If both rows lie on the same side of \(R\), their full inner products of powers do not change from \(H\) to \(J\). For a cross pair the change has magnitude bounded by \(|u^k-1|\,2k\delta\le4k\delta\) by (5). Its restricted sum over \(S\) simply acquires a unit phase.
+
+For any pair the per-coordinate change of the \(k\)th power of its ratio from \(J\) to \(K\) has modulus at most \(2k(34\delta/q)\), by the power Lipschitz inequality. Across \(2q\) columns this yields the following bounds, the second for opposite-side rows only:
+\[
+ \left|\sum_j(K_{ij}\overline{K_{hj}})^k\right|\le\epsilon+140k\delta<1,
+ \qquad
+ \left|\sum_{j\in S}(K_{ij}\overline{K_{hj}})^k\right|\le70k\delta<1 .
+\]
+Indeed \(k<q\), \(q\delta<1/2000\) and \(\epsilon<1/2\). Integer Fourier inversion shows that \(K\in\mathcal G_q\), with each cross ratio on \(S\) taking every root once.
+
+Let \(A,C\) be the restrictions of \(K\) to columns \(S\) and the two row sets \(R,R^c\). The restricted cross sums give \(AC^*=0\). As \(KK^*=2qI\) and \(K\) is square, \(K^*K=2qI\), so \(A^*A+C^*C=2qI_q\). Their product \(A^*A C^*C\) vanishes. Thus \(A^*A/(2q)\) is an orthogonal projection of trace \(q^2/(2q)=q/2\), which contradicts the oddness of \(q\). This excludes the assumed row with \(|P_{i_0}-1|>64\delta\). At zero residual the strict inequalities used in this exclusion still hold whenever such a row exists.
+
+\minor{4. Direct rounding and the global constants}
+
+Now \(|P_i-1|\le64\delta\) for every row. By §1, \(|H_{ij}^q-1|\le65\delta\) for every entry. Rounding the original \(H\) to \(\mu_q\) gives \(\|H-K\|_{\max}\le130\delta/q\). This rounding is unique, since the bound is less than \(2/q\le\sin(\pi/q)\), half the minimum separation. For any distinct rows and any \(k<q\), the full powered row sum for \(K\) is bounded in modulus by \(\epsilon+2q(2k)(130\delta/q)=\epsilon+520k\delta<1\). The integer Fourier test proves \(K\in\mathcal G_q\). This proves (1), including at zero residual. In particular, if the seed set is empty the small-residual regime is impossible.
+
+In the small-residual regime (1) gives \(d^2\le67\,600(q-1)\epsilon/q^2\), below the stated \(M_q\epsilon\). For \(\epsilon\ge\eta_q\) and nonempty seed set use \(d\le2\), so \(d^2\le4\epsilon/\eta_q=M_q\epsilon\). This proves (2), including equality at the regime boundary. For row-only residuals one may substitute \(E\le(2q-1)E_{\rm row}\), by the equal singular-value spectra and the row-sum norm bound in the root's paper.
+
+\major{Part III\quad Opposite corners and the derivative}
+
+Here \(\mathcal G_q\) denotes the set of dephased cyclic seeds of multiplicity two, with the Gram residuals of Part II. The derivative is taken in real phase coordinates.
+
+\minor{A graph for the joint derivative}
+
+Fix \(q\ge2\) of either parity and \(K\in\mathcal G_q\), \(N=2q\). Define a simple undirected graph \(\Gamma_K\) on the \(N^2\) cells \((i,j)\). For every pair of different rows \(i,h\) and different columns \(j,l\) with
+\[
+                         K_{ij}K_{hl}=K_{il}K_{hj},
+\]
+join the opposite pair \((i,j),(h,l)\) and the other opposite pair \((i,l),(h,j)\). These edges can be generated by pairing the two equal ratios in each of the \(q\) residue classes of every row quotient. For fixed distinct rows this is a perfect matching of their \(N\) cells. Each vertex consequently has degree \(N-1\). The same perfect-matching statement holds between any two columns, since the powered character matrices are square Hadamard and their column quotients are also uniform by Fourier inversion. Thus every component \(D\) meets every row and every column in the same positive number \(w_D\) of cells. Two rows have equal counts because the matching between them restricts to a bijection inside each component. The column argument gives equal counts per column, and the common row and column count both equal \(|D|/N\).
+
+Write \(c(K)\) for the number of connected components of \(\Gamma_K\). \textbf{The real kernel of the derivative of all the powered Gram off-diagonals on the dephased torus has dimension \(c(K)-1\).} This conclusion also holds using the row derivatives alone.
+
+To prove it, start with phase velocities \(R_{ij}\in\mathbb R\). Adding a row constant \(\alpha_i\) and a column constant \(\beta_j\) changes the phase gauge. The derivative of an off-diagonal row sum is invariant under such changes at a seed: the added row-pair difference is a scalar times the already vanishing row sum, and column terms cancel. The corresponding result holds for columns. Each gauge class has unique dephased and unique doubly centered representatives, respectively. In particular double centering \(X_{ij}=R_{ij}-\overline R_{i\cdot}-\overline R_{\cdot j}+\overline R_{\cdot\cdot}\), with bars denoting \textbf{arithmetic means}, identifies dephased phase velocities with all doubly centered real arrays.
+
+Write \(v_j=K_{ij}\overline{K_{hj}}\) for the quotient of distinct rows. The derivative at power \(k\) is \(ik\sum_j v_j^k (X_{ij}-X_{hj})\). Fourier inversion says these vanish for \(k=1,\ldots,q-1\) exactly when the \(q\) residue-class sums of the differences are equal. Their total vanishes by centering and they are therefore all zero. If \(j,l\) are the two positions of one class, the row equation is \(X_{ij}+X_{il}=X_{hj}+X_{hl}\). For the same rectangle the column equation is \(X_{ij}+X_{hj}=X_{il}+X_{hl}\). Solving gives \(X_{ij}=X_{hl}\) and \(X_{il}=X_{hj}\). Conversely these two diagonal equalities give both displayed equations. Hence a doubly centered velocity lies in the derivative kernel exactly when it is constant, say \(z_D\), on each component \(D\). Its row and column sums are all \(\sum_D w_D z_D\). This single nonzero linear constraint leaves dimension \(c(K)-1\).
+
+Row and column derivatives are equivalent. For any smooth curve of square matrices \(M(t)\) with \(M(0)M(0)^*=NI\), the identity \(M^*(MM^*-NI)=(M^*M-NI)M^*\) at first order implies \(M(0)^*(MM^*)'=(M^*M)'M(0)^*\). Invertibility of \(M(0)^*\) transfers vanishing from either side to the other. Apply this to each \(M(t)=(K\exp(itR))^{\circ k}\). Real and imaginary parts of these sums give the ordinary real derivative.
+
+This proof also explains the invariances needed for the finite census. Row and column label permutations relabel the graph, row and column phases cancel from each rank-one test, and an automorphism \(x\mapsto ax\) of \(C_q\) with \(\gcd(a,q)=1\) preserves and reflects equality of two ratio exponents. Transposition exchanges row and column labels and preserves connectivity.
+
+\major{Part IV\quad Recovery for both parities and the crossing exponent}
+
+\minor{1. An explicit recovery theorem for the full set}
+
+Put
+\[
+ \delta=2\sqrt{(q-1)E(H)},\quad \eta_q=[16\,000\,000\,q^2(q-1)]^{-1},
+ \qquad M_q=4/\eta_q .
+\]
+If \(E(H)<\eta_q\), one can obtain \(H_*\in Z_q\) with
+\[
+                         \|H-H_*\|_{\max}\le130\delta/q .                \tag{1}
+\]
+More explicitly, let \(P_i=\prod_jH_{ij}\). If \(|P_i-1|\le64\delta\) for all rows, \(H_*\) is the entrywise nearest \(q\)th-root matrix. Otherwise the recovery determines two sets of \(q\) labels, a unit scalar and a cyclic generalized Hadamard seed. Twisting that seed on exactly the recovered rectangle gives \(H_*\) with error at most \(34\delta/q\). For odd \(q\) only the first alternative can occur. In the first alternative the rounded seed is unique. A nearest solution or a uniquely determined circle in the intersection regime is not required by (1).
+
+If \(Z_q\ne\varnothing\), then for every \(H\in\mathcal T\)
+\[
+                      d(H,Z_q)^2\le M_q E(H).                             \tag{2}
+\]
+If \(Z_q=\varnothing\), then \(E(H)\ge\eta_q\) everywhere. These inequalities do not presume a list of the seeds. With certified real input, the use of the rounded seed is checkable by integer multiplicities. Assigning a bit bound to the operations for a general real input representation would require a computational model.
+
+\textbf{Proof.} Use Part II §§1--3 up to, but excluding, the projection obstruction. For clarity, the algebraic hypotheses are parity free. The unit root polynomial has even degree \(2q\), product \(P\), and differs from \((Y^q-1)(Y^q-P)\) by \(F(Y)-F(1)Y^q\) with \(\|F\|_1\le2(q-1)E\). Separation \(|P-1|>16\delta\) yields one input root within \(2\delta/q\) of each point of the two polygons and a \(2k\delta\) bound on each of their power sums at \(1\le k<q\). The estimate \(2\sin(\pi/q)\ge4/q\) holds also at \(q=2\).
+
+If \(|P_i-1|\le64\delta\) for all rows, Part II, §4 gives the stated nearest seed without using parity. Otherwise select a row \(i_0\) with \(|P_{i_0}-1|>64\delta\), set \(x=P_{i_0}\), and put
+\[
+ R=\{i:|P_i-1|>16\delta\},\qquad S=\{j:|H_{i_0j}^q-x|\le\delta\}.
+\]
+Both have size \(q\) and omit the initial label. Part II, §2 proves this and the bound \(2k\delta\) on every opposite-class row sum restricted to \(S\). For a unit \(u\) satisfying \(u^q=x^{-1}\), multiply \(H\) by \(u\) on \(R\times S\) to obtain \(J\). Its nearest \(q\)th-root matrix \(K\) has \(\|J-K\|_{\max}\le34\delta/q\). Full and restricted sums for \(K\) have moduli respectively bounded by \(E+140k\delta<1\) and \(70k\delta<1\). Fourier inversion on integer multiplicities gives every \(q\)th root exactly twice in a full row ratio and exactly once in the \(S\)-restricted ratio of opposite-class rows. These conclusions include \(E=0\).
+
+Now put \(H_* = K(u^{-1})\), where \(K(z)\) multiplies the rectangle by \(z\in\mathbb T\). On rows from the same class their ratio never changes. For opposite-class rows the two subsets of columns each carry a full polygon, and uniform twisting preserves their zero sums for every \(1\le k<q\). The powered matrices therefore have zero off-diagonal row inner products. Each is square with unit entries, so \(MM^*=NI\) gives \(M^*M=NI\), proving the column equations as well. Thus \(H_*\in Z_q\) and \(\|H-H_*\|_{\max}=\|J-K\|_{\max}\). For odd \(q\) half-integral projection contradiction excludes this branch. This proves (1). For \(E<\eta_q\) squaring (1) gives \(d^2\le67\,600(q-1)E/q^2\). For \(E\ge\eta_q\) and nonempty \(Z_q\), take \(d\le2\). The empty-set alternative follows directly from (1).
+
+\minor{2. The exact geometry needed for the sharp exponent}
+
+A seed is a dephased cyclic generalized Hadamard matrix \(K\) of index two with entries in \(\mu_q\). A pair \(R,S\) of \(q\) noninitial row/column labels is admissible when every cross-class row ratio, restricted to \(S\), lists \(\mu_q\) once. Each admissible pair supplies the entire circle \(K(z)\) of §1. Conversely, §1 at zero residual shows that every point of \(Z_q\) is a seed or lies on such a circle. There are only finitely many seeds, rectangles and circles. A point \(B=K(z)\) on a circle is a seed precisely when \(z^q=1\). Otherwise \(B^{\circ q}\) specifies its support rectangle as the precise set of entries different from 1. Two circle orbits with the same support and a common point coincide. Thus every nonseed solution belongs to one circle, and distinct circles can intersect only at seeds. This also follows from the project's exact classification, SHA-256 f39eeb3abb4c647486406e17471bc00c0e5ff848019655832d033e3d3153d6a2.
+
+Let \(F\) be the smooth powered row/column Gram map whose sup norm is \(E\), using real phase coordinates in the dephased torus and treating its complex outputs as real pairs. The opposite-corner graph of a seed joins opposite cells of every rank-one \(2\)-by-\(2\) submatrix, with \(c(K)\) connected components. Part III gives
+\[
+                    \dim_{\mathbb R}\ker DF(K)=c(K)-1.                   \tag{3}
+\]
+In brief, double centering removes row/column phase gauge. The row derivatives inverted over the \(q\) characters impose zero sums of the two centered row differences on each equal-ratio fiber. Column inversion imposes the corresponding zero sums of centered column differences. These two equations say exactly that the opposite cells of the rectangle are equal. A graph component meets each row and column equally often by the row/column perfect matchings. Centering its component constants therefore imposes a single weighted-sum constraint. This proves (3).
+
+\textbf{Nonseed derivative.} If \(B=K(z)\) with \(z^q=x\ne1\), write \(M=\mathbf 1_{R\times S}\). Then
+\[
+                           \ker DF(B)=\mathbb R M .                        \tag{4}
+\]
+For proof, let \(W\in\ker DF(B)\) be a dephased real phase velocity and consider \(H(t)=B\exp(itW)\). Taylor's formula gives \(E(H(t))=O(t^2)\). For a cross row pair \(i\in R\), \(h\notin R\), write \(v_j(t)=H_{ij}(t)/H_{hj}(t)\) and \(d_j=W_{ij}-W_{hj}\). At \(t=0\), the ratio's product is \(x\), since at the seed it is the product of two copies of \(\mu_q\), namely 1. The quantities \(v_j(0)^q\) are 1 on \(S^c\) and \(x\) on \(S\). The quantitative root identity for this pair reads
+\[
+ |(v_j(t)^q-1)(v_j(t)^q-\prod_l v_l(t))|\le4(q-1)E(H(t))=O(t^2).
+\]
+For \(j\notin S\) the second factor has nonzero limit \(1-x\), giving \(d_j=0\). For \(j\in S\) the first has nonzero limit \(x-1\), and differentiation of the second gives \(q d_j=\sum_l d_l\). Hence its row difference is constant on \(S\) and zero outside. Exactly the transposed assertion holds for any \(j\in S,l\notin S\) by considering column quotients. The seed has the same balanced column counts as row counts: each of its first \(q-1\) powers is a square Hadamard matrix and character inversion supplies the counts.
+
+For \(j\notin S\), all the cross-row equalities force the entire column of \(W\) to equal its zero entry in the first row. For \(j\in S\), compare with the first column to obtain \(W_{hj}=0\) outside \(R\), and a common value on \(R\). For each row in \(R\), comparison with the first row makes this value independent of \(j\in S\). We obtain \(W\in\mathbb R M\). The whole exact circle yields the reverse inclusion, proving (4).
+
+\minor{3. A finite criterion for the optimal exponent}
+
+Assume \(Z_q\ne\varnothing\). Define the global optimal exponent as the largest \(\gamma>0\) such that \(d(H,Z_q)\le C_q E(H)^\gamma\) for every \(H\in\mathcal T\) and some finite constant \(C_q\).
+
+The optimum is \textbf{one} if every seed \(K\) has one of the following properties.
+
+\begin{itemize}
+\item \(c(K)=1\).
+\item \(c(K)=2\) and at least one admissible rectangle exists at \(K\).
+\end{itemize}
+
+If some seed fails both conditions, the optimum is \textbf{one half}. Thus the optimal exponent is decidable by finite enumeration of seed arrays, their graphs and their rectangles, for every group order. This classification concerns the exponent of the residual and asserts no practical complexity of the enumeration.
+
+To prove the criterion, take a point \(B\in Z_q\). At an isolated point with injective derivative, \(\|DF(B)w\|\ge a\|w\|\) in the space of dephased real phases, for some \(a>0\). Taylor's estimate gives a local linear distance bound. At a point on a circle with \(\ker DF(B)=\mathbb RM\) equal to its tangent, split local log phase coordinates uniquely as \(sM+w\), using a fixed complementary subspace. The map vanishes on \(sM\). Its derivative on the complement has a positive lower bound for all small \(s\) by finite dimensionality and continuity. Taylor expansion in \(w\) therefore yields \(E(B\exp(i(sM+w)))\ge a'\|w\|\) for small \(s,w\); distance to the circle is at most a constant times \(\|w\|\). In particular (4) gives a linear local bound at every nonseed solution. At a seed with \(c=1\), (3) makes the derivative injective, precluding even a circle through the point. At a seed with \(c=2\) and an admissible rectangle, its mask spans the kernel. Such a seed lies on just one circle, because proportional nonzero zero-one rectangle masks have identical support. Thus both displayed seed conditions give linear local bounds. Compactness of \(Z_q\) gives finitely many such neighborhoods; on their compact complement \(E\) is bounded below away from zero. This proves the global linear estimate whenever every seed passes.
+
+For a seed \(K\) that fails, the exact tangent directions form the union of the finitely many lines \(\mathbb R M\) from its admissible rectangles, or just \(\{0\}\) when it is isolated. If \(c=2\) with no circle, choose any nonzero \(W\in\ker DF(K)\). If \(c\ge3\), the kernel has real dimension at least two, so it contains a \(W\) outside this finite union of lines. In a sufficiently small log-phase chart centered at \(K\), all circles through \(K\) are exactly the indicated straight lines locally. All other compact circles and seed points are bounded away from \(K\) by finiteness. The chart and its inverse are locally Lipschitz. Hence \(d(K\exp(itW),Z_q)\ge b|t|\) for a \(b>0\), whereas \(E(K\exp(itW))=O(t^2)\). This excludes every exponent greater than one half, and (2) attains one half. Finally, at any solution the exact set locally has at most finitely many one-dimensional phase directions. The ambient dimension \((2q-1)^2\ge9\) supplies a transverse phase velocity with order-\(|t|\) distance. Since \(E=O(|t|)\) along it, no exponent greater than one is possible in the linear case either.
+
+\minor{4. A sharp crossing in order four}
+
+For \(q=2\), use the Walsh seed \(K_{ij}=(-1)^{i\cdot j}\) with \(i,j\in\mathbb F_2^2\). An edge of its corner graph displaces \((i,j)\) by \((a,Ja)\), where \(a\ne0\) and \(J(a_1,a_2)=(a_2,a_1)\). Indeed \(Ja\) is the unique nonzero element perpendicular to \(a\). Thus the graph is the disjoint union of the four cosets of \(\{(a,Ja):a\in\mathbb F_2^2\}\); each component is a complete four-vertex graph. Formula (3) gives derivative-kernel dimension three. There are exactly three circle lines at this seed. For each omitted noninitial row \(w\ne0\), choose the two rows outside \(\{0,w\}\); the complementary two columns must be \(\{0,Jw\}\), since the functional \(a\mapsto a\cdot Jw\) has precisely the kernel \(\{0,w\}\). The selected columns are its complementary pair. These are the only admissible choices, with distinct masks, as can also be read in the exact classification. Three lines do not exhaust the three-dimensional phase kernel. The one-half exponent is therefore sharp for this labeled, dephased order-four Hadamard variety, while every nonreal point on its circles has the linear local estimate (4). The known three-circle intersections of the ordinary four-square variety have direct antecedents, including Motta and Shipman, arXiv:1609.02829, §3.
+
+\major{Part V\quad Uniform harmonic estimates}
+
+\minor{Theorems and metrics}
+
+Fix \(q\ge2\), \(h_q=\sum_{k=1}^{q-1}1/k\). Every input is a labeled square complex matrix with unit entries and first row and column equal to one. Let \(Z\) denote the full zero set of its consecutive powered Hadamard residual. Use maximum entrywise chord distance.
+
+For matrix order \(N=2q\), let \(E\) be the maximum modulus of all unnormalized off-diagonal row and column inner products of the entrywise powers \(k=1,\ldots,q-1\). Set \(s=h_q E\), \(\delta=2\sqrt{e^s-1}\). If \(s<10^{-9}\), the explicit seed-or-rectangle recovery below gives \(B\in Z\) with
+\[
+                   \|H-B\|_{\max}\le130\delta/q\le260\sqrt{2h_qE}/q.           \tag{1}
+\]
+On the separated rectangle branch the smaller bound \(34\delta/q\) holds. For odd \(q\) that branch cannot occur. In particular
+\[
+         Z\ne\varnothing\ \Longrightarrow\ d(H,Z)^2\le4\cdot10^9 h_q E,
+ \qquad Z=\varnothing\ \Longrightarrow\ E\ge10^{-9}/h_q .                      \tag{2}
+\]
+The error exponent is unchanged from the previous index-two result; its squared-distance constant and empty-set threshold now grow and decay only harmonically in \(q\).
+
+For \(N=q\), write \(E_r\) for the analogous row-only residual. If \(h_qE_r<1/100\), nearest \(q\)th-root rounding recovers a dephased cyclic generalized Hadamard matrix of index one, with distance at most \(8h_qE_r/q\). Globally, if the exact set is nonempty then
+\[
+                           d(H,Z)\le200 h_q E_r.                              \tag{3}
+\]
+If empty, \(E_r\ge1/(100h_q)\). In particular at both multiplicities the results are uniform in parity or primality of \(q\).
+
+\minor{1. Moment estimates and polygon allocation}
+
+Consider a normalized row or column quotient list \(v\) that contains 1, and suppose its first \(q-1\) power sums have modulus at most \(\epsilon\). If \(e_j\) are its elementary symmetric functions and \(T_j=\sum_{r=0}^j|e_r|\), Newton's identities give \(j|e_j|\le\epsilon T_{j-1}\). Therefore
+\[
+       T_{q-1}\le\prod_{j=1}^{q-1}(1+\epsilon/j)\le e^{h_q\epsilon},
+       \qquad \sum_{j=1}^{q-1}|e_j|\le e^{h_q\epsilon}-1 .                   \tag{4}
+\]
+This cumulative estimate is stronger than bounding every coefficient by \(\epsilon\). It needs no independence of the moments.
+
+In order \(2q\), put \(P=\prod v_j\). Unimodularity supplies the same coefficient sum in complementary degrees, so with \(\delta=2\sqrt{e^{h_q\epsilon}-1}\), the root polynomial is
+\[
+   p(Z)=(Z^q-1)(Z^q-P)+F(Z)-F(1)Z^q,\qquad \|F\|_1\le\delta^2/2.             \tag{5}
+\]
+Indeed the constant is \(P\) because the degree is even, the intermediate discarded coefficient is the one in degree \(q\), and the fixed root 1 determines that coefficient. At each input root the product of the two factors has modulus at most \(\delta^2\). In particular each \(v_j^q\) is within \(\delta\) of 1 or \(P\). For a unit phase \(v\) and any unit \(b\), its distance to the nearest \(q\)th root of \(b\) is at most \(2|v^q-b|/q\), by the principal-angle chord inequality. Distinct points of any one regular \(q\)-gon are at distance at least \(4/q\).
+
+There are two allocation statements. First, when \(a=|P-1|>16\delta\), each of the \(2q\) centers whose \(q\)th power is 1 or \(P\) receives exactly one input, at distance at most \(2\delta/q\). The proof in the preceding uniform index-two paper relies only on (5)'s coefficient budget. Explicitly on radius \(a/(8q)\) about a center the product has modulus at least \(3a^2/64\), while the perturbation has modulus below \(6\delta^2\). Same-polygon centers are at least \(4/q\) apart and opposite-polygon centers at least \(a/q\), making the disks disjoint. Rouché gives one root per center. Its \(q\)th power is within \(a/8\) of its center's target, so its \(\delta\)-near target must be that target. The angle inequality then supplies \(2\delta/q\).
+
+Second, suppose \(\delta<10^{-4}\) and \(|P-1|\le128\delta\). Then each disk of radius \(1/(4q)\) about \(\xi\in\mu_q\) contains precisely \textbf{two} input roots, counted with multiplicity. For \(|Z-\xi|=1/(4q)\), the binomial expansion yields \(|Z^q-1|\ge1/8\): the linear term has size \(1/4\) and the others total at most \(e^{1/4}-1-1/4<1/8\). Hence \(|Z^q-P|\ge1/8-128\delta>1/10\). The perturbation in (5) is bounded by \((e^2+e)\delta^2/2<6\delta^2<1/80\), using \(|Z|\le1+1/q\). The unperturbed product has two roots inside each disk: \(\xi\) and one from the second polygon, as the latter differs from the first by rotation through chord at most \(2|P-1|/q\le256\delta/q\). All remaining centers are outside by spacing. Rouché proves the stated double counts, including at \(P=1\). These double counts permit exact recovery without needing each of the rounded power sums to have modulus less than one.
+
+\minor{2. Recovering an index-two matrix}
+
+Use \(\epsilon=E\) for all quotient lists. The small-residual assumption yields \(\delta\le2\sqrt{2s}<10^{-4}\) because \(e^s-1\le2s\) for \(s<10^{-9}\). Put \(P_i=\prod_jH_{ij}\), \(L_{ij}=H_{ij}^q\). The following support calculation is included so that none of the bounds depends on the old \(q\delta\) cutoff.
+
+An active row, defined by \(|P_i-1|>16\delta\), has exactly \(q\) entries \(L_{ij}\) within \(\delta\) of \(P_i\), and its other entries within \(\delta\) of 1, by the first allocation statement. Its exceptional set omits the initial column. If two active supports differ, an entry exceptional only in row \(i\) gives \(L_{ij}/L_{hj}\) within \(2\delta\) of \(P_i\), yet by (5) it must be \(\delta\)-near 1 or \(P_i/P_h\). This contradicts activity of one of the rows. Thus all active supports equal a set \(S\). In every inactive row all entries of \(L\) are \(17\delta\)-near 1.
+
+If every \(|P_i-1|\le64\delta\), then every \(L_{ij}\) is within \(65\delta\) of 1. Rounding \(H\) to its nearest roots gives a unique entrywise choice \(K\) with distance at most \(130\delta/q\), less than half the root spacing. For every pair of rows, its ratio's product is within \(128\delta\) of 1. By the double allocation, its actual ratios lie two per \(\xi\)-disk of radius \(1/(4q)\). Each rounded row ratio differs from its original unit ratio by at most \(260\delta/q\), so it is within \((1/4+260\delta)/q<4/q\) of that particular \(\xi\). As the rounded ratio is itself a \(q\)th root, it equals \(\xi\). This proves that \(K\) is a cyclic seed of index two.
+
+Otherwise choose \(i_0\) with \(|x-1|>64\delta\) for \(x=P_{i_0}\). Every column \(j\in S\) contains \(L_{i_0j}\) within \(\delta\) of \(x\); its product \(Q_j=\prod_iH_{ij}\) must be within \(2\delta\) of \(x\), so lies more than \(62\delta\) from 1. By the separated allocation each such column has \(q\) entries \(\delta\)-near \(Q_j\), the rest \(\delta\)-near 1. Inactive rows cannot be in the first class, and every active row belongs to it because on \(S\) its entries are farther than \(15\delta\) from 1. The set \(R\) of active rows therefore has exactly \(q\) elements, omits the initial row, and
+\[
+ \begin{gathered}|L_{ij}-x|\le3\delta\quad(i\in R,j\in S),\qquad
+ |L_{ij}-1|\le\delta\quad(i\notin R,j\in S),\\
+ |L_{ij}-1|\le17\delta\quad((i,j)\notin R\times S).\end{gathered}
+\]
+Every \(i\in R\) also has \(|P_i-x|\le4\delta\). Choose any \(u^q=x^{-1}\), \(|u|=1\), multiply the rectangle by \(u\) to obtain \(J\), and round \(J\) to \(K\). As \(|J_{ij}^q-1|\le17\delta\), \(\|J-K\|_{\max}\le34\delta/q\). We verify all integer multiplicities by allocation.
+
+\begin{itemize}
+\item For two rows both in \(R\) their product quotient differs from 1 by at most \(8\delta\), and for two outside \(R\) by at most \(32\delta\). Their ratios are unchanged from \(H\) to \(J\). The double allocation applies and rounding changes each ratio by at most \(68\delta/q\). The same spacing argument as in the first branch gives two copies of each root.
+\item For \(i\in R,h\notin R\), the product \(P=P_i/P_h\) satisfies \(|P-1|>44\delta\), \(|P-x|\le20\delta\). On \(S\) the ratio's \(q\)th power is within \(4\delta\) of \(x\), so is farther than \(\delta\) from 1. Thus \(S\) receives exactly one copy of each center whose \(q\)th power is \(P\); \(S^c\) receives one copy of each root of 1. The error is at most \(2\delta/q\) in either match. Untwisting multiplies the first polygon by \(u\). Its new \(q\)th power is \(P/x\), within \(20\delta\) of 1. Its centers form a single rotation of \(\mu_q\) by a chord of size at most \(40\delta/q\); the correspondence with \(\mu_q\) is bijective by rotation. After the additional \(68\delta/q\) ratio rounding error, every rounded root equals its corresponding root on either side, since \(110\delta/q<4/q\). Each restricted list therefore contains every root precisely once.
+\end{itemize}
+
+Consequently \(K\) is a seed and the rectangle is admissible. Undo its twist on \(K\) to obtain an exact matrix \(B\). For rows crossing the rectangle, the sums of all nontrivial powers vanish separately on its two halves; on same-class rows their ratios are unchanged. Square matrices supply the column equations. The distance to \(H\) is \(\|J-K\|_{\max}\). For odd \(q\), with \(A,C\) the restrictions of \(K\) to the chosen columns on the two row classes, \(AC^*=0\), \(A^*A+C^*C=2qI\). Thus \(A^*A/(2q)\) would be a projection of nonintegral trace \(q/2\). This excludes the separated branch at odd orders. All arguments include zero residual. Squaring (1) gives \(135\,200 h_q E/q^2\) in the small branch. For \(s\ge10^{-9}\) and nonempty \(Z\), use \(d^2\le4\). This proves (2).
+
+\minor{3. The index-one theorem}
+
+Now each row quotient has length \(q\) and includes 1. With \(s=h_qE_r\), (4) gives the normalized polynomial \(p(Z)=Z^q-1+F(Z)-F(1)\) with \(\|F\|_1\le e^s-1\). This holds for both parities of \(q\); the fixed root 1 determines its constant term. In particular \(|v^q-1|\le2(e^s-1)\le4s\) for every input quotient root when \(s<1/100\). Each entry of \(H\) therefore rounds within \(8s/q\) of its nearest element of \(\mu_q\).
+
+On each disk boundary \(|Z-\xi|=1/(4q)\), \(|Z^q-1|\ge1/8\). The perturbation is at most \((e^{1/4}+1)(e^s-1)<1/8\), so every quotient list has precisely one entry in each disk. Each rounded row ratio is within \(16s/q\) of its corresponding original ratio, hence within \((1/4+16s)/q<4/q\) of the disk's center. It equals that center. Thus the rounded seed contains each root once per row ratio; every specified powered matrix is Hadamard. At \(s=0\) this also identifies the entire exact set. At \(s\ge1/100\) use \(d\le2\), proving (3) and the empty-set bound. The procedure uses only row residuals throughout this multiplicity-one argument.
+
+\minor{Formal verification}
+The accompanying Lean 4.37.1 project includes a statement index, an audit file
+and instructions for kernel replay. The index identifies the precise
+formal statements. Some proofs follow a different route from the exposition.
+\par\noindent\href{https://github.com/dch-and-Elara/math/tree/main/hadamard-powers}{\textsf{Proofs and verification records}}\quad
+\href{https://github.com/dch-and-Elara/math/blob/main/hadamard-powers/THEOREMS.md}{\textsf{Theorem index}}
+\par\smallskip
+{\footnotesize\noindent\textit{Disclosure.} AI assistants contributed to mathematical development, writing, editing and Lean formalization. This preprint has not undergone peer review.\par}
+\end{document}

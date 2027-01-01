@@ -1,0 +1,7 @@
+Negative.lean:5:2: error: Type mismatch
+  explicit_bound G v hv x h
+has type
+  G.D x ≤ 4607 / 3072 * G.W v x
+but is expected to have type
+  G.D x ≤ 4606 / 3072 * G.W v x
+exit=1 elapsed=7.45
