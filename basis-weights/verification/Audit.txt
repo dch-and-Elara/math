@@ -18,6 +18,7 @@ CHECKED Wild.Wronskian 24 20
 CHECKED Wild.Padding 15 11
 CHECKED Wild.Coordinates 16 13
 CHECKED Wild.AllRanks 9 9
+CHECKED Wild.Boundary 12 11
 CHECKED Weights.Choices 6 3
 CHECKED Weights.Periods 21 17
 CHECKED Weights.Represented 28 19
@@ -209,7 +210,7 @@ CHECKED Extension.PolynomialBound 25 20
 CHECKED Extension.SingleLoss 13 12
 CHECKED Extension 0 0
 CHECKED Example 21 17
-AXIOM AUDIT FINISHED 211 modules 2342 declarations 1972 theorems
+AXIOM AUDIT FINISHED 212 modules 2354 declarations 1983 theorems
 'Journal.Weights.schrijverSeymour_matrix_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Journal.Weights.schrijverSeymour_matrix_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Journal.Weights.matrixWeightBound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -321,3 +322,5 @@ AXIOM AUDIT FINISHED 211 modules 2342 declarations 1972 theorems
 'Paper12.basis_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Paper12.determinant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Paper12.strict_enlargement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.second_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.shear_three' depends on axioms: [propext, Classical.choice, Quot.sound]

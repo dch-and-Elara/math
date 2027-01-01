@@ -35,7 +35,7 @@ The Zenodo DOI above identifies version 4. The additions are in this repository 
 
 ## Theorem index
 
-[Statements.lean](formal/Extension/Statements.lean) states the two bounds in the signed form of equations (2) and (3), and the strict inclusion after every change of basis in §1.3. For the four-element field, [detSpace](formal/Example.lean#L70) gives the space and [exact_scalar_field](formal/Example.lean#L127) its stabilizer.
+[Statements.lean](formal/Extension/Statements.lean) states the two bounds in the signed form of equations (2) and (3), and the strict inclusion after every change of basis in §1.3. [Boundary.lean](formal/Wild/Boundary.lean) checks what happens to the graph in characteristics two and three. For the four-element field, [detSpace](formal/Example.lean#L70) gives the space and [exact_scalar_field](formal/Example.lean#L127) its stabilizer.
 
 [All 111 selected declarations with source lines](THEOREMS.md) · [Hypotheses used from the literature](REFERENCES.md)
 
@@ -64,14 +64,14 @@ lake env lean -j1 Verify.lean
 lake env lean -j1 --run Replay.lean ../verification/Modules.txt
 ~~~
 
-Run the replay in the `formal` directory. It rejects any list missing proof sources or listing extra modules. The final line should read `KERNEL REPLAY FINISHED 211 modules 2342 declarations`.
+Run the replay in the `formal` directory. It rejects any list missing proof sources or listing extra modules. The final line should read `KERNEL REPLAY FINISHED 212 modules 2354 declarations`.
 
 The [standalone project](formal/Extension.lean) pins Lean and Mathlib 4.37.1. It includes the necessary proofs from the [first edition](../shared/control-and-combinatorics/) and [Paper 14](../rank-three-matroids/). No other local proof project is needed. From the parent directory run `python check_release_hashes.py` to check repository manifests.
 
 ## Recorded results
 
-The [incremental Lake build](verification/Lake.txt) used pinned dependencies. The [module list with source hashes](verification/Build.txt) covers all 211 proof modules. The [axiom audit](verification/Audit.txt) and [kernel replay](verification/Replay.txt) cover all 2,342 project declarations, including 1,972 theorem records. No executable companions were skipped. The dependencies use only propositional extensionality, classical choice and quotient soundness.
+The [incremental Lake build](verification/Lake.txt) used pinned dependencies. The [module list with source hashes](verification/Build.txt) covers all 212 proof modules. The [axiom audit](verification/Audit.txt) and [kernel replay](verification/Replay.txt) cover all 2,354 project declarations, including 1,983 theorem records. No executable companions were skipped. The dependencies use only propositional extensionality, classical choice and quotient soundness.
 
-Including the two verification programs, the project contains 213 Lean files and 19,819 physical lines. The Wild directory contains 26 modules and 2,542 lines. The Extension modules account for 55 files and 5,866 lines. See [recorded counts](verification/verified.json) and [checksums](SHA256SUMS.txt).
+Including the two verification programs, the project contains 214 Lean files and 19,936 physical lines. The Wild directory contains 27 modules and 2,656 lines. The Extension modules account for 55 files and 5,866 lines. See [recorded counts](verification/verified.json) and [checksums](SHA256SUMS.txt).
 
 The Zenodo v4 preprint is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [AI disclosure](../AI_DISCLOSURE.md).

@@ -1,6 +1,6 @@
 # Lean theorem index
 
-[Verify.lean](formal/Verify.lean) lists axiom dependencies for the 111 selected declarations below. The audit covers every declaration of every project module.
+[Verify.lean](formal/Verify.lean) lists axiom dependencies for the 113 selected declarations below. The audit covers every declaration of every project module.
 
 ## §§1–4 · Basis sums and determinant spaces
 
@@ -10,6 +10,8 @@
 | `Paper12.determinant_bound` | [Statements.lean · 22](formal/Extension/Statements.lean#L22) |
 | `Paper12.strict_enlargement` | [Statements.lean · 38](formal/Extension/Statements.lean#L38) |
 | `DeterminantExample.detSpace` | [Example.lean · 70](formal/Example.lean#L70) |
+| `Wild.Inseparable.second_two` | [Boundary.lean · 44](formal/Wild/Boundary.lean#L44) |
+| `Wild.Inseparable.shear_three` | [Boundary.lean · 86](formal/Wild/Boundary.lean#L86) |
 | `Journal.Weights.schrijverSeymour_all_fields` | [AllFields.lean · 44](formal/Wild/AllFields.lean#L44) |
 | `Wild.permuted` | [Points.lean · 61](formal/Wild/Points.lean#L61) |
 | `Wild.stability` | [Stabilizer.lean · 18](formal/Wild/Stabilizer.lean#L18) |

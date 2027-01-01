@@ -1,3 +1,4 @@
+import Wild.Boundary
 import Extension.Statements
 import Wild.AllRanks
 import Wild.Prescribed
@@ -148,3 +149,5 @@ run_cmd do
 #print axioms Paper12.basis_sum_bound
 #print axioms Paper12.determinant_bound
 #print axioms Paper12.strict_enlargement
+#print axioms Wild.Inseparable.second_two
+#print axioms Wild.Inseparable.shear_three

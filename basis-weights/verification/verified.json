@@ -19,16 +19,17 @@
     "Wild.Padding",
     "Wild.Coordinates",
     "Wild.AllRanks",
-    "Extension.Statements"
+    "Extension.Statements",
+    "Wild.Boundary"
   ],
   "counts": {
-    "files": 213,
-    "physical_lines": 19819,
-    "declarations": 2342,
-    "theorem_declarations": 1972,
-    "proof_module_lines": 19586,
-    "modules": 211,
-    "selected_entries": 111,
+    "files": 214,
+    "physical_lines": 19936,
+    "declarations": 2354,
+    "theorem_declarations": 1983,
+    "proof_module_lines": 19700,
+    "modules": 212,
+    "selected_entries": 113,
     "extension": {
       "files": 55,
       "physical_lines": 5866,
@@ -36,10 +37,10 @@
       "theorem_declarations": 679
     },
     "wild": {
-      "files": 26,
-      "physical_lines": 2542,
-      "declarations": 378,
-      "theorem_declarations": 308
+      "files": 27,
+      "physical_lines": 2656,
+      "declarations": 390,
+      "theorem_declarations": 319
     }
   },
   "skipped_declarations": 0,
@@ -51,7 +52,8 @@
     "sources_equal_audit_and_replay": true,
     "incomplete_lists_rejected": [
       204,
-      210
+      210,
+      211
     ]
   }
 }

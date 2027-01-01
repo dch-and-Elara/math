@@ -18,6 +18,7 @@ Wild.Wronskian
 Wild.Padding
 Wild.Coordinates
 Wild.AllRanks
+Wild.Boundary
 Weights.Choices
 Weights.Periods
 Weights.Represented

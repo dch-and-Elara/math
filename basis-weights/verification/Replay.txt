@@ -19,6 +19,7 @@ REPLAYED Wild.Wronskian 24
 REPLAYED Wild.Padding 15
 REPLAYED Wild.Coordinates 16
 REPLAYED Wild.AllRanks 9
+REPLAYED Wild.Boundary 12
 REPLAYED Weights.Choices 6
 REPLAYED Weights.Periods 21
 REPLAYED Weights.Represented 28
@@ -211,4 +212,4 @@ REPLAYED Extension.SingleLoss 13
 REPLAYED Extension 0
 REPLAYED Example 21
 GENERATED 0 executable companions
-KERNEL REPLAY FINISHED 211 modules 2342 declarations
+KERNEL REPLAY FINISHED 212 modules 2354 declarations
