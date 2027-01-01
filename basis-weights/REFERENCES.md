@@ -1,15 +1,23 @@
 # Hypotheses used from the literature
 
-[Paper 12, version 3](paper/paper.pdf) · [Lean entry points](THEOREMS.md)
+[Paper 12, version 4](paper/paper.pdf) · [Lean entry points](THEOREMS.md)
 
 The three identifications below are checked against the cited literature. The Lean proofs use explicit hypotheses on the corresponding finite families. None of the identifications is added as a Lean axiom.
+
+## Sections 1 and 2 · Determinants
+
+The product case with two factors recovers the linear Kneser theorem of [Hou, Leung and Xiang](https://doi.org/10.1006/jnth.2002.2793) and [Bachoc, Serra and Zémor](https://doi.org/10.1007/s00493-016-3529-0) for finite-degree extensions. The [proof of Theorem 2](formal/Wild/Stabilizer.lean) allows dependent coordinates and does not assume the product inequality.
+
+## Section 9.2 · Linear projections
+
+The [projection bound](formal/Extension/Projection.lean) holds over any field. Characteristic zero enters below in the geometric realization of multiprojective projection ranks.
 
 ## Section 9.3 · Mixed volumes
 
 [Castillo, Cid-Ruiz, Li, Montaño and Zhang, §6.4, Theorem 6.9](https://arxiv.org/pdf/2005.07808#page=24) gives the positivity criterion for a tuple of convex bodies in real dimension $d$. We take nonempty compact convex sets $A_i$ in $\mathbb R^d$ whose total Minkowski sum has affine dimension $d$. Individual summands may have smaller dimension. The variables scaling the sets are nonnegative.
 
 * The indices are nonnegative integers with total $d$. The coefficient at $a$ is the mixed volume in the cited normalization multiplied by $d!/\prod_i a_i!>0$.
-* For every subfamily $J$, the test is $a(J)\le \dim_{\rm aff}\sum_{i\in J} A_i$. This is exactly the constraint in Theorem 11. The empty sum is a point. The full-dimension condition identifies the degree with the total rank.
+* For every subfamily $J$, the test is $a(J)\le \dim_{\rm aff}\sum_{i\in J} A_i$. This is exactly the constraint in Theorem 13. The empty sum is a point. The full-dimension condition identifies the degree with the total rank.
 * The [direction spaces](formal/Extension/Directions.lean) and [independent chords](formal/Extension/Chords.lean) implement these same rank inequalities. Grouping positive coefficients cannot cancel terms. A lower-dimensional total sum in a larger ambient space would have zero ambient volume, so that substitution is excluded.
 
 ## Section 9.3 · Multiprojective multidegrees
@@ -22,7 +30,7 @@ The three identifications below are checked against the cited literature. The Le
 
 [Brändén and Huh, Theorem 2.25 and the discussion before Corollary 2.31](https://arxiv.org/pdf/1902.03719#page=24) give M-convexity of the exponent support. The [exchange definition on page 9](https://arxiv.org/pdf/1902.03719#page=9) gives the one-sided unit transfer used by [HomogeneousMConvex](formal/Extension/Convex.lean).
 
-The polynomial is nonzero, homogeneous, in finitely many variables and has nonnegative real coefficients. Its support is nonempty, every exponent has the prescribed degree and grouping equal weights leaves precisely the image of the support. We apply [Theorem 14](formal/Extension/PolynomialBound.lean) using the copy matroid. M-convexity alone supplies no linear representation. The unrestricted assertion has cutoff six. Higher cutoffs require the factorial map to be injective on the stabilizer quotient, and the full-bound cases have their stated extra hypotheses.
+The polynomial is nonzero, homogeneous, in finitely many variables and has nonnegative real coefficients. Its support is nonempty, every exponent has the prescribed degree and grouping equal weights leaves precisely the image of the support. We apply [Theorem 16](formal/Extension/PolynomialBound.lean) using the copy matroid. M-convexity alone supplies no linear representation. The unrestricted assertion has cutoff six. Higher cutoffs require the factorial map to be injective on the stabilizer quotient, and the full-bound cases have their stated extra hypotheses.
 
 ## Other proof inputs
 

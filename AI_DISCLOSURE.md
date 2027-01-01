@@ -16,9 +16,9 @@ The formal proofs were checked with each paper’s pinned toolchain. See the the
 
 The project owner supplied the research manuscripts. AI assistants prepared the three English editions, developed and checked proofs, implemented the Lean formalizations and ran the recorded checks. The shared [verification guide](shared/control-and-combinatorics/README.md) describes the scope of the axiom audit and kernel replay.
 
-## Basis weights, version 3
+## Determinant spaces and basis sums, versions 3 and 4
 
-AI assistants contributed to the proof for arbitrary fields, developing the corollaries, checking their hypotheses, writing the expanded paper and constructing its standalone Lean proof project. The [external results](basis-weights/REFERENCES.md) used for geometric and Lorentzian interpretations are cited separately.
+AI assistants contributed to the proof for arbitrary fields, developing the corollaries, checking their hypotheses, writing the expanded paper and constructing its standalone Lean proof project. For version 4 they also revised the exposition, checked references and formalized the example over the four-element field. The [external results](basis-weights/REFERENCES.md) used for geometric and Lorentzian interpretations are cited separately.
 
 ## Common forests, version 2, and Papers 15–20
 
