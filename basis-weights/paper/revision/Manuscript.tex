@@ -12,7 +12,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,\detokenize{#1}}}
 \newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
 \setlength{\emergencystretch}{2em}
@@ -22,7 +22,6 @@
 \clubpenalty=9000
 \raggedbottom
 \begin{document}
-\nocite{SS,DGM,Ding,LOX,Rado,CCLMZ,BH,BSZ,HLX}
 \begin{center}
 {\LARGE\bfseries Determinant spaces and the Schrijver--Seymour\\[3pt]
 inequality for representable matroids\par}
@@ -91,7 +90,9 @@ is the claimed maximum. This also covers \(D=0\) and \(r=1\).
 
 \subsection{Relation to earlier sumset bounds}
 
-\para{Basis sums.}For single weights and trivial stabilizer \eqref{eq:bound} is the conjecture of Schrijver and Seymour \cite[Conjecture 4.2]{SS}. They proved the prime cyclic case \cite[Theorem~2.1]{SS}. DeVos, Goddyn and Mohar \cite[Conjecture 1.13]{DGM} gave the stabilizer formulation. Their Theorem~1.14 covers arbitrary matroids when the group order is a product of two primes or the group is cyclic of prime-power order. Theorem~1 allows all abelian groups for every representable matroid.
+\para{Basis sums.}For single weights and trivial stabilizer \eqref{eq:bound} is the conjecture of Schrijver and Seymour \cite[Conjecture 4.2]{SS}. They proved the prime cyclic case \cite[Theorem~2.1]{SS}. DeVos, Goddyn and Mohar \cite[Conjecture 1.13]{DGM} gave the stabilizer formulation. Their Theorem~1.14 covers arbitrary matroids when the group order is a product of two primes or the group is cyclic of prime-power order. Hamidoune and da Silva \cite{HdS} extended the prime cyclic bound to finite cyclic groups under Pollard's condition and studied equality. The condition requires every nonzero difference of weights to generate \(G\). Thus, if \(H\) is proper, distinct weights remain distinct modulo \(H\).
+
+Ferudun's preprint \cite[Theorem~1.1]{Ferudun} gives \eqref{eq:bound} for arbitrary matroids with single weights when the weights of the nonloops occupy at most four cosets of \(H\). For representable matroids, Theorem~1 allows arbitrary abelian groups, finite weight lists and any number of occupied cosets.
 
 A free matroid has a single basis, and \(r_{M}\left( E_{Q} \right)\) counts how many lists meet \(Q\). With \(\pi:G \rightarrow G/H\) the quotient map, \eqref{eq:bound} becomes
 \begin{equation}\label{eq:display4}
@@ -411,6 +412,8 @@ Enumerate subgroups by testing subsets of \(G\) and compute \eqref{eq:extrema}. 
 \end{equation}
 This follows from the contraction rank formula and Proposition~6. Enumerate these bases to find \(S_{K}\) and intersect the inverse images of \(S_{K} - t_{K}\) under \(\pi_{K}\). For the trivial subgroup there are at most \(4^{n}\) subsets to test in its minor. Each nontrivial subgroup has index at most \(n/2\), so at most \(2^{n}\) subsets suffice for each of at most \(2^{n}\) such subgroups.
 
+H\"orsch et al.~\cite[Theorem~4.2]{HIMOS} give a randomized algorithm for finding a common basis whose sum avoids a prescribed set. It runs in expected polynomial time given the group table and two representations over a common field. To test \(g\in S\), replace each column \(e\) by one copy labelled \(w\) for each \(w\in W(e)\). Use this matrix for both matroids and forbid \(G\smallsetminus\{g\}\). Our deterministic procedure accesses \(M\) only through rank queries.
+
 \section{Prescribed sums at minimum cost}
 
 Give each element a cost \(c(e)\) in a linearly ordered abelian group. Let \(S_{\text{opt}}\) be the label sums obtained by the bases of globally minimum cost. For each distinct cost \(t\) let \(F_{t}\) and \(F_{< t}\) be the sets of elements of cost at most \(t\) and strictly below \(t\). Put
@@ -643,6 +646,7 @@ For Corollary~8 Lean proves the membership equivalence and size bound. The enume
 \begingroup
 \small
 \clearpage
+\setlength{\parskip}{0pt}
 \subsection*{Availability of proofs and materials}
 The \href{https://doi.org/10.5281/zenodo.25656108}{first edition} proved the characteristic-zero and tame cases. The \href{https://doi.org/10.5281/zenodo.25661254}{second} added the two-sided bound and the \href{https://doi.org/10.5281/zenodo.25866615}{third} removed the characteristic restriction. This manuscript adds the extremal formula and purely inseparable examples to version~4 (\doi{10.5281/zenodo.25867899}). The repository includes the Lean proofs and verification records. No experimental datasets were used.
 
@@ -652,6 +656,9 @@ The author directed the research. OpenAI's ChatGPT and Codex assisted with mathe
 \endgroup
 \begingroup
 \small
+\linespread{0.96}\selectfont
+\let\originalbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalbibliography{#1}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}}
 \bibliographystyle{unsrt}
 \bibliography{References}
 \endgroup
