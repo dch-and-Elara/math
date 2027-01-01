@@ -1,8 +1,8 @@
 # Lean theorem index
 
-[Verify.lean](formal/Verify.lean) lists axiom dependencies for the 89 selected declarations below. The audit covers every declaration of every project module.
+[Verify.lean](formal/Verify.lean) lists axiom dependencies for the 93 selected declarations below. The audit covers every declaration of every project module.
 
-## §§1–4 · Matrix input
+## §§1–4 · Basis sums and determinant spaces
 
 | Declaration | Source and line |
 |---|---|
@@ -14,6 +14,10 @@
 | `Journal.Weights.schrijverSeymour_matrix_charZero` | [MatrixInput.lean · 178](formal/Weights/MatrixInput.lean#L178) |
 | `Journal.Weights.schrijverSeymour_matrix_tame_charP` | [MatrixInput.lean · 185](formal/Weights/MatrixInput.lean#L185) |
 | `Journal.Weights.matrixWeightBound_iff` | [MatrixInput.lean · 152](formal/Weights/MatrixInput.lean#L152) |
+| `DeterminantExample.four` | [Example.lean · 143](formal/Example.lean#L143) |
+| `DeterminantExample.visible` | [Example.lean · 25](formal/Example.lean#L25) |
+| `DeterminantExample.independent_coordinates` | [Example.lean · 119](formal/Example.lean#L119) |
+| `DeterminantExample.exact_scalar_field` | [Example.lean · 127](formal/Example.lean#L127) |
 
 ## §5 · List weights and the two-sided bound
 

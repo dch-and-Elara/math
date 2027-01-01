@@ -1,4 +1,4 @@
-EXTERNAL 5435 modules
+EXTERNAL 5439 modules
 REPLAYED Weights.Periods 21
 REPLAYED SS3.Defs 10
 REPLAYED SS3.Count 9
@@ -202,5 +202,6 @@ REPLAYED Extension.PencilProfile 8
 REPLAYED Extension.PolynomialBound 25
 REPLAYED Extension.SingleLoss 13
 REPLAYED Extension 0
+REPLAYED Example 21
 GENERATED 0 executable companions
-KERNEL REPLAY FINISHED 203 modules 2223 declarations
+KERNEL REPLAY FINISHED 204 modules 2244 declarations

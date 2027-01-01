@@ -201,7 +201,8 @@ CHECKED Extension.PencilProfile 8 8
 CHECKED Extension.PolynomialBound 25 20
 CHECKED Extension.SingleLoss 13 12
 CHECKED Extension 0 0
-AXIOM AUDIT FINISHED 203 modules 2223 declarations 1873 theorems
+CHECKED Example 21 17
+AXIOM AUDIT FINISHED 204 modules 2244 declarations 1890 theorems
 'Journal.Weights.schrijverSeymour_matrix_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Journal.Weights.schrijverSeymour_matrix_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Journal.Weights.matrixWeightBound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -291,3 +292,7 @@ AXIOM AUDIT FINISHED 203 modules 2223 declarations 1873 theorems
 'SS3.small_dims' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SS3.LinearModel.small_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SS3.small_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeterminantExample.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeterminantExample.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeterminantExample.independent_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeterminantExample.exact_scalar_field' depends on axioms: [propext, Classical.choice, Quot.sound]

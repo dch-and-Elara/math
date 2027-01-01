@@ -1,12 +1,12 @@
 name = "basisweights"
-version = "3.0.0"
+version = "4.0.0"
 allowNonModules = true
 moreLeanArgs = ["-j1"]
 defaultTargets = ["Extension"]
 
 [[lean_lib]]
 name = "Extension"
-globs = ["Extension", "Extension.+", "Apps", "Apps.+", "SS3", "SS3.+", "Weights.+", "Determinant.+", "Wild.+"]
+globs = ["Extension", "Extension.+", "Apps", "Apps.+", "SS3", "SS3.+", "Weights.+", "Determinant.+", "Wild.+", "Example"]
 
 [[require]]
 name = "mathlib"

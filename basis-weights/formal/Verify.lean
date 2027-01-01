@@ -1,3 +1,4 @@
+import Example
 import Extension
 import Lean.Util.CollectAxioms
 
@@ -6,7 +7,7 @@ open Lean Elab Command
 /- Check the full transitive dependency sets of all project constants, including private ones. -/
 run_cmd do
   let env ← getEnv
-  let roots := [`Wild, `Weights, `Determinant, `SS3, `Apps, `Extension]
+  let roots := [`Example, `Wild, `Weights, `Determinant, `SS3, `Apps, `Extension]
   let allowed := [`propext, `Quot.sound, `Classical.choice]
   let mut n : Nat := 0
   let mut seen : Nat := 0
@@ -118,3 +119,8 @@ run_cmd do
 #print axioms SS3.small_dims
 #print axioms SS3.LinearModel.small_iff
 #print axioms SS3.small_support
+
+#print axioms DeterminantExample.four
+#print axioms DeterminantExample.visible
+#print axioms DeterminantExample.independent_coordinates
+#print axioms DeterminantExample.exact_scalar_field
