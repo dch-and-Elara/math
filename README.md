@@ -2,6 +2,8 @@
 
 Research papers and Lean proofs by Chuhang Ding (Peking University). The collection covers combinatorics, probability, stochastic control, coding theory, quantum information, arithmetic geometry and computational complexity. [AI contribution disclosure](AI_DISCLOSURE.md)
 
+**2 January 2027** · [Paper 12, revised manuscript](basis-weights/paper/revision/Manuscript.pdf) · [Prescribed determinant spaces](basis-weights/formal/Wild/Prescribed.lean) · [Purely inseparable examples in all ranks above one](basis-weights/formal/Wild/AllRanks.lean#L74)
+
 **1 January 2027** · [Hadamard powers](hadamard-powers/paper/paper.pdf) · [Multislice codes](multislice-words/paper/paper.pdf) · [Matching entropy](matching-entropy/paper/paper.pdf) · [Orthogonality graphs](orthogonality-colorings/paper/paper.pdf) · [Read-once formulas](read-once-entropy/paper/paper.pdf)
 
 [Five preprints and Lean verification](shared/five-papers/README.md) · [BibTeX](papers-21-25.bib). Papers 21–25 include 306 proof modules and 277 named checks.
@@ -14,7 +16,7 @@ Research papers and Lean proofs by Chuhang Ding (Peking University). The collect
 
 Cite the archived editions of preprints 11–14 with [BibTeX](preprints-11-14.bib). The archived PDFs are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The [shared proof project for Papers 11–13, including the first editions of Papers 12 and 13](shared/control-and-combinatorics/README.md) uses Lean 4.37.1. See the [mathematical statements](shared/control-and-combinatorics/formal/Statements.lean) and [kernel replay](shared/control-and-combinatorics/verification/Kernel.txt). [Paper 12 v4](basis-weights/README.md) has a [standalone Lean project](basis-weights/formal/) and [kernel replay](basis-weights/verification/Replay.txt). [Paper 14](rank-three-matroids/README.md) has an independent Lean 4.37.1 build and [kernel replay](rank-three-matroids/verification/Replay.txt).
+The [shared proof project for Papers 11–13, including the first editions of Papers 12 and 13](shared/control-and-combinatorics/README.md) uses Lean 4.37.1. See the [mathematical statements](shared/control-and-combinatorics/formal/Statements.lean) and [kernel replay](shared/control-and-combinatorics/verification/Kernel.txt). [Paper 12](basis-weights/README.md) has a [standalone Lean project](basis-weights/formal/) and [kernel replay](basis-weights/verification/Replay.txt). [Paper 14](rank-three-matroids/README.md) has an independent Lean 4.37.1 build and [kernel replay](rank-three-matroids/verification/Replay.txt).
 
 Several counting papers study ideas from OpenAI’s [ETH preprint](https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026), giving time upper bounds for specified machines and lower bounds for specified representations or executions. Papers 2 and 3 share a [Lean project](shared/reconstruction/README.md). [Cross-paper verification records](shared/README.md) are kept separately.
 
@@ -22,7 +24,7 @@ Several counting papers study ideas from OpenAI’s [ETH preprint](https://githu
 
 After changing a PDF, paper source or README that a hash record covers, run `python check_release_hashes.py` to check `EDITORIAL_BUILDS.json` and the `SHA256SUMS.txt` manifests.
 
-**Lean source inventory** · [21,398 tracked files and 1,934,445 physical lines](#lean-source-inventory), counted by repository path. See [declaration counts and audit scope](#lean-declaration-counts-and-audit-scope) for proof-environment statistics.
+**Lean source inventory** · [21,404 tracked files and 1,935,121 physical lines](#lean-source-inventory), counted by repository path. See [declaration counts and audit scope](#lean-declaration-counts-and-audit-scope) for proof-environment statistics.
 
 | Paper (PDF) | Directory | Lean verification |
 | --- | --- | --- |
@@ -37,7 +39,7 @@ After changing a PDF, paper source or README that a hash record covers, run `pyt
 | [Sharp Sample Bounds for Sparse Interpolation on Prescribed Arithmetic Progressions](sparse-interpolation/paper/Grenet.pdf) | [Sparse interpolation](sparse-interpolation/README.md) | [Theorem index](sparse-interpolation/COVERAGE.md) · [Verification record](sparse-interpolation/VERIFICATION.md) |
 | [Width Lower Bounds for Bounded Constant Derivatives on 2CNF](2cnf-constant-derivatives/paper.pdf) | [2CNF parity projections](2cnf-constant-derivatives/README.md) | [Theorem crosswalk](2cnf-constant-derivatives/VERIFICATION.md) · [Lean source replay](2cnf-constant-derivatives/formal/README.md) |
 | [Entanglement improves the fully Gaussian vector Witsenhausen problem](gaussian-control/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25655941) | [Paper 11](gaussian-control/README.md) | [Theorem index](gaussian-control/README.md#theorem-index) · [All-policy comparison](shared/control-and-combinatorics/formal/AllPolicies/Values.lean) |
-| [Determinant spaces and the Schrijver–Seymour inequality for representable matroids](basis-weights/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25867899) | [Paper 12](basis-weights/README.md) | [Theorem index](basis-weights/README.md#theorem-index) · [Two-sided bound](basis-weights/formal/Extension/TwoSided.lean) · [External hypotheses](basis-weights/REFERENCES.md) |
+| [Determinant spaces and the Schrijver–Seymour inequality for representable matroids](basis-weights/paper/revision/Manuscript.pdf) · [Zenodo v4](https://doi.org/10.5281/zenodo.25867899) | [Paper 12](basis-weights/README.md) | [Theorem index](basis-weights/README.md#theorem-index) · [Two-sided bound](basis-weights/formal/Extension/TwoSided.lean) · [External hypotheses](basis-weights/REFERENCES.md) |
 | [Fractional covering gaps for common forests and matroid intersections](common-forests/v2/paper/paper.pdf) · [First edition DOI](https://doi.org/10.5281/zenodo.25656139) | [Paper 13 v2](common-forests/v2/README.md) · [v1](common-forests/README.md) | [Theorem index](common-forests/v2/README.md#theorem-index) |
 | [The Schrijver–Seymour inequality in rank three and bounds in arbitrary rank](rank-three-matroids/paper/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25658913) | [Paper 14](rank-three-matroids/README.md) | [Theorem index](rank-three-matroids/README.md#theorem-index) · [Rank-three theorem](rank-three-matroids/formal/SS3/Theorem.lean) · [Arbitrary rank](rank-three-matroids/formal/Apps/TorsionGap.lean) |
 | [Sparse Reconstruction in Ferromagnetic Ising Models: Susceptibility Bounds and Critical Thresholds](ising-reconstruction/paper/paper.pdf) | [Paper 15](ising-reconstruction/README.md) | [Theorem index](ising-reconstruction/README.md#theorem-index) · [Lean statements](shared/seven-papers/verification/Statements.md#paper-15-01) |
@@ -148,9 +150,9 @@ In four dimensions, for every sufficiently large fixed source standard deviation
 
 ## Determinant spaces and the Schrijver–Seymour inequality for representable matroids
 
-Theorem 1 proves the Schrijver–Seymour stabilizer bound for finite matroids representable over any field, with finite nonempty weight lists in any abelian group. Theorem 2 extends the linear Kneser inequality to determinant spaces over any finite-degree field extension, including inseparable ones. Version 4 adds a [sharp example over the four-element field](basis-weights/formal/Example.lean). Applications include finite geometries, small minors, minimum costs and graded determinant supports.
+Theorem 1 proves the Schrijver–Seymour stabilizer bound for finite matroids representable over any field, with finite nonempty weight lists in any abelian group. Theorem 2 extends the linear Kneser inequality to determinant spaces over any finite-degree field extension, including inseparable ones. The revision determines the maximum dimension for a prescribed determinant space. Over purely inseparable extensions of prime degree at least five it gives examples in every rank above one for which independent coordinate choices enlarge the determinant space in every basis. Applications include finite geometries, small minors, minimum costs and graded determinant supports.
 
-[Paper (PDF)](basis-weights/paper/paper.pdf) · [Typst source](basis-weights/paper/paper.typ) · [Theorem index](basis-weights/README.md#theorem-index)
+[Revised paper](basis-weights/paper/revision/Manuscript.pdf) · [LaTeX](basis-weights/paper/revision/) · [Version 4](basis-weights/paper/paper.pdf) · [Typst for v4](basis-weights/paper/paper.typ) · [Theorem index](basis-weights/README.md#theorem-index)
 
 ## Fractional covering gaps for common forests and matroid intersections
 
@@ -251,7 +253,7 @@ These figures are taken from the audit record linked in each row. Some records c
 | 9 · Sharp ETH upper bounds, 4,063-module standalone replay | 91,516 | 55,099 | Standard only | [Full audit](eth-sharp-upper-bounds/rebuild/full-declaration-audit/README.md) |
 | 10 · 2CNF parity projections, 959 modules covered by source replays across two isolated proof projects | 27,573 | 17,343 | Standard only | [Replay and full audit](2cnf-constant-derivatives/VERIFICATION.md#release-replay-and-axiom-audit) |
 | 11–13 · Gaussian control, basis weights v1 and common forests, shared 477-module project | 8,981 | 6,542 | Standard only | [Audit and kernel replay](shared/control-and-combinatorics/README.md#recorded-results) · [Counts](shared/control-and-combinatorics/verification/Counts.txt) |
-| 12 v4 · Determinants and basis sums, 204 proof modules | 2,244 | 1,890 | Standard only | [Audit and kernel replay](basis-weights/README.md#recorded-results) · [Counts](basis-weights/verification/verified.json) |
+| 12 · Determinants and basis sums, 210 proof modules | 2,337 | 1,967 | Standard only | [Audit and kernel replay](basis-weights/README.md#recorded-results) · [Counts](basis-weights/verification/verified.json) |
 | 14 · Rank three and arbitrary rank, 128 modules including 18 reused support modules | 1,114 | 945 | Standard only | [Audit and kernel replay](rank-three-matroids/README.md#recorded-results) · [Counts](rank-three-matroids/verification/Counts.txt) |
 | 13 v2 and 15–20 · 1,128 modules including 22 from Paper 13 v1 | 27,589 | 18,316 | Standard only | [Audit and kernel replay](shared/seven-papers/README.md#recorded-results) · [Counts](shared/seven-papers/verification/Counts.txt) |
 | 21 · Classification and stability for consecutive Hadamard powers, 62 modules | 764 | 606 | Standard only | [Audit](hadamard-powers/verification/all.txt) · [Kernel replay](hadamard-powers/verification/kernel.txt) |
@@ -282,16 +284,16 @@ The table counts every tracked regular file whose path ends in `.lean` in this r
 | [Sparse interpolation](sparse-interpolation/) | 49 | 6,777 |
 | [Sharp ETH upper bounds](eth-sharp-upper-bounds/) | 4,692 | 391,029 |
 | [2CNF parity projections](2cnf-constant-derivatives/) | 960 | 114,345 |
-| [Determinants and basis sums v4](basis-weights/) | 206 | 19,059 |
+| [Determinants and basis sums](basis-weights/) | 212 | 19,735 |
 | [Rank three and arbitrary rank](rank-three-matroids/) | 130 | 10,956 |
 | [Hadamard powers](hadamard-powers/) | 63 | 5,123 |
 | [Multislice codes](multislice-words/) | 94 | 8,248 |
 | [Matching entropy](matching-entropy/) | 101 | 11,032 |
 | [Orthogonality graphs](orthogonality-colorings/) | 24 | 1,725 |
 | [Read-once formulas](read-once-entropy/) | 29 | 2,418 |
-| **Repository total** | **21,398** | **1,934,445** |
+| **Repository total** | **21,404** | **1,935,121** |
 
-These are source-tree metrics, not counts of independent proofs or recompiled modules. In particular, Papers 2 and 3 share a proof project, and the upper-bound directory, Paper 12 v4, Paper 13 v2 and Paper 14 include reused source files. The audit table above gives a separate measure.
+These are source-tree metrics, not counts of independent proofs or recompiled modules. In particular, Papers 2 and 3 share a proof project, and the upper-bound directory, Paper 12, Paper 13 v2 and Paper 14 include reused source files. The audit table above gives a separate measure.
 
 ## Lean source layout
 

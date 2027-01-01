@@ -1,6 +1,6 @@
 # Lean theorem index
 
-[Verify.lean](formal/Verify.lean) lists axiom dependencies for the 93 selected declarations below. The audit covers every declaration of every project module.
+[Verify.lean](formal/Verify.lean) lists axiom dependencies for the 107 selected declarations below. The audit covers every declaration of every project module.
 
 ## §§1–4 · Basis sums and determinant spaces
 
@@ -9,6 +9,20 @@
 | `Journal.Weights.schrijverSeymour_all_fields` | [AllFields.lean · 44](formal/Wild/AllFields.lean#L44) |
 | `Wild.permuted` | [Points.lean · 61](formal/Wild/Points.lean#L61) |
 | `Wild.stability` | [Stabilizer.lean · 18](formal/Wild/Stabilizer.lean#L18) |
+| `Wild.Prescribed.maximum_dimension` | [Prescribed.lean · 93](formal/Wild/Prescribed.lean#L93) |
+| `Wild.Prescribed.maximizer_span` | [Prescribed.lean · 101](formal/Wild/Prescribed.lean#L101) |
+| `Wild.Inseparable.degree` | [RationalDiff.lean · 40](formal/Wild/RationalDiff.lean#L40) |
+| `Wild.Inseparable.purely` | [RationalDiff.lean · 53](formal/Wild/RationalDiff.lean#L53) |
+| `Wild.Inseparable.dt_X` | [RationalDiff.lean · 76](formal/Wild/RationalDiff.lean#L76) |
+| `Wild.Inseparable.constant_iff` | [Wronskian.lean · 21](formal/Wild/Wronskian.lean#L21) |
+| `Wild.Inseparable.line_bound` | [Wronskian.lean · 40](formal/Wild/Wronskian.lean#L40) |
+| `Wild.Inseparable.projection_bound` | [Wronskian.lean · 77](formal/Wild/Wronskian.lean#L77) |
+| `Wild.Inseparable.graph_values` | [Wronskian.lean · 94](formal/Wild/Wronskian.lean#L94) |
+| `Wild.Inseparable.tower_data` | [Padding.lean · 52](formal/Wild/Padding.lean#L52) |
+| `Wild.Inseparable.det_space_change` | [Coordinates.lean · 46](formal/Wild/Coordinates.lean#L46) |
+| `Wild.Inseparable.two_large` | [Coordinates.lean · 117](formal/Wild/Coordinates.lean#L117) |
+| `Wild.Inseparable.every_basis` | [AllRanks.lean · 38](formal/Wild/AllRanks.lean#L38) |
+| `Wild.Inseparable.all_ranks` | [AllRanks.lean · 74](formal/Wild/AllRanks.lean#L74) |
 | `Wild.detBound` | [Det.lean · 44](formal/Wild/Det.lean#L44) |
 | `Journal.Weights.schrijverSeymour_matrix_all_fields` | [MatrixInput.lean · 171](formal/Weights/MatrixInput.lean#L171) |
 | `Journal.Weights.schrijverSeymour_matrix_charZero` | [MatrixInput.lean · 178](formal/Weights/MatrixInput.lean#L178) |

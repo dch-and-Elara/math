@@ -18,7 +18,7 @@ The project owner supplied the research manuscripts. AI assistants prepared the 
 
 ## Determinant spaces and basis sums, versions 3 and 4
 
-AI assistants contributed to the proof for arbitrary fields, developing the corollaries, checking their hypotheses, writing the expanded paper and constructing its standalone Lean proof project. For version 4 they also revised the exposition, checked references and formalized the example over the four-element field. The [external results](basis-weights/REFERENCES.md) used for geometric and Lorentzian interpretations are cited separately.
+AI assistants contributed to the proof for arbitrary fields, developing the corollaries, checking their hypotheses, writing the expanded paper and constructing its standalone Lean proof project. For version 4 they also revised the exposition, checked references and formalized the example over the four-element field. In the revision after version 4, AI assistants helped develop the extremal formulation and purely inseparable examples, formalize them in Lean and prepare the manuscript and verification records. The [external results](basis-weights/REFERENCES.md) used for geometric and Lorentzian interpretations are cited separately.
 
 ## Common forests, version 2, and Papers 15–20
 

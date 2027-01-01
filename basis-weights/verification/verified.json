@@ -1,19 +1,33 @@
 {
   "title": "Determinant spaces and the Schrijver–Seymour inequality for representable matroids",
   "author": "Chuhang Ding",
-  "edition": "Version 4",
-  "first_edition_doi": "10.5281/zenodo.25656108",
   "lean": "leanprover/lean4:v4.37.1",
   "lean_commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "project_axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "edition": "Revision of version 4 with prescribed spaces and purely inseparable extremizers",
+  "preprint_doi": "10.5281/zenodo.25867899",
+  "preprint_proof_commit": "bc3dae406392bbe8863bba177a58d6412d6c1483",
+  "added_modules": [
+    "Wild.Prescribed",
+    "Wild.RationalDiff",
+    "Wild.Wronskian",
+    "Wild.Padding",
+    "Wild.Coordinates",
+    "Wild.AllRanks"
+  ],
   "counts": {
-    "files": 206,
-    "physical_lines": 19059,
-    "declarations": 2244,
-    "theorem_declarations": 1890,
-    "modules": 204,
-    "proof_module_lines": 18868,
-    "selected_entries": 93,
+    "files": 212,
+    "physical_lines": 19735,
+    "declarations": 2337,
+    "theorem_declarations": 1967,
+    "modules": 210,
+    "proof_module_lines": 19526,
+    "selected_entries": 107,
     "extension": {
       "files": 54,
       "physical_lines": 5806,
@@ -21,28 +35,20 @@
       "theorem_declarations": 674
     },
     "wild": {
-      "files": 20,
-      "physical_lines": 1884,
-      "declarations": 285,
-      "theorem_declarations": 231
+      "files": 26,
+      "physical_lines": 2542,
+      "declarations": 378,
+      "theorem_declarations": 308
     }
   },
-  "project_axiom_allowlist": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
   "skipped_declarations": 0,
   "proof_modules_covered": true,
-  "external_modules": 5439,
-  "pdf_sha256": "60ad1193d172acde0bc2e744a92a2e2caaf37c79ee5fcbd8d0ce0d02223246dd",
-  "pages": 15,
-  "compiled": "isolated lean -j1 with unchanged modules reused by source hash",
-  "verification": "Verify.lean followed by Lean kernel replay in import order",
-  "second_build": "lake build Extension (incremental)",
-  "second_audit_and_replay": "identical to first",
-  "doi": "10.5281/zenodo.25867899",
-  "all_versions_doi": "10.5281/zenodo.25656106",
-  "previous_edition_doi": "10.5281/zenodo.25866615",
-  "proof_commit": "bc3dae406392bbe8863bba177a58d6412d6c1483"
+  "external_modules": 5444,
+  "compiled": "Incremental lake build Extension using unchanged source-matched modules from version 4",
+  "verification": "Verify.lean followed by kernel replay of all project modules in import order",
+  "proof_commit": "f6d0b74182eec77577682bd103bc02a931bfc492",
+  "preprint_pdf_sha256": "60ad1193d172acde0bc2e744a92a2e2caaf37c79ee5fcbd8d0ce0d02223246dd",
+  "pages": 18,
+  "pdf_path": "paper/revision/Manuscript.pdf",
+  "pdf_sha256": "9b3ebaf77df2a8a7b08506382877e63d25cda664ae3dd9897d18274db92a52fd"
 }

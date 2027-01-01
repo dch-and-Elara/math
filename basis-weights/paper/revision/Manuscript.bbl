@@ -1,0 +1,68 @@
+\begin{thebibliography}{1}
+
+\bibitem{SS}
+A.~Schrijver and P.~D. Seymour.
+\newblock Spanning trees of different weights.
+\newblock In W.~Cook and P.~D. Seymour, editors, {\em Polyhedral
+  Combinatorics}, volume~1 of {\em DIMACS Series in Discrete Mathematics and
+  Theoretical Computer Science}, pages 281--288. American Mathematical Society,
+  1990.
+\newblock \href{https://ir.cwi.nl/pub/1609/1609D.pdf}{Author's copy}.
+
+\bibitem{DGM}
+M.~DeVos, L.~Goddyn, and B.~Mohar.
+\newblock A generalization of {Kneser}'s addition theorem.
+\newblock {\em Advances in Mathematics}, 220(5):1531--1548, 2009.
+\newblock \doi{10.1016/j.aim.2008.11.003}. Numbering follows the
+  \href{https://www.sfu.ca/~mohar/Reprints/2009/BM09_AM220_DeVos_KneserAdditionTh.pdf}{authors'
+  manuscript}, pp.~8--9. Conjecture~1.13 is Conjecture~2.5 in the
+  \href{https://www.sfu.ca/~mdevos/papers/capital.pdf}{earlier version}.
+
+\bibitem{Ding}
+Chuhang Ding.
+\newblock The {Schrijver--Seymour} inequality in rank three and bounds in
+  arbitrary rank.
+\newblock Zenodo preprint, 2026.
+\newblock Theorems A and C. \doi{10.5281/zenodo.25658913}.
+
+\bibitem{LOX}
+S.~Liu, T.~Oki, and C.~Xu.
+\newblock Proximity theorem and {FPT} algorithm for minimum group-labeled
+  matroid bases.
+\newblock \href{https://arxiv.org/abs/2610.32798}{arXiv:2610.32798}, preprint,
+  2026.
+
+\bibitem{Rado}
+R.~Rado.
+\newblock A theorem on independence relations.
+\newblock {\em Quarterly Journal of Mathematics}, 13:83--89, 1942.
+\newblock \doi{10.1093/qmath/os-13.1.83}.
+
+\bibitem{CCLMZ}
+F.~Castillo, Y.~Cid-Ruiz, B.~Li, J.~Monta{\~n}o, and N.~Zhang.
+\newblock When are multidegrees positive?
+\newblock {\em Advances in Mathematics}, 374:107382, 2020.
+\newblock \doi{10.1016/j.aim.2020.107382}. See
+  \href{https://arxiv.org/abs/2005.07808}{Theorems A, C and 6.9}.
+
+\bibitem{BH}
+P.~Br{\"a}nd{\'e}n and J.~Huh.
+\newblock Lorentzian polynomials.
+\newblock {\em Annals of Mathematics (2)}, 192(3):821--891, 2020.
+\newblock \doi{10.4007/annals.2020.192.3.4}. See
+  \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v192-n3-p04-s.pdf}{Theorem
+  2.25}.
+
+\bibitem{BSZ}
+C.~Bachoc, O.~Serra, and G.~Z{\'e}mor.
+\newblock Revisiting {Kneser}'s theorem for field extensions.
+\newblock {\em Combinatorica}, 38(4):759--777, 2018.
+\newblock \doi{10.1007/s00493-016-3529-0}.
+
+\bibitem{HLX}
+X.-D. Hou, K.~H. Leung, and Q.~Xiang.
+\newblock A generalization of an addition theorem of {Kneser}.
+\newblock {\em Journal of Number Theory}, 97:1--9, 2002.
+\newblock \doi{10.1006/jnth.2002.2793}.
+
+\end{thebibliography}

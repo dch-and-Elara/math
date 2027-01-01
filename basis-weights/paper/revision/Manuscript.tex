@@ -1,0 +1,668 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,footskip=13mm]{geometry}
+\usepackage{xcolor}
+\definecolor{accent}{HTML}{164861}
+\usepackage[colorlinks=true,allcolors=accent,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Determinant spaces and the Schrijver--Seymour inequality for representable matroids},pdfauthor={Chuhang Ding},pdfsubject={Matroid theory and additive combinatorics}}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,:#1}}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{1.25em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\begin{document}
+\nocite{SS,DGM,Ding,LOX,Rado,CCLMZ,BH,BSZ,HLX}
+\begin{center}
+{\LARGE\bfseries Determinant spaces and the Schrijver--Seymour\\[3pt]
+inequality for representable matroids\par}
+\vspace{9pt}
+{\large Chuhang Ding\par}
+\smallskip
+{\small Peking University\par}
+{\small Revised manuscript\quad\textbullet\quad 2 January 2027\par}
+\end{center}
+\begin{abstract}
+We prove two stabilizer inequalities. The first establishes the Schrijver--Seymour bound for basis sums of finite matroids representable over a field of any characteristic. It allows finite nonempty weight lists in an arbitrary abelian group. The second extends the linear Kneser inequality from products of subspaces to spaces of determinants over every finite-degree field extension \(L/K\), including inseparable extensions. If \(V\) is a \(K\)-subspace of \(L^{r}\), \(r \geq 1\), let \(D\) be the \(K\)-span of the determinants of \(r\) vectors in \(V\) and let \(F\) be its stabilizer field. We prove \(\dim_{F}D \geq \dim_{F}\langle V\rangle_{F} - r + 1\). For each prescribed determinant space we determine the maximum dimension of a subspace realizing it. Over purely inseparable extensions, we construct maximizers in every rank at least two for which independent coordinate choices enlarge the determinant space in every basis. A graded rational function field connects the two results, including the case of a finite group whose order is divisible by the characteristic. For finite groups we also recover all attainable sums from small minors in quotients.
+\end{abstract}
+\noindent\textit{Keywords}\enspace Matroid representation, Basis sums, Kneser inequality, Determinant spaces, Inseparable extensions, Additive combinatorics.
+
+\section{Two stabilizer inequalities}
+
+We study the number of sums attained by bases of a matroid and the dimension of the space spanned by determinants of vectors in a subspace. The first bound depends on a subgroup of translations, the second on a field of scalars. A grading connects them by giving each attainable sum its own one-dimensional component.
+
+\subsection{Basis sums}
+Let \(M\) be a matroid on a finite set \(E\), with rank function \(r_{M}\) and rank \(r\). Assign to each element \(e\) a nonempty finite set \(W(e)\) in an additive abelian group \(G\). Each basis contributes all sums obtained by choosing a weight independently from each of its elements. Write
+\begin{equation}\label{eq:display1}
+S=\bigcup_{B\text{ basis of }M}\left\{\sum_{e\in B}w_e:w_e\in W(e)\right\},\qquad H=\{h\in G:S+h=S\}.
+\end{equation}
+For a coset \(Q \in G/H\), put \(E_{Q} = \left\{ e \in E:W(e) \cap Q \neq \varnothing \right\}\). An element may appear in several such sets. The group \(H\) is finite, since translation of a fixed member of \(S\) embeds \(H\) into \(S\).
+
+\begin{theorem}[The Schrijver--Seymour inequality]\label{result:1}
+Suppose \(M\) is representable over a field. Then
+\begin{equation}\label{eq:bound}
+|S| \geq |H|\left( 1 - r + \sum_{Q \in G/H}r_{M}\left( E_{Q} \right) \right).
+\end{equation}
+
+\end{theorem}
+
+\subsection{Determinant spaces}
+Fix a finite extension \(L/K\) and write \(q = [L:K]\). For a finite-dimensional \(K\)-subspace \(U\) of an \(L\)-space, put \(B(U) = \left\{ a \in L:aU \subseteq U \right\}\). This is an intermediate field. Indeed, a nonzero scalar preserving \(U\) acts injectively on it and hence surjectively. The degree \(\left[B(U):K \right]\) divides both \(q\) and \(\dim_{K}U\).
+
+\begin{theorem}[A linear Kneser inequality for determinants]\label{result:2}
+Let \(L/K\) be any finite extension, possibly inseparable, and let \(r \geq 1\). For a \(K\)-subspace \(V \subseteq L^{r}\) let \(D\) be the \(K\)-span of \(\det(v_{1},\ldots,v_{r})\) with \(v_{i} \in V\). Write \(D(V) = D\) and put \(F = B(D)\). Let \(\langle V\rangle_{F}\) be the \(F\)-linear span of \(V\) in \(L^{r}\). Then
+\begin{equation}\label{eq:stabdet}
+\dim_{K}D \geq \dim_{K}\langle V\rangle_{F} - (r - 1)[F:K].
+\end{equation}
+\end{theorem}
+
+Both spaces in \eqref{eq:stabdet} are \(F\)-linear. Dividing by \([F:K]\) gives \(\dim_{F}D \geq \dim_{F}\langle V\rangle_{F} - r + 1\). In particular, when \(F = K\), the determinant space has dimension at least \(\dim_{K}V - r + 1\).
+
+\para{Prescribing the determinant space.}
+Fix a \(K\)-subspace \(D\subseteq L\) and set \(F=B(D)\).
+Among all \(K\)-subspaces \(V\subseteq L^r\) whose determinants span
+exactly \(D\), Theorem~2 gives the sharp maximum
+\[
+  \max_{D(V)=D}\dim_K V
+  = \dim_K D+(r-1)[F:K].
+\]
+Every maximizing \(V\) is an \(F\)-subspace. Indeed, Theorem~2 bounds
+\(\dim_K\langle V\rangle_F\) by the right-hand side. Since
+\(V\subseteq\langle V\rangle_F\), equality for \(\dim_K V\) forces
+\(V=\langle V\rangle_F\).
+
+To attain the bound, take \(V=D\times F^{r-1}\).
+Each term in the determinant expansion is a product of one element of \(D\)
+and \(r-1\) elements of \(F\), hence belongs to \(D\). Conversely,
+\(\operatorname{diag}(d,1,\ldots,1)\) has columns in \(V\) and determinant \(d\)
+for every \(d\in D\). Thus \(D(V)=D\), and the dimension of this product
+is the claimed maximum. This also covers \(D=0\) and \(r=1\).
+
+
+\subsection{Relation to earlier sumset bounds}
+
+\para{Basis sums.}For single weights and trivial stabilizer \eqref{eq:bound} is the conjecture of Schrijver and Seymour \cite[Conjecture 4.2]{SS}. They proved the prime cyclic case \cite[Theorem~2.1]{SS}. DeVos, Goddyn and Mohar \cite[Conjecture 1.13]{DGM} gave the stabilizer formulation. Their Theorem~1.14 covers arbitrary matroids when the group order is a product of two primes or the group is cyclic of prime-power order. Theorem~1 allows all abelian groups for every representable matroid.
+
+A free matroid has a single basis, and \(r_{M}\left( E_{Q} \right)\) counts how many lists meet \(Q\). With \(\pi:G \rightarrow G/H\) the quotient map, \eqref{eq:bound} becomes
+\begin{equation}\label{eq:display4}
+|S| \geq |H|\left( \sum_{e \in E}|\pi(W(e))| - r + 1 \right),
+\end{equation}
+the usual iterated sumset bound. The rank in \eqref{eq:bound} measures what remains of this count when different elements can substitute for one another in a basis.
+
+\para{Products of subspaces.}Take \(V = V_{1} \times \ldots \times V_{r}\) with nonzero \(K\)-subspaces \(V_{i} \subseteq L\). Expansion of the determinant gives one inclusion in \(D = \langle V_{1}\ldots V_{r}\rangle_{K}\), and diagonal matrices give the other. Hence
+\begin{equation}\label{eq:display5}
+\dim_{K}D \geq \sum_{i = 1}^{r}\dim_{K}\langle V_{i}\rangle_{F} - (r - 1)[F:K] \geq \sum_{i = 1}^{r}\dim_{K}V_{i} - (r - 1)[F:K].
+\end{equation}
+For \(r = 2\) this recovers the linear Kneser theorem of Hou, Leung and Xiang \cite{HLX} in the separable case, extended to arbitrary field extensions by Bachoc, Serra and Z\'emor \cite{BSZ}.
+
+\para{Dependent coordinates.}For general \(V\), replacing it by the product of its coordinate projections may enlarge the determinant space. For example let \(K = {\mathbb{F}}_{2}\), \(L = {\mathbb{F}}_{4}\) and \(V = \left\{ \left( x,x^{2} \right):x \in L \right\}\). Both projections are onto \(L\), but \(xy^{2} - yx^{2}\) is fixed by squaring, and it is nonzero for \(x = 1\) and \(y \in L \smallsetminus K\). Thus \(D = K\) and \(F = K\). Since \(\dim_{K}V = 2\), \eqref{eq:stabdet} is sharp. Replacing \(V\) by \(L \times L\) would give \(D = L\).
+\para{Purely inseparable maximizers in every rank.}
+In the preceding example an \(L\)-basis chosen from \(V\) turns it into
+\(K^2\). Can one always choose coordinates so that taking the product of
+the projections preserves the determinant space of a maximizer?
+We give a negative answer for every \(r\ge 2\).
+
+Let \(p\ge5\) be prime, \(L=\mathbb F_p(t)\), \(K=\mathbb F_p(t^p)\)
+and \(\partial=d/dt\). The powers \(1,t,\ldots,t^{p-1}\) form a
+\(K\)-basis of \(L\). Indeed, clearing denominators separates exponents
+modulo \(p\), and \(t^p\in K\). Thus \(L/K\) is purely inseparable of
+degree \(p\), and differentiation in this basis gives \(\ker\partial=K\).
+Put
+\[
+  v(x)=(x,\partial^2 x),\qquad
+  V_2=\{v(x):x\in L\},\qquad V_r=K^{r-2}\times V_2.
+\]
+We claim that
+\[
+  D(V_r)=\operatorname{im}\partial,\qquad B(D(V_r))=K,\qquad
+  \dim_K D(V_r)=p-1=\dim_K V_r-r+1.
+\]
+Indeed, \(\det(v(x),v(y))=\partial(x\partial y-y\partial x)\).
+The space \(D(V_2)\) is therefore contained in the hyperplane
+\(\operatorname{im}\partial\), and contains \(2=\det(v(1),v(t^2))\).
+Its stabilizer is a proper intermediate field, hence equals \(K\) by
+primality of the degree. Since \(\dim_K V_2=p\), Theorem~2 forces equality
+with the hyperplane. Expanding along the first \(r-2\) coordinates gives
+\(D(V_r)\subseteq D(V_2)\), and adjoining an identity block gives the
+reverse inclusion. This proves the claim.
+
+Every \(L\)-line in \(L^2\) meets \(V_2\) in dimension at most two over
+\(K\). To see this, let \(U\) be the space of parameters \(x\) for which
+\(v(x)\) lies on the line. If \(U\ne0\), fix \(0\ne y\in U\).
+The map \(x\mapsto x\partial y-y\partial x\) on \(U\) takes values in \(K\)
+because its derivative vanishes. Its kernel is \(Ky\), as is seen by
+differentiating \(x/y\). The assertion follows by rank-nullity.
+
+Now let \(T\in\mathrm{GL}_r(L)\), let \(A_i\) be the coordinate
+projections of \(TV_r\), and put \(P=\prod_i A_i\). We show that
+\[
+  D(TV_r)=\det(T)\operatorname{im}\partial
+  \ \subsetneq\ D(P)=L .
+\]
+The first equality follows by multiplicativity. Every \(A_i\) is nonzero
+since \(D(TV_r)\ne0\). At least two rows of \(T\) restrict nontrivially
+to the last two coordinates, since its last two columns are independent.
+For each of these rows the line bound gives \(\dim_K A_i\ge p-2\).
+Consequently
+\[
+  \dim_K P\ge 2(p-2)+r-2\ge p+r-1 .
+\]
+If \(D(P)\) were proper, it would be nonzero since \(TV_r\subseteq P\).
+Its stabilizer would again be \(K\), and Theorem~2 would give
+\(\dim_K P\le (p-1)+(r-1)\), a contradiction. Thus no change of
+\(L\)-basis makes \(V_r\) a product of its coordinate projections.
+For \(r=1\) the single projection always recovers the space.
+
+
+\subsection{How the two results fit together}
+
+\para{From determinants to sums.}Suppose the labels lie in a finite abelian group \(G_{0}\). Write \([g]\) for a group algebra basis element. If the representing field \(k\) has characteristic \(p > 0\) and \(g\) has order \(p\), then \(\left( [g] - [0] \right)^{p} = 0\) in the group algebra \(k\left[G_{0} \right]\). Moreover every multiplicative character into a field of characteristic \(p\) takes the value one at \(g\). We therefore encode labels by homogeneous elements \(u_{g}\) of a rational function field. Over its degree-zero subfield each degree contributes one independent line. The products \(u_{g}u_{h}\) and \(u_{g + h}\) need only agree up to a nonzero scalar on that line. A determinant on labelled columns then has the degree of their sum whenever those columns form a basis. Sections~3 and 4 turn this observation into a proof of Theorem~1.
+
+\para{Inside the determinant bound.}After passing to the stabilizer field, the main task is to control all coordinates of a column at once. We pair \(L\) with itself by a nonzero linear functional on products. Adjoining the annihilator of \(D\) as a new coordinate forces the determinants on \(D^{\perp} \times V\) into a hyperplane. Section~2 proves the required hyperplane estimate. A maximal frame isolates a space of dimension divisible by \([L:K]\). Varying one frame vector at a time constrains every coefficient of a single lift of scalar multiplication. The critical product argument then puts all those coefficients in the same intermediate field.
+
+\para{Scope.}Theorems~1 and 2 are independent of the low-rank and arbitrary-rank bounds in \cite{Ding}. We use those bounds for the extensions to general matroids in Corollary~7, for the corresponding low-rank or low-corank alternatives in Section~7, and for the polynomial supports in Theorem~16. Corollary~8 on small minors uses the representable case and Proposition~6.
+
+\section{Proof of the determinant inequality}
+
+Throughout this proof of Theorem~2 dimensions are over \(K\) unless otherwise indicated.
+
+\subsection{Critical products}
+
+Let \(W\) be a finite-dimensional \(K\)-subspace of an \(L\)-space, with \(q\) dividing \(N = \dim_{K}W\). Put \(B = B(W)\) and \(b = [B:K]\). We claim that for \(K\)-spaces \(H \subseteq W\) and \(J \subseteq L\),
+\begin{equation}\label{eq:critical}
+JH \subseteq W,\quad\dim H + \dim J \geq N + b\quad \Longrightarrow \quad J \subseteq B.
+\end{equation}
+Products of spaces denote spans of products. If \(H = W\) the claim follows immediately. Otherwise choose a pair \((X,A)\) with \(X\) proper in \(W\), \(AX \subseteq W\), \(\dim X + \dim A \geq N + b\) and \(\dim X\) maximal. Such a pair exists if the remaining case occurs.
+
+Let \(P = K(A)\) and \(f = [P:K]\). Then \(f \geq \dim A > b\) and \(f \mid N\). The \(K\)-algebra generated by \(A\) is a finite-dimensional domain, hence a field. Thus \(K[A] = P\), and any \(A\)-invariant \(K\)-space is \(P\)-invariant. Since \(b \geq 1\), we have \(\dim X \geq N + b - f > N - f\). If \(AX \subseteq X\), then \(P \subseteq B(X)\), so \(f \mid \dim X\), impossible since \(N - f < \dim X < N\). Thus take \(x \in X\) with \(Ax\) not contained in \(X\). Set
+\begin{equation}\label{eq:display7}
+Y = X + Ax,\quad C = \left\{ a \in A:ax \in X \right\}.
+\end{equation}
+Rank--nullity modulo \(X\) gives \(\dim Y + \dim C = \dim X + \dim A\). Also \(CY \subseteq W\) since \(CAx = ACx \subseteq AX\). Thus \(Y = W\) by maximality. Now \(Z = X + Px\) contains \(W\) and is stable under \(A\), since \(AX \subseteq W\) and \(APx \subseteq Px\). Hence \(f \mid \dim Z\). But \(N \leq \dim Z \leq \dim X + f < N + f\), so \(Z = W\). This forces \(P \subseteq B\), contradicting \(f > b\) and proving \eqref{eq:critical}.
+
+We need the following consequence. Suppose functions \(g,f:W \rightarrow L\) satisfy
+\begin{equation}\label{eq:cross}
+g(v)w - f(w)v \in W\quad(v,w \in W).
+\end{equation}
+Then both functions take values in \(B\). To see this, let \(R_{f}\) consist of pairs \((v,a) \in W \times L\) with \(aw - f(w)v \in W\) for all \(w \in W\). This is a \(K\)-space, even without assuming linearity of \(f,g\). Its projection onto \(W\) is surjective and has kernel \(0 \times B\). Write \(J_{f}\) for the image under projection to \(L\) and \(H_{f} = \left\{ v:(v,0) \in R_{f} \right\}\). Thus
+\begin{equation}\label{eq:display9}
+\dim J_{f} + \dim H_{f} = N + b.
+\end{equation}
+Interchanging the variables gives the same identity with \(g\). We have \(J_{f}H_{g} \subseteq W\), because \(x \in H_{g}\) implies \(g(v)x \in W\), hence \(f(x)v \in W\) by \eqref{eq:cross} and then \(ax \in W\) for \((v,a) \in R_{f}\). If \(\dim H_{g} \geq \dim H_{f}\), apply \eqref{eq:critical} to \(H_{g},J_{f}\). This puts \(g(W)\) in \(B\), and \eqref{eq:cross} gives \(f(W) \subseteq B\) as well. The other case follows by symmetry.
+
+\subsection{A maximal frame}
+
+Assume for now that \(K\) is infinite. We use a rank observation. For two linear maps \(A,C\) between finite-dimensional \(K\)-spaces, the rank of \(A + tC\) is at least that of \(A\) outside a finite set of \(t \in K\), by a nonvanishing minor. If it is also at most that of \(A\) outside a finite set, then \(C\left( \ker A \right) \subseteq \operatorname{im}A\). Indeed, if \(Az = 0\) and \(Cz\) lies outside the image, append \(Cz\) to images \(Ay_{i}\) forming a basis. The resulting family remains independent for all but finitely many \(t \in K\) on replacing \(Ay_{i}\) by \((A + tC)y_{i}\). For \(t \neq 0\) its last vector is \((A + tC)\left( z/t \right)\), a contradiction.
+
+We first prove a hyperplane estimate in a form that only needs a test \(K\)-subspace \(D_{0} \subseteq L\) containing all determinants from \(V\). Suppose \(q > 1\) and
+\begin{equation}\label{eq:test}
+c\det(V,\ldots,V) \subseteq D_{0}\quad \Longrightarrow \quad c \in K.
+\end{equation}
+We show \(\dim V \leq q + r - 2\). This is immediate if \(\dim V < q\). Otherwise choose the largest integer \(j \geq 0\) for which some frame \(x = \left( x_{1},\ldots,x_{j} \right) \in V^{j}\) satisfies
+\begin{equation}\label{eq:layer}
+W = V + \sum_{i = 1}^{j}Lx_{i},\quad\dim W \geq (j + 1)q.
+\end{equation}
+Here \(j < r\) by the ambient dimension. Maximize \(\dim W\) among frames of this length. Denote by \(A_{x}:L^{j} \rightarrow L^{r}/V\) the map \(a \mapsto \sum_{i}a_{i}x_{i}\) modulo \(V\), so \(\dim W = \dim V + \operatorname{rank}A_{x}\).
+
+In fact \(\dim W = (j + 1)q\). Choose \(v \in V\) maximizing the rank of \(a \mapsto av\) modulo \(W\), for \(a \in L\). Put \(W' = W + Lv\). The kernel of this map lies in \(B(W')\). Indeed, varying \(v\) along \(w \in V\) in the rank observation gives \(aw \in W'\) for every kernel element \(a\), and the \(L\)-span of the frame and \(v\) is already stable. Thus, with \(b' = \left[B(W'):K \right]\),
+\begin{equation}\label{eq:display12}
+\dim W + q - \dim W' \leq b'.
+\end{equation}
+By maximality of \(j\), \(\dim W' < (j + 2)q\). Both dimensions in this strict inequality are divisible by \(b'\), so \(\dim W' \leq (j + 2)q - b'\). Combining the inequalities proves the equality.
+
+\subsection{Simultaneous lifting}
+
+Among the maximizing frames choose one also maximizing the rank of the following \(K\)-linear map, depending affinely on \(x\),
+\begin{equation}\label{eq:lift}
+(c,f)\longmapsto \left(w\longmapsto cw-\sum_k f_k(w)x_k\pmod{V}\right),
+\end{equation}
+where \(c \in L\) and \(f:V \rightarrow L^{j}\) is \(K\)-linear. Write \(B = B(W)\). For each \(c \in B\) there is a lift \(f\) making \eqref{eq:lift} zero. Choose coefficients on a basis of \(V\) and extend linearly.
+
+Vary the \(i\)th column by \(tv\), \(v \in V\). Outside a finite set, \(A_{x}\) retains its maximal rank, so the rank of \eqref{eq:lift} cannot increase. Its direction on \((c,f)\) is \(w \mapsto - f_{i}(w)v\) modulo \(V\). By the rank observation this direction lies in the image of \eqref{eq:lift}. Thus for each \(v \in V\), some \(d(v) \in L\) satisfies
+\begin{equation}\label{eq:display14}
+f_{i}(w)v - d(v)w \in W\quad(w \in V).
+\end{equation}
+For each \(z \in W\) choose \(u(z) \in V\) with \(z - u(z) \in \sum_{k}Lx_{k}\), taking \(u(z) = z\) on \(V\). The functions \(f_{i} \circ u\) and \(d \circ u\) satisfy the same relation on \(W\), since the error terms lie in \(\sum_{k}Lx_{k}\). As \(q \mid \dim W\), the conclusion following \eqref{eq:cross} shows that \(f_{i}(w) \in B\) for all \(w\). All slots belong to the same lift, so
+\begin{equation}\label{eq:improve}
+BV \subseteq V + \sum_{k}Bx_{k}.
+\end{equation}
+
+We claim that \(B\det(V,\ldots,V) \subseteq D_{0}\). Induct on the number of slots whose entries are outside the finite set of frame vectors. If all entries are in that set, the determinant vanishes since \(j < r\). Otherwise move a scalar of \(B\) into one outside slot. By \eqref{eq:improve} the term with a vector of \(V\) is in \(D_{0}\). Each other term has a coefficient in \(B\) and one fewer outside slot, so induction applies. This proves the claim and \eqref{eq:test} yields \(B = K\).
+
+In particular \(W\) is proper since \(q > 1\), whence \(j \leq r - 2\). Varying each slot of \(A_{x}\) in the same way shows that if \(a \in \ker A_{x}\), then \(a_{i}V \subseteq W\). Since \(\sum_{k}Lx_{k}\) is stable under all of \(L\), this gives \(a_{i}W \subseteq W\) and hence \(a_{i} \in B = K\). Thus \(\dim\ker A_{x} \leq j\) and \(\dim V \leq \dim W - jq + j = q + j \leq q + r - 2\).
+
+\subsection{From a hyperplane to the stabilizer field}
+
+If \(D = \left\{ 0 \right\}\), the \(L\)-span of \(V\) has dimension at most \(r - 1\), for otherwise \(V\) would contain an \(L\)-basis. Then \(F = L\) and \eqref{eq:stabdet} follows. Assume henceforth that \(D \neq \left\{ 0 \right\}\).
+
+First suppose that \(B(D) = K\) and \(K\) is infinite. If \(q = 1\) the bound \(\dim V \leq \dim D + r - 1\) follows from \(\dim V \leq r\) and the fact that equality forces \(D = L\). For \(q > 1\) take a nonzero \(K\)-linear functional \(\lambda:L \rightarrow K\). The pairing \((a,b) \mapsto \lambda(ab)\) is nondegenerate since multiplication by a nonzero element is bijective. Put \(T = D^{\perp}\). Every determinant on \(T \times V \subseteq L^{r + 1}\) lies in \(\ker\lambda\), by expansion along the first coordinate. If a scalar \(c\) takes all these determinants into \(\ker\lambda\), testing a vector in \(T \times 0\) and \(r\) vectors in \(0 \times V\) gives \(cD \subseteq T^{\perp} = D\). Thus \eqref{eq:test} holds. The estimate gives \(\dim V + q - \dim D \leq q + r - 1\).
+
+Still assuming \(B(D) = K\), for finite \(K\) pass to \(L(t)/K(t)\). A \(K\)-basis of \(L\) remains a basis there. Independence follows by clearing denominators and comparing coefficients, and the span is a finite-dimensional domain containing \(L\) and \(K(t)\), hence a field. The same coefficient argument preserves dimensions of the extended spaces \(V,D\). Multilinearity gives exactly the extension of \(D\) as determinant span. If a rational function stabilizes that span, multiply it by a common nonzero denominator in \(K[t]\) for its coordinates and the coordinates of its products with a basis of \(D\). Every coefficient of the resulting polynomial in \(L[t]\) stabilizes \(D\), so belongs to \(K\). The extended stabilizer is therefore \(K(t)\). Applying the infinite-field case proves the same bound.
+
+Finally take \(F = B(D)\) as base field and replace \(V\) by its \(F\)-span. Multilinearity and \(FD = D\) leave the determinant space unchanged. Multiplying the resulting bound by \([F:K]\) gives \eqref{eq:stabdet}.\hfill\(\square\)
+
+\section{Single weights in a finite group}
+
+Suppose \(G_{0}\) is a finite abelian group and the columns \(v_{e} \in k^{r}\) represent our matroid over an arbitrary field \(k\), with \(r > 0\). The columns span \(k^{r}\) since the matroid has rank \(r\). Let \(w:E \rightarrow G_{0}\) be single weights and let \(T\) be the set of basis sums, with trivial stabilizer. We prove
+\begin{equation}\label{eq:finite}
+|T| \geq 1 - r + \sum_{g \in G_{0}}r_{M}\bigl(w^{-1}(g)\bigr).
+\end{equation}
+
+Give a variable \(X_{g}\) to each \(g \in G_{0}\) and grade \(k\left[X_{g}:g \in G_{0} \right]\) by \(\deg X_{g} = g\). Let \(L\) be its fraction field and \(K\) the subfield of fractions whose numerator and denominator are homogeneous of degree zero. Put \(u_{g} = X_{g}\). Then \(u_{g}u_{h}\) is a nonzero \(K\)-multiple of \(u_{g + h}\), since multiplying numerator and denominator of their ratio by \(X_{- (g + h)}\) makes both degrees zero. The \(u_{g}\) are independent over \(K\) by clearing denominators and separating homogeneous components. Every homogeneous polynomial of degree \(g\) is in \(Ku_{g}\) by the same ratio argument. Their span therefore contains the polynomial ring and is a finite-dimensional domain over \(K\), hence equals \(L\). This construction works when the characteristic divides \(|G_{0}|\).
+
+Let \(V\) be the \(K\)-span of \(u_{w(e)}v_{e}\) in \(L^{r}\). Independence of the symbols separates the columns by label, and extending \(k\) to \(K\) preserves ranks by minors. Thus
+\begin{equation}\label{eq:display17}
+\dim_{K}V = \sum_{g}r_{M}\bigl(w^{-1}(g)\bigr),\quad D(V) = \bigoplus_{s \in T}Ku_{s}.
+\end{equation}
+The second equality follows by expanding determinants on generating columns. The product of column symbols is a \(K^{\ast}\)-multiple of the symbol of their sum. The other factor is nonzero exactly for a basis. If \(c = \sum_{g}c_{g}u_{g}\) stabilizes \(D(V)\), multiplication by \(u_{s}\) takes distinct summands to distinct degrees. Every \(g\) with \(c_{g} \neq 0\) must satisfy \(g + T \subseteq T\), so \(g = 0\). Since \(Ku_{0} = K\), Theorem~2 proves \eqref{eq:finite}.
+
+\section{From arbitrary lists to the finite case}
+
+\noindent\emph{Proof of Theorem~1.} For \(r = 0\) the only basis is empty, \(S = \left\{ 0 \right\}\), and the bound is exact. Assume \(r > 0\) and discard loops. They contribute no rank to any \(E_{Q}\).
+
+\para{Quotient and translate.}Let \(\pi:G \rightarrow G/H\) be the quotient map. Denote the set of projected labels on nonloops by \(\Lambda\) and let \(\Gamma = \langle\Lambda - \Lambda\rangle\). Put \(S_{0} = \pi(S)\). It has trivial stabilizer because \(S\) is a union of whole \(H\)-cosets and \(H\) is its full stabilizer. Choose \(\lambda_{0} \in \Lambda\). Subtract \(\lambda_{0}\) from every projected label. All new labels belong to \(\Gamma\) and the resulting basis sums form \(T = S_{0} - r\lambda_{0}\), still aperiodic. In particular \(|S| = |H||T|\).
+
+\para{Replace lists by parallel columns.}For each element make one copy of its representing column for every distinct translated label in its list. Denote the resulting matroid by \(N\) and the single label map by \(w\). A basis uses at most one copy of any element and projects to an original basis. Conversely, every admissible choice on an original basis lifts. Thus the sums form \(T\), and the fibre of \(g\) has rank \(r_{M}\left( E_{g + \lambda_{0}} \right)\).
+
+\para{Keep periods under control.}Write the finitely generated group \(\Gamma\) as \(A_{0} \oplus {\mathbb{Z}}^{b}\), with \(A_{0}\) finite. Choose a positive integer \(L\) larger than every absolute difference of free coordinates between members of
+\begin{equation}\label{eq:display18}
+J = w\left( E(N) \right) \cup T \cup \left( T + (T - T) \right).
+\end{equation}
+Reduction on the free coordinates gives a homomorphism
+\begin{equation}\label{eq:display19}
+\rho:\Gamma \rightarrow G_{0} = A_{0} \oplus ({\mathbb{Z}}/L{\mathbb{Z}})^{b}
+\end{equation}
+injective on \(J\).
+
+To see why the third set in \(J\) is needed, let \(h\) stabilize \(\rho(T)\). Fix \(t_{0} \in T\) and write \(h = \rho(t) - \rho(t_{0})\) for some \(t \in T\). For every \(s \in T\) the image of \(s + t - t_{0}\) lies in \(\rho(T)\). Injectivity on \(J\) implies \(s + t - t_{0} \in T\). Thus \(t - t_{0}\) stabilizes \(T\), forcing \(t = t_{0}\) and \(h = 0\). Injectivity on labels preserves the fibre ranks. Applying \eqref{eq:finite} to \(\rho \circ w\) and multiplying by \(|H|\) proves \eqref{eq:bound}.\hfill\(\square\)
+
+\subsection{Arbitrary relabellings over a prime field}
+
+\begin{corollary}[Relabelling a vector space]\label{result:3}
+Let \(p\) be prime, let \(r \geq 1\) and let \(G\) be \emph{any} abelian group of order \(p^{r}\). Assign distinct elements of \(G\) to the nonzero vectors of \({\mathbb{F}}_{p}^{r}\) in any order. The sums on vector-space bases miss at most \(r\) elements of \(G\). If any element is missed, the stabilizer is trivial.
+\end{corollary}
+
+\noindent\emph{Proof.} Give the unused label to the zero vector, a loop. Let \(|H| = p^{h}\) and \(m = [G:H] = p^{r - h}\). The preimage of each coset has \(p^{h}\) vectors, so its rank is at least \(h\). A preimage missing the loop has rank at least \(h + 1\), because a subspace of dimension \(h\) has exactly \(p^{h}\) elements and includes zero. Hence \eqref{eq:bound} gives
+\begin{equation}\label{eq:display20}
+|S| \geq p^{h}\left( m(h + 1) - r \right).
+\end{equation}
+If \(h = 0\) this gives \(|S| \geq |G| - r\). If \(h \geq 1\), then \(m \geq 1 + (r - h)\) and \((1 + r - h)h - r = (h - 1)(r - h) \geq 0\). Thus \(mh \geq r\) and \(S = G\).\hfill\(\square\)
+
+For \(p = 2\) the nonzero columns are the points of \(\operatorname{PG}(r - 1,2)\). For odd \(p\) we keep all nonzero scalar multiples, each with its own label. The result allows both cyclic and elementary abelian label groups, with no compatibility between the bijection and addition.
+
+\subsection{Information sets of linear codes}
+
+Let \(A\) be a full-row-rank generator matrix for a linear code \(\mathcal{C}\) of dimension \(r\) over a finite field. Its information sets are precisely the \(r\)-subsets of columns on which the restriction map of the code is bijective. They index the nonsingular maximal minors of a full-row-rank generator matrix. Thus for list-labelled coordinates the number of attainable sums on information sets is at least
+\begin{equation}\label{eq:display21}
+|H|\left( 1 - r + \sum_{Q \in G/H}\dim \pi_{E_{Q}}\left( \mathcal{C} \right) \right),
+\end{equation}
+where \(\pi_{J}\) denotes puncturing the code \(\mathcal{C}\) to coordinates in \(J\). Indeed, the dimension of that image is the column rank on \(J\). In particular the formula applies to a binary code with labels in a binary vector space. Section~5 gives a second bound using the complementary coordinate sets.
+
+\section{The two sides of a colour count}
+
+Let \(K \leq G\). Call the elements of \(G/K\) colours. For a colour \(C\), let \(u_{C}\) and \(l_{C}\) be the largest and smallest number of times that \(C\) occurs in a labelled basis. In addition to \(E_{C}\), write \(E_{\overline{C}} = \left\{ e:W(e) \smallsetminus C \neq \varnothing \right\}\). These two sets may overlap. An independent set of maximum size in either one extends to a basis, so
+\begin{equation}\label{eq:extrema}
+u_{C} = r_{M}\left( E_{C} \right),\quad l_{C} = r - r_{M}\left( E_{\overline{C}} \right).
+\end{equation}
+Define
+\begin{equation}\label{eq:profile}
+U(K) = \sum_{C}u_{C} - r,\quad V(K) = r - \sum_{C}l_{C},\quad D(K) = \max\left\{ U(K),V(K) \right\}.
+\end{equation}
+Both excesses are nonnegative. The sum \(U(K) + V(K)\) is the sum of the ranges \(u_{C} - l_{C}\). Theorem~1 gives the contribution from \(U(H)\).
+
+\begin{theorem}[Two-sided list bound]\label{result:4}
+If \(M\) is representable over a field, then
+\begin{equation}\label{eq:two}
+|S| \geq |H|\left( 1 + D(H) \right).
+\end{equation}
+
+\end{theorem}
+
+\noindent\emph{Proof.} Project the lists to \(Q = G/H\), discarding repetitions within each list. Make a parallel copy for every pair \((e,C)\) with \(C\) available at \(e\). The resulting matroid \(N\) has rank \(r\), and a single label \(C\) on each copy. It is represented by repeating columns. Its sumset \(T\) is the image of \(S\) and has trivial stabilizer. Let \(F_{C}\) be its colour classes. We have
+\begin{equation}\label{eq:display25}
+r_{N}\left( F_{C} \right) = u_{C},\quad r_{N^{\ast}}\left( F_{C} \right) = |F_{C}| - r + r_{N}\left( E(N) \smallsetminus F_{C} \right) = |F_{C}| - l_{C}.
+\end{equation}
+A representation of the dual over the same field is obtained by using a basis of the kernel of the representing matrix as rows. Equivalently, restrict the coordinate functionals to that kernel. The joint rank of the functionals in a set \(A\) is the dimension of the kernel less the dimension of vectors in it supported outside \(A\), giving the dual rank formula.
+
+The dual sumset is the total weight of all copies minus \(T\). Its size and stabilizer are unchanged. Theorem~1 on \(N\) and \(N^{\ast}\) gives \(|T| \geq 1 + U(H)\) and \(|T| \geq 1 + V(H)\), respectively. Since \(S\) is a union of \(H\)-cosets, this proves \eqref{eq:two}.\hfill\(\square\)
+
+This proof takes the dual \emph{after} expanding the lists. A coloop with two distinct labels already shows the difficulty with reversing that order. In the original dual, its two choices disappear.
+
+\para{An unbounded improvement.} On a cycle of length \(n \geq 4\) label the edges \(0,1,\ldots,n - 1\) in \(\mathbb{Z}\), allowing the edge labelled \(0\) also to take \(1\). Write \(a = \frac{n(n - 1)}{2}\). The sums are exactly \(a - i\) for \(0 \leq i < n\). Indeed, when edge \(i > 0\) is omitted, switching the first label adds one and gives the old sum for omission of \(i - 1\). Each colour is avoidable. The colour \(1\) has rank two and all others have rank one. Thus \(H = \left\{ 0 \right\}\), \(U = 2\) and \(V = n - 1\). Theorem~1 gives three values, and \eqref{eq:two} gives the exact number \(n\).
+
+\section{Blocks and small colour ranges}
+
+\subsection{A separate choice in each summand}
+
+Let \(M = \bigoplus_{i}M_{i}\) be a finite direct sum, with the lists restricted to each summand. Compute \(D_{i}(K)\) as in \eqref{eq:profile} within \(M_{i}\). Let \(T_{i}\) be its set of attainable sums projected to the \emph{common} quotient \(Q = G/H\).
+
+\begin{theorem}[Block bound]\label{result:5}
+Suppose each block is representable over a field, which may depend on the block. Then
+\begin{equation}\label{eq:blocks}
+|S| \geq |H|\left( 1 + \sum_{i}D_{i}(H) \right).
+\end{equation}
+
+\end{theorem}
+
+\noindent\emph{Proof.} Each \(T_{i}\) is aperiodic, since a period of a summand is a period of the sum \(T = \sum_{i}T_{i}\). Apply Theorem~4 in \(Q\) to each one. The aperiodic sumset inequality of Kneser gives \(|T| \geq 1 + \sum_{i}\left( |T_{i}| - 1 \right)\), proving \eqref{eq:blocks}. The sumset inequality also follows by applying Theorem~1 to a free matroid with lists \(T_{i}\).\hfill\(\square\)
+
+For example, take a three-element circuit with three distinct labels and its dual with three distinct labels, using disjoint coordinate factors of the label group. In the circuit the two excesses are \(1,2\) and in its dual they are \(2,1\). If the labels in each factor are \(0,1,2\) in \(\mathbb{Z}\), each summand has three consecutive sums, and the total set of nine sums is aperiodic. The separate choices in \eqref{eq:blocks} give five, whereas a single global choice gives four.
+
+\subsection{Removing forced occurrences}
+
+Let \(N\) be any finite matroid with one colour per element in an abelian group \(Q\). Let \(T\) be its set of basis sums, and let \(u_{C},l_{C}\) be the maximum and minimum counts of colour \(C\) on a basis. Write \(U = \sum_{C}u_{C} - r(N)\) and \(V = r(N) - \sum_{C}l_{C}\). We impose no condition on the stabilizer of \(T\) or on representability.
+
+\begin{proposition}[A minor of rank \(V\) and corank \(U\)]\label{result:6}
+There is a deletion followed by a contraction of \(N\) with rank \(V\) and corank \(U\). Every colour class is independent in both the minor and its dual. Its colour-count vectors are precisely \(x - l\), where \(x\) runs over the original vectors and \(l = \left( l_{C} \right)_{C}\). In particular the new sumset is a translate of \(T\).
+\end{proposition}
+
+\noindent\emph{Proof.} In each colour class keep a basis of its restriction and delete the other elements. This preserves all feasible count vectors. Indeed, for a deleted \(e\) in a basis \(B\), the retained elements of its colour span \(e\), so at least one of them is outside the closure of \(B \smallsetminus \left\{ e \right\}\). Replace \(e\) by that element and repeat. The class sizes are now \(u_{C}\).
+
+Dualize, so the count vectors become \(u - x\). Repeat the deletion in each class, now keeping \(u_{C} - l_{C}\) elements. Dualizing back gives the vectors \((u - l) - (u - x) = x - l\). This second operation in the original orientation is a contraction. The final size is \(U + V\) and the rank is \(r(N) - \sum_{C}l_{C} = V\). Each class of size \(u_{C} - l_{C}\) can be filled or avoided, giving both independence statements.\hfill\(\square\)
+
+We return to the lists on \(M\) and their copies in \(Q = G/H\), so \(T\) is aperiodic, \(U = U(H)\) and \(V = V(H)\). We use two consequences of \cite{Ding}. For a finite matroid of rank \(s\) with single weights in an abelian group \(Q\), let \(a\) denote the sum of the weight-class ranks minus \(s\). Assume that the set \(Y\) of basis sums is aperiodic. Theorem A of \cite{Ding} gives \(|Y| \geq 1 + a\) for \(s \leq 3\). In any rank, Theorem C gives \(|Y| \geq 1 + \min\left\{ a,p(p + 1) \right\}\) for every integer \(p \geq 2\) for which multiplication by \((p - 1)!\) is injective on \(Q\). Both results allow lists, but singleton lists suffice here.
+
+\begin{corollary}[Arbitrary matroids]\label{result:7}
+For any finite matroid, \eqref{eq:two} holds if \(\min\left\{ U,V \right\} \leq 3\). For every integer \(p \geq 2\) such that multiplication by \((p - 1)!\) is injective on \(Q\) one has
+\begin{equation}\label{eq:gap}
+|T| \geq 1 + \min\left\{ D(H),p(p + 1) \right\}.
+\end{equation}
+\end{corollary}
+
+\noindent\emph{Proof.} The reduction in Proposition~6 translates the sums, and duality reflects and translates them, so aperiodicity persists. Under the first hypothesis, the minor or its dual has rank at most three. Each colour class on that side is independent, so \(a\) equals its corank, namely \(\max\left\{ U,V \right\}\). Apply Theorem A. For \eqref{eq:gap} apply Theorem C to \(N\) and \(N^{\ast}\), with \(a = U\) and \(a = V\) respectively, and take the larger bound.\hfill\(\square\)
+
+The choice \(p = 2\) is unconditional. Thus a failure of \eqref{eq:two} requires \(\min\left\{ U,V \right\} \geq 4\) and \(\max\left\{ U,V \right\} \geq 7\), so the minor in Proposition~6 must have at least eleven elements. A block satisfying the small-parameter condition of Corollary~7 can be used in Theorem~5 without any field assumption.
+
+\subsection{Recovering every attainable sum}
+
+Suppose \(G\) is finite. For a proper subgroup \(K\) put \(m_{K} = [G:K]\) and let \(\pi_{K}:G \rightarrow G/K\) be the quotient map. Retain exactly the subgroups for which \(D(K) \leq m_{K} - 2\). This test uses only the ranks in \eqref{eq:extrema}.
+
+\begin{corollary}[Small minors in quotients]\label{result:8}
+Suppose \(M\) is representable over a field. For each retained \(K\), form the matroid of copies for \(\pi_{K}(W)\) and apply Proposition~6. The resulting minor \(N_{K}\) has at most \(2\left( m_{K} - 2 \right)\) elements. Write \(S_{K}\) for its basis sums and \(t_{K} = - \sum_{C}l_{C}C\) in \(G/K\). For every \(g \in G\),
+\begin{equation}\label{eq:display28}
+g \in S\quad \Longleftrightarrow \quad t_{K} + \pi_{K}(g) \in S_{K}\quad\text{for every retained }K.
+\end{equation}
+\end{corollary}
+
+\noindent\emph{Proof.} In each retained quotient Proposition~6 gives \(S_{K} = t_{K} + \pi_{K}(S)\) and size \(U(K) + V(K) \leq 2\left( m_{K} - 2 \right)\) for the ground set. This proves the forward implication. Conversely, if \(g \notin S\), the whole coset \(g + H\) is missing. Thus \(H\) is proper and \eqref{eq:two} gives
+\begin{equation}\label{eq:display29}
+1 + D(H) \leq |\pi_{H}(S)| \leq m_{H} - 1.
+\end{equation}
+The subgroup \(H\) is retained and its test fails.\hfill\(\square\)
+
+The tests require no advance knowledge of \(H\). If no subgroup is retained, every target occurs. Suppose we are given an addition table for \(G\), explicit lists and a rank oracle for \(M\). The following procedure computes the entire set \(S\) in \(O\left( 4^{n} \right)\) operations up to a polynomial factor in the input size, where \(n = |G|\).
+
+Enumerate subgroups by testing subsets of \(G\) and compute \eqref{eq:extrema}. For each retained quotient let \(N\) be its matroid of copies. Compute ranks in \(N\) by projecting sets of copies to \(M\). Greedy selection in each colour class, first in \(N\) and then in the dual of the restriction, uses only this oracle and the dual rank formula. If \(E_{1}\) survives the first deletion and \(D\) is then contracted, a set \(A \subseteq E_{1} \smallsetminus D\) is a basis of \(N_{K}\) exactly when
+\begin{equation}\label{eq:display30}
+|A| = V(K)\quad\text{ and }\quad r_{N}(A\cup D) = r_{N}(D) + |A|.
+\end{equation}
+This follows from the contraction rank formula and Proposition~6. Enumerate these bases to find \(S_{K}\) and intersect the inverse images of \(S_{K} - t_{K}\) under \(\pi_{K}\). For the trivial subgroup there are at most \(4^{n}\) subsets to test in its minor. Each nontrivial subgroup has index at most \(n/2\), so at most \(2^{n}\) subsets suffice for each of at most \(2^{n}\) such subgroups.
+
+\section{Prescribed sums at minimum cost}
+
+Give each element a cost \(c(e)\) in a linearly ordered abelian group. Let \(S_{\text{opt}}\) be the label sums obtained by the bases of globally minimum cost. For each distinct cost \(t\) let \(F_{t}\) and \(F_{< t}\) be the sets of elements of cost at most \(t\) and strictly below \(t\). Put
+\begin{equation}\label{eq:display31}
+M_{t} = \left( M|F_{t} \right)/F_{< t},\quad D_{c}(K) = \sum_{t}D_{M_{t}}(K).
+\end{equation}
+Use the inherited lists. For every \(A \subseteq E\), the layer rank is
+\begin{equation}\label{eq:display32}
+r_{M_{t}}(A) = r_{M}\left( F_{< t} \cup \left( A \cap F_{t} \right) \right) - r_{M}\left( F_{< t} \right).
+\end{equation}
+
+\begin{theorem}[The optimal face]\label{result:9}
+Write \(H_{o} = \operatorname{stab}\left( S_{\text{opt}} \right)\). If \(M\) is representable over a field, then
+\begin{equation}\label{eq:opt}
+|S_{\text{opt}}| \geq |H_{o}|\left( 1 + D_{c}\left( H_{o} \right) \right).
+\end{equation}
+This also holds if every layer has rank at most three or, for single weights, rank or corank at most three. In each case, for finite \(G\) every target occurs at minimum cost whenever
+\begin{equation}\label{eq:optall}
+1 + D_{c}(K) \geq [G:K]\quad\text{ for every proper subgroup }K < G.
+\end{equation}
+\end{theorem}
+
+\noindent\emph{Proof.} List the costs as \(t_{1} < \ldots < t_{m}\). On a nonempty ground set the cost of a basis \(B\) is
+\begin{equation}\label{eq:display35}
+rt_{m} - \sum_{j = 1}^{m - 1}\left( t_{j + 1} - t_{j} \right)|B \cap F_{t_{j}}|.
+\end{equation}
+Extending a basis along the prefixes maximizes every prefix count simultaneously. All gaps are positive, so optimality is equivalent to attaining each prefix rank. By contraction this amounts to choosing layer bases independently. Thus \(S_{\text{opt}}\) is the sum of the layer sumsets, also for \(E = \varnothing\). For representable \(M\) apply Theorem~5, since restriction and contraction preserve representability. In the other cases work in the common quotient by \(H_{o}\). Each projected layer sumset is aperiodic. Its lower excess is at most the layer rank, and for single weights its upper excess is at most the layer corank. Apply Corollary~7 in each layer and add the bounds as in Theorem~5. If \(H_{o}\) is proper, \eqref{eq:optall} and \eqref{eq:opt} force every \(H_{o}\)-coset to occur. If \(H_{o} = G\) the claim follows from nonemptiness.\hfill\(\square\)
+
+\subsection{Several allowed values}
+
+For a forbidden set \(F \subseteq G\) let \(b_{K}(F)\) count the \(K\)-cosets contained in \(F\). The unrestricted minimum cost may be attained at many distinct sums outside \(F\).
+
+\begin{corollary}[Avoiding forbidden values]\label{result:10}
+In the setting of Theorem~9 with \(G\) finite, at least \(u\) distinct sums outside \(F\) occur at minimum cost if \(u\) is a nonnegative integer and, for every \(K \leq G\),
+\begin{equation}\label{eq:display36}
+\max\left\{ 1 + D_{c}(K) - b_{K}(F),|K|\left( 1 + D_{c}(K) \right) - |F| \right\} \geq u.
+\end{equation}
+\end{corollary}
+
+\noindent\emph{Proof.} Use \(K = H_{o}\). At least \(1 + D_{c}(K)\) cosets occur. Each that is not wholly forbidden contributes at least one allowed point. Alternatively count all points in those cosets and subtract \(|F|\).\hfill\(\square\)
+
+The optimal-face criterion asks when the unconstrained minimum already realizes the requested labels. For single labels and a finite forbidden set, the proximity theorem of Liu, Oki and Xu \cite{LOX} concerns the number of exchanges needed to reach a minimum-cost avoiding basis when a change of basis is required.
+
+\subsection{Minimum spanning trees}
+
+For a connected graph the layers are obtained by contracting the cheaper edges and retaining the edges of the current cost. A basis in the graphic matroid is a connected set of \(|V| - 1\) edges. Thus \eqref{eq:optall} gives a sufficient condition for every target to occur on a minimum spanning tree. Rank queries use only the number of components of a subgraph, as in Corollary~12. The test needs no prior knowledge of the stabilizer of the optimal sums.
+
+On a square with edge costs one and a diagonal of cost two, label the sides \(0,1,2,3\) in \({\mathbb{Z}}/4\). The first layer is the four-cycle. The diagonal becomes a loop upon contraction of all four sides, so its label does not affect the answer. Table~\ref{tab:trees} lists the four optimal trees.
+\begin{table}[!ht]
+\centering
+\caption{Minimum-cost trees of the square with a diagonal.}\label{tab:trees}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Label of the omitted side & 0 & 1 & 2 & 3\\
+\midrule
+Cost of the tree & 3 & 3 & 3 & 3\\
+Sum modulo four & 2 & 1 & 0 & 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+The second layer contributes zero, so \(D_{c}(K)\) equals three for the trivial subgroup and one for the subgroup of order two. Both tests in \eqref{eq:optall} hold with equality.
+
+\section{How many bases realize a prescribed sum?}
+
+Assume that \(G\) is finite and nontrivial. Write \(m = |E|\) and let \(N_{s}\) count distinct bases that admit a choice of labels summing to \(s\). Different choices on the same basis count just once. Call a system \(b\)-robust if every target can still be reached by a basis of \(M\) disjoint from any prescribed set of at most \(b\) elements.
+
+\begin{theorem}[Multiplicity and packing]\label{result:11}
+Suppose \(M\) is representable over a field, \(r \geq |G| - 1\), and \(b \geq 0\) is an integer. For each maximal proper subgroup of \(G\) and each of its cosets \(C\), suppose that \(E_{\overline{C}}\) still has rank \(r\) after deletion of at most \(b\) elements. Then the system is \(b\)-robust. In particular, for every \(s \in G\),
+\begin{equation}\label{eq:multi}
+N_{s} \geq \max\left\{ b + 1,\left\lceil \frac{\binom{m}{b}}{\binom{m - r}{b}} \right\rceil \right\}.
+\end{equation}
+It follows that \(m^{b} \leq N_{s}(m - r)^{b}\), with \(0^{0} = 1\). Every ordered list of \(1 + \left\lfloor \frac{b}{r} \right\rfloor\) targets, with repetitions allowed, has realizations on pairwise disjoint bases.
+\end{theorem}
+
+\noindent\emph{Proof.} After deleting \(Z\), \(|Z| \leq b\), the remaining matroid has rank \(r\). Each coset of a proper subgroup lies in a coset of a maximal proper subgroup, hence can be avoided completely by some surviving labelled basis. For every proper \(K\) all lower counts in \eqref{eq:extrema} vanish. Thus \(V(K) = r\). If the remaining sums had proper stabilizer \(K\), Theorem~4 would give at least \(1 + r \geq |G| \geq [G:K]\) occupied cosets, forcing full coverage. This proves robustness.
+
+Since \(r > 0\), selecting one element per realizing basis gives a hitting set of size at most \(N_{s}\). Robustness forces its size to exceed \(b\). Also \(b \leq m - r\), since at least \(r\) elements must survive. Count pairs \((Z,B)\) where \(|Z| = b\) and \(B\) realizes \(s\) and avoids \(Z\). Each \(Z\) occurs at least once. Each such \(B\) occurs exactly \(\binom{m - r}{b}\) times. This proves \eqref{eq:multi}. For \(b > 0\), each factor \((m - j)/(m - r - j)\) in the ratio, \(0 \leq j < b\), is at least \(m/(m - r)\). For \(b = 0\) the ratio is one. Finally choose the bases in order, deleting each one's elements before the next choice. At most \(b\) elements have been deleted before the last step.\hfill\(\square\)
+
+\para{An alternative for single labels.} Let \(M\) be representable over a field, with positive rank and a single weight per element. Suppose every deletion of at most \(b\) elements preserves rank. The conclusions of Theorem~11 hold if, for each proper \(K\) of index \(q\),
+\begin{equation}\label{eq:display38}
+1 + \max\left\{ U(K) - b,V(K) - (q - 1)b \right\} \geq q.
+\end{equation}
+Indeed, deleting one element can decrease the upper count only in its own colour and by at most one. The lower count can increase only in the other \(q - 1\) colours, by at most one in each. Apply Theorem~4 to the surviving matroid and use the same counting argument.
+
+\subsection{A test on cuts}
+
+\begin{corollary}[A cut condition]\label{result:12}
+Let a connected graph have \(n \geq |G|\) vertices and \(m\) edges. For every nontrivial cut and every coset \(C\) of a maximal proper subgroup, suppose at least \(b + 1\) crossing edges each admit a label outside \(C\). Then \eqref{eq:multi} holds for spanning trees with \(r = n - 1\), and any \(1 + \left\lfloor \frac{b}{n - 1} \right\rfloor\) prescribed targets have edge-disjoint spanning trees.
+\end{corollary}
+
+\noindent\emph{Proof.} For any fixed \(C\), the edges admitting a label outside \(C\) meet every cut even after \(b\) deletions. They therefore span the graphic matroid. For completeness, orient the edges and represent them by the differences of the endpoint unit vectors over \(\mathbb{Q}\). The left kernel on a selected edge set consists of the functions constant on its connected components. Hence its rank is \(n\) minus the number of components, including isolated vertices. Theorem~11 applies.\hfill\(\square\)
+
+For \(b = 0\) and single weights the test says precisely that the differences of the labels on each cut generate \(G\). Indeed, containment in a proper coset is equivalent to containment of the differences in a proper subgroup. This is a sufficient test for all targets, including zero.
+
+\section{Group gradings of rank profiles}
+
+Take \({\mathbb{N}} = \left\{ 0,1,\ldots \right\}\). Let \(I\) be a finite index set, \(V_{i}\) a family of subspaces in a finite-dimensional vector space over an arbitrary field, and \(w_{i} \in G\). Put \(f(J) = \dim\sum_{i \in J}V_{i}\) and \(d = f(I)\). Consider
+\begin{equation}\label{eq:display39}
+\mathcal B(f)=\{a\in\mathbb N^I:a(I)=d,\ a(J)\le f(J)\text{ for every }J\subseteq I\},\quad a(J)=\sum_{i\in J}a_i.
+\end{equation}
+Let \(S_{f} = \left\{ \sum_{i}a_{i}w_{i}:a \in \mathcal{B}(f) \right\}\). For \(K \leq G\) and \(C \in G/K\) write \(J_{C} = \left\{ i:w_{i} \in C \right\}\) and set
+\begin{equation}\label{eq:dim}
+D_{f}(K) = \max\left\{ \sum_{C}f\left( J_{C} \right) - d,d - \sum_{C}\left( d - f\left( I \smallsetminus J_{C} \right) \right) \right\}.
+\end{equation}
+Only colours that occur among the labels need be included.
+
+\begin{theorem}[Linear rank profiles]\label{result:13}
+With \(H = \operatorname{stab}\left( S_{f} \right)\),
+\begin{equation}\label{eq:geom}
+|S_{f}| \geq |H|\left( 1 + D_{f}(H) \right).
+\end{equation}
+If \(G\) is finite and a value is missing, then \(D_{f}(K) \leq [G:K] - 2\) for some proper \(K\). If \(G\) is finite, \(d \geq |G| - 1\) and \(f\left( I \smallsetminus J_{C} \right) = d\) for every coset of every maximal proper subgroup, then \(S_{f} = G\).
+\end{theorem}
+
+\noindent\emph{Proof.} Choose a basis of each \(V_{i}\) and concatenate these column families, retaining their indices. Every column basis gives an element of \(\mathcal{B}(f)\). Conversely, for a given \(a \in \mathcal{B}(f)\), request \(a_{i}\) distinct representatives from the columns of \(V_{i}\). Any subfamily of requests involving groups \(J\) has at most \(a(J)\) members. The union of its candidate sets has rank \(f(J)\). Rado's independent representative theorem \cite{Rado} gives a column basis realizing \(a\). The extremes on a group \(J_{C}\) are \(f\left( J_{C} \right)\) and \(d - f\left( I \smallsetminus J_{C} \right)\) by \eqref{eq:extrema}. This proves \eqref{eq:geom} by Theorem~4. For a missing value take \(K = H\), since at least one coset is absent. For the last assertion enlarge each proper coset to a maximal one and argue as in Theorem~11 with \(b = 0\).\hfill\(\square\)
+
+\subsection{Positive semidefinite pencils}
+
+Write \([g]\) for the formal symbol of \(g\) in the group algebra. For \(G = {\mathbb{Z}}^{m}\) these are Laurent monomials. For finite \(G\) the symbols are indexed directly by group elements.
+
+\begin{theorem}[Determinant support]\label{result:14}
+Let \(A_{i}\) be real symmetric or complex Hermitian positive semidefinite matrices of order \(d\) with positive definite sum. Put
+\begin{equation}\label{eq:display42}
+P=\det\!\left(\sum_i [w_i]A_i\right),\qquad f(J)=\operatorname{rank}\!\left(\sum_{i\in J} A_i\right).
+\end{equation}
+Then \(\operatorname{supp}(P) = S_{f}\) and \eqref{eq:geom} holds for this support.
+\end{theorem}
+
+\noindent\emph{Proof.} Factor \(A_{i} = X_{i}X_{i}^{\ast}\) and concatenate the \(X_{i}\) into \(X\). Give each column of \(X_{i}\) weight \(w_{i}\). Cauchy--Binet over the group algebra gives
+\begin{equation}\label{eq:gram}
+P = \sum_{B:|B| = d}|\det X_{B}|^{2}\left[\sum_{e \in B}w(e)\right].
+\end{equation}
+Here the matrix in the determinant is \(X\operatorname{diag}\left( \left[w(e) \right] \right)X^{\ast}\). The coefficient in \eqref{eq:gram} is a sum of nonnegative real numbers, so identifying equal group values loses no support. For each \(J\) the columns in the corresponding blocks have rank \(f(J)\) because a matrix and its product with its adjoint have the same rank. The count vectors of nonzero minors are exactly \(\mathcal{B}(f)\) by the proof of Theorem~13.\hfill\(\square\)
+
+Equal exponent classes can cancel for other matrix products. For example,
+\[(1,1)\operatorname{diag}\left( [g],[g] \right)(1, - 1)^{T} = 0.\]
+Positive semidefiniteness gives a concrete condition excluding such cancellation.
+
+\subsection{Chords and projections}
+
+For nonempty sets \(A_{i}\) in a finite-dimensional real space, let \(f(J)\) be the affine dimension of their Minkowski sum over \(J\). Allow the empty sum to be the origin. For a second construction, let \(\pi_{i}:U \rightarrow U_{i}\) be linear maps over an arbitrary field, with all spaces finite-dimensional. Take \(f(J)\) to be the rank of the joint map \(\pi_{J} = \left( \pi_{i} \right)_{i \in J}\). The characteristic-zero restriction in the application to multidegrees below enters only through the representation of a geometric rank function.
+
+\begin{corollary}[Chords and projections]\label{result:15}
+Both functions satisfy the conclusions of Theorem~13. In the first construction \(\mathcal{B}(f)\) consists exactly of the vectors \(a\) of total size \(d\) for which one can simultaneously choose \(a_{i}\) chords \(x - y\), \(x,y \in A_{i}\), to form a linearly independent family.
+\end{corollary}
+
+\noindent\emph{Proof.} The direction space of a Minkowski sum is the sum of the direction spaces. Subtracting two sums proves one inclusion. Fixing all entries but one proves the other. Choose a basis from the actual differences in each direction space and use the independent representative argument of Theorem~13. For projections use the subspaces \(\operatorname{im}\left( \pi_{i}^{\ast} \right)\) in \(U^{\ast}\). A functional on a finite product is a sum of coordinate functionals, so \(\sum_{i \in J}\operatorname{im}\left( \pi_{i}^{\ast} \right) = \operatorname{im}\left( \pi_{J}^{\ast} \right)\). The latter has dimension \(\operatorname{rank}\left( \pi_{J}^{\ast} \right) = \operatorname{rank}\left( \pi_{J} \right) = f(J)\) over any field.\hfill\(\square\)
+
+\subsection{Geometric interpretation of the indices}
+
+Let \(A_{i}\) be nonempty compact convex sets in \({\mathbb{R}}^{d}\) with full-dimensional sum. In \(\operatorname{vol}_{d}\left( \sum_{i}x_{i}A_{i} \right)\) for \(x_{i} \geq 0\), the coefficient at \(a\) of total degree \(d\) is the mixed volume with multiplicities \(a_{i}\) times the positive multinomial coefficient. By \cite{CCLMZ}, Theorem~6.9, it is positive exactly when \(a(J) \leq f(J)\) for every \(J\), with \(f\) the affine dimension of the partial sum. Thus its indices are precisely \(\mathcal{B}(f)\), and grouping them gives the same support as grouping the independent chords.
+
+For an irreducible multiprojective variety \(X\) over an algebraically closed field of characteristic zero, use the convention in which \(a_{i}\) is the number of hyperplanes imposed in factor \(i\). For \(a(I) = \dim X\), Theorem A of \cite{CCLMZ} gives exactly the inequalities of \(\mathcal{B}(f)\) with \(f(J) = \dim\pi_{J}(X)\). Irreducibility lets us use the same component for every \(J\). Theorem C of \cite{CCLMZ} supplies a linear representation of this rank function in characteristic zero, so Theorem~13 applies.
+
+\section{Beyond linear rank profiles}
+
+Let \(P\) be a nonzero homogeneous polynomial of degree \(d\) in finitely many variables \(x_{i}\), with nonnegative real coefficients. Write \(F\) for its exponent support. Suppose that whenever \(a,b \in F\) and \(a_{i} > b_{i}\), some \(j\) with \(a_{j} < b_{j}\) satisfies \(a - e_{i} + e_{j} \in F\). This is the exchange property of an M-convex support. It holds for nonzero Lorentzian polynomials by Br\"and\'en and Huh \cite{BH}, Theorem~2.25. This use of the support theorem requires no linear representation.
+
+Give \(x_{i}\) the weight \(w_{i} \in G\) and let \(S\) be the support after substituting \(x_{i} = \left[w_{i} \right]\). Nonnegativity gives \(S = \left\{ \sum_{i}a_{i}w_{i}:a \in F \right\}\). For \(H = \operatorname{stab}(S)\) and each \(C \in G/H\), take \(u_{C}\) and \(l_{C}\) to be the extrema of \(a\left( J_{C} \right)\) over \(F\). Define \(U,V,D\) by \eqref{eq:profile} with \(r = d\).
+
+\begin{theorem}[Graded support]\label{result:16}
+Let \(p \geq 2\) be an integer. If multiplication by \((p - 1)!\) is injective on \(G/H\), then
+\begin{equation}\label{eq:display44}
+|S| \geq |H|\left( 1 + \min\left\{ D(H),p(p + 1) \right\} \right).
+\end{equation}
+Taking \(p = 2\) gives the unconditional cutoff six. The full bound \(|S| \geq |H|\left( 1 + D(H) \right)\) holds if \(\min\left\{ U(H),V(H) \right\} \leq 3\) or if \(G\) is torsion-free.
+\end{theorem}
+
+\noindent\emph{Proof.} Make \(d\) copies of each variable and declare a set to be a basis when its count vector belongs to \(F\). Every vector occurs since each coordinate is at most \(d\). To check basis exchange, remove a copy of \(i\) belonging to the first basis but not the second. If the first count at \(i\) is no larger than the second, another copy of \(i\) can be inserted from the second basis. Otherwise use the exchange property to find \(j\) with a larger second count and insert a copy of \(j\) from the difference. Thus we have a matroid, and the count extrema are precisely those for its single-weight bases. Apply Corollary~7. For torsion-free \(G\), \(H\) is trivial and \(p\) can be taken arbitrarily large.\hfill\(\square\)
+
+\section{Formal verification}
+Table~\ref{tab:lean} lists the main Lean declarations. The proof project uses Lean and Mathlib 4.37.1.
+The \href{https://github.com/dch-and-Elara/math/tree/f6d0b74182eec77577682bd103bc02a931bfc492/basis-weights/formal}{proof sources} are pinned at commit
+\texttt{f6d0b74182eec77577682bd103bc02a931bfc492}. OpenAI Codex assisted with
+the Lean proofs and verification scripts.
+\begin{table}[!ht]
+\centering
+\caption{Selected statements and their formal counterparts.}\label{tab:lean}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declaration\\
+\midrule
+1\enspace Matrices & {\footnotesize\lean{Journal.Weights.schrijverSeymour_matrix_all_fields}}\\
+2\enspace Determinants & {\footnotesize\lean{Wild.stability}}\\
+\S{}1.2\enspace Prescribed space & {\footnotesize\lean{Wild.Prescribed.maximum_dimension}}\\
+ & {\footnotesize\lean{Wild.Prescribed.maximizer_span}}\\
+\S{}1.3\enspace Sharp example & {\footnotesize\lean{DeterminantExample.four}}\\
+\S{}1.3\enspace Purely inseparable family & {\footnotesize\lean{Wild.Inseparable.all_ranks}}\\
+3\enspace Prime fields & {\footnotesize\lean{Wild.permuted}}\\
+4\enspace Two-sided bound & {\footnotesize\lean{SS3.LinearModel.twoSided}}\\
+5\enspace Direct sums & {\footnotesize\lean{SS3.represented_blocks}}\\
+6\enspace Count vectors & {\footnotesize\lean{SS3.colourTrimMinor_count_vectors}}\\
+7\enspace General matroids & {\footnotesize\lean{SS3.twoSided_of_small}}\\
+ & {\footnotesize\lean{SS3.twoSided_gap}}\\
+8\enspace Quotient tests & {\footnotesize\lean{SS3.LinearModel.small_iff}}\\
+ & {\footnotesize\lean{SS3.small_support}}\\
+9--10\enspace Minimum cost & {\footnotesize\lean{SS3.LinearModel.optimum}}\\
+ & {\footnotesize\lean{SS3.LinearModel.optimum_avoid}}\\
+\S{}7.2\enspace Trees & {\footnotesize\lean{SS3.exists_minCostSpanningTree_with_sum}}\\
+11\enspace Robustness & {\footnotesize\lean{SS3.LinearModel.robust_of_coatom_deletion_full_rank}}\\
+12\enspace Cuts & {\footnotesize\lean{SS3.CutMargin.count}}\\
+ & {\footnotesize\lean{SS3.CutMargin.pack}}\\
+13\enspace Rank profiles & {\footnotesize\lean{SS3.dimensionProfile_bound}}\\
+14\enspace Pencils & {\footnotesize\lean{SS3.pencil_support_eq_profileImage}}\\
+ & {\footnotesize\lean{SS3.pencil_profileBound}}\\
+15\enspace Geometry & {\footnotesize\lean{SS3.minkowski_bound}}\\
+ & {\footnotesize\lean{SS3.projectionProfile_bound}}\\
+16\enspace Polynomials & {\footnotesize\lean{SS3.polynomialTwoSided_gap}}\\
+ & {\footnotesize\lean{SS3.polynomialTwoSided_of_small}}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The formal proof of Theorem~1 starts from an arbitrary finite matrix. Its proof uses the trivial-stabilizer case \lean{Wild.detBound} over an infinite degree-zero field. Theorem~2 combines that estimate with descent for finite base fields and a change of base to the stabilizer field. The separate results of \cite{Ding} needed for general matroids are proved within the distribution. The low-rank layer argument uses \lean{SS3.costBlocks_low_layers}.
+
+The project contains 212 Lean files with 19,735 physical lines, including two verification programs. Kernel replay covered all 2,337 declaration records in 210 proof modules, including 1,967 theorem records. The axiom audit found only propositional extensionality, classical choice and quotient soundness. The module \lean{Example.lean} verifies the sharp example over \(\mathbb{F}_{4}\) in Section~1.3, including the determinant space and its stabilizer field.
+
+For the purely inseparable family in the same section,
+\lean{Wild.Inseparable.all_ranks} starts with a prime \(p\ge5\) and
+\(n\ge0\), constructs the extension and derivation, and proves equality
+and the strict enlargement in every basis for \(r=2+n\).
+
+For Corollary~8 Lean proves the membership equivalence and size bound. The enumeration cost is a separate argument. The code interpretation uses column ranks and minors. The proofs for graphs and pencils include incidence ranks and the Cauchy--Binet expansion respectively. The geometric interpretations in Section~9.3 and Lorentzian support criterion use \cite{CCLMZ} and \cite{BH}. The formal statements take the corresponding rank profiles or exchange condition as input.
+
+\begingroup
+\small
+\subsection*{Availability of proofs and materials}
+The \href{https://doi.org/10.5281/zenodo.25867899}{version 4 preprint} is available at
+\doi{10.5281/zenodo.25867899}. Its
+\href{https://doi.org/10.5281/zenodo.25656108}{first edition} proved the
+characteristic-zero and tame cases. The
+\href{https://doi.org/10.5281/zenodo.25661254}{second edition} added the
+two-sided bound. The \href{https://doi.org/10.5281/zenodo.25866615}{third edition}
+removed the characteristic restriction. The present manuscript adds the extremal formulation
+in Section~1.2 and the purely inseparable examples in Section~1.3 to version 4. The repository contains the Lean sources,
+theorem index and replay transcripts. No experimental datasets were used.
+
+\subsection*{Acknowledgement of AI assistance}
+The author set the research questions and proposed conjectures.
+OpenAI's ChatGPT and Codex assisted in developing
+and checking mathematical arguments, preparing and revising the English
+manuscript, checking references and writing Lean proofs. Google Gemini
+provided feedback on an earlier draft. The formal checks described in
+Section~11 apply to the Lean declarations. The author is responsible for
+the mathematical claims, the correspondence between the formal statements
+and the exposition, and the final text.
+
+\endgroup
+\clearpage
+\begingroup
+\small
+\bibliographystyle{unsrt}
+\bibliography{References}
+\endgroup
+\end{document}

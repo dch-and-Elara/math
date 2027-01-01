@@ -1,8 +1,10 @@
 # Determinant spaces and the Schrijver–Seymour inequality for representable matroids
 
-Chuhang Ding · Peking University · 1 January 2027 · **Version 4**
+Chuhang Ding · Peking University · 2 January 2027 · **Revised manuscript**
 
-[Preprint](paper/paper.pdf) · [Zenodo v4](https://doi.org/10.5281/zenodo.25867899) · [Version 3](https://doi.org/10.5281/zenodo.25866615) · [Version 2](https://doi.org/10.5281/zenodo.25661254) · [First edition](https://doi.org/10.5281/zenodo.25656108) · [All versions](https://doi.org/10.5281/zenodo.25656106) · [BibTeX](../preprints-11-14.bib) · [Typst](paper/paper.typ)
+[Revised PDF](paper/revision/Manuscript.pdf) · [LaTeX and bibliography](paper/revision/) · [Proof snapshot](https://github.com/dch-and-Elara/math/tree/f6d0b74182eec77577682bd103bc02a931bfc492/basis-weights/formal)
+
+[Version 4 PDF](paper/paper.pdf) · [Zenodo v4](https://doi.org/10.5281/zenodo.25867899) · [Version 3](https://doi.org/10.5281/zenodo.25866615) · [Version 2](https://doi.org/10.5281/zenodo.25661254) · [First edition](https://doi.org/10.5281/zenodo.25656108) · [All versions](https://doi.org/10.5281/zenodo.25656106) · [BibTeX](../preprints-11-14.bib) · [Typst for v4](paper/paper.typ)
 
 The first two theorems give stabilizer inequalities for basis sums and determinant spaces. A graded rational function field connects them without any restriction on the characteristic.
 
@@ -18,6 +20,13 @@ $$\dim_F D \ge \dim_F \langle V \rangle_F - r + 1.$$
 
 Taking $V$ to be a product of subspaces recovers the linear Kneser bound. The [sharp example over the four-element field](formal/Example.lean) shows why the coordinate projections alone cannot determine $D$.
 
+### What the revision adds
+
+* **Prescribed determinant spaces (§1.2).** For each subspace $D$ with stabilizer field $F$, the maximum of $\dim_K V$ subject to $D(V)=D$ is $\dim_K D+(r-1)[F:K]$. Every maximizer is $F$-linear. The product $D\times F^{r-1}$ attains the maximum. [Lean proof](formal/Wild/Prescribed.lean)
+* **Purely inseparable examples (§1.3).** For every prime $p\ge 5$, take $L=\mathbb F_p(t)$ and $K=\mathbb F_p(t^p)$. In rank two use the graph of the second derivative. Adjoining $r-2$ coordinates in $K$ gives a maximizer for every $r\ge 2$. Its determinant space is a hyperplane. In every $L$-basis the product of its projections has determinant space $L$. [Lean theorem](formal/Wild/AllRanks.lean#L74)
+
+The Zenodo DOI above identifies version 4. The additions are in this repository revision.
+
 ### Applications
 
 * **Finite geometry.** Under any injective labelling of the nonzero vectors of a prime-field vector space of dimension $r$ by an abelian group of the same order as the space, basis sums miss at most $r$ elements.
@@ -26,11 +35,12 @@ Taking $V$ to be a product of subspaces recovers the linear Kneser bound. The [s
 
 ## Theorem index
 
-[All 93 selected declarations with source lines](THEOREMS.md) · [Hypotheses used from the literature](REFERENCES.md)
+[All 107 selected declarations with source lines](THEOREMS.md) · [Hypotheses used from the literature](REFERENCES.md)
 
 | Paper | Lean entry points |
 | --- | --- |
 | §§1–4 · Main theorems | [All fields](formal/Weights/MatrixInput.lean#L171) · [determinant spaces](formal/Wild/Stabilizer.lean) · [prime fields](formal/Wild/Points.lean) |
+| §§1.2–1.3 · Equality | [Prescribed space](formal/Wild/Prescribed.lean) · [Extension and derivation](formal/Wild/RationalDiff.lean) · [Line bound](formal/Wild/Wronskian.lean) · [All ranks](formal/Wild/AllRanks.lean) |
 | §5 · Two-sided bound | [Copies and duality](formal/Extension/TwoSided.lean) · [cycle example](formal/Extension/ExampleCycle.lean) |
 | §6 · Summands and minors | [Small minors](formal/Wild/Small.lean) · [Block tests](formal/Extension/Specializations.lean) · [exact count vectors](formal/Extension/TrimMinor.lean) · [arbitrary matroids](formal/Extension/Unrestricted.lean) |
 | §7 · Optimal bases | [Optimal face](formal/Extension/Optimum.lean) · [forbidden sets](formal/Extension/AvoidOpt.lean) · [spanning trees](formal/Extension/GraphicCost.lean) |
@@ -40,10 +50,11 @@ Taking $V$ to be a product of subspaces recovers the linear Kneser bound. The [s
 
 ## Reproduction
 
-From this directory with Typst, elan and Lake installed, run
+For the revised manuscript run `tectonic Manuscript.tex` in [paper/revision](paper/revision/). To rebuild the archived v4 PDF instead, run `typst compile paper/paper.typ` in this directory.
+
+To check the proofs, start here with elan, Git and Lake installed.
 
 ~~~text
-typst compile paper/paper.typ
 cd formal
 lake exe cache get
 lake build Extension
@@ -55,8 +66,8 @@ The [standalone project](formal/Extension.lean) pins Lean and Mathlib 4.37.1. It
 
 ## Recorded results
 
-The [direct build](verification/Build.txt) and [Lake build](verification/Lake.txt) gave matching [axiom audits](verification/Audit.txt) and [kernel replays](verification/Replay.txt). The new example was checked against the original isolated build and built again with Lake. All 2,244 declaration records in 204 proof modules were replayed, including 1,890 theorem records. No executable companions were skipped. The dependencies use only propositional extensionality, classical choice and quotient soundness.
+The [incremental Lake build](verification/Lake.txt) used pinned dependencies. The [module list with source hashes](verification/Build.txt) covers all 210 proof modules. The [axiom audit](verification/Audit.txt) and [kernel replay](verification/Replay.txt) cover all 2,337 project declarations, including 1,967 theorem records. No executable companions were skipped. The dependencies use only propositional extensionality, classical choice and quotient soundness.
 
-Including the two verification programs, the project contains 206 Lean files and 19,059 physical lines. The Wild directory contains 20 modules and 1,884 lines. The Extension modules account for 54 files and 5,806 lines. See [recorded counts](verification/verified.json) and [checksums](SHA256SUMS.txt).
+Including the two verification programs, the project contains 212 Lean files and 19,735 physical lines. The Wild directory contains 26 modules and 2,542 lines. The Extension modules account for 54 files and 5,806 lines. See [recorded counts](verification/verified.json) and [checksums](SHA256SUMS.txt).
 
-The preprint is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [AI disclosure](../AI_DISCLOSURE.md).
+The Zenodo v4 preprint is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [AI disclosure](../AI_DISCLOSURE.md).

@@ -1,3 +1,23 @@
+CHECKED Wild.Scalar 33 29
+CHECKED Wild.Product 6 6
+CHECKED Wild.Cross 14 11
+CHECKED Determinant.Line 11 9
+CHECKED Wild.Frame 18 15
+CHECKED Wild.Lift 28 24
+CHECKED Wild.Simultaneous 11 9
+CHECKED Wild.Last 6 6
+CHECKED Wild.Alternating 8 8
+CHECKED Wild.Pair 13 11
+CHECKED Wild.Det 8 7
+CHECKED Wild.Change 25 23
+CHECKED Wild.Descent 2 2
+CHECKED Wild.Stabilizer 8 7
+CHECKED Wild.RationalDiff 11 8
+CHECKED Wild.Prescribed 18 16
+CHECKED Wild.Wronskian 24 20
+CHECKED Wild.Padding 15 11
+CHECKED Wild.Coordinates 16 13
+CHECKED Wild.AllRanks 9 9
 CHECKED Weights.Periods 21 17
 CHECKED SS3.Defs 10 0
 CHECKED SS3.Count 9 8
@@ -10,7 +30,6 @@ CHECKED Weights.MainReduction 13 7
 CHECKED Weights.AlgebraSplit 22 18
 CHECKED Weights.FieldChange 7 4
 CHECKED Determinant.FiniteChoice 2 2
-CHECKED Determinant.Line 11 9
 CHECKED Determinant.Space 19 13
 CHECKED Determinant.Stabilizer 12 10
 CHECKED Determinant.Split 18 12
@@ -86,16 +105,6 @@ CHECKED Extension.Linear 1 0
 CHECKED Apps.Symmetric 9 8
 CHECKED Extension.Profile 20 16
 CHECKED Extension.LinearDual 12 12
-CHECKED Wild.Scalar 33 29
-CHECKED Wild.Product 6 6
-CHECKED Wild.Cross 14 11
-CHECKED Wild.Frame 18 15
-CHECKED Wild.Lift 28 24
-CHECKED Wild.Simultaneous 11 9
-CHECKED Wild.Last 6 6
-CHECKED Wild.Alternating 8 8
-CHECKED Wild.Pair 13 11
-CHECKED Wild.Det 8 7
 CHECKED Wild.Symbols 23 9
 CHECKED Wild.Transport 14 11
 CHECKED Wild.Grade 26 18
@@ -130,9 +139,6 @@ CHECKED Extension.Unrestricted 11 11
 CHECKED Extension.Exchange 7 6
 CHECKED Extension.Blocks 12 11
 CHECKED Wild.Small 11 9
-CHECKED Wild.Change 25 23
-CHECKED Wild.Descent 2 2
-CHECKED Wild.Stabilizer 8 7
 CHECKED Wild.Points 13 10
 CHECKED SS3.BasisPeriod 5 4
 CHECKED SS3.CompletionGain 2 2
@@ -202,7 +208,7 @@ CHECKED Extension.PolynomialBound 25 20
 CHECKED Extension.SingleLoss 13 12
 CHECKED Extension 0 0
 CHECKED Example 21 17
-AXIOM AUDIT FINISHED 204 modules 2244 declarations 1890 theorems
+AXIOM AUDIT FINISHED 210 modules 2337 declarations 1967 theorems
 'Journal.Weights.schrijverSeymour_matrix_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Journal.Weights.schrijverSeymour_matrix_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Journal.Weights.matrixWeightBound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -296,3 +302,17 @@ AXIOM AUDIT FINISHED 204 modules 2244 declarations 1890 theorems
 'DeterminantExample.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeterminantExample.independent_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DeterminantExample.exact_scalar_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Prescribed.maximum_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Prescribed.maximizer_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.purely' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.dt_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.constant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.graph_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.tower_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.det_space_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.two_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.every_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.Inseparable.all_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,4 +1,24 @@
-EXTERNAL 5439 modules
+EXTERNAL 5444 modules
+REPLAYED Wild.Scalar 33
+REPLAYED Wild.Product 6
+REPLAYED Wild.Cross 14
+REPLAYED Determinant.Line 11
+REPLAYED Wild.Frame 18
+REPLAYED Wild.Lift 28
+REPLAYED Wild.Simultaneous 11
+REPLAYED Wild.Last 6
+REPLAYED Wild.Alternating 8
+REPLAYED Wild.Pair 13
+REPLAYED Wild.Det 8
+REPLAYED Wild.Change 25
+REPLAYED Wild.Descent 2
+REPLAYED Wild.Stabilizer 8
+REPLAYED Wild.RationalDiff 11
+REPLAYED Wild.Prescribed 18
+REPLAYED Wild.Wronskian 24
+REPLAYED Wild.Padding 15
+REPLAYED Wild.Coordinates 16
+REPLAYED Wild.AllRanks 9
 REPLAYED Weights.Periods 21
 REPLAYED SS3.Defs 10
 REPLAYED SS3.Count 9
@@ -11,7 +31,6 @@ REPLAYED Weights.MainReduction 13
 REPLAYED Weights.AlgebraSplit 22
 REPLAYED Weights.FieldChange 7
 REPLAYED Determinant.FiniteChoice 2
-REPLAYED Determinant.Line 11
 REPLAYED Determinant.Space 19
 REPLAYED Determinant.Stabilizer 12
 REPLAYED Determinant.Split 18
@@ -87,16 +106,6 @@ REPLAYED Extension.Linear 1
 REPLAYED Apps.Symmetric 9
 REPLAYED Extension.Profile 20
 REPLAYED Extension.LinearDual 12
-REPLAYED Wild.Scalar 33
-REPLAYED Wild.Product 6
-REPLAYED Wild.Cross 14
-REPLAYED Wild.Frame 18
-REPLAYED Wild.Lift 28
-REPLAYED Wild.Simultaneous 11
-REPLAYED Wild.Last 6
-REPLAYED Wild.Alternating 8
-REPLAYED Wild.Pair 13
-REPLAYED Wild.Det 8
 REPLAYED Wild.Symbols 23
 REPLAYED Wild.Transport 14
 REPLAYED Wild.Grade 26
@@ -131,9 +140,6 @@ REPLAYED Extension.Unrestricted 11
 REPLAYED Extension.Exchange 7
 REPLAYED Extension.Blocks 12
 REPLAYED Wild.Small 11
-REPLAYED Wild.Change 25
-REPLAYED Wild.Descent 2
-REPLAYED Wild.Stabilizer 8
 REPLAYED Wild.Points 13
 REPLAYED SS3.BasisPeriod 5
 REPLAYED SS3.CompletionGain 2
@@ -204,4 +210,4 @@ REPLAYED Extension.SingleLoss 13
 REPLAYED Extension 0
 REPLAYED Example 21
 GENERATED 0 executable companions
-KERNEL REPLAY FINISHED 204 modules 2244 declarations
+KERNEL REPLAY FINISHED 210 modules 2337 declarations
