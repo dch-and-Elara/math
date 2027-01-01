@@ -72,9 +72,9 @@ theorem LinearModel.columns (h : LinearModel M K) :
   obtain ⟨n,v,hv⟩ := h
   exact ⟨_,_,columns_of_span_rank hv⟩
 
-theorem LinearModel.bound [CharZero K] [AddCommGroup G] (h : LinearModel M K)
+theorem LinearModel.bound [AddCommGroup G] (h : LinearModel M K)
     {W : E → Set G} (hv : Valid W) (hf : ∀ e, (W e).Finite) : Bound M W := by
   obtain ⟨_,_,hc⟩ := h.columns
-  exact hc.bound_charZero W hf hv
+  exact hc.bound_all_fields W hf hv
 
 end SS3

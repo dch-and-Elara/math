@@ -14,6 +14,14 @@ section Components
 variable {D : ι → Type*} [∀ i, Finite (D i)] {K : ι → Type*} [∀ i, Field (K i)]
   {N : (i : ι) → Matroid (D i)} {V : (i : ι) → D i → Set G}
 
+/-- Summands may use unrelated representing fields. -/
+theorem represented_blocks (h : ∀ i, LinearModel (N i) (K i))
+    (hv : ∀ i, Valid (V i)) (hf : ∀ i e, (V i e).Finite) :
+    let S := sums (Matroid.sigma N) (sigmaWeights V)
+    Nat.card (periods S) * (1 + ∑ i, quotientSpread (N i) (V i) (periods S)) ≤ S.ncard :=
+  spread_sigma hv hf (fun i ha => (h i).spread_le ((hv i).project _)
+    (fun e => (hf i e).image _) ha)
+
 theorem tame_blocks {p : ι → ℕ} [∀ i, CharP (K i) (p i)]
     (h : ∀ i, LinearModel (N i) (K i)) (hp : ∀ i, (p i).Prime)
     (hv : ∀ i, Valid (V i)) (hf : ∀ i e, (V i e).Finite)
@@ -75,7 +83,7 @@ theorem minkowski_bound (A : ι → Set U) (hn : ∀ i, (A i).Nonempty) (w : ι 
   exact chord_bound A w
 end Chords
 
-theorem matrix_twoSided {E K : Type*} [Finite E] [Field K] [CharZero K]
+theorem matrix_twoSided {E K : Type*} [Finite E] [Field K]
     {n : ℕ} (v : E → Fin n → K) {W : E → Set G} (hv : Valid W)
     (hf : ∀ e, (W e).Finite) :
     let S := matrixBasisSums v W

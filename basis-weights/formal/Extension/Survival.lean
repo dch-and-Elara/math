@@ -93,7 +93,7 @@ theorem Hits.of_restrict_sdiff [M.RankFinite] {Z : Set E} {s : G} {B : Finset E}
 /-- The rank threshold and maximal-coset deletion condition imply robust coverage
 by list-weighted bases over a characteristic-zero representation. -/
 theorem LinearModel.robust_of_coatom_deletion_full_rank [M.Finite] [Finite G] [Nontrivial G]
-    {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜] (h : LinearModel M 𝕜) (hv : Valid W)
+    {𝕜 : Type*} [Field 𝕜] (h : LinearModel M 𝕜) (hv : Valid W)
     (hr : Nat.card G - 1 ≤ rank M) (hdelete : CoatomDeletionFullRank M W b) : Robust M W b := by
   have hg : 1 < Nat.card G := Finite.one_lt_card
   -- The budget test uses `ncard`; deleting the whole ambient type at budget zero

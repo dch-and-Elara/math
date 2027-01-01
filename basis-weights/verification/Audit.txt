@@ -2,11 +2,6 @@ CHECKED Weights.Periods 21 17
 CHECKED SS3.Defs 10 0
 CHECKED SS3.Count 9 8
 CHECKED SS3.Model 20 6
-CHECKED SS3.Contract 10 10
-CHECKED SS3.Reduction 8 8
-CHECKED SS3.Local 7 7
-CHECKED SS3.Cover 6 6
-CHECKED SS3.BasisPeriod 5 4
 CHECKED Weights.Choices 6 3
 CHECKED Weights.Represented 28 19
 CHECKED Weights.FiniteQuotient 8 7
@@ -26,25 +21,23 @@ CHECKED Determinant.Transfer 8 8
 CHECKED Weights.Theorems 3 3
 CHECKED SS3.Two 27 24
 CHECKED SS3.Small 7 7
+CHECKED SS3.Reduction 8 8
+CHECKED SS3.Contract 10 10
+CHECKED SS3.Local 7 7
 CHECKED SS3.Kneser 16 14
 CHECKED SS3.Lower 5 5
 CHECKED SS3.Flat 5 5
 CHECKED SS3.Ceiling 2 2
 CHECKED SS3.Budget 21 16
-CHECKED SS3.CoarseFlat 5 5
-CHECKED SS3.OnePartial 17 16
-CHECKED SS3.Inside 6 6
+CHECKED SS3.Cover 6 6
 CHECKED SS3.Restore 10 10
 CHECKED SS3.Envelope 13 13
 CHECKED SS3.Shift 1 1
+CHECKED SS3.Inside 6 6
 CHECKED SS3.Divisor 5 5
 CHECKED SS3.OrderTwo 9 9
 CHECKED SS3.Gap 13 13
-CHECKED SS3.Grid 4 4
-CHECKED SS3.CompletionGain 2 2
 CHECKED SS3.Composition 6 6
-CHECKED SS3.CoreContribution 6 6
-CHECKED SS3.CoreCount 6 5
 CHECKED SS3.RestorationCost 2 2
 CHECKED SS3.MeetCost 6 6
 CHECKED SS3.MeetExact 2 2
@@ -53,37 +46,101 @@ CHECKED SS3.CoreMeet 4 4
 CHECKED SS3.LatticeArithmetic 5 5
 CHECKED SS3.MinimalOrder 2 2
 CHECKED SS3.Lattice 21 14
-CHECKED SS3.LowJoin 11 8
-CHECKED SS3.CoreEqual 6 3
-CHECKED SS3.CoreGain 5 5
-CHECKED SS3.CoreOrbit 3 3
-CHECKED SS3.UniqueHole 1 1
-CHECKED SS3.Hole 6 6
-CHECKED SS3.Minimum 6 5
-CHECKED SS3.MinRestore 2 2
-CHECKED SS3.Descent 6 6
 CHECKED SS3.Realized 6 5
 CHECKED SS3.MinimalPair 7 7
+CHECKED SS3.OnePartial 17 16
+CHECKED SS3.Grid 4 4
+CHECKED SS3.CoreGain 5 5
 CHECKED SS3.LowIndex 12 6
-CHECKED SS3.Layer 17 14
-CHECKED SS3.Dip 25 13
-CHECKED SS3.ProductSum 5 5
-CHECKED SS3.DipPair 13 13
 CHECKED SS3.TypeIndicator 9 7
+CHECKED SS3.CoreContribution 6 6
 CHECKED SS3.TypeBasis 2 2
 CHECKED SS3.MixedBase 4 4
+CHECKED SS3.CoreCount 6 5
+CHECKED SS3.LowJoin 11 8
+CHECKED SS3.CoreEqual 6 3
+CHECKED SS3.CoreOrbit 3 3
 CHECKED SS3.Tight 4 4
+CHECKED SS3.Layer 17 14
 CHECKED SS3.Force 6 6
 CHECKED SS3.Rows 2 2
+CHECKED SS3.Dip 25 13
 CHECKED SS3.TypeThree 2 2
+CHECKED SS3.CoarseFlat 5 5
 CHECKED SS3.PureDip 6 3
 CHECKED SS3.PureHigh 3 3
 CHECKED SS3.PurePair 10 10
+CHECKED SS3.ProductSum 5 5
+CHECKED SS3.DipPair 13 13
 CHECKED SS3.Rado 23 23
 CHECKED SS3.HighTriple 3 3
 CHECKED SS3.Prime 4 4
 CHECKED SS3.PrimeBound 5 5
 CHECKED SS3.Finish 6 6
+CHECKED SS3.Theorem 7 6
+CHECKED Extension.TrimRestriction 20 16
+CHECKED Apps.Dual 10 10
+CHECKED Extension.TrimMinor 41 38
+CHECKED Extension.Copies 22 18
+CHECKED Extension.Linear 1 0
+CHECKED Apps.Symmetric 9 8
+CHECKED Extension.Profile 20 16
+CHECKED Extension.LinearDual 12 12
+CHECKED Wild.Scalar 33 29
+CHECKED Wild.Product 6 6
+CHECKED Wild.Cross 14 11
+CHECKED Wild.Frame 18 15
+CHECKED Wild.Lift 28 24
+CHECKED Wild.Simultaneous 11 9
+CHECKED Wild.Last 6 6
+CHECKED Wild.Alternating 8 8
+CHECKED Wild.Pair 13 11
+CHECKED Wild.Det 8 7
+CHECKED Wild.Symbols 23 9
+CHECKED Wild.Transport 14 11
+CHECKED Wild.Grade 26 18
+CHECKED Wild.Monomial 9 8
+CHECKED Wild.AllFields 9 8
+CHECKED Apps.Represented 17 11
+CHECKED Weights.MatrixInput 31 23
+CHECKED Extension.Bridge 6 6
+CHECKED Extension.LinearMinor 1 1
+CHECKED Apps.Localization 11 11
+CHECKED Extension.Tame 4 3
+CHECKED Apps.FiniteImage 5 5
+CHECKED Apps.LocalPair 6 6
+CHECKED Apps.Ambient 16 14
+CHECKED Apps.Shape 12 10
+CHECKED Apps.Strict 2 2
+CHECKED Apps.PrimeSize 3 3
+CHECKED Apps.Corank 6 6
+CHECKED Apps.PrimeGap 7 7
+CHECKED Apps.TorsionModel 3 3
+CHECKED Apps.TorsionQuotient 1 1
+CHECKED Apps.Coverage 26 24
+CHECKED Apps.Direct 28 25
+CHECKED Apps.Sigma 1 1
+CHECKED Apps.InfiniteSum 3 3
+CHECKED Apps.ManyKneser 4 4
+CHECKED Apps.Assembly 19 13
+CHECKED Apps.TorsionGap 20 20
+CHECKED Extension.TwoSided 15 13
+CHECKED Extension.Trim 10 10
+CHECKED Extension.Unrestricted 11 11
+CHECKED Extension.Exchange 7 6
+CHECKED Extension.Blocks 12 11
+CHECKED Wild.Small 11 9
+CHECKED Wild.Change 25 23
+CHECKED Wild.Descent 2 2
+CHECKED Wild.Stabilizer 8 7
+CHECKED Wild.Points 13 10
+CHECKED SS3.BasisPeriod 5 4
+CHECKED SS3.CompletionGain 2 2
+CHECKED SS3.UniqueHole 1 1
+CHECKED SS3.Hole 6 6
+CHECKED SS3.Minimum 6 5
+CHECKED SS3.MinRestore 2 2
+CHECKED SS3.Descent 6 6
 CHECKED SS3.Join 4 4
 CHECKED SS3.JoinSize 9 9
 CHECKED SS3.Singleton 6 6
@@ -95,29 +152,7 @@ CHECKED SS3.OneUpper 12 12
 CHECKED SS3.OrderBound 5 5
 CHECKED SS3.RadoReverse 3 3
 CHECKED SS3.Rectangle 8 8
-CHECKED SS3.Theorem 7 6
 CHECKED SS3 0 0
-CHECKED Apps.FiniteImage 5 5
-CHECKED Apps.Localization 11 11
-CHECKED Apps.LocalPair 6 6
-CHECKED Apps.Ambient 16 14
-CHECKED Apps.Dual 10 10
-CHECKED Apps.Symmetric 9 8
-CHECKED Apps.Corank 6 6
-CHECKED Apps.Coverage 26 24
-CHECKED Apps.Represented 17 11
-CHECKED Apps.Direct 28 25
-CHECKED Apps.Sigma 1 1
-CHECKED Apps.InfiniteSum 3 3
-CHECKED Apps.ManyKneser 4 4
-CHECKED Apps.Assembly 19 13
-CHECKED Apps.Shape 12 10
-CHECKED Apps.Strict 2 2
-CHECKED Apps.PrimeSize 3 3
-CHECKED Apps.PrimeGap 7 7
-CHECKED Apps.TorsionModel 3 3
-CHECKED Apps.TorsionQuotient 1 1
-CHECKED Apps.TorsionGap 20 20
 CHECKED Apps.Forbidden 14 13
 CHECKED Apps.Avoidance 10 9
 CHECKED Apps.Resilience 6 6
@@ -126,23 +161,8 @@ CHECKED Apps.Odd 6 6
 CHECKED Apps.Packing 10 9
 CHECKED Apps.Proper 6 6
 CHECKED Apps 0 0
-CHECKED Weights.MatrixInput 30 22
 CHECKED Extension.OptimalSplit 12 10
 CHECKED Extension.Optimal 43 37
-CHECKED Extension.Copies 22 18
-CHECKED Extension.Linear 1 0
-CHECKED Extension.Profile 20 16
-CHECKED Extension.LinearDual 12 12
-CHECKED Extension.Bridge 6 6
-CHECKED Extension.LinearMinor 1 1
-CHECKED Extension.Tame 4 3
-CHECKED Extension.TwoSided 15 13
-CHECKED Extension.TrimRestriction 20 16
-CHECKED Extension.TrimMinor 41 38
-CHECKED Extension.Trim 10 10
-CHECKED Extension.Unrestricted 11 11
-CHECKED Extension.Exchange 7 6
-CHECKED Extension.Blocks 12 11
 CHECKED Extension.Optimum 10 8
 CHECKED Extension.AvoidOpt 10 10
 CHECKED Extension.Directions 5 4
@@ -158,7 +178,7 @@ CHECKED Extension.Polynomial 10 8
 CHECKED Extension.Geometry 6 5
 CHECKED Extension.Survival 12 10
 CHECKED Extension.LinearMatroidSums 1 1
-CHECKED Extension.Specializations 7 6
+CHECKED Extension.Specializations 8 7
 CHECKED Extension.Projection 11 8
 CHECKED Extension.Consequences 10 10
 CHECKED Extension.ConvexRanks 5 5
@@ -181,7 +201,7 @@ CHECKED Extension.PencilProfile 8 8
 CHECKED Extension.PolynomialBound 25 20
 CHECKED Extension.SingleLoss 13 12
 CHECKED Extension 0 0
-AXIOM AUDIT FINISHED 183 modules 1936 declarations 1640 theorems
+AXIOM AUDIT FINISHED 203 modules 2223 declarations 1873 theorems
 'Journal.Weights.schrijverSeymour_matrix_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Journal.Weights.schrijverSeymour_matrix_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Journal.Weights.matrixWeightBound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -261,3 +281,13 @@ AXIOM AUDIT FINISHED 183 modules 1936 declarations 1640 theorems
 'SS3.projections_full' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SS3.chords_full' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SS3.profile_polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.schrijverSeymour_matrix_all_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.detBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wild.permuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.represented_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Journal.Weights.schrijverSeymour_all_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.offset_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.small_dims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.LinearModel.small_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SS3.small_support' depends on axioms: [propext, Classical.choice, Quot.sound]

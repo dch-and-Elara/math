@@ -1,14 +1,19 @@
 # Lean theorem index
 
-[Verify.lean](formal/Verify.lean) lists axiom dependencies for the 79 selected declarations below. The audit covers every declaration of every project module.
+[Verify.lean](formal/Verify.lean) lists axiom dependencies for the 89 selected declarations below. The audit covers every declaration of every project module.
 
 ## §§1–4 · Matrix input
 
 | Declaration | Source and line |
 |---|---|
-| `Journal.Weights.schrijverSeymour_matrix_charZero` | [MatrixInput.lean · 170](formal/Weights/MatrixInput.lean#L170) |
-| `Journal.Weights.schrijverSeymour_matrix_tame_charP` | [MatrixInput.lean · 177](formal/Weights/MatrixInput.lean#L177) |
-| `Journal.Weights.matrixWeightBound_iff` | [MatrixInput.lean · 151](formal/Weights/MatrixInput.lean#L151) |
+| `Journal.Weights.schrijverSeymour_all_fields` | [AllFields.lean · 44](formal/Wild/AllFields.lean#L44) |
+| `Wild.permuted` | [Points.lean · 61](formal/Wild/Points.lean#L61) |
+| `Wild.stability` | [Stabilizer.lean · 18](formal/Wild/Stabilizer.lean#L18) |
+| `Wild.detBound` | [Det.lean · 44](formal/Wild/Det.lean#L44) |
+| `Journal.Weights.schrijverSeymour_matrix_all_fields` | [MatrixInput.lean · 171](formal/Weights/MatrixInput.lean#L171) |
+| `Journal.Weights.schrijverSeymour_matrix_charZero` | [MatrixInput.lean · 178](formal/Weights/MatrixInput.lean#L178) |
+| `Journal.Weights.schrijverSeymour_matrix_tame_charP` | [MatrixInput.lean · 185](formal/Weights/MatrixInput.lean#L185) |
+| `Journal.Weights.matrixWeightBound_iff` | [MatrixInput.lean · 152](formal/Weights/MatrixInput.lean#L152) |
 
 ## §5 · List weights and the two-sided bound
 
@@ -20,7 +25,7 @@
 | `SS3.LinearModel.dual` | [LinearDual.lean · 75](formal/Extension/LinearDual.lean#L75) |
 | `SS3.LinearModel.contract` | [LinearMinor.lean · 9](formal/Extension/LinearMinor.lean#L9) |
 | `SS3.LinearModel.twoSided` | [TwoSided.lean · 72](formal/Extension/TwoSided.lean#L72) |
-| `SS3.matrix_twoSided` | [Specializations.lean · 78](formal/Extension/Specializations.lean#L78) |
+| `SS3.matrix_twoSided` | [Specializations.lean · 86](formal/Extension/Specializations.lean#L86) |
 | `SS3.LinearModel.twoSided_tame` | [TwoSided.lean · 101](formal/Extension/TwoSided.lean#L101) |
 | `SS3.exampleCycle_strict_improvement` | [ExampleCycle.lean · 268](formal/Extension/ExampleCycle.lean#L268) |
 | `SS3.exampleCycle_statistics` | [ExampleCycle.lean · 255](formal/Extension/ExampleCycle.lean#L255) |
@@ -30,8 +35,13 @@
 
 | Declaration | Source and line |
 |---|---|
-| `SS3.tame_connected_blocks` | [Specializations.lean · 27](formal/Extension/Specializations.lean#L27) |
-| `SS3.tame_blocks` | [Specializations.lean · 17](formal/Extension/Specializations.lean#L17) |
+| `SS3.small_support` | [Small.lean · 89](formal/Wild/Small.lean#L89) |
+| `SS3.LinearModel.small_iff` | [Small.lean · 50](formal/Wild/Small.lean#L50) |
+| `SS3.small_dims` | [Small.lean · 40](formal/Wild/Small.lean#L40) |
+| `SS3.offset_mem` | [Small.lean · 20](formal/Wild/Small.lean#L20) |
+| `SS3.represented_blocks` | [Specializations.lean · 18](formal/Extension/Specializations.lean#L18) |
+| `SS3.tame_connected_blocks` | [Specializations.lean · 35](formal/Extension/Specializations.lean#L35) |
+| `SS3.tame_blocks` | [Specializations.lean · 25](formal/Extension/Specializations.lean#L25) |
 | `SS3.spread_sigma` | [Blocks.lean · 88](formal/Extension/Blocks.lean#L88) |
 | `SS3.differenceGroup_image_eq_basisSums` | [Exchange.lean · 82](formal/Extension/Exchange.lean#L82) |
 | `SS3.colourTrimMinor_eq_delete_contract` | [TrimMinor.lean · 154](formal/Extension/TrimMinor.lean#L154) |
@@ -81,7 +91,7 @@
 | `SS3.Robust.budget_le_corank` | [Multiplicity.lean · 55](formal/Extension/Multiplicity.lean#L55) |
 | `SS3.singleWeight_deletion_losses` | [SingleLoss.lean · 95](formal/Extension/SingleLoss.lean#L95) |
 | `SS3.Robust.exponential` | [Consequences.lean · 31](formal/Extension/Consequences.lean#L31) |
-| `SS3.LinearModel.exponential` | [Consequences.lean · 31](formal/Extension/Consequences.lean#L31) |
+| `SS3.LinearModel.exponential` | [Consequences.lean · 50](formal/Extension/Consequences.lean#L50) |
 
 ## §9 · Rank profiles, determinants and geometry
 
@@ -90,12 +100,12 @@
 | `SS3.exists_independent_representatives` | [Transversal.lean · 153](formal/Extension/Transversal.lean#L153) |
 | `SS3.groupedFeasible_image_eq_basisSums` | [Grouped.lean · 99](formal/Extension/Grouped.lean#L99) |
 | `SS3.dimensionProfile_bound` | [Geometry.lean · 15](formal/Extension/Geometry.lean#L15) |
-| `SS3.profile_full_of_coatoms` | [Geometry.lean · 29](formal/Extension/Geometry.lean#L29) |
+| `SS3.profile_full_of_coatoms` | [Geometry.lean · 28](formal/Extension/Geometry.lean#L28) |
 | `SS3.det_mul_eq_sum_minors` | [GramCauchyBinet.lean · 87](formal/Extension/GramCauchyBinet.lean#L87) |
 | `SS3.weightedGram_det_coeff` | [Gram.lean · 63](formal/Extension/Gram.lean#L63) |
 | `SS3.pencil_support_eq_profileImage` | [PencilProfile.lean · 53](formal/Extension/PencilProfile.lean#L53) |
 | `SS3.pencil_profileBound` | [PencilProfile.lean · 65](formal/Extension/PencilProfile.lean#L65) |
-| `SS3.minkowski_bound` | [Specializations.lean · 68](formal/Extension/Specializations.lean#L68) |
+| `SS3.minkowski_bound` | [Specializations.lean · 76](formal/Extension/Specializations.lean#L76) |
 | `SS3.projectionProfile_bound` | [Projection.lean · 64](formal/Extension/Projection.lean#L64) |
 | `SS3.exists_independent_chords_iff_mem_profileCounts` | [Chords.lean · 100](formal/Extension/Chords.lean#L100) |
 | `SS3.projectionRankProfile_eq_dimensionProfile` | [Projection.lean · 55](formal/Extension/Projection.lean#L55) |
@@ -103,7 +113,7 @@
 | `SS3.dimensionProfile_missing` | [Consequences.lean · 59](formal/Extension/Consequences.lean#L59) |
 | `SS3.projections_full` | [Consequences.lean · 66](formal/Extension/Consequences.lean#L66) |
 | `SS3.chords_full` | [Consequences.lean · 76](formal/Extension/Consequences.lean#L76) |
-| `SS3.profile_polynomial_bound` | [Geometry.lean · 58](formal/Extension/Geometry.lean#L58) |
+| `SS3.profile_polynomial_bound` | [Geometry.lean · 57](formal/Extension/Geometry.lean#L57) |
 
 ## §10 · M-convex supports
 

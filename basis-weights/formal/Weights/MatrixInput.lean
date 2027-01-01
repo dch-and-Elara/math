@@ -1,3 +1,4 @@
+import Wild.AllFields
 import Weights.Theorems
 import Mathlib.LinearAlgebra.Matrix.Nonsingular
 import Mathlib.Tactic.Ring
@@ -166,6 +167,13 @@ theorem matrixWeightBound_iff (v : E → J → K) (W : E → Set G) :
   rw [h, sub_le_iff_le_add]
   exact_mod_cast (Iff.rfl : a * (1 + n) ≤ S.ncard + a * r ↔ a * (1 + n) ≤ S.ncard + a * r)
 
+/-- The all-fields theorem directly on an arbitrary finite matrix. -/
+theorem schrijverSeymour_matrix_all_fields [Finite E] (A : Matrix J E K)
+    (W : E → Set G) (hfin : ∀ e, (W e).Finite) (hne : ∀ e, (W e).Nonempty) :
+    matrixWeightBound A.col W := by
+  rw [matrixWeightBound_eq]
+  exact schrijverSeymour_all_fields _ _ (normalizedColumns_basis_exists _) hfin hne
+
 /-- The characteristic-zero theorem directly on an arbitrary finite matrix. -/
 theorem schrijverSeymour_matrix_charZero [Finite E] [CharZero K] (A : Matrix J E K)
     (W : E → Set G) (hfin : ∀ e, (W e).Finite) (hne : ∀ e, (W e).Nonempty) :
@@ -192,3 +200,5 @@ end Journal.Weights
 #print axioms Journal.Weights.matrixWeightBound_iff
 #print axioms Journal.Weights.schrijverSeymour_matrix_charZero
 #print axioms Journal.Weights.schrijverSeymour_matrix_tame_charP
+
+#print axioms Journal.Weights.schrijverSeymour_matrix_all_fields

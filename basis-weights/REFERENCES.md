@@ -1,6 +1,6 @@
 # Hypotheses used from the literature
 
-[Paper 12, version 2](paper/paper.pdf) · [Lean entry points](THEOREMS.md)
+[Paper 12, version 3](paper/paper.pdf) · [Lean entry points](THEOREMS.md)
 
 The three identifications below are checked against the cited literature. The Lean proofs use explicit hypotheses on the corresponding finite families. None of the identifications is added as a Lean axiom.
 
@@ -30,3 +30,4 @@ The polynomial is nonzero, homogeneous, in finitely many variables and has nonne
 * The rank-three and arbitrary-rank statements of [Paper 14](https://doi.org/10.5281/zenodo.25658913) are included in the local build. The small-rank case is applied after trimming. The factorial condition is on the actual quotient. [Reduction](formal/Extension/Unrestricted.lean)
 * Section 9 uses [Rado’s theorem](https://doi.org/10.1093/qmath/os-13.1.83) with a finite request family and a finite column matroid. The requests from any set of groups $J$ number at most $a(J)\le f(J)$, the rank of their candidate union. The [independent representative lemma](formal/Extension/Transversal.lean) is proved inside the project.
 * [Liu, Oki and Xu](https://arxiv.org/abs/2610.32798) discuss proximity for a single label per element and a finite forbidden set. Their result is cited for comparison in Section 7.1. The list-weighted optimal-face bound has its own [proof](formal/Extension/Optimum.lean).
+* Section 2 cites [Bachoc, Serra and Zémor](https://arxiv.org/abs/1510.01354) for the two-factor linear Kneser inequality. The [determinant-space theorem](formal/Wild/Stabilizer.lean) has its own proof, including the inseparable case.

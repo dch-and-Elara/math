@@ -58,7 +58,7 @@ theorem projectionRankProfile_eq_dimensionProfile (π : (i : ι) → U →ₗ[K]
   rw [projectionRankProfile, dimensionProfile, ← jointProjection_range_dualMap,
     LinearMap.finrank_range_dualMap_eq_finrank_range]
 
-variable {G : Type*} [AddCommGroup G] [CharZero K] [FiniteDimensional K U]
+variable {G : Type*} [AddCommGroup G] [FiniteDimensional K U]
 
 /-- The linear rank-profile bound for a family of projections with individual target spaces. -/
 theorem projectionProfile_bound (π : (i : ι) → U →ₗ[K] V i) (w : ι → G) :

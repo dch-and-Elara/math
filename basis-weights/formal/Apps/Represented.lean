@@ -1,3 +1,4 @@
+import Wild.AllFields
 import SS3.Defs
 import Weights.Theorems
 
@@ -94,9 +95,9 @@ theorem ColumnRealization.basisWeightBound_iff {M : Matroid E} {v : E → Fin r 
   rw [h.basisSums_eq W, h.fibreRankSum_eq_mass, h.rank_eq]
   rfl
 
-/-- The characteristic-zero bound for an abstract matroid with an explicit
+/-- The all-fields bound for an abstract matroid with an explicit
 column realization. Only the individual weight lists need be finite. -/
-theorem ColumnRealization.bound_charZero [Finite E] [CharZero K]
+theorem ColumnRealization.bound_all_fields [Finite E]
     {M : Matroid E} {v : E → Fin r → K} (h : ColumnRealization M v)
     (W : E → Set G) (hfin : ∀ e, (W e).Finite) (hv : Valid W) : Bound M W := by
   obtain ⟨B, hB⟩ := M.exists_isBase
@@ -104,21 +105,21 @@ theorem ColumnRealization.bound_charZero [Finite E] [CharZero K]
   have hBfin : M.IsBase (Bfin : Set E) := by simpa only [Bfin, Set.Finite.coe_toFinset] using hB
   obtain ⟨b, _, hb⟩ := exists_indexed_base h hBfin
   exact (h.basisWeightBound_iff W).mp
-    (schrijverSeymour_charZero v W ⟨b, hb⟩ hfin hv)
+    (schrijverSeymour_all_fields v W ⟨b, hb⟩ hfin hv)
 
 /-- Finite weight groups supply the list finiteness required by the
-characteristic-zero bound. -/
-theorem bound_of_charZero_representation [Finite E] [Finite G] [CharZero K]
+all-fields bound. -/
+theorem bound_of_representation [Finite E] [Finite G]
     {M : Matroid E} {v : E → Fin r → K} (h : ColumnRealization M v)
     (W : E → Set G) (hv : Valid W) : Bound M W :=
-  h.bound_charZero W (fun _ => Set.toFinite _) hv
+  h.bound_all_fields W (fun _ => Set.toFinite _) hv
 
 /-- A represented component also satisfies the bound after any common
 projection of the weights, as needed in a direct-sum argument. -/
-theorem ColumnRealization.bound_project [Finite E] [CharZero K]
+theorem ColumnRealization.bound_project [Finite E]
     {Q : Type*} [AddCommGroup Q] {M : Matroid E} {v : E → Fin r → K}
     (h : ColumnRealization M v) (W : E → Set G) (q : G →+ Q)
     (hfin : ∀ e, (W e).Finite) (hv : Valid W) : Bound M (project q W) :=
-  h.bound_charZero _ (fun e => (hfin e).image q) (fun e => (hv e).image q)
+  h.bound_all_fields _ (fun e => (hfin e).image q) (fun e => (hv e).image q)
 
 end SS3

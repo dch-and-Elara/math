@@ -47,19 +47,19 @@ theorem CostBlocks.cover [Finite G] (h : CostBlocks M c W) (hv : Valid W)
   exact (hm _ hL).trans (h.quotient hv (fun _ => Set.toFinite _))
 
 omit [IsOrderedAddMonoid C] in
-theorem LinearModel.costBlocks [CharZero K] (h : LinearModel M K) (c : E → C)
+theorem LinearModel.costBlocks (h : LinearModel M K) (c : E → C)
     (hv : Valid W) (hf : ∀ e, (W e).Finite) : CostBlocks M c W := by
   intro t _ ha
   exact ((h.restrict _).contract _).spread_le (hv.project _)
     (fun e => (hf e).image _) ha
 
-theorem LinearModel.optimum [CharZero K] (h : LinearModel M K) (c : E → C)
+theorem LinearModel.optimum (h : LinearModel M K) (c : E → C)
     (hv : Valid W) (hf : ∀ e, (W e).Finite) :
     let S := minCostSums M c W
     Nat.card (periods S) * (1 + costGain M c W (periods S)) ≤ S.ncard :=
   (h.costBlocks c hv hf).bound hv hf
 
-theorem LinearModel.optimum_target [Finite G] [CharZero K] (h : LinearModel M K)
+theorem LinearModel.optimum_target [Finite G] (h : LinearModel M K)
     (hv : Valid W) (hm : ∀ L : AddSubgroup G, L ≠ ⊤ →
       Nat.card (G ⧸ L) ≤ 1 + costGain M c W L) (s : G) :
     ∃ B : Finset E, IsMinCostBase M c B ∧

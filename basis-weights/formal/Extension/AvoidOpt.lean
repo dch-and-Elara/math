@@ -21,7 +21,7 @@ theorem occupied_cosets_le_outside (S F : Set G) :
   exact (ncard_le_ncard hs).trans ((ncard_union_le _ _).trans (Nat.add_le_add_right ncard_image_le _))
 
 variable [Finite E] [AddCommGroup C] [LinearOrder C] [IsOrderedAddMonoid C]
-  [Field K] [CharZero K] {M : Matroid E} {c : E → C} {W : E → Set G}
+  [Field K] {M : Matroid E} {c : E → C} {W : E → Set G}
 
 theorem CostBlocks.avoid (h : CostBlocks M c W) (hv : Valid W) (F : Set G) (u : ℕ)
     (hF : ∀ L : AddSubgroup G,

@@ -1,3 +1,6 @@
+import Wild.Small
+import Wild.Stabilizer
+import Wild.Points
 import Apps
 import Weights.MatrixInput
 import Extension.AvoidOpt

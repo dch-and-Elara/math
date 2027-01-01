@@ -6,7 +6,7 @@ import Extension.Polynomial
 noncomputable section
 open Set Journal.Weights
 namespace SS3
-variable {ι G K U : Type*} [Fintype ι] [AddCommGroup G] [Field K] [CharZero K]
+variable {ι G K U : Type*} [Fintype ι] [AddCommGroup G] [Field K]
   [AddCommGroup U] [Module K U] [FiniteDimensional K U]
 
 def dimensionProfile (V : ι → Submodule K U) (J : Set ι) :=
@@ -18,7 +18,6 @@ theorem dimensionProfile_bound (V : ι → Submodule K U) (w : ι → G) :
   · rw [dimensionProfile,iSup_univ,subspaceMatroid_rank]
   · exact subspaceMatroid_rk V
 
-omit [CharZero K] in
 theorem dimensionProfile_nonempty (V : ι → Submodule K U) (w : ι → G) :
     (profileImage (dimensionProfile V) w).Nonempty := by
   have hr : rank (subspaceMatroid V) = dimensionProfile V univ := by

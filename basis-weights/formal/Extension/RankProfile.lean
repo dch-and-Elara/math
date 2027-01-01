@@ -52,7 +52,7 @@ theorem profileImage_eq (hr : rank M = f univ)
     profileImage f w = basisSums M (w ∘ c) := by
   rw [profileImage,profileCounts_eq hr he,groupedFeasible_image_eq_basisSums]
 
-theorem LinearModel.rankProfileBound [CharZero K] (hm : LinearModel M K)
+theorem LinearModel.rankProfileBound (hm : LinearModel M K)
     (hr : rank M = f univ) (he : ∀ J : Set ι, rk M (c ⁻¹' J) = f J) (w : ι → G) :
     profileBound f w (profileImage f w) := by
   let W (e : E) : Set G := {w (c e)}

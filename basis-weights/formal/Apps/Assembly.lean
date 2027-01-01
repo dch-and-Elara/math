@@ -40,7 +40,7 @@ theorem StableFamily.singleton (w : E → G) (hr : rank M ≤ 3 ∨ rank M✶ �
   rw [he]
   exact singleton_bound_rank_or_corank M _ hr
 
-theorem StableFamily.represented {k : Type*} [Field k] [CharZero k] {r : ℕ}
+theorem StableFamily.represented {k : Type*} [Field k] {r : ℕ}
     {v : E → Fin r → k} (h : ColumnRealization M v)
     (hv : Valid W) (hf : ∀ e, (W e).Finite) : StableFamily M W :=
   ⟨hv,hf,fun _ ha => fine_of_aperiodic_bound ha (h.bound_project W _ hf hv)⟩

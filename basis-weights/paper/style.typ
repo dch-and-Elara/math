@@ -1,16 +1,16 @@
 #let ink = rgb("#183247")
 #let accent = rgb("#275b68")
 #let paper(doi, short, title, abstract, body) = {
-  set document(title: title, author: "Chuhang Ding", date: datetime(year: 2026, month: 12, day: 26))
+  set document(title: title, author: "Chuhang Ding", date: datetime(year: 2027, month: 1, day: 1))
   set page(paper: "a4", margin: (top: 26mm, bottom: 25mm, x: 27mm),
     header: context if counter(page).get().first() > 1 {
       set text(size: 8.6pt, fill: accent)
-      [#smallcaps(short) #h(1fr) 26 December 2026]
+      [#smallcaps(short) #h(1fr) 1 January 2027]
       v(-4pt)
       line(length: 100%,stroke: .45pt+rgb("#bdcbd1"))
     } else {
       set text(size: 9pt, fill: accent)
-      [#smallcaps[Preprint · Version 2] #h(4pt) · #h(4pt) 26 December 2026 #h(1fr) #link("https://doi.org/" + doi)[DOI #doi]]
+      [#smallcaps[Preprint · Version 3] #h(4pt) · #h(4pt) 1 January 2027 #h(1fr) #link("https://doi.org/" + doi)[DOI #doi]]
       v(-4pt)
       line(length: 100%, stroke: .45pt + rgb("#bdcbd1"))
     },

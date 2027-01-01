@@ -6,7 +6,7 @@ open Lean Elab Command
 /- Check the full transitive dependency sets of all project constants, including private ones. -/
 run_cmd do
   let env ← getEnv
-  let roots := [`Weights, `Determinant, `SS3, `Apps, `Extension]
+  let roots := [`Wild, `Weights, `Determinant, `SS3, `Apps, `Extension]
   let allowed := [`propext, `Quot.sound, `Classical.choice]
   let mut n : Nat := 0
   let mut seen : Nat := 0
@@ -106,3 +106,15 @@ run_cmd do
 #print axioms SS3.projections_full
 #print axioms SS3.chords_full
 #print axioms SS3.profile_polynomial_bound
+
+#print axioms Journal.Weights.schrijverSeymour_matrix_all_fields
+#print axioms Wild.detBound
+#print axioms Wild.stability
+#print axioms Wild.permuted
+#print axioms SS3.represented_blocks
+#print axioms Journal.Weights.schrijverSeymour_all_fields
+
+#print axioms SS3.offset_mem
+#print axioms SS3.small_dims
+#print axioms SS3.LinearModel.small_iff
+#print axioms SS3.small_support

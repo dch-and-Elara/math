@@ -47,7 +47,7 @@ theorem profileBound.missing [Finite G] {f : Set ι → ℕ} {w : ι → G} {S :
   exact mem_univ _
 
 
-theorem LinearModel.exponential [Finite G] [Nontrivial G] {K : Type*} [Field K] [CharZero K]
+theorem LinearModel.exponential [Finite G] [Nontrivial G] {K : Type*} [Field K]
     {M : Matroid E} [M.Finite] {W : E → Set G} {b : ℕ} (h : LinearModel M K)
     (hv : Valid W) (hr : Nat.card G - 1 ≤ rank M) (hd : CoatomDeletionFullRank M W b) (s : G) :
     M.E.ncard^b ≤ {B : Finset E | Hits M W s B}.ncard * (M.E.ncard - rank M)^b := by
@@ -56,14 +56,14 @@ theorem LinearModel.exponential [Finite G] [Nontrivial G] {K : Type*} [Field K] 
 
 variable [Fintype ι] [Finite G]
 
-theorem dimensionProfile_missing {K U : Type*} [Field K] [CharZero K]
+theorem dimensionProfile_missing {K U : Type*} [Field K]
     [AddCommGroup U] [Module K U] [FiniteDimensional K U]
     (V : ι → Submodule K U) (w : ι → G) {s : G} (hs : s ∉ profileImage (dimensionProfile V) w) :
     ∃ L : AddSubgroup G, L ≠ ⊤ ∧
       profileGain (dimensionProfile V) (QuotientAddGroup.mk' L ∘ w) + 2 ≤ Nat.card (G ⧸ L) :=
   (dimensionProfile_bound V w).missing (dimensionProfile_nonempty V w) hs
 
-theorem projections_full {K U : Type*} [Field K] [CharZero K] [AddCommGroup U]
+theorem projections_full {K U : Type*} [Field K] [AddCommGroup U]
     [Module K U] [FiniteDimensional K U] {V : ι → Type*} [∀ i, AddCommGroup (V i)]
     [∀ i, Module K (V i)] [∀ i, FiniteDimensional K (V i)]
     (π : (i : ι) → U →ₗ[K] V i) (w : ι → G) (hr : Nat.card G ≤ 1 + projectionRankProfile π univ)

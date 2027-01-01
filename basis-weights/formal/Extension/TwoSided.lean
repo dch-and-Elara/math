@@ -58,7 +58,7 @@ theorem copies_aperiodic (hv : Valid W) (hf : ∀ e, (W e).Finite)
   rw [basisSums_dual_periods]
   exact ha
 
-theorem LinearModel.spread_le [CharZero K] (h : LinearModel M K) (hv : Valid W)
+theorem LinearModel.spread_le (h : LinearModel M K) (hv : Valid W)
     (hf : ∀ e, (W e).Finite) (ha : Aperiodic (sums M W)) :
     1 + spread M W ≤ (sums M W).ncard := by
   let : Finite (SS3.Copy W) := finite_copy W hf
@@ -69,7 +69,7 @@ theorem LinearModel.spread_le [CharZero K] (h : LinearModel M K) (hv : Valid W)
   · exact fine_of_aperiodic_bound h₂ ((h.copies W).dual.bound
       (fun _ => singleton_nonempty _) (fun _ => finite_singleton _))
 
-theorem LinearModel.twoSided [CharZero K] (h : LinearModel M K)
+theorem LinearModel.twoSided (h : LinearModel M K)
     (hv : Valid W) (hf : ∀ e, (W e).Finite) : TwoSided M W :=
   twoSided_of_projected (h.spread_le (hv.project _) (fun e => (hf e).image _)
     (projected_aperiodic M W))

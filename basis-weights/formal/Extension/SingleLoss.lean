@@ -105,7 +105,7 @@ theorem singleWeight_deletion_losses [M.Finite] [Finite G] (w : E → G) {Z : Se
 
 /-- The quotient margin survives every deletion within budget that preserves total rank. -/
 theorem LinearModel.robust_of_singleWeight_margin [M.Finite] [AddCommGroup G] [Finite G] [Nontrivial G]
-    {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜] (h : LinearModel M 𝕜) (w : E → G) (b : ℕ)
+    {𝕜 : Type*} [Field 𝕜] (h : LinearModel M 𝕜) (w : E → G) (b : ℕ)
     (hdelete : ∀ Z : Set E, Z.ncard ≤ b → rank (M ↾ (M.E \ Z)) = rank M)
     (hmargin : ∀ L : AddSubgroup G, L ≠ ⊤ →
       let W := project (QuotientAddGroup.mk' L) (fun e => ({w e} : Set G))
