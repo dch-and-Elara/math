@@ -55,5 +55,10 @@
       210,
       211
     ]
-  }
+  },
+  "proof_commit": "da7fb8b42dca4e7275702bcaea2b05dd240177d7",
+  "preprint_pdf_sha256": "60ad1193d172acde0bc2e744a92a2e2caaf37c79ee5fcbd8d0ce0d02223246dd",
+  "pages": 18,
+  "pdf_path": "paper/revision/Manuscript.pdf",
+  "pdf_sha256": "8a9dfb79f07dae84414addea1a3a6c963d63df3a44d7353211c443a86d719cde"
 }

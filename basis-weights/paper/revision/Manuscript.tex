@@ -127,14 +127,13 @@ We claim that
   D(V_r)=\operatorname{im}\partial,\qquad B(D(V_r))=K,\qquad
   \dim_K D(V_r)=p-1=\dim_K V_r-r+1.
 \]
-Indeed, \(\det(v(x),v(y))=\partial(x\partial y-y\partial x)\).
-The space \(D(V_2)\) is therefore contained in the hyperplane
-\(\operatorname{im}\partial\), and contains \(2=\det(v(1),v(t^2))\).
-Its stabilizer is a proper intermediate field, hence equals \(K\) by
-primality of the degree. Since \(\dim_K V_2=p\), Theorem~2 forces equality
-with the hyperplane. Expanding along the first \(r-2\) coordinates gives
-\(D(V_r)\subseteq D(V_2)\), and adjoining an identity block gives the
-reverse inclusion. This proves the claim.
+Indeed, \(\det(v(x),v(y))=\partial(x\partial y-y\partial x)\) lies in \(\operatorname{im}\partial\).
+Conversely, \(\det(v(1),v(t^j))=j(j-1)t^{j-2}\) for \(2\le j\le p-1\),
+and \(\det(v(t),v(t^{p-1}))=2t^{p-2}\). These span the hyperplane
+\(\operatorname{im}\partial\). Its stabilizer is \(K\), since the degree is
+prime and the hyperplane is nonzero and proper. Expanding along the
+first \(r-2\) rows gives \(D(V_r)\subseteq D(V_2)\), and adjoining an
+identity block gives equality. Finally \(\dim_K V_r=p+r-2\).
 
 Every \(L\)-line in \(L^2\) meets \(V_2\) in dimension at most two over
 \(K\). To see this, let \(U\) be the space of parameters \(x\) for which
@@ -152,16 +151,20 @@ projections of \(TV_r\), and put \(P=\prod_i A_i\). We show that
 The first equality follows by multiplicativity. Every \(A_i\) is nonzero
 since \(D(TV_r)\ne0\). At least two rows of \(T\) restrict nontrivially
 to the last two coordinates, since its last two columns are independent.
-For each of these rows the line bound gives \(\dim_K A_i\ge p-2\).
-Consequently
-\[
-  \dim_K P\ge 2(p-2)+r-2\ge p+r-1 .
-\]
-If \(D(P)\) were proper, it would be nonzero since \(TV_r\subseteq P\).
-Its stabilizer would again be \(K\), and Theorem~2 would give
-\(\dim_K P\le (p-1)+(r-1)\), a contradiction. Thus no change of
-\(L\)-basis makes \(V_r\) a product of its coordinate projections.
-For \(r=1\) the single projection always recovers the space.
+Two such projections \(A,B\) each have dimension at least
+\(p-2\) by the line bound. If their products failed to span \(L\), a
+nonzero \(K\)-linear functional \(\lambda\) would vanish on all products
+\(ab\) with \(a\in A\), \(b\in B\). The pairing \(\lambda(xy)\) is
+nondegenerate since multiplication by \(x\ne0\) is bijective. This would
+give \(\dim_K A+\dim_K B\le p\), contrary to \(2(p-2)>p\).
+Choosing a nonzero element of each remaining projection and using
+diagonal matrices now gives \(D(P)=L\). For \(r=1\) the single
+projection always recovers the space.
+
+The restriction \(p\ge5\) matters for this construction. In characteristic
+three, writing \(x=a+bt+ct^2\) with \(a,b,c\in K\) gives \(\partial^2x=2c\), so the shear
+\((x,y)\mapsto(x-t^2y/2,y)\) takes the graph to
+\((K+Kt)\times K\). In characteristic two, \(\partial^2=0\).
 
 
 \subsection{How the two results fit together}
@@ -228,7 +231,7 @@ Among the maximizing frames choose one also maximizing the rank of the following
 \end{equation}
 where \(c \in L\) and \(f:V \rightarrow L^{j}\) is \(K\)-linear. Write \(B = B(W)\). For each \(c \in B\) there is a lift \(f\) making \eqref{eq:lift} zero. Choose coefficients on a basis of \(V\) and extend linearly.
 
-Vary the \(i\)th column by \(tv\), \(v \in V\). Outside a finite set, \(A_{x}\) retains its maximal rank, so the rank of \eqref{eq:lift} cannot increase. Its direction on \((c,f)\) is \(w \mapsto - f_{i}(w)v\) modulo \(V\). By the rank observation this direction lies in the image of \eqref{eq:lift}. Thus for each \(v \in V\), some \(d(v) \in L\) satisfies
+Vary the \(i\)th column by \(tv\), \(v \in V\). A nonvanishing minor ensures that the rank of the perturbed \(A_x\) does not drop outside a finite set of parameters. The frame therefore still satisfies \eqref{eq:layer}, so maximality forces equality of ranks. By our second choice, the rank of \eqref{eq:lift} cannot increase for these parameters. Its direction on \((c,f)\) is \(w \mapsto - f_{i}(w)v\) modulo \(V\). By the rank observation this direction lies in the image of \eqref{eq:lift}. For fixed \(i\), each \(v\in V\) thus admits \(d(v)\in L\) with
 \begin{equation}\label{eq:display14}
 f_{i}(w)v - d(v)w \in W\quad(w \in V).
 \end{equation}
@@ -258,7 +261,7 @@ Suppose \(G_{0}\) is a finite abelian group and the columns \(v_{e} \in k^{r}\) 
 |T| \geq 1 - r + \sum_{g \in G_{0}}r_{M}\bigl(w^{-1}(g)\bigr).
 \end{equation}
 
-Give a variable \(X_{g}\) to each \(g \in G_{0}\) and grade \(k\left[X_{g}:g \in G_{0} \right]\) by \(\deg X_{g} = g\). Let \(L\) be its fraction field and \(K\) the subfield of fractions whose numerator and denominator are homogeneous of degree zero. Put \(u_{g} = X_{g}\). Then \(u_{g}u_{h}\) is a nonzero \(K\)-multiple of \(u_{g + h}\), since multiplying numerator and denominator of their ratio by \(X_{- (g + h)}\) makes both degrees zero. The \(u_{g}\) are independent over \(K\) by clearing denominators and separating homogeneous components. Every homogeneous polynomial of degree \(g\) is in \(Ku_{g}\) by the same ratio argument. Their span therefore contains the polynomial ring and is a finite-dimensional domain over \(K\), hence equals \(L\). This construction works when the characteristic divides \(|G_{0}|\).
+Give a variable \(X_{g}\) to each \(g \in G_{0}\) and grade \(k\left[X_{g}:g \in G_{0} \right]\) by \(\deg X_{g} = g\). Let \(L\) be its fraction field and \(K\) the subfield of fractions whose numerator and denominator are homogeneous of degree zero. Put \(u_{g} = X_{g}\). Then \(u_{g}u_{h}\) is a nonzero \(K\)-multiple of \(u_{g + h}\), since multiplying numerator and denominator of their ratio by \(X_{- (g + h)}\) makes both degrees zero. The \(u_{g}\) are independent over \(K\) by clearing denominators and separating homogeneous components. Every homogeneous polynomial of degree \(g\) is in \(Ku_{g}\) by the same ratio argument. Their span therefore contains the polynomial ring and is a finite-dimensional domain over \(K\), hence equals \(L\). In particular, when \(G_0=\mathbb Z/p\mathbb Z\) and \(\operatorname{char} k=p\), we have \(u_1^p\in K\), while \(1,u_1,\ldots,u_1^{p-1}\) have distinct degrees and form a \(K\)-basis. Thus the extension used here is already purely inseparable of degree \(p\) in this case.
 
 Let \(V\) be the \(K\)-span of \(u_{w(e)}v_{e}\) in \(L^{r}\). Independence of the symbols separates the columns by label, and extending \(k\) to \(K\) preserves ranks by minors. Thus
 \begin{equation}\label{eq:display17}
@@ -306,7 +309,7 @@ Let \(A\) be a full-row-rank generator matrix for a linear code \(\mathcal{C}\) 
 \begin{equation}\label{eq:display21}
 |H|\left( 1 - r + \sum_{Q \in G/H}\dim \pi_{E_{Q}}\left( \mathcal{C} \right) \right),
 \end{equation}
-where \(\pi_{J}\) denotes puncturing the code \(\mathcal{C}\) to coordinates in \(J\). Indeed, the dimension of that image is the column rank on \(J\). In particular the formula applies to a binary code with labels in a binary vector space. Section~5 gives a second bound using the complementary coordinate sets.
+where \(\pi_{J}\) denotes puncturing the code \(\mathcal{C}\) to coordinates in \(J\). Indeed, the dimension of that image is the column rank on \(J\). In particular the formula applies to a binary code with labels in a binary vector space. For the second bound in Section~5, the minimum count of a coset \(C\) of \(H\) is \(r-\dim\pi_{E_{\overline C}}(\mathcal C)\), where \(E_{\overline C}=\{e:W(e)\smallsetminus C\ne\varnothing\}\). A coordinate with labels inside and outside \(C\) belongs to both \(E_C\) and \(E_{\overline C}\).
 
 \section{The two sides of a colour count}
 
@@ -370,7 +373,7 @@ There is a deletion followed by a contraction of \(N\) with rank \(V\) and coran
 
 Dualize, so the count vectors become \(u - x\). Repeat the deletion in each class, now keeping \(u_{C} - l_{C}\) elements. Dualizing back gives the vectors \((u - l) - (u - x) = x - l\). This second operation in the original orientation is a contraction. The final size is \(U + V\) and the rank is \(r(N) - \sum_{C}l_{C} = V\). Each class of size \(u_{C} - l_{C}\) can be filled or avoided, giving both independence statements.\hfill\(\square\)
 
-We return to the lists on \(M\) and their copies in \(Q = G/H\), so \(T\) is aperiodic, \(U = U(H)\) and \(V = V(H)\). We use two consequences of \cite{Ding}. For a finite matroid of rank \(s\) with single weights in an abelian group \(Q\), let \(a\) denote the sum of the weight-class ranks minus \(s\). Assume that the set \(Y\) of basis sums is aperiodic. Theorem A of \cite{Ding} gives \(|Y| \geq 1 + a\) for \(s \leq 3\). In any rank, Theorem C gives \(|Y| \geq 1 + \min\left\{ a,p(p + 1) \right\}\) for every integer \(p \geq 2\) for which multiplication by \((p - 1)!\) is injective on \(Q\). Both results allow lists, but singleton lists suffice here.
+Project the lists on \(M\) to \(Q=G/H\) and let \(N\) be the matroid of parallel copies from Section~5. Its set \(T\) of basis sums is aperiodic. Here \(U = U(H)\) and \(V = V(H)\). We use two consequences of \cite{Ding}. For a finite matroid of rank \(s\) with single weights in an abelian group \(Q\), let \(a\) denote the sum of the weight-class ranks minus \(s\). Assume that the set \(Y\) of basis sums is aperiodic. Theorem A of \cite{Ding} gives \(|Y| \geq 1 + a\) for \(s \leq 3\). In any rank, Theorem C gives \(|Y| \geq 1 + \min\left\{ a,p(p + 1) \right\}\) for every integer \(p \geq 2\) for which multiplication by \((p - 1)!\) is injective on \(Q\). Both results allow lists, but singleton lists suffice here.
 
 \begin{corollary}[Arbitrary matroids]\label{result:7}
 For any finite matroid, \eqref{eq:two} holds if \(\min\left\{ U,V \right\} \leq 3\). For every integer \(p \geq 2\) such that multiplication by \((p - 1)!\) is injective on \(Q\) one has
@@ -400,7 +403,7 @@ g \in S\quad \Longleftrightarrow \quad t_{K} + \pi_{K}(g) \in S_{K}\quad\text{fo
 \end{equation}
 The subgroup \(H\) is retained and its test fails.\hfill\(\square\)
 
-The tests require no advance knowledge of \(H\). If no subgroup is retained, every target occurs. Suppose we are given an addition table for \(G\), explicit lists and a rank oracle for \(M\). The following procedure computes the entire set \(S\) in \(O\left( 4^{n} \right)\) operations up to a polynomial factor in the input size, where \(n = |G|\).
+The tests require no advance knowledge of \(H\). If no subgroup is retained, every target occurs. Suppose we are given an addition table for \(G\), explicit lists and a rank oracle for \(M\). Using only these inputs, the following deterministic procedure computes the entire set \(S\) in \(O\left( 4^{n} \right)\) operations up to a polynomial factor in the input size, where \(n = |G|\).
 
 Enumerate subgroups by testing subsets of \(G\) and compute \eqref{eq:extrema}. For each retained quotient let \(N\) be its matroid of copies. Compute ranks in \(N\) by projecting sets of copies to \(M\). Greedy selection in each colour class, first in \(N\) and then in the dual of the restriction, uses only this oracle and the dual rank formula. If \(E_{1}\) survives the first deletion and \(D\) is then contracted, a set \(A \subseteq E_{1} \smallsetminus D\) is a basis of \(N_{K}\) exactly when
 \begin{equation}\label{eq:display30}
@@ -414,7 +417,7 @@ Give each element a cost \(c(e)\) in a linearly ordered abelian group. Let \(S_{
 \begin{equation}\label{eq:display31}
 M_{t} = \left( M|F_{t} \right)/F_{< t},\quad D_{c}(K) = \sum_{t}D_{M_{t}}(K).
 \end{equation}
-Use the inherited lists. For every \(A \subseteq E\), the layer rank is
+Use the inherited lists. For \(A\subseteq E\), write \(r_{M_t}(A)\) for the rank of \(A\cap(F_t\smallsetminus F_{<t})\) in the layer. Then
 \begin{equation}\label{eq:display32}
 r_{M_{t}}(A) = r_{M}\left( F_{< t} \cup \left( A \cap F_{t} \right) \right) - r_{M}\left( F_{< t} \right).
 \end{equation}
@@ -495,7 +498,7 @@ Indeed, deleting one element can decrease the upper count only in its own colour
 \subsection{A test on cuts}
 
 \begin{corollary}[A cut condition]\label{result:12}
-Let a connected graph have \(n \geq |G|\) vertices and \(m\) edges. For every nontrivial cut and every coset \(C\) of a maximal proper subgroup, suppose at least \(b + 1\) crossing edges each admit a label outside \(C\). Then \eqref{eq:multi} holds for spanning trees with \(r = n - 1\), and any \(1 + \left\lfloor \frac{b}{n - 1} \right\rfloor\) prescribed targets have edge-disjoint spanning trees.
+Let \(G\) be finite and nontrivial, and let \(b\) be a nonnegative integer. Consider a connected graph with \(n \geq |G|\) vertices and \(m\) edges. For every nontrivial cut and every coset \(C\) of a maximal proper subgroup, suppose at least \(b + 1\) crossing edges each admit a label outside \(C\). Then \eqref{eq:multi} holds for spanning trees with \(r = n - 1\), and any \(1 + \left\lfloor \frac{b}{n - 1} \right\rfloor\) prescribed targets have edge-disjoint spanning trees.
 \end{corollary}
 
 \noindent\emph{Proof.} For any fixed \(C\), the edges admitting a label outside \(C\) meet every cut even after \(b\) deletions. They therefore span the graphic matroid. For completeness, orient the edges and represent them by the differences of the endpoint unit vectors over \(\mathbb{Q}\). The left kernel on a selected edge set consists of the functions constant on its connected components. Hence its rank is \(n\) minus the number of components, including isolated vertices. Theorem~11 applies.\hfill\(\square\)
@@ -580,25 +583,30 @@ Taking \(p = 2\) gives the unconditional cutoff six. The full bound \(|S| \geq |
 
 \section{Formal verification}
 Table~\ref{tab:lean} lists the main Lean declarations. The proof project uses Lean and Mathlib 4.37.1.
-The \href{https://github.com/dch-and-Elara/math/tree/f6d0b74182eec77577682bd103bc02a931bfc492/basis-weights/formal}{proof sources} are pinned at commit
-\texttt{f6d0b74182eec77577682bd103bc02a931bfc492}. OpenAI Codex assisted with
+The \href{https://github.com/dch-and-Elara/math/tree/da7fb8b42dca4e7275702bcaea2b05dd240177d7/basis-weights}{proof sources, module list and replay logs} are archived together at commit
+\texttt{da7fb8b42dca4e7275702bcaea2b05dd240177d7}. OpenAI Codex assisted with
 the Lean proofs and verification scripts.
 \begin{table}[!ht]
 \centering
 \caption{Selected statements and their formal counterparts.}\label{tab:lean}
 \setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.12}
+\renewcommand{\arraystretch}{1.05}
 \small
 \begin{tabular}{@{}ll@{}}
 \toprule
 Result & Lean declaration\\
 \midrule
 1\enspace Matrices & {\footnotesize\lean{Journal.Weights.schrijverSeymour_matrix_all_fields}}\\
+ & {\footnotesize\lean{Paper12.basis_sum_bound}}\\
 2\enspace Determinants & {\footnotesize\lean{Wild.stability}}\\
+ & {\footnotesize\lean{Paper12.determinant_bound}}\\
 \S{}1.2\enspace Prescribed space & {\footnotesize\lean{Wild.Prescribed.maximum_dimension}}\\
  & {\footnotesize\lean{Wild.Prescribed.maximizer_span}}\\
 \S{}1.3\enspace Sharp example & {\footnotesize\lean{DeterminantExample.four}}\\
+ & {\footnotesize\lean{DeterminantExample.detSpace}}\\
+ & {\footnotesize\lean{DeterminantExample.exact_scalar_field}}\\
 \S{}1.3\enspace Purely inseparable family & {\footnotesize\lean{Wild.Inseparable.all_ranks}}\\
+ & {\footnotesize\lean{Paper12.strict_enlargement}}\\
 3\enspace Prime fields & {\footnotesize\lean{Wild.permuted}}\\
 4\enspace Two-sided bound & {\footnotesize\lean{SS3.LinearModel.twoSided}}\\
 5\enspace Direct sums & {\footnotesize\lean{SS3.represented_blocks}}\\
@@ -624,42 +632,24 @@ Result & Lean declaration\\
 \end{tabular}
 \end{table}
 
-The formal proof of Theorem~1 starts from an arbitrary finite matrix. Its proof uses the trivial-stabilizer case \lean{Wild.detBound} over an infinite degree-zero field. Theorem~2 combines that estimate with descent for finite base fields and a change of base to the stabilizer field. The separate results of \cite{Ding} needed for general matroids are proved within the distribution. The low-rank layer argument uses \lean{SS3.costBlocks_low_layers}.
+The Lean proof of Theorem~1 starts from an arbitrary finite matrix. The two \lean{Paper12} bounds in Table~\ref{tab:lean} express \eqref{eq:bound} and \eqref{eq:stabdet} with integer subtraction. The matrix proof uses the trivial-stabilizer case \lean{Wild.detBound} over an infinite degree-zero field. Theorem~2 combines that estimate with descent for finite base fields and a change of base to the stabilizer field. The separate results of \cite{Ding} needed for general matroids are proved within the distribution. The low-rank layer argument uses \lean{SS3.costBlocks_low_layers}.
 
-The project contains 212 Lean files with 19,735 physical lines, including two verification programs. Kernel replay covered all 2,337 declaration records in 210 proof modules, including 1,967 theorem records. The axiom audit found only propositional extensionality, classical choice and quotient soundness. The module \lean{Example.lean} verifies the sharp example over \(\mathbb{F}_{4}\) in Section~1.3, including the determinant space and its stabilizer field.
+The project contains 214 Lean files with 19,936 physical lines, including two verification programs. Kernel replay covered all 2,354 declaration records in 212 proof modules, including 1,983 theorem records. The axiom audit found only propositional extensionality, classical choice and quotient soundness. The module \lean{Example.lean} verifies the sharp example over \(\mathbb{F}_{4}\) in Section~1.3, including the determinant space and its stabilizer field.
 
-For the purely inseparable family in the same section,
-\lean{Wild.Inseparable.all_ranks} starts with a prime \(p\ge5\) and
-\(n\ge0\), constructs the extension and derivation, and proves equality
-and the strict enlargement in every basis for \(r=2+n\).
+For each prime \(p\ge5\) and \(r=2+n\), \lean{Wild.Inseparable.all_ranks} constructs the extension and derivation and proves equality. The Lean proof uses Theorem~2 where Section~1.3 gives a direct computation. The declaration \lean{Paper12.strict_enlargement} gives the strict inclusion in every basis. The cases \(p=2,3\) are checked in \lean{Wild/Boundary.lean}.
 
 For Corollary~8 Lean proves the membership equivalence and size bound. The enumeration cost is a separate argument. The code interpretation uses column ranks and minors. The proofs for graphs and pencils include incidence ranks and the Cauchy--Binet expansion respectively. The geometric interpretations in Section~9.3 and Lorentzian support criterion use \cite{CCLMZ} and \cite{BH}. The formal statements take the corresponding rank profiles or exchange condition as input.
 
 \begingroup
 \small
+\clearpage
 \subsection*{Availability of proofs and materials}
-The \href{https://doi.org/10.5281/zenodo.25867899}{version 4 preprint} is available at
-\doi{10.5281/zenodo.25867899}. Its
-\href{https://doi.org/10.5281/zenodo.25656108}{first edition} proved the
-characteristic-zero and tame cases. The
-\href{https://doi.org/10.5281/zenodo.25661254}{second edition} added the
-two-sided bound. The \href{https://doi.org/10.5281/zenodo.25866615}{third edition}
-removed the characteristic restriction. The present manuscript adds the extremal formulation
-in Section~1.2 and the purely inseparable examples in Section~1.3 to version 4. The repository contains the Lean sources,
-theorem index and replay transcripts. No experimental datasets were used.
+The \href{https://doi.org/10.5281/zenodo.25656108}{first edition} proved the characteristic-zero and tame cases. The \href{https://doi.org/10.5281/zenodo.25661254}{second} added the two-sided bound and the \href{https://doi.org/10.5281/zenodo.25866615}{third} removed the characteristic restriction. This manuscript adds the extremal formula and purely inseparable examples to version~4 (\doi{10.5281/zenodo.25867899}). The repository includes the Lean proofs and verification records. No experimental datasets were used.
 
 \subsection*{Acknowledgement of AI assistance}
-The author set the research questions and proposed conjectures.
-OpenAI's ChatGPT and Codex assisted in developing
-and checking mathematical arguments, preparing and revising the English
-manuscript, checking references and writing Lean proofs. Google Gemini
-provided feedback on an earlier draft. The formal checks described in
-Section~11 apply to the Lean declarations. The author is responsible for
-the mathematical claims, the correspondence between the formal statements
-and the exposition, and the final text.
+The author directed the research. OpenAI's ChatGPT and Codex assisted with mathematical arguments, Lean proofs, verification scripts, reference checks and English drafting and revision. Google Gemini provided feedback on an earlier draft. The author is responsible for the mathematical claims, their correspondence with the formal statements and the final text.
 
 \endgroup
-\clearpage
 \begingroup
 \small
 \bibliographystyle{unsrt}
