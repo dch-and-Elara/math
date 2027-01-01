@@ -18,21 +18,22 @@
     "Wild.Wronskian",
     "Wild.Padding",
     "Wild.Coordinates",
-    "Wild.AllRanks"
+    "Wild.AllRanks",
+    "Extension.Statements"
   ],
   "counts": {
-    "files": 212,
-    "physical_lines": 19735,
-    "declarations": 2337,
-    "theorem_declarations": 1967,
-    "modules": 210,
-    "proof_module_lines": 19526,
-    "selected_entries": 107,
+    "files": 213,
+    "physical_lines": 19819,
+    "declarations": 2342,
+    "theorem_declarations": 1972,
+    "proof_module_lines": 19586,
+    "modules": 211,
+    "selected_entries": 111,
     "extension": {
-      "files": 54,
-      "physical_lines": 5806,
-      "declarations": 793,
-      "theorem_declarations": 674
+      "files": 55,
+      "physical_lines": 5866,
+      "declarations": 798,
+      "theorem_declarations": 679
     },
     "wild": {
       "files": 26,
@@ -44,11 +45,13 @@
   "skipped_declarations": 0,
   "proof_modules_covered": true,
   "external_modules": 5444,
-  "compiled": "Incremental lake build Extension using unchanged source-matched modules from version 4",
-  "verification": "Verify.lean followed by kernel replay of all project modules in import order",
-  "proof_commit": "f6d0b74182eec77577682bd103bc02a931bfc492",
-  "preprint_pdf_sha256": "60ad1193d172acde0bc2e744a92a2e2caaf37c79ee5fcbd8d0ce0d02223246dd",
-  "pages": 18,
-  "pdf_path": "paper/revision/Manuscript.pdf",
-  "pdf_sha256": "9b3ebaf77df2a8a7b08506382877e63d25cda664ae3dd9897d18274db92a52fd"
+  "compiled": "Incremental Lake build with pinned dependencies and unchanged modules from the previous revision",
+  "verification": "Verify.lean audits all project declarations. Replay.lean checks the module list against the source tree before kernel replay.",
+  "coverage_checks": {
+    "sources_equal_audit_and_replay": true,
+    "incomplete_lists_rejected": [
+      204,
+      210
+    ]
+  }
 }

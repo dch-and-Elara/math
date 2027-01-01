@@ -2,7 +2,7 @@
 
 Research papers and Lean proofs by Chuhang Ding (Peking University). The collection covers combinatorics, probability, stochastic control, coding theory, quantum information, arithmetic geometry and computational complexity. [AI contribution disclosure](AI_DISCLOSURE.md)
 
-**2 January 2027** · [Paper 12, revised manuscript](basis-weights/paper/revision/Manuscript.pdf) · [Prescribed determinant spaces](basis-weights/formal/Wild/Prescribed.lean) · [Purely inseparable examples in all ranks above one](basis-weights/formal/Wild/AllRanks.lean#L74)
+**2 January 2027** · [Paper 12, revised manuscript](basis-weights/paper/revision/Manuscript.pdf) · [Equations (2) and (3) in Lean](basis-weights/formal/Extension/Statements.lean) · [Prescribed determinant spaces](basis-weights/formal/Wild/Prescribed.lean) · [Purely inseparable examples in all ranks above one](basis-weights/formal/Wild/AllRanks.lean#L74)
 
 **1 January 2027** · [Hadamard powers](hadamard-powers/paper/paper.pdf) · [Multislice codes](multislice-words/paper/paper.pdf) · [Matching entropy](matching-entropy/paper/paper.pdf) · [Orthogonality graphs](orthogonality-colorings/paper/paper.pdf) · [Read-once formulas](read-once-entropy/paper/paper.pdf)
 
@@ -24,7 +24,7 @@ Several counting papers study ideas from OpenAI’s [ETH preprint](https://githu
 
 After changing a PDF, paper source or README that a hash record covers, run `python check_release_hashes.py` to check `EDITORIAL_BUILDS.json` and the `SHA256SUMS.txt` manifests.
 
-**Lean source inventory** · [21,404 tracked files and 1,935,121 physical lines](#lean-source-inventory), counted by repository path. See [declaration counts and audit scope](#lean-declaration-counts-and-audit-scope) for proof-environment statistics.
+**Lean source inventory** · [21,405 tracked files and 1,935,205 physical lines](#lean-source-inventory), counted by repository path. See [declaration counts and audit scope](#lean-declaration-counts-and-audit-scope) for proof-environment statistics.
 
 | Paper (PDF) | Directory | Lean verification |
 | --- | --- | --- |
@@ -253,7 +253,7 @@ These figures are taken from the audit record linked in each row. Some records c
 | 9 · Sharp ETH upper bounds, 4,063-module standalone replay | 91,516 | 55,099 | Standard only | [Full audit](eth-sharp-upper-bounds/rebuild/full-declaration-audit/README.md) |
 | 10 · 2CNF parity projections, 959 modules covered by source replays across two isolated proof projects | 27,573 | 17,343 | Standard only | [Replay and full audit](2cnf-constant-derivatives/VERIFICATION.md#release-replay-and-axiom-audit) |
 | 11–13 · Gaussian control, basis weights v1 and common forests, shared 477-module project | 8,981 | 6,542 | Standard only | [Audit and kernel replay](shared/control-and-combinatorics/README.md#recorded-results) · [Counts](shared/control-and-combinatorics/verification/Counts.txt) |
-| 12 · Determinants and basis sums, 210 proof modules | 2,337 | 1,967 | Standard only | [Audit and kernel replay](basis-weights/README.md#recorded-results) · [Counts](basis-weights/verification/verified.json) |
+| 12 · Determinants and basis sums, 211 proof modules | 2,342 | 1,972 | Standard only | [Audit and kernel replay](basis-weights/README.md#recorded-results) · [Counts](basis-weights/verification/verified.json) |
 | 14 · Rank three and arbitrary rank, 128 modules including 18 reused support modules | 1,114 | 945 | Standard only | [Audit and kernel replay](rank-three-matroids/README.md#recorded-results) · [Counts](rank-three-matroids/verification/Counts.txt) |
 | 13 v2 and 15–20 · 1,128 modules including 22 from Paper 13 v1 | 27,589 | 18,316 | Standard only | [Audit and kernel replay](shared/seven-papers/README.md#recorded-results) · [Counts](shared/seven-papers/verification/Counts.txt) |
 | 21 · Classification and stability for consecutive Hadamard powers, 62 modules | 764 | 606 | Standard only | [Audit](hadamard-powers/verification/all.txt) · [Kernel replay](hadamard-powers/verification/kernel.txt) |
@@ -284,14 +284,14 @@ The table counts every tracked regular file whose path ends in `.lean` in this r
 | [Sparse interpolation](sparse-interpolation/) | 49 | 6,777 |
 | [Sharp ETH upper bounds](eth-sharp-upper-bounds/) | 4,692 | 391,029 |
 | [2CNF parity projections](2cnf-constant-derivatives/) | 960 | 114,345 |
-| [Determinants and basis sums](basis-weights/) | 212 | 19,735 |
+| [Determinants and basis sums](basis-weights/) | 213 | 19,819 |
 | [Rank three and arbitrary rank](rank-three-matroids/) | 130 | 10,956 |
 | [Hadamard powers](hadamard-powers/) | 63 | 5,123 |
 | [Multislice codes](multislice-words/) | 94 | 8,248 |
 | [Matching entropy](matching-entropy/) | 101 | 11,032 |
 | [Orthogonality graphs](orthogonality-colorings/) | 24 | 1,725 |
 | [Read-once formulas](read-once-entropy/) | 29 | 2,418 |
-| **Repository total** | **21,404** | **1,935,121** |
+| **Repository total** | **21,405** | **1,935,205** |
 
 These are source-tree metrics, not counts of independent proofs or recompiled modules. In particular, Papers 2 and 3 share a proof project, and the upper-bound directory, Paper 12, Paper 13 v2 and Paper 14 include reused source files. The audit table above gives a separate measure.
 

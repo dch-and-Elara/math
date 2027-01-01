@@ -19,26 +19,33 @@ REPLAYED Wild.Wronskian 24
 REPLAYED Wild.Padding 15
 REPLAYED Wild.Coordinates 16
 REPLAYED Wild.AllRanks 9
-REPLAYED Weights.Periods 21
-REPLAYED SS3.Defs 10
-REPLAYED SS3.Count 9
-REPLAYED SS3.Model 20
 REPLAYED Weights.Choices 6
+REPLAYED Weights.Periods 21
 REPLAYED Weights.Represented 28
+REPLAYED Weights.GroupAlgebra 10
+REPLAYED Determinant.Space 19
+REPLAYED Weights.WeightedSpace 16
+REPLAYED Wild.Symbols 23
+REPLAYED Wild.Transport 14
+REPLAYED Wild.Grade 26
+REPLAYED Wild.Monomial 9
+REPLAYED Weights.FieldChange 7
 REPLAYED Weights.FiniteQuotient 8
 REPLAYED Weights.Reduction 16
 REPLAYED Weights.MainReduction 13
+REPLAYED Wild.AllFields 9
 REPLAYED Weights.AlgebraSplit 22
-REPLAYED Weights.FieldChange 7
 REPLAYED Determinant.FiniteChoice 2
-REPLAYED Determinant.Space 19
 REPLAYED Determinant.Stabilizer 12
 REPLAYED Determinant.Split 18
 REPLAYED Determinant.BaseChange 21
-REPLAYED Weights.GroupAlgebra 10
-REPLAYED Weights.WeightedSpace 16
 REPLAYED Determinant.Transfer 8
 REPLAYED Weights.Theorems 3
+REPLAYED Weights.MatrixInput 31
+REPLAYED Extension.Statements 5
+REPLAYED SS3.Defs 10
+REPLAYED SS3.Count 9
+REPLAYED SS3.Model 20
 REPLAYED SS3.Two 27
 REPLAYED SS3.Small 7
 REPLAYED SS3.Reduction 8
@@ -106,13 +113,7 @@ REPLAYED Extension.Linear 1
 REPLAYED Apps.Symmetric 9
 REPLAYED Extension.Profile 20
 REPLAYED Extension.LinearDual 12
-REPLAYED Wild.Symbols 23
-REPLAYED Wild.Transport 14
-REPLAYED Wild.Grade 26
-REPLAYED Wild.Monomial 9
-REPLAYED Wild.AllFields 9
 REPLAYED Apps.Represented 17
-REPLAYED Weights.MatrixInput 31
 REPLAYED Extension.Bridge 6
 REPLAYED Extension.LinearMinor 1
 REPLAYED Apps.Localization 11
@@ -210,4 +211,4 @@ REPLAYED Extension.SingleLoss 13
 REPLAYED Extension 0
 REPLAYED Example 21
 GENERATED 0 executable companions
-KERNEL REPLAY FINISHED 210 modules 2337 declarations
+KERNEL REPLAY FINISHED 211 modules 2342 declarations

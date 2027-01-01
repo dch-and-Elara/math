@@ -1,13 +1,13 @@
-ℹ [2180/2240] Replayed Weights.Periods
+ℹ [2188/2234] Replayed Weights.Periods
 info: Weights/Periods.lean:160:0: 'Journal.Weights.finite_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/Periods.lean:161:0: 'Journal.Weights.aperiodic_image_periodQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/Periods.lean:162:0: 'Journal.Weights.ncard_eq_card_periods_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/Periods.lean:163:0: 'Journal.Weights.aperiodic_image_of_injOn_periodTestSet' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [2402/2444] Replayed Weights.Choices
+ℹ [2380/2408] Replayed Weights.Choices
 info: Weights/Choices.lean:74:0: 'Journal.Weights.choiceValues_eq_singleValues_copies' depends on axioms: [propext, Quot.sound]
 info: Weights/Choices.lean:75:0: 'Journal.Weights.choiceValues_image' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/Choices.lean:76:0: 'Journal.Weights.singleValues_image' depends on axioms: [propext, Quot.sound]
-ℹ [3456/3538] Replayed Weights.Represented
+ℹ [3459/3502] Replayed Weights.Represented
 info: Weights/Represented.lean:181:0: 'Journal.Weights.IsColumnBasis.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/Represented.lean:182:0: 'Journal.Weights.basisSums_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/Represented.lean:183:0: 'Journal.Weights.basisSums_eq_singleBasisSums_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -16,33 +16,33 @@ info: Weights/Represented.lean:185:0: 'Journal.Weights.fibreRankSum_copies' depe
 info: Weights/Represented.lean:186:0: 'Journal.Weights.fibreRankSum_single_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/Represented.lean:187:0: 'Journal.Weights.basisSums_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/Represented.lean:188:0: 'Journal.Weights.fibreRankSum_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [4688/4780] Replayed Weights.FiniteQuotient
+ℹ [4721/4750] Replayed Weights.FiniteQuotient
 info: Weights/FiniteQuotient.lean:116:0: 'Journal.Weights.prime_not_dvd_card_of_noNTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/FiniteQuotient.lean:117:0: 'Journal.Weights.isAddFG_closure_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/FiniteQuotient.lean:118:0: 'Journal.Weights.exists_finite_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/FiniteQuotient.lean:119:0: 'Journal.Weights.exists_aperiodic_finite_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [4690/4780] Replayed Weights.Reduction
+ℹ [4723/4750] Replayed Weights.Reduction
 info: Weights/Reduction.lean:161:0: 'Journal.Weights.singleBasisSums_nonloops' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/Reduction.lean:162:0: 'Journal.Weights.fibreRankSum_nonloops' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/Reduction.lean:163:0: 'Journal.Weights.range_nonloop_copy_label' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/Reduction.lean:164:0: 'Journal.Weights.fibreRankSum_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/Reduction.lean:165:0: 'Journal.Weights.finite_single_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [4692/4780] Replayed Weights.MainReduction
+ℹ [4737/4764] Replayed Weights.MainReduction
 info: Weights/MainReduction.lean:101:0: 'Journal.Weights.basisWeightBound_rank_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/MainReduction.lean:102:0: 'Journal.Weights.finite_list_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/MainReduction.lean:103:0: 'Journal.Weights.basisWeightBound_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6008/6206] Replayed Determinant.FiniteChoice
+ℹ [5991/6194] Replayed Determinant.FiniteChoice
 info: Determinant/FiniteChoice.lean:27:0: 'Journal.Determinant.exists_maximum_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6010/6206] Replayed Determinant.Line
+ℹ [5993/6194] Replayed Determinant.Line
 info: Determinant/Line.lean:156:0: 'Journal.Determinant.direction_maps_ker_to_range' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6014/6206] Replayed Determinant.Stabilizer
+ℹ [5995/6194] Replayed Determinant.Stabilizer
 info: Determinant/Stabilizer.lean:72:0: 'Journal.Determinant.exists_separating_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6018/6206] Replayed Weights.GroupAlgebra
+ℹ [6000/6194] Replayed Weights.GroupAlgebra
 info: Weights/GroupAlgebra.lean:121:0: 'Journal.Weights.det_weightedColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/GroupAlgebra.lean:122:0: 'Journal.Weights.supported_multiplier_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/GroupAlgebra.lean:123:0: 'Journal.Weights.finrank_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/GroupAlgebra.lean:124:0: 'Journal.Weights.span_generator_determinants' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [6062/6206] Replayed Wild.Scalar
+⚠ [6056/6206] Replayed Wild.Scalar
 warning: Wild/Scalar.lean:36:0: automatically included section variable(s) unused in theorem `Wild.divides`:
   [FiniteDimensional K E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -55,36 +55,18 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [FiniteDimensional K E] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-ℹ [6076/6502] Replayed Weights.AlgebraSplit
-info: Weights/AlgebraSplit.lean:80:0: 'Journal.Weights.characterEval_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Weights/AlgebraSplit.lean:81:0: 'Journal.Weights.splitWeightAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Weights/AlgebraSplit.lean:82:0: 'Journal.Weights.splitWeightAlgebra_of_card_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6078/6502] Replayed Weights.FieldChange
+ℹ [6063/6210] Replayed Weights.FieldChange
 info: Weights/FieldChange.lean:78:0: 'Journal.Weights.isColumnBasis_extend_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/FieldChange.lean:79:0: 'Journal.Weights.singleBasisSums_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/FieldChange.lean:80:0: 'Journal.Weights.fibreRankSum_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6080/6502] Replayed Determinant.Split
+ℹ [6065/6210] Replayed Determinant.Split
 info: Determinant/Split.lean:217:0: 'Journal.Determinant.finrank_le_detSpace_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Determinant/Split.lean:218:0: 'Journal.Determinant.split_determinant_space_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6082/6502] Replayed Determinant.BaseChange
-info: Determinant/BaseChange.lean:226:0: 'Journal.Determinant.split_determinant_space_dimension_all_fields' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-ℹ [6084/6502] Replayed Weights.WeightedSpace
+ℹ [6067/6210] Replayed Weights.WeightedSpace
 info: Weights/WeightedSpace.lean:140:0: 'Journal.Weights.map_weightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/WeightedSpace.lean:141:0: 'Journal.Weights.finrank_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/WeightedSpace.lean:142:0: 'Journal.Weights.splitWeightedSpace_coordinate_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6086/6502] Replayed Determinant.Transfer
-info: Determinant/Transfer.lean:79:0: 'Journal.Weights.detSpace_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Determinant/Transfer.lean:80:0: 'Journal.Weights.finrank_detSpace_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Determinant/Transfer.lean:81:0: 'Journal.Weights.scalar_stabilizer_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6088/6502] Replayed Weights.Theorems
-info: Weights/Theorems.lean:78:0: 'Journal.Weights.finite_single_aperiodic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Weights/Theorems.lean:79:0: 'Journal.Weights.schrijverSeymour_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Weights/Theorems.lean:80:0: 'Journal.Weights.schrijverSeymour_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6090/6502] Replayed SS3.Two
-info: SS3/Two.lean:234:0: 'SS3.fineBound_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [6181/6502] Replayed Wild.Cross
+⚠ [6083/6210] Replayed Wild.Cross
 warning: Wild/Cross.lean:34:0: automatically included section variable(s) unused in theorem `Wild.zmem`:
   [FiniteDimensional K L]
   [FiniteDimensional K E]
@@ -92,14 +74,22 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [FiniteDimensional K L] [FiniteDimensional K E] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6183/6502] Replayed Wild.Frame
+ℹ [6090/6366] Replayed Determinant.BaseChange
+info: Determinant/BaseChange.lean:226:0: 'Journal.Determinant.split_determinant_space_dimension_all_fields' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [6092/6366] Replayed Determinant.Transfer
+info: Determinant/Transfer.lean:79:0: 'Journal.Weights.detSpace_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Determinant/Transfer.lean:80:0: 'Journal.Weights.finrank_detSpace_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Determinant/Transfer.lean:81:0: 'Journal.Weights.scalar_stabilizer_splitWeightedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6095/6366] Replayed Wild.Frame
 warning: Wild/Frame.lean:50:0: automatically included section variable(s) unused in theorem `Wild.stabilizes`:
   [FiniteDimensional K E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [FiniteDimensional K E] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6185/6502] Replayed Wild.Lift
+⚠ [6097/6366] Replayed Wild.Lift
 warning: Wild/Lift.lean:42:0: automatically included section variable(s) unused in theorem `Wild.bigEval`:
   [FiniteDimensional K L]
   [FiniteDimensional K E]
@@ -121,42 +111,61 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [FiniteDimensional K L] [FiniteDimensional K E] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6187/6502] Replayed Wild.Simultaneous
+⚠ [6099/6366] Replayed Wild.Simultaneous
 warning: Wild/Simultaneous.lean:26:0: automatically included section variable(s) unused in theorem `Wild.chooseBest`:
   [Infinite K]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Infinite K] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6191/6502] Replayed Wild.Alternating
+⚠ [6141/6406] Replayed Wild.Alternating
 warning: Wild/Alternating.lean:17:0: automatically included section variable(s) unused in theorem `Wild.transfer`:
   [FiniteDimensional K E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [FiniteDimensional K E] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6196/6502] Replayed Wild.Pair
+⚠ [6143/6406] Replayed Wild.Pair
 warning: Wild/Pair.lean:66:0: automatically included section variable(s) unused in theorem `Wild.blockMem`:
   [FiniteDimensional K L]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [FiniteDimensional K L] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6198/6502] Replayed Wild.Det
+ℹ [6164/6446] Replayed Weights.AlgebraSplit
+info: Weights/AlgebraSplit.lean:80:0: 'Journal.Weights.characterEval_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/AlgebraSplit.lean:81:0: 'Journal.Weights.splitWeightAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/AlgebraSplit.lean:82:0: 'Journal.Weights.splitWeightAlgebra_of_card_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6167/6446] Replayed Wild.Det
 warning: Wild/Det.lean:44:81: Variable name `hr` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hr
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6200/6502] Replayed Wild.Symbols
+⚠ [6169/6446] Replayed Wild.Symbols
 warning: Wild/Symbols.lean:25:0: automatically included section variable(s) unused in theorem `Wild.Labels.prod`:
   [Fintype G]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype G] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6226/6502] Replayed Wild.Grade
+⚠ [6175/6446] Replayed Wild.Change
+warning: Wild/Change.lean:17:0: automatically included section variable(s) unused in theorem `Wild.Change.liftPoly`:
+  [FiniteDimensional K L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional K L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [6190/6454] Replayed Weights.Theorems
+info: Weights/Theorems.lean:78:0: 'Journal.Weights.finite_single_aperiodic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Theorems.lean:79:0: 'Journal.Weights.schrijverSeymour_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Weights/Theorems.lean:80:0: 'Journal.Weights.schrijverSeymour_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6192/6454] Replayed SS3.Two
+info: SS3/Two.lean:234:0: 'SS3.fineBound_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6207/6454] Replayed Wild.Stabilizer
+info: Wild/Stabilizer.lean:59:0: 'Wild.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6248/6462] Replayed Wild.Grade
 warning: Wild/Grade.lean:21:0: automatically included section variable(s) unused in theorem `Wild.Grading.inj`:
   [AddCommGroup G]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -167,7 +176,7 @@ warning: Wild/Grade.lean:54:36: `Set.mem_setOf_eq` has been deprecated: Use `Set
 
 Hint: Replace the deprecated name:
   S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
-⚠ [6228/6502] Replayed Wild.Monomial
+⚠ [6250/6462] Replayed Wild.Monomial
 warning: Wild/Monomial.lean:56:15: This simp argument is unused:
   mul_assoc
 
@@ -175,7 +184,7 @@ Hint: Omit it from the simp argument list.
   [apply] simp only [mul_left_comm, mul_comm]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [6230/6502] Replayed Wild.AllFields
+⚠ [6252/6462] Replayed Wild.AllFields
 warning: Wild/AllFields.lean:30:0: automatically included section variable(s) unused in theorem `Journal.Weights.finite_single_all_fields`:
   [Finite E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -183,7 +192,7 @@ consider restructuring your `variable` declarations so that the variables are no
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 info: Wild/AllFields.lean:55:0: 'Journal.Weights.schrijverSeymour_all_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [6234/6502] Replayed Weights.MatrixInput
+ℹ [6273/6462] Replayed Weights.MatrixInput
 info: Weights/MatrixInput.lean:197:0: 'Journal.Weights.normalizedColumns_basis_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/MatrixInput.lean:198:0: 'Journal.Weights.normalizedColumns_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/MatrixInput.lean:199:0: 'Journal.Weights.matrixFibreRankSum_eq_finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -191,22 +200,11 @@ info: Weights/MatrixInput.lean:200:0: 'Journal.Weights.matrixWeightBound_iff' de
 info: Weights/MatrixInput.lean:201:0: 'Journal.Weights.schrijverSeymour_matrix_charZero' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/MatrixInput.lean:202:0: 'Journal.Weights.schrijverSeymour_matrix_tame_charP' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Weights/MatrixInput.lean:204:0: 'Journal.Weights.schrijverSeymour_matrix_all_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [6272/6502] Replayed Wild.Change
-warning: Wild/Change.lean:17:0: automatically included section variable(s) unused in theorem `Wild.Change.liftPoly`:
-  [FiniteDimensional K L]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [FiniteDimensional K L] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-ℹ [6276/6502] Replayed Wild.Stabilizer
-info: Wild/Stabilizer.lean:59:0: 'Wild.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [7139/7147] Replayed Example
+ℹ [7143/7149] Replayed Example
 info: Example.lean:149:0: 'DeterminantExample.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Example.lean:150:0: 'DeterminantExample.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Example.lean:151:0: 'DeterminantExample.independent_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Example.lean:152:0: 'DeterminantExample.exact_scalar_field' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Example.lean:153:0: 'DeterminantExample.four' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [7141/7147] Built Wild.Padding (3.2s)
-✔ [7143/7147] Built Wild.Coordinates (3.4s)
-✔ [7145/7147] Built Wild.AllRanks (4.4s)
-Build completed successfully (7147 jobs).
+✔ [7147/7149] Built Extension.Statements (4.2s)
+Build completed successfully (7149 jobs).

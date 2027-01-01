@@ -3,6 +3,25 @@ import Lean.Replay
 
 open Lean
 
+/-- Compare the list with the actual source tree before importing any objects.
+    The two standalone verification programs are not proof modules. -/
+private def checkCoverage (listed : NameSet) : IO Unit := do
+  let root : System.FilePath := "."
+  unless (← (root / "Replay.lean").pathExists) && (← (root / "Verify.lean").pathExists) do
+    throw <| IO.userError "run the replay from the formal directory"
+  let files ← root.walkDir fun p => pure (p == root || !(p.fileName.getD "").startsWith ".")
+  let mut sources : NameSet := {}
+  for path in files do
+    if path.extension == some "lean" then
+      let parts := (path.withExtension "").components.filter (· != ".")
+      let name := (String.intercalate "." parts).toName
+      unless name == `Verify || name == `Replay do
+        sources := sources.insert name
+  let missing := sources.toList.filter (fun n => !listed.contains n)
+  let extra := listed.toList.filter (fun n => !sources.contains n)
+  unless missing.isEmpty && extra.isEmpty do
+    throw <| IO.userError s!"module list mismatch: missing {missing}, extra {extra}"
+
 /- Kernel replay of the project's legacy-format .olean files, given the module
    list of Verify.lean in import order. Only external libraries are imported into
    the starting environment. No project declaration is assumed there. -/
@@ -13,6 +32,7 @@ def main (args : List String) : IO Unit := do
   let all : NameSet := names.foldl (fun s n => s.insert n) {}
   unless !names.isEmpty && all.contains `SS3 do
     throw <| IO.userError "missing project root"
+  checkCoverage all
   let mut seen : NameSet := {}
   let mut external : NameSet := {}
   let mut modules : Array (Name × ModuleData) := #[]
@@ -61,5 +81,3 @@ def main (args : List String) : IO Unit := do
     (← IO.getStdout).flush
   IO.println s!"GENERATED {generated} executable companions"
   IO.println s!"KERNEL REPLAY FINISHED {modules.size} modules {count} declarations"
-
-

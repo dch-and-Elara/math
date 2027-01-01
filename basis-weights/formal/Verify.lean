@@ -1,3 +1,4 @@
+import Extension.Statements
 import Wild.AllRanks
 import Wild.Prescribed
 import Example
@@ -123,6 +124,7 @@ run_cmd do
 #print axioms SS3.small_support
 
 #print axioms DeterminantExample.four
+#print axioms DeterminantExample.detSpace
 #print axioms DeterminantExample.visible
 #print axioms DeterminantExample.independent_coordinates
 #print axioms DeterminantExample.exact_scalar_field
@@ -142,3 +144,7 @@ run_cmd do
 #print axioms Wild.Inseparable.two_large
 #print axioms Wild.Inseparable.every_basis
 #print axioms Wild.Inseparable.all_ranks
+
+#print axioms Paper12.basis_sum_bound
+#print axioms Paper12.determinant_bound
+#print axioms Paper12.strict_enlargement
